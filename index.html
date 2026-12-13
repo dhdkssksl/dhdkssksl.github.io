@@ -234,7 +234,8 @@ textarea{min-height:110px;resize:vertical}
 .ok{display:none;background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
 .ok.show{display:block}
 .ways{display:grid;gap:12px;margin-top:30px}
-.ways div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--soft);font-weight:700}
+.ways>div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--soft);font-weight:700}
+.ways a{white-space:nowrap}
 .ways small{display:block;color:var(--mut);font-weight:500;font-size:14px}
 .ways i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
 
@@ -260,6 +261,8 @@ footer a:hover{color:#fff}
  .mnav.open{display:flex}
  .mnav a{font-size:24px;font-weight:800;letter-spacing:-.02em;padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
  .mnav a::after{content:"→";color:var(--or2);font-weight:600}
+ .mnav p a{display:inline;font-size:inherit;font-weight:700;padding:0;border:0;color:var(--ink)}
+ .mnav p a::after{content:none}
  .mnav p{color:var(--mut);margin-top:24px;font-size:15px}
  body.lock{overflow:hidden}
  .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
@@ -300,7 +303,7 @@ footer a:hover{color:#fff}
   <button class="menu" id="menu" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="mnav"><span></span></button>
  </div>
 </header>
-<nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="#work">포트폴리오</a><a href="#price">제작 비용</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a><p>평일 10시–19시 · 카카오톡 @심플스튜디오</p></nav>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="#work">포트폴리오</a><a href="#price">제작 비용</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a><p>평일 10시–19시 · <a href="tel:01053084833">010-5308-4833</a></p></nav>
 
 <section class="hero band" id="top">
  <div class="wrap">
@@ -309,7 +312,7 @@ footer a:hover{color:#fff}
    <h1><span>보기 좋기만 한 홈페이지 말고,</span>검색에서 찾아오는 웹사이트</h1>
    <p class="lead">네이버·구글 검색부터 ChatGPT 같은 AI 답변까지. 고객이 찾는 곳에 우리 회사가 보이도록 구조부터 설계하는 반응형 원페이지 홈페이지입니다.</p>
    <div class="cta">
-    <a class="btn b-kk" href="#contact"><svg class="kico" viewBox="0 0 24 24"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.7 21.5l4.4-2.9c.6.1 1.2.1 1.9.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 상담하기</a>
+    <a class="btn b-kk" href="tel:01053084833"><svg class="kico" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#191600"/></svg>전화 상담하기</a>
     <a class="btn b-line" href="#work">포트폴리오 보기</a>
    </div>
    <div class="trio">
@@ -428,21 +431,21 @@ footer a:hover{color:#fff}
    <h2>우리 사업에 맞는<br>홈페이지, 물어보세요</h2>
    <p class="sub">업종과 원하는 분위기만 알려주셔도 충분합니다. 필요한 섹션과 일정을 정리해 안내드립니다.</p>
    <div class="ways">
-    <div><i style="background:var(--kk)"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.7 21.5l4.4-2.9c.6.1 1.2.1 1.9.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i><div>카카오톡 채널<small>@심플스튜디오 · 평일 10시–19시</small></div></div>
-    <div><i style="background:var(--or);color:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><div>hello@simplstudio.kr<small>자료 전달 · 견적 문의</small></div></div>
+    <div><i style="background:var(--kk)"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#191600"/></svg></i><div><a href="tel:01053084833">010-5308-4833</a><small>전화 · 문자 상담 · 평일 10시–19시</small></div></div>
+    <div><i style="background:var(--or);color:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><div>대표 김강현<small>상담부터 제작까지 직접 진행합니다</small></div></div>
    </div>
-   <p class="note">연락처는 예시입니다.</p>
+
   </div>
   <form id="form" novalidate>
    <label>업종<div class="opt" id="biz"></div></label>
    <div class="row">
-    <label>이름 / 상호<input id="f-name" placeholder="홍길동 / 길동카페"></label>
+    <label>이름 / 상호<input id="f-name" placeholder="이름 / 상호"></label>
     <label>연락처<input id="f-tel" type="tel" placeholder="010-0000-0000"></label>
    </div>
    <label>추가하고 싶은 기능<select id="f-opt"><option>기본 구성으로 충분해요</option><option>문의폼</option><option>게시판</option><option>갤러리</option><option>상담 후 결정</option></select></label>
    <label>요청 사항<textarea id="f-msg" placeholder="참고 사이트, 원하는 분위기, 희망 오픈일 등을 적어주세요."></textarea></label>
    <label class="agree"><input type="checkbox" id="f-agree">개인정보 수집 및 이용에 동의합니다.</label>
-   <button class="btn b-or" type="submit">상담 신청하기</button>
+   <button class="btn b-or" type="submit">문자로 상담 신청하기</button>
    <div class="ok" id="ok" role="status"></div>
   </form>
  </div>
@@ -453,7 +456,7 @@ footer a:hover{color:#fff}
   <span class="kick">홈페이지가 필요해진 지금</span>
   <h2>우리 사업을 잘 보여 줄<br>웹사이트를 만들어 보세요</h2>
   <div class="cta" style="margin-top:30px">
-   <a class="btn b-kk" href="#contact">카톡 문의하기</a>
+   <a class="btn b-kk" href="tel:01053084833">전화 문의하기</a>
    <a class="btn b-dk" href="#contact">의뢰하기</a>
   </div>
   <div class="checks"><span>✓ 반응형 제작</span><span>✓ 무료 수정 2회</span><span>✓ 네이버 · 구글 등록 지원</span></div>
@@ -462,14 +465,14 @@ footer a:hover{color:#fff}
 
 <footer class="band">
  <div class="wrap">
-  <div><a class="logo" href="#top" aria-label="SIMPL STUDIO 홈"><img class="mk" src="images/logo-mark.png" alt="" width="34" height="34"><span class="wm">SIMPL<small>STUDIO</small></span></a><p>상호 심플 스튜디오(SIMPL STUDIO) · 대표 홍길동 · 사업자등록번호 000-00-00000<br>통신판매업 신고 제0000-서울-0000호 · hello@simplstudio.kr</p></div>
+  <div><a class="logo" href="#top" aria-label="SIMPL STUDIO 홈"><img class="mk" src="images/logo-mark.png" alt="" width="34" height="34"><span class="wm">SIMPL<small>STUDIO</small></span></a><p>상호 심플 스튜디오(SIMPL STUDIO) · 대표 김강현<br>전화 <a href="tel:01053084833">010-5308-4833</a></p></div>
   <nav><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="#work">포트폴리오</a><a href="#price">제작 비용</a><a href="#faq">FAQ</a></nav>
-  <p class="cp">© 2026 SIMPL STUDIO. 사업자 정보는 예시입니다. 사진: Unsplash</p>
+  <p class="cp">© 2026 SIMPL STUDIO. 사진: Unsplash</p>
  </div>
 </footer>
 
-<div class="mbar"><a class="btn b-kk" href="#contact"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.7 21.5l4.4-2.9c.6.1 1.2.1 1.9.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 상담</a><a class="btn b-or" href="#contact">22만원 의뢰하기</a></div>
-<a class="fab" href="#contact" aria-label="카톡 상담"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#191600" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.7 21.5l4.4-2.9c.6.1 1.2.1 1.9.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></a>
+<div class="mbar"><a class="btn b-kk" href="tel:01053084833"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#191600"/></svg>전화 상담</a><a class="btn b-or" href="#contact">22만원 의뢰하기</a></div>
+<a class="fab" href="tel:01053084833" aria-label="전화 상담 010-5308-4833"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#191600"/></svg></a>
 
 <script>
 {
@@ -528,7 +531,11 @@ $('#form').addEventListener('submit',e=>{
  const n=$('#f-name').value.trim(),t=$('#f-tel').value.trim();
  if(!n||!t){ok.textContent='이름과 연락처를 입력해 주세요.';return;}
  if(!$('#f-agree').checked){ok.textContent='개인정보 수집 및 이용에 동의해 주세요.';return;}
- ok.innerHTML=`<b>${esc(n)}</b>님의 상담 신청 내용이 준비되었습니다. (${esc(document.querySelector('input[name=biz]:checked').value)} · ${esc($('#f-opt').value)})<br><small>데모 페이지라 실제로 전송되지는 않습니다. 운영 시 이메일이나 폼 서비스와 연결하세요.</small>`;
+ const biz=document.querySelector('input[name=biz]:checked').value;
+ const body=`[SIMPL STUDIO 상담 신청]\n이름/상호: ${n}\n연락처: ${t}\n업종: ${biz}\n추가 기능: ${$('#f-opt').value}\n요청 사항: ${$('#f-msg').value.trim()||'-'}`;
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+ location.href='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(body);
+ ok.innerHTML=`<b>${esc(n)}</b>님, 문자 앱에 상담 내용이 입력되었습니다. 전송 버튼을 눌러 주세요.<br><small>문자 앱이 열리지 않는 PC에서는 <a href="tel:01053084833"><b>010-5308-4833</b></a>으로 전화나 문자 주시면 바로 안내드립니다.</small>`;
 });
 }
 </script>
