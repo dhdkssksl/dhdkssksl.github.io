@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dhdkssksl.github.io/sitemap.xml
