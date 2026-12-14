@@ -32,6 +32,7 @@ header .back:hover{color:var(--or)}
 .kick{color:var(--or);font-weight:700;font-size:14px;letter-spacing:.04em}
 h1{font-size:clamp(30px,4.4vw,48px);line-height:1.22;letter-spacing:-.035em;margin-top:12px}
 .top p{color:var(--mut);margin-top:14px;max-width:600px}
+section{scroll-margin-top:20px}
 .plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:8px 0 22px;padding-top:28px;border-top:1px solid var(--line)}
 .plan h2{font-size:22px;letter-spacing:-.02em}
 .plan b{color:var(--or)}
@@ -75,9 +76,12 @@ const groups=[
   ['starter-pilates','필라테스 · 운동 스튜디오','오안나니 필라테스','세이지 그린과 테라코타 톤. 철학, 프로그램 3종, 공간 소개, 자주 묻는 질문, 예약 폼까지 담은 구성'],
   ['starter-space','인테리어 · 공간 브랜딩','오안나니 스페이스','다크 네이비와 앰버 포인트. 서비스, 프로젝트 필터, 진행 과정, 후기, 상담 폼까지 담은 구성'],
   ['starter','공방 · 리빙 브랜드','오안나니 세라믹 스튜디오','베이지 톤의 미니멀한 무드. 소개, 작품, 클래스 안내, 오시는 길을 담은 구성']
+ ]],
+ ['BUSINESS','990,000원~','최대 5페이지 · 브랜드 맞춤 디자인 · 문의 양식 · 지도 연동 · 인터랙션',[
+  ['business','제조 · B2B 기업','오안나니 테크','홈, 회사소개, 사업분야, 납품 실적, 문의하기 5페이지. 탭 · 필터 · 숫자 애니메이션 · 문의 양식 검증 · 지도까지 담은 기업 홈페이지']
  ]]
 ];
-document.getElementById('groups').innerHTML=groups.map(([n,p,d,items])=>`<section><div class="plan"><h2>${n}</h2><b>${p}</b><span>${d}</span></div><div class="list">${items.map(([s,t,h,x])=>`<a class="item" href="${s}/"><figure><img src="${s}/thumb.jpg" alt="${h} 샘플 사이트 첫 화면" width="800" height="500" loading="lazy"></figure><div><span class="tag">${t}</span><h3>${h}</h3><p>${x}</p><span class="go">샘플 사이트 보기 →</span></div></a>`).join('')}</div></section>`).join('');
+document.getElementById('groups').innerHTML=groups.map(([n,p,d,items])=>`<section id="${n.toLowerCase()}"><div class="plan"><h2>${n}</h2><b>${p}</b><span>${d}</span></div><div class="list">${items.map(([s,t,h,x])=>`<a class="item" href="${s}/"><figure><img src="${s}/thumb.jpg" alt="${h} 샘플 사이트 첫 화면" width="800" height="500" loading="lazy"></figure><div><span class="tag">${t}</span><h3>${h}</h3><p>${x}</p><span class="go">샘플 사이트 보기 →</span></div></a>`).join('')}</div></section>`).join('');
 }
 </script>
 </body>
