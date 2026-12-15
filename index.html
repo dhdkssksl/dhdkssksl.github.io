@@ -567,7 +567,7 @@ $('#qa').innerHTML=qa.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</sum
 
 $('#biz').innerHTML=['카페 · 음식점','뷰티 · 운동','병원 · 전문직','교육','기타'].map((k,i)=>`<label><input type="radio" name="biz" id="b${i}" value="${k}"${i?'':' checked'}><span>${k}</span></label>`).join('');
 
-const WEB3FORMS_KEY=''; // web3forms.com 에서 받은 Access Key를 넣으면 빠른 전송으로 전환됩니다.
+const WEB3FORMS_KEY='28cf87ba-ac61-4dcc-834c-b04270101da9'; // web3forms.com 에서 받은 Access Key를 넣으면 빠른 전송으로 전환됩니다.
 const FORM_ENDPOINT='https://formsubmit.co/ajax/dhdkssksl555@gmail.com';
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#form').addEventListener('submit',async e=>{
