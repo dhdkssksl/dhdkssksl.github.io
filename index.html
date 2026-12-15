@@ -567,6 +567,7 @@ $('#qa').innerHTML=qa.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</sum
 
 $('#biz').innerHTML=['카페 · 음식점','뷰티 · 운동','병원 · 전문직','교육','기타'].map((k,i)=>`<label><input type="radio" name="biz" id="b${i}" value="${k}"${i?'':' checked'}><span>${k}</span></label>`).join('');
 
+const WEB3FORMS_KEY=''; // web3forms.com 에서 받은 Access Key를 넣으면 빠른 전송으로 전환됩니다.
 const FORM_ENDPOINT='https://formsubmit.co/ajax/dhdkssksl555@gmail.com';
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#form').addEventListener('submit',async e=>{
@@ -580,8 +581,12 @@ $('#form').addEventListener('submit',async e=>{
  const smsHref='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(sms);
  btn.disabled=true;btn.textContent='보내는 중…';ok.textContent='상담 신청을 보내고 있습니다…';
  try{
-  const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({_subject:`[오안나니] 새 상담 신청 - ${n}`,_template:'table','이름/상호':n,'연락처':t,'업종':biz,'관심 플랜':opt,'요청 사항':msg})});
+  const fields={'이름/상호':n,'연락처':t,'업종':biz,'관심 플랜':opt,'요청 사항':msg},subj=`[오안나니] 새 상담 신청 - ${n}`;
+  const r=WEB3FORMS_KEY
+   ?await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+     body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:subj,from_name:'오안나니 홈페이지',...fields})})
+   :await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+     body:JSON.stringify({_subject:subj,_template:'table',...fields})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status);
   ok.innerHTML=`<b>${esc(n)}</b>님, 상담 신청이 접수되었습니다. 영업일 기준 1일 이내에 <b>${esc(t)}</b>로 문자 드리겠습니다.`;
