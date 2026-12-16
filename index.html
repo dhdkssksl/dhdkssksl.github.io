@@ -324,12 +324,12 @@ footer a:hover{color:#fff}
 <header>
  <div class="nav">
   <a class="logo" href="#top" aria-label="오안나니 홈"><img class="mk" src="images/logo-oannani.png" alt="" width="36" height="36"><span class="wm">오안나니<small>O ANNANI</small></span></a>
-  <nav class="links"><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="#work">포트폴리오</a><a href="#price">제작 비용</a><a href="#faq">FAQ</a></nav>
+  <nav class="links"><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="samples/">샘플 사이트</a><a href="#price">제작 비용</a><a href="#faq">FAQ</a></nav>
   <a class="btn b-dk" href="#contact">의뢰하기</a>
   <button class="menu" id="menu" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="mnav"><span></span></button>
  </div>
 </header>
-<nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="#work">포트폴리오</a><a href="#price">제작 비용</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a><p>문자 상담만 가능 · <a href="sms:01053084833">010-5308-4833</a></p></nav>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="samples/">샘플 사이트</a><a href="#price">제작 비용</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a><p>문자 상담만 가능 · <a href="sms:01053084833">010-5308-4833</a></p></nav>
 
 <section class="hero band" id="top">
  <div class="wrap">
@@ -339,7 +339,7 @@ footer a:hover{color:#fff}
    <p class="lead">네이버·구글 검색부터 ChatGPT 같은 AI 답변까지. 고객이 찾는 곳에 우리 회사가 보이도록 구조부터 설계하는 반응형 웹사이트를 만듭니다.</p>
    <div class="cta">
     <a class="btn b-kk" href="sms:01053084833"><svg class="kico" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2z" fill="#191600"/><path d="M7.5 9.5h9M7.5 13h6" stroke="#fee500" stroke-width="1.8" stroke-linecap="round"/></svg>문자 상담하기</a>
-    <a class="btn b-line" href="#work">포트폴리오 보기</a>
+    <a class="btn b-line" href="samples/">샘플 사이트 보기</a>
    </div>
    <div class="trio">
     <div><b>SEO</b>검색엔진이 읽기 쉬운 페이지 구조</div>
@@ -409,17 +409,6 @@ footer a:hover{color:#fff}
    <div><b>2~4<small>회</small></b><span>플랜별 기본 수정 포함</span></div>
    <div><b>5<small>가지</small></b><span>규모별 맞춤 플랜</span></div>
   </div>
- </div>
-</section>
-
-<section class="band" id="work">
- <div class="wrap">
-  <div class="head">
-   <div><span class="kick">포트폴리오</span><h2>업종에 맞춘 원페이지</h2></div>
-   <div class="pfnav"><button type="button" id="prev" aria-label="이전">‹</button><button type="button" id="next" aria-label="다음">›</button></div>
-  </div>
-  <div class="pf" id="pf" tabindex="0" aria-label="포트폴리오 목록"></div>
-  <p class="note">샘플 레이아웃과 스톡 사진입니다. 실제 제작 사례로 교체해 사용하세요.</p>
  </div>
 </section>
 
@@ -497,7 +486,7 @@ footer a:hover{color:#fff}
 <footer class="band">
  <div class="wrap">
   <div><a class="logo" href="#top" aria-label="오안나니 홈"><img class="mk" src="images/logo-oannani.png" alt="" width="36" height="36"><span class="wm">오안나니<small>O ANNANI</small></span></a><p>상호 오안나니 · 대표 김강현<br>문자 상담 <a href="sms:01053084833">010-5308-4833</a> (평일 07–24시) · 이메일 <a href="mailto:dhdkssksl555@gmail.com">dhdkssksl555@gmail.com</a></p></div>
-  <nav><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="#work">포트폴리오</a><a href="#price">제작 비용</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#service">서비스</a><a href="#process">제작 과정</a><a href="samples/">샘플 사이트</a><a href="#price">제작 비용</a><a href="#faq">FAQ</a></nav>
   <p class="cp">© 2026 오안나니. 사진: Unsplash</p>
  </div>
 </footer>
@@ -534,13 +523,6 @@ const draw=()=>{
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.id.slice(1);draw();$('#t'+cur).focus();});
 $('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;cur=(cur+(e.key==='ArrowRight'?1:3))%4;draw();$('#t'+cur).focus();});
 draw();
-
-const works=[['카페','동네 브런치 카페','#ffd9c7','cafe'],['필라테스 · 요가','1:1 필라테스 스튜디오','#e4ecff','pilates'],['베이커리','천연발효 빵집','#f3e8dc','bakery'],['법률 · 세무','세무회계 사무소','#ececec','tax'],['인테리어','주거 인테리어 스튜디오','#efe9df','interior'],['음식점','브런치 레스토랑','#fff1c9','restaurant']];
-$('#pf').innerHTML=works.map(([c,t,a,b])=>`<a href="#contact"><div class="mock" style="background:${a}"><i></i><div class="hd" style="background-image:url(images/pf-${b}.jpg)"><span></span></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div><div class="gr"><span style="background-image:url(images/pf-${b}.jpg);background-position:left"></span><span></span><span></span><span style="background-image:url(images/pf-${b}.jpg);background-position:right"></span></div></div><h3>${t}</h3><small>${c}</small></a>`).join('');
-const pf=$('#pf'),stepW=()=>pf.firstElementChild.getBoundingClientRect().width+18;
-$('#prev').addEventListener('click',()=>pf.scrollBy({left:-stepW(),behavior:'smooth'}));
-$('#next').addEventListener('click',()=>pf.scrollBy({left:stepW(),behavior:'smooth'}));
-pf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')pf.scrollBy({left:stepW(),behavior:'smooth'});if(e.key==='ArrowLeft')pf.scrollBy({left:-stepW(),behavior:'smooth'});});
 
 const plans=[
  ['01','STARTER','390,000','원~','소규모 사업자와 개인 브랜드를 위한 가성비 홈페이지',['1페이지 랜딩페이지','기본 맞춤형 디자인','PC 및 모바일 반응형','기본 애니메이션','문의 버튼 연결','기본 SEO 설정','기본 수정 2회'],'개인사업자, 소상공인, 스타트업','','samples/#starter'],
