@@ -99,7 +99,7 @@ html:not(.has-cursor) .cursor{display:none}
 .istats b{display:block;font:300 clamp(52px,6vw,96px)/1 var(--en);letter-spacing:-.06em}.istats small{color:var(--mut);font:500 14px var(--en)}
 /* works horizontal */
 .works{background:var(--dark);color:var(--cream);overflow:hidden}
-.w-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px}
+.w-pin{display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px}
 .w-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:46px}
 .works .lab{color:rgba(238,235,229,.55)}
 .dis2{font:300 clamp(56px,8vw,130px)/.9 var(--en);letter-spacing:-.06em;margin-top:14px}

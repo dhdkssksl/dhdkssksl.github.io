@@ -102,16 +102,30 @@ const start=()=>{
   if(RM)return;const sp=+(m.dataset.marquee||40);let dir=m.dataset.dir==='right'?1:-1;
   const tw=G.fromTo(tr,{xPercent:dir<0?0:-50},{xPercent:dir<0?-50:0,duration:sp,ease:'none',repeat:-1});
   ScrollTrigger.create({trigger:m,start:'top bottom',end:'bottom top',onUpdate:s=>{const v=Math.min(Math.abs(s.getVelocity())/400,4);G.to(tw,{timeScale:1+v,duration:.2,overwrite:true});G.to(tw,{timeScale:1,duration:1,delay:.25})}})});
- // horizontal pinned scroll (desktop), native swipe on mobile
+ // horizontal carousel: page scroll stays vertical; move sideways with arrows, drag, swipe or trackpad
+ $$('[data-hscroll]').forEach(sec=>{const vw=sec.querySelector('.h-view'),tr=sec.querySelector('.h-track');if(!vw||!tr)return;
+  vw.classList.add('h-free');
+  const bar=sec.querySelector('.h-bar i'),num=sec.querySelector('.h-num b'),n=parseInt((sec.querySelector('.h-num')||{textContent:''}).textContent.split('/')[1])||tr.children.length;
+  const host=(sec.querySelector('.h-bar')||{}).parentElement;let prev,next;
+  if(host){host.insertAdjacentHTML('beforeend','<div class="h-nav"><button type="button" class="h-prev" aria-label="이전">←</button><button type="button" class="h-next" aria-label="다음">→</button></div>');prev=host.querySelector('.h-prev');next=host.querySelector('.h-next');}
+  const max=()=>Math.max(0,vw.scrollWidth-vw.clientWidth);
+  const step=()=>{const c=tr.children[0];const g=parseFloat(getComputedStyle(tr).columnGap)||0;return c?c.getBoundingClientRect().width+g:vw.clientWidth*.8};
+  const upd=()=>{const m=max(),p=m?vw.scrollLeft/m:0,i=Math.min(n,1+Math.round(p*(n-1)));
+   if(bar)bar.style.transform=`scaleX(${i/n})`;if(num)num.textContent=String(i).padStart(2,'0');
+   if(prev)prev.disabled=vw.scrollLeft<4;if(next)next.disabled=vw.scrollLeft>m-4;};
+  vw.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  if(prev)prev.addEventListener('click',()=>vw.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));
+  if(next)next.addEventListener('click',()=>vw.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));
+  let sx=0,sl=0,down=false,moved=false;
+  vw.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=vw.scrollLeft;});
+  addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>5){moved=true;vw.classList.add('drag');}if(moved)vw.scrollLeft=sl-d;});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;vw.classList.remove('drag');});
+  vw.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  vw.addEventListener('dragstart',e=>e.preventDefault());
+ });
+ if(!document.getElementById('h-free-css')){const st=document.createElement('style');st.id='h-free-css';st.textContent='.h-view.h-free{overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-overflow-scrolling:touch}.h-view.h-free::-webkit-scrollbar{display:none}.h-view.h-free.drag{cursor:grabbing}.h-view.h-free.drag *{user-select:none}.h-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.h-nav button{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font-size:18px;cursor:pointer;opacity:.85;transition:opacity .2s,transform .2s}.h-nav button:hover:not(:disabled){transform:translateY(-2px);opacity:1}.h-nav button:disabled{opacity:.25;cursor:default}';document.head.appendChild(st);}
  const mm=G.matchMedia();
  mm.add('(min-width: 900px)',()=>{
-  $$('[data-hscroll]').forEach(sec=>{if(RM)return;const tr=sec.querySelector('.h-track');if(!tr)return;
-   const dist=()=>tr.scrollWidth-sec.querySelector('.h-view').clientWidth;
-   const bar=sec.querySelector('.h-bar i'),num=sec.querySelector('.h-num b'),n=parseInt((sec.querySelector('.h-num')||{}).textContent.split('/')[1])||tr.children.length;
-   const tw=G.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1,
-    onUpdate:s=>{if(bar)bar.style.transform=`scaleX(${s.progress})`;if(num)num.textContent=String(Math.min(n,1+Math.floor(s.progress*n*.999))).padStart(2,'0')}}});
-   $$('.h-track [data-hp]',sec).forEach(img=>G.fromTo(img,{xPercent:-8},{xPercent:8,ease:'none',scrollTrigger:{trigger:img.parentElement,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
-  });
   // stacking cards
   $$('[data-stack]').forEach(w=>{if(RM)return;const cards=$$('.stk',w);
    cards.forEach((c,i)=>{if(i===cards.length-1)return;

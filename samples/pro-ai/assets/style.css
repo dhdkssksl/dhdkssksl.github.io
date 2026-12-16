@@ -113,7 +113,7 @@ html:not(.has-cursor) .cursor{display:none}
 .kick::before{content:'';width:22px;height:1px;background:currentColor}
 /* horizontal */
 .hs{background:var(--bg2);border-top:1px solid var(--line);overflow:hidden}
-.hs-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hs-pin{display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
 .hs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
 h2{font-size:clamp(32px,4.2vw,58px);line-height:1.18;letter-spacing:-.04em;font-weight:800;margin-top:16px}
 .hs-meta{display:grid;gap:10px;justify-items:end;min-width:240px}.h-num{font:500 15px var(--en);color:var(--mut)}.h-num b{color:#fff;font-size:28px;font-weight:700}
