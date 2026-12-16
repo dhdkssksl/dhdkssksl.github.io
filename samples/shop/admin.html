@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>관리자 — 오안나니 홈 (E-COMMERCE 샘플)</title>
+<meta name="description" content="매출 대시보드, 주문 · 상품 · 회원 관리를 갖춘 쇼핑몰 관리자 화면 데모입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="오안나니 홈 (E-COMMERCE 샘플)">
+<meta property="og:title" content="관리자 — 오안나니 홈 (E-COMMERCE 샘플)"><meta property="og:description" content="매출 대시보드, 주문 · 상품 · 회원 관리를 갖춘 쇼핑몰 관리자 화면 데모입니다.">
+<meta property="og:url" content="https://dhdkssksl.github.io/samples/shop/admin.html"><meta property="og:image" content="https://dhdkssksl.github.io/samples/shop/img/e-hero.jpg">
+<meta name="theme-color" content="#f4f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23171614'/%3E%3Cpath d='M13 31V19.5a7 7 0 0 1 14 0V31Z' fill='%23f4f1ec'/%3E%3Ccircle cx='20' cy='20' r='2.2' fill='%23d6ec6e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js-pm')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"오안나니 홈 (샘플)","url":"https://dhdkssksl.github.io/samples/shop/","description":"오안나니 E-COMMERCE 플랜 샘플 사이트의 가상 리빙 쇼핑몰입니다."}</script>
+</head>
+<body class="admin-page" data-page="admin">
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="pt" aria-hidden="true"><span><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M13 31V19.5a7 7 0 0 1 14 0V31Z" style="fill:var(--mkf,#f4f1ec)"/><circle cx="20" cy="20" r="2.2" fill="#d6ec6e"/></svg></span></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<header class="hd">
+ <div class="ann" aria-label="공지"><div class="ann-in"><p class="on">5만원 이상 구매 시 <b>무료배송</b></p><p>신규 회원 가입 즉시 <b>10% 쿠폰</b></p><p>평일 오후 2시 이전 주문 <b>당일 출고</b></p></div></div>
+ <div class="wrap nav">
+  <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+  <a class="logo" href="index.html" aria-label="오안나니 홈 메인"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M13 31V19.5a7 7 0 0 1 14 0V31Z" style="fill:var(--mkf,#f4f1ec)"/><circle cx="20" cy="20" r="2.2" fill="#d6ec6e"/></svg><span class="wm"><b>OANNANI</b><i>home</i></span></a>
+  <nav class="gnb" aria-label="카테고리"><a href="shop.html" class="g" data-nav="shop.html"><span>Shop All</span></a><a href="shop.html?cat=furniture" class="g" data-nav="shop.html?cat=furniture"><span>Furniture</span></a><a href="shop.html?cat=lighting" class="g" data-nav="shop.html?cat=lighting"><span>Lighting</span></a><a href="shop.html?cat=kitchen" class="g" data-nav="shop.html?cat=kitchen"><span>Kitchen</span></a><a href="shop.html?cat=deco" class="g" data-nav="shop.html?cat=deco"><span>Deco</span></a><a href="shop.html?cat=fragrance" class="g" data-nav="shop.html?cat=fragrance"><span>Fragrance</span></a></nav>
+  <div class="hicons">
+   <button class="hi" type="button" data-open-search aria-label="검색"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <a class="hi hide-m" href="mypage.html" data-acc aria-label="마이페이지"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+   <a class="hi hide-m" href="mypage.html#wish" aria-label="찜한 상품"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><b class="cnt" data-wish-count hidden>0</b></a>
+   <button class="hi" type="button" data-open-cart aria-label="장바구니 열기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" data-cart-count hidden>0</b></button>
+  </div>
+ </div>
+ <div class="mega" id="mega"><div class="wrap mg">
+ <div><h4>카테고리</h4><ul class="mg-cats"><li><a href="shop.html"><span>전체 상품</span><small>All</small></a></li><li><a href="shop.html?cat=furniture"><span>가구</span><small>Furniture</small></a></li><li><a href="shop.html?cat=lighting"><span>조명</span><small>Lighting</small></a></li><li><a href="shop.html?cat=kitchen"><span>키친</span><small>Kitchen</small></a></li><li><a href="shop.html?cat=deco"><span>데코 · 플랜트</span><small>Deco</small></a></li><li><a href="shop.html?cat=fragrance"><span>프래그런스</span><small>Fragrance</small></a></li></ul></div>
+ <div><h4>추천</h4><ul class="mg-links"><li><a href="shop.html?sort=new">신상품</a></li><li><a href="shop.html?sort=best">베스트</a></li><li><a href="shop.html?sale=1">세일</a></li><li><a href="index.html#look">룩북 · 공간 제안</a></li></ul></div>
+ <a class="mg-card" href="shop.html?cat=furniture"><figure><img src="img/e-lounge.jpg" alt="" loading="lazy"></figure><span>The Lounge Edit</span><b>가을 거실을 위한 12가지 &rarr;</b></a>
+ <a class="mg-card" href="shop.html?cat=fragrance"><figure><img src="img/p-candle.jpg" alt="" loading="lazy"></figure><span>Fragrance</span><b>저녁을 채우는 향 &rarr;</b></a>
+</div></div>
+ <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="mmenu" id="mmenu"><div class="wrap mmw"><ul><li><a class="mi" href="shop.html"><span>전체</span><small>Shop All</small></a></li><li><a class="mi" href="shop.html?cat=furniture"><span>가구</span><small>Furniture</small></a></li><li><a class="mi" href="shop.html?cat=lighting"><span>조명</span><small>Lighting</small></a></li><li><a class="mi" href="shop.html?cat=kitchen"><span>키친</span><small>Kitchen</small></a></li><li><a class="mi" href="shop.html?cat=deco"><span>데코</span><small>Deco</small></a></li><li><a class="mi" href="shop.html?cat=fragrance"><span>향</span><small>Fragrance</small></a></li></ul><div class="mfoot"><a href="mypage.html">마이페이지</a><a href="mypage.html#wish">찜한 상품</a><a href="cart.html">장바구니</a><a href="admin.html">관리자 데모</a></div></div></div>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="상품 검색"><div class="wrap">
+ <form class="sf" action="shop.html"><label class="sr" for="sq">검색어</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sq" name="q" type="search" placeholder="어떤 물건을 찾으세요?" autocomplete="off"><button type="button" class="sx" data-close-search aria-label="검색 닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+ <div class="s-hot"><span>인기 검색어</span><a href="shop.html?q=소파">소파</a><a href="shop.html?q=캔들">캔들</a><a href="shop.html?q=머그">머그</a><a href="shop.html?q=조명">조명</a><a href="shop.html?q=화병">화병</a></div>
+ <div class="s-res" id="sres"></div>
+</div></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t" aria-hidden="true">
+ <div class="dr-in">
+  <div class="dr-h"><h2 id="dr-t">장바구니 <b data-cart-count2>0</b></h2><button type="button" data-close-cart aria-label="장바구니 닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ship-bar" data-shipbar><p></p><div><i></i></div></div>
+  <div class="dr-list" id="drlist"></div>
+  <div class="dr-f"><div class="dr-sum"><span>합계</span><b data-cart-total>0원</b></div><a class="btn b-dark full" href="checkout.html" data-go-checkout><span>주문하기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="dr-cart" href="cart.html">장바구니 전체 보기</a></div>
+ </div>
+</aside>
+<div class="dim" id="dim"></div>
+<main id="main">
+
+<div class="admin">
+ <aside class="aside">
+  <a class="alogo" href="index.html"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M13 31V19.5a7 7 0 0 1 14 0V31Z" style="fill:var(--mkf,#f4f1ec)"/><circle cx="20" cy="20" r="2.2" fill="#d6ec6e"/></svg><span>OANNANI <i>admin</i></span></a>
+  <nav class="anav" role="tablist" aria-label="관리자 메뉴">
+   <button class="on" data-a="dash"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></svg><span>대시보드</span></button>
+   <button data-a="orders"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg><span>주문 관리</span><b id="aOrdBadge">0</b></button>
+   <button data-a="products"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>상품 관리</span></button>
+   <button data-a="members"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5 6.5-5s5.5 1.5 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3 2.2 3.5 5"/></svg><span>회원 관리</span></button>
+  </nav>
+  <a class="a-back" href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v9H4z"/></svg><span>쇼핑몰로 돌아가기</span></a>
+ </aside>
+ <div class="amain">
+  <div class="atop"><div><h1 id="aTitle">대시보드</h1><p>관리자 화면 데모 · 변경 내용은 이 브라우저에만 저장됩니다</p></div><div class="atop-r"><span class="live"><i></i>실시간</span><span class="aav">관리자</span></div></div>
+  <section class="apane" data-pane="dash">
+   <ul class="kpis">
+    <li><span>오늘 매출</span><b data-k="sales">0</b><em class="up">▲ 12.4%</em><svg viewBox="0 0 100 30" class="spark"><path d="M0 24 L14 20 L28 22 L42 14 L56 16 L70 9 L84 11 L100 4"/></svg></li>
+    <li><span>오늘 주문</span><b data-k="orders">0</b><em class="up">▲ 8.1%</em><svg viewBox="0 0 100 30" class="spark"><path d="M0 20 L14 22 L28 16 L42 18 L56 12 L70 14 L84 8 L100 10"/></svg></li>
+    <li><span>방문자</span><b data-k="visit">0</b><em class="up">▲ 5.6%</em><svg viewBox="0 0 100 30" class="spark"><path d="M0 18 L14 14 L28 19 L42 12 L56 15 L70 10 L84 13 L100 6"/></svg></li>
+    <li><span>전환율</span><b data-k="cvr">0</b><em class="dn">▼ 0.3%p</em><svg viewBox="0 0 100 30" class="spark"><path d="M0 10 L14 12 L28 9 L42 14 L56 13 L70 16 L84 15 L100 18"/></svg></li>
+   </ul>
+   <div class="a-grid">
+    <div class="card"><div class="c-h"><h2>최근 14일 매출</h2><div class="tabs sm" id="chartTabs"><button class="on" data-r="sales">매출</button><button data-r="orders">주문</button></div></div><div class="chart" id="chart"></div></div>
+    <div class="card"><div class="c-h"><h2>카테고리별 판매</h2></div><div class="donut-w"><svg viewBox="0 0 42 42" class="donut" id="donut"></svg><ul class="legend" id="legend"></ul></div></div>
+   </div>
+   <div class="a-grid g2">
+    <div class="card"><div class="c-h"><h2>최근 주문</h2><button class="lnk" data-go="orders">전체 보기 →</button></div><table class="atbl" id="recentOrders"></table></div>
+    <div class="card"><div class="c-h"><h2>재고 알림</h2></div><ul class="stock-al" id="stockAl"></ul></div>
+   </div>
+  </section>
+  <section class="apane" data-pane="orders" hidden>
+   <div class="card"><div class="c-h"><h2>주문 목록</h2><div class="tabs sm" id="ordFilter"><button class="on" data-f="">전체</button><button data-f="결제완료">결제완료</button><button data-f="상품준비">상품준비</button><button data-f="배송중">배송중</button><button data-f="배송완료">배송완료</button></div></div>
+   <div class="tbl-w"><table class="atbl" id="ordTable"></table></div></div>
+  </section>
+  <section class="apane" data-pane="products" hidden>
+   <div class="card"><div class="c-h"><h2>상품 목록 <small id="pCount"></small></h2><div class="c-hr"><label class="sr" for="pSearch">상품 검색</label><input id="pSearch" class="asearch" placeholder="상품명 검색"><button class="btn b-dark sm" id="pAdd"><span>상품 등록</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+   <div class="tbl-w"><table class="atbl" id="prodTable"></table></div></div>
+  </section>
+  <section class="apane" data-pane="members" hidden>
+   <div class="card"><div class="c-h"><h2>회원 목록</h2></div><div class="tbl-w"><table class="atbl" id="memTable"></table></div></div>
+  </section>
+ </div>
+</div>
+
+</main>
+
+<div class="sample" role="note"><b>E-COMMERCE</b><span>오안나니 2,990,000원~ 플랜 샘플</span><a href="../">다른 샘플</a><a href="../../#price">오안나니로</a><button type="button" aria-label="안내 닫기" onclick="this.parentNode.remove()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div><h3 id="dlg-t">샘플 사이트의 예시 버튼입니다</h3><p>실제 제작 시에는 카카오톡 상담, 인스타그램, 고객센터 게시판 등 원하시는 기능으로 연결해 드립니다.</p><div class="acts"><a class="btn b-dark" href="../../#contact"><span>오안나니에 제작 문의</span></a><button class="btn b-line" type="button" data-x><span>닫기</span></button></div></div></div>
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-labelledby="pm-t"><form class="m-box" id="pForm" novalidate>
+ <div class="m-h"><h3 id="pm-t">상품 수정</h3><button type="button" data-mx aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <label class="fld"><span>상품명</span><input id="fName" required></label>
+ <div class="row2"><label class="fld"><span>카테고리</span><div class="sel"><select id="fCat"><option value="furniture">가구</option><option value="lighting">조명</option><option value="kitchen">키친</option><option value="deco">데코 · 플랜트</option><option value="fragrance">프래그런스</option></select><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></label><label class="fld"><span>배지</span><div class="sel"><select id="fBadge"><option value="">없음</option><option>BEST</option><option>NEW</option><option>SALE</option></select><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></label></div>
+ <div class="row2"><label class="fld"><span>판매가 (원)</span><input id="fPrice" inputmode="numeric" required></label><label class="fld"><span>정가 (원, 할인 시)</span><input id="fOrig" inputmode="numeric"></label></div>
+ <div class="row2"><label class="fld"><span>재고</span><input id="fStock" inputmode="numeric" required></label><label class="fld"><span>대표 이미지</span><div class="sel"><select id="fImg"></select><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></label></div>
+ <p class="err" role="alert"></p>
+ <div class="m-acts"><button type="button" class="btn b-line" data-mx><span>취소</span></button><button type="submit" class="btn b-dark"><span>저장하기</span></button></div>
+</form></div>
+<script src="../vendor/gsap.min.js" defer></script><script src="../vendor/ScrollTrigger.min.js" defer></script><script src="../vendor/SplitText.min.js" defer></script><script src="../vendor/lenis.min.js" defer></script>
+<script src="assets/data.js" defer></script><script src="../vendor/pro-motion.js" defer></script><script src="assets/app.js" defer></script>
+</body>
+</html>
