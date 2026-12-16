@@ -338,3 +338,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .h-title em{margin-right:.18em}
+
+/* brand logo image */
+.mk.lg{display:inline-block;width:auto!important;height:40px!important;flex:none}
+.mk.lg img{height:100%;width:auto;display:block}
+.mk.lg .d{display:none}
+.pt .mk.lg .l,.ft .mk.lg .l,.home .hd:not(.solid) .mk.lg .l,.dark-top .hd:not(.solid) .mk.lg .l,.menu-open .hd .mk.lg .l{display:none}
+.pt .mk.lg .d,.ft .mk.lg .d,.home .hd:not(.solid) .mk.lg .d,.dark-top .hd:not(.solid) .mk.lg .d,.menu-open .hd .mk.lg .d{display:block}
+.pt .mk.lg{height:76px!important}
+@media (max-width:600px){.hd .mk.lg{height:34px!important}}

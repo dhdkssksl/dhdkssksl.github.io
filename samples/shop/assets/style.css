@@ -912,3 +912,12 @@ body:has(.hd.hide) .pd-tabs{top:0}
 .card{overflow-x:auto}.card .atbl{min-width:520px}
 .h-copy h1 .sw,.ph h1 .sw,.co-head h1 .sw{padding-bottom:.16em;margin-bottom:-.16em}
 .sw-mask,.sl-mask{padding-bottom:.16em!important;margin-bottom:-.16em!important}
+
+/* brand logo image */
+.mk.lg{display:inline-block;width:auto!important;height:38px!important;flex:none;position:relative}
+.mk.lg img{height:100%;width:auto;display:block}
+.mk.lg .d{display:none}
+.pt .mk.lg .l,.ft .mk.lg .l,.aside .mk.lg .l{display:none}
+.pt .mk.lg .d,.ft .mk.lg .d,.aside .mk.lg .d{display:block}
+.pt .mk.lg{height:72px!important}
+@media (max-width:600px){.hd .mk.lg{height:32px!important}}

@@ -369,3 +369,8 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;co
 [hidden]{display:none!important}
 .admin-page .hd{background:rgba(6,10,23,.92);border-color:var(--line)}
 @keyframes mkp{0%,100%{transform:scale(1);box-shadow:0 6px 18px -6px rgba(110,100,255,.7)}50%{transform:scale(1.08);box-shadow:0 10px 34px -4px rgba(110,100,255,.9)}}
+
+/* brand logo image */
+img.mk.lg{width:auto!important;height:30px!important;border-radius:0!important;box-shadow:none!important;flex:none;object-fit:contain}
+.pt img.mk.lg{height:60px!important}
+@media (max-width:600px){.hd img.mk.lg{height:26px!important}}
