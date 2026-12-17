@@ -18,6 +18,7 @@ header{position:sticky;top:0;z-index:60;transition:background .3s,box-shadow .3s
 .nav{height:76px;display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
 .logo svg{width:40px;height:40px;flex:none}
+.logo img.mk{height:40px;width:auto;flex:none}
 .logo b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
 .logo small{display:block;font-size:10px;letter-spacing:.2em;font-weight:600;opacity:.7;line-height:1.4}
 .gnb{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:600}
@@ -82,7 +83,7 @@ header{position:sticky;top:0;z-index:60;transition:background .3s,box-shadow .3s
  body{padding-bottom:84px}
  .totop{bottom:96px;right:16px;width:44px;height:44px}
 }
-@media (max-width:600px){.wrap{width:calc(100% - 36px)}.logo svg{width:36px;height:36px}.logo b{font-size:16px}.logo small{font-size:9px;letter-spacing:.14em}}
+@media (max-width:600px){.wrap{width:calc(100% - 36px)}.logo svg{width:36px;height:36px}.logo img.mk{height:34px}.logo b{font-size:16px}.logo small{font-size:9px;letter-spacing:.14em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
 
 :root{--bg:#f4f5f8;--paper:#fff;--ink:#14161b;--mut:#626875;--line:#e3e5ea;--ac:#5b3df5;--ac2:#efebff;--lime:#c9ff5c;--acink:#fff;--r:14px;--num:"Space Grotesk","Pretendard Variable",sans-serif}
