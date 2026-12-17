@@ -71,8 +71,11 @@ header.on{border-color:var(--line)}
 .hero .top i{width:8px;height:8px;border-radius:50%;background:#1fbf5a;box-shadow:0 0 0 4px rgba(31,191,90,.18)}
 .hero h1{font-size:clamp(40px,6vw,88px);line-height:1.08;font-weight:850;letter-spacing:-.06em;margin:42px 0 0}
 .hero h1 .l2{display:flex;align-items:center;gap:.25em;flex-wrap:wrap}
-.hero h1 .pill{display:inline-block;width:1.9em;height:.82em;border-radius:999px;overflow:hidden;vertical-align:middle;position:relative;top:-.02em}
-.hero h1 .pill img{width:100%;height:100%;object-fit:cover}
+.hero h1 .pill{display:inline-flex;align-items:center;gap:.12em;width:1.9em;height:.82em;padding:0 .2em;border-radius:999px;background:var(--or);color:#fff;vertical-align:middle;position:relative;top:-.02em;box-sizing:border-box}
+.hero h1 .pill svg{width:.5em;height:.5em;flex:none}
+.hero h1 .pill i{width:.035em;min-width:2px;height:.36em;background:#fff;border-radius:2px;animation:pcar 1.1s steps(1) infinite}
+@keyframes pcar{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero h1 .pill i{animation:none}}
 .hero h1 em{font-style:normal;color:var(--or)}
 .bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:56px}
 .tile{border-radius:var(--r);padding:28px;position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
@@ -472,7 +475,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <section class="hero">
  <div class="wrap">
   <div class="top"><span>WEB DESIGN STUDIO — O ANNANI</span><span><i></i>지금 상담 가능 · 평일 07–24시</span></div>
-  <h1 class="rv">검색에서 발견되고,<br>고객의 <em>문의</em>로 이어지는<br><span class="l2"><span class="pill" aria-hidden="true"><img src="samples/pro-architects/thumb.jpg" alt=""></span> 홈페이지.</span></h1>
+  <h1 class="rv">검색에서 발견되고,<br>고객의 <em>문의</em>로 이어지는<br><span class="l2"><span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><i></i></span> 홈페이지.</span></h1>
   <div class="bento">
    <div class="tile t-intro rv">
     <p>기획부터 디자인, 개발, 네이버·구글 검색 등록까지. <b>당신의 사업에 맞는 홈페이지를 직접 제작합니다.</b></p>
