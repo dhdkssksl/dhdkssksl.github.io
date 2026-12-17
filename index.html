@@ -417,6 +417,19 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  .seo2{grid-template-columns:1fr}
  .cmpbar .btn{width:100%}
 }
+.wk .similar{margin:auto 22px 22px}.wk .ind{flex-wrap:wrap}.plan.hot .tag{color:#191716;top:12px;right:10px}.plan .for{margin-top:auto}.plan ul{align-content:start}.plan:last-child .btn{margin-bottom:34px}.plan .smp{min-height:22px}
+#estimate,.termsview{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,38px);margin:24px 0 36px;scroll-margin-top:110px}
+#estimate{display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+#estimate>div{min-width:0}#estimate h3,.termsview summary{font-weight:800;font-size:clamp(19px,2vw,26px);letter-spacing:-.04em}
+#estimate select{width:100%;background:#121211;color:white;border:1px solid #555;border-radius:10px;padding:13px 8px;font:inherit;margin:14px 0}
+#estimate label,.billrow{display:flex;align-items:center;gap:9px;padding:9px 0;font-size:15px;cursor:pointer}
+#estimate label small,.billrow b{margin-left:auto;white-space:nowrap;font-size:14px}#estimate input{accent-color:var(--or);width:18px;height:18px;flex:none}
+#estimate p,.termsview p,#attached{color:#c8c7c5;font-size:14px;line-height:1.65;margin:12px 0;word-break:keep-all;overflow-wrap:anywhere}
+#estimate .bill{padding:clamp(15px,2vw,28px);border-radius:15px;background:var(--bg);align-self:start}
+.billrow{cursor:auto;border-bottom:1px solid var(--line)}#estimate strong{display:block;color:var(--or);font-size:clamp(24px,3vw,38px);letter-spacing:-.04em}#estimate .btn{width:100%;margin-top:12px}
+.termsview summary{cursor:pointer}.termsview li{margin:12px 0}.termsview{font-size:16px}.termsview strong{color:var(--or)}
+#attached:not(:empty){background:#212120;border-left:3px solid var(--or);padding:14px}#attached button{display:block;text-decoration:underline;color:white;margin-top:8px}
+@media(max-width:800px){#estimate{grid-template-columns:100%;gap:14px}#estimate label{font-size:14px}#estimate label small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -441,12 +454,12 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
     <p>기획부터 디자인, 개발, 네이버·구글 검색 등록까지. <b>당신의 사업에 맞는 홈페이지를 직접 제작합니다.</b></p>
     <div class="cta"><a class="btn b-or" href="#contact">제작 상담 신청하기 →</a><a class="btn b-ln" href="#work">제작 사례 보기</a></div>
    </div>
-   <a class="tile t-price rv" href="#price"><small>STARTER 시작 가격</small><b>39<span>만원~</span></b><span class="s">5가지 플랜 · 가격 모두 공개 →</span></a>
+   <a class="tile t-price rv" href="#price"><small>STARTER 시작 가격</small><b>39<span>만원~</span></b><span class="s">5가지 플랜 · 시작 가격 보기 →</span></a>
    <a class="tile t-shot rv" href="samples/" aria-label="샘플 사이트 보기" id="shot"><span class="cap" id="shotcap">샘플 사이트</span></a>
    <div class="tile t-seo rv"><h3>SEARCH READY · 검색 준비</h3><ul><li><b>01</b><span>네이버와 구글이 찾기 쉽게<small>SEO · 검색엔진 최적화</small></span></li><li><b>02</b><span>고객의 질문에 바로 답하도록<small>AEO · 답변 최적화</small></span></li><li><b>03</b><span>AI 검색이 이해하기 쉽게<small>GEO · 생성형 AI 최적화</small></span></li></ul><p class="nt">검색 등록은 지원하지만, 검색 순위나 AI 답변 인용은 보장하지 않아요.</p></div>
    <div class="tile t-sms rv"><h3>TEXT ONLY · 문자 상담</h3><a href="sms:01053084833">010-5308-4833</a><p>대표 김강현이 직접 답해요.</p></div>
   </div>
-  <ul class="keys rv" aria-label="핵심 장점"><li><i>✓</i>39만원부터 제작</li><li><i>✓</i>모바일 반응형 기본</li><li><i>✓</i>네이버·구글 검색 등록 지원</li><li><i>✓</i>기본 수정 2~4회</li></ul>
+  <ul class="keys rv" aria-label="핵심 장점"><li><i>✓</i>39만원부터 제작</li><li><i>✓</i>모바일 반응형 기본</li><li><i>✓</i>네이버·구글 검색 등록 지원</li><li><i>✓</i>제작 중 수정 범위 사전 확정</li></ul>
  </div>
 </section>
 <div class="tickw" aria-hidden="true"><div class="tick"><div class="tr" id="tick"></div></div></div>
@@ -454,16 +467,23 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <section class="sec" id="work" style="border:0;padding-top:140px">
  <div class="wrap">
   <div class="sh rv"><span class="n">01 — PORTFOLIO</span><h2>업종별로 직접 만든<br><em>제작 사례</em></h2><p>모두 오안나니가 직접 기획하고 만든 자체 제작 샘플이에요. PC와 휴대폰 화면을 함께 확인해 보세요.</p></div>
-  <div class="work" id="workl"></div>
+  <div class="work" id="workl"></div><p style="margin-top:18px;color:var(--mut)">샘플 가격은 해당 플랜의 시작 금액이에요. 실제 예약·결제 연동 등 추가 기능은 별도 협의해요.</p>
   <div class="wnote rv"><span>※ 아래 사례는 실제 고객 납품작이 아닌 <b style="color:var(--ink)">자체 제작 샘플</b>이며, 업체명·연락처·수치는 모두 예시입니다.</span><a class="btn b-ink" href="samples/">샘플 10개 전체 보기 →</a></div>
  </div>
 </section>
 
 <section class="sec" id="price">
  <div class="wrap">
-  <div class="sh rv"><span class="n">02 — PRICING</span><h2>규모별 5가지 플랜,<br><em>가격은 모두 공개</em></h2><p>한 장짜리 랜딩페이지부터 쇼핑몰, 맞춤 개발까지. 표시 금액은 기본 구성 기준이며, 추가 작업 비용은 계약 전에 안내해요.</p></div>
+  <div class="sh rv"><span class="n">02 — PRICING</span><h2>예산에 맞는<br><em>홈페이지를 선택하세요</em></h2><p>한 장짜리 랜딩페이지부터 쇼핑몰, 맞춤 개발까지. 표시 금액은 기본 구성 기준이며, 추가 작업 비용은 계약 전에 안내해요.</p></div>
   <p class="plans-hint" aria-hidden="true">옆으로 넘겨서 5가지 플랜을 비교해 보세요 <i>→</i></p>
-  <div class="plans" id="plans"></div>
+  <div id="estimate">
+<div><h3><label for="goal" style="font-size:inherit;padding:0">어떤 홈페이지가 필요한가요?</label></h3>
+<select id="goal"><option>한 페이지로 가게나 브랜드 홍보</option><option>기업 소개와 문의 접수</option><option>게시판과 콘텐츠 직접 관리</option><option>상품 판매와 온라인 결제</option><option>맞춤 시스템과 외부 서비스 연동</option></select>
+<div id="suggest"></div>
+<details id="extras"><summary style="cursor:pointer;font-weight:700">추가 서비스 선택</summary><div id="extraList"></div></details></div>
+<div class="bill"><h3>예상 제작 견적</h3><div id="summaryBill" aria-live="polite"></div>
+<p>기본 구성 기준이며 도메인·호스팅과 외부 서비스 이용료는 별도예요. 추가 작업에 따라 비용과 일정이 달라질 수 있어요.</p>
+<a href="#contact" class="btn b-or" id="useBill">이 견적으로 상담 신청</a></div></div><div class="plans" id="plans"></div>
   <div class="cmpbar rv"><p>어떤 플랜이 맞을지 모르겠다면, 한눈에 비교해 보세요.</p><button class="btn b-ln" type="button" id="cmpbtn" aria-expanded="false" aria-controls="cmp">전체 플랜 비교표 보기 ↓</button></div>
   <div class="cmp" id="cmp" hidden></div>
   <div class="inc">
@@ -485,7 +505,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
    <div class="rv"><b><span data-count="39">0</span><small>만원~</small></b><span>STARTER 시작 가격</span></div>
    <div class="rv"><b><span data-count="5">0</span><small>가지</small></b><span>규모별 맞춤 플랜</span></div>
    <div class="rv"><b><span data-count="10">0</span><small>개</small></b><span>직접 보는 자체 제작 샘플</span></div>
-   <div class="rv"><b>2~<span data-count="4">0</span><small>회</small></b><span>플랜별 기본 수정</span></div>
+   <div class="rv"><b>2~<span data-count="4">0</span><small>회</small></b><span>기본 수정 · 쇼핑몰과 맞춤 개발은 협의</span></div>
   </div>
  </div>
 </section>
@@ -495,10 +515,10 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
   <div class="st rv"><span class="n">03 — WHY US</span><h2>오안나니를<br><em>선택하는 이유</em></h2><p>상담한 사람이 끝까지 만들고, 가격은 미리 공개하고, 오픈 뒤 검색 등록까지 챙겨요.</p><a class="btn b-ink" href="#contact" style="margin-top:30px">상담 신청하기 →</a></div>
   <div class="wl">
    <article class="rv"><span class="k">01</span><div><h3>상담한 디자이너가 끝까지 만들어요</h3><p>대표 김강현이 상담부터 기획, 디자인, 오픈까지 직접 맡아요. 중간에 담당자가 바뀌어 처음부터 다시 설명할 일이 없어요.</p></div></article>
-   <article class="rv"><span class="k">02</span><div><h3>가격은 공개, 범위는 계약 전에 확정</h3><p>플랜과 추가 서비스 가격을 모두 공개해 두었어요. 범위 밖 변경이 생기면 작업 전에 먼저 말씀드려요.</p></div></article>
+   <article class="rv"><span class="k">02</span><div><h3>가격은 공개, 범위는 계약 전에 확정</h3><p>기본 제작비와 추가 서비스별 시작 가격을 안내해요. 범위 밖 변경이 생기면 작업 전에 먼저 말씀드려요.</p></div></article>
    <article class="rv"><span class="k">03</span><div><h3>만들고 끝이 아니라 검색 등록까지</h3><p>제목·설명·메타 정보를 정리하고 네이버 서치어드바이저, 구글 서치콘솔 등록을 지원해요. 검색 순위는 보장하지 않지만, 검색에 필요한 기본은 빠짐없이 갖춰요.</p></div></article>
    <article class="rv"><span class="k">04</span><div><h3>스마트폰과 PC 어디서나 편하게</h3><p>모든 플랜이 PC·태블릿·모바일 반응형이에요. 손님 대부분이 보는 휴대폰 화면부터 설계합니다.</p></div></article>
-   <article class="rv"><span class="k">05</span><div><h3>수정 2~4회 기본 포함</h3><p>마음에 들 때까지 다듬을 수 있도록 플랜별 수정 횟수를 넣어 두었어요.</p></div></article>
+   <article class="rv"><span class="k">05</span><div><h3>제작 중 수정과 오픈 후 지원</h3><p>제작 중 수정은 플랜별로 정해요. 오픈 후 30일 동안 간단한 문구와 이미지 변경을 별도로 최대 3회 지원해요.</p></div></article>
    <article class="rv"><span class="k">06</span><div><h3>오픈 후에도 맡길 수 있어요</h3><p>오픈 후 30일은 무상으로 지원하고, 이후에는 월 5만원부터 유지보수로 점검, 오류 확인, 텍스트·이미지 수정까지 맡길 수 있어요.</p></div></article>
   </div>
  </div>
@@ -514,12 +534,17 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <section class="sec" id="trust">
  <div class="wrap">
   <div class="sh rv"><span class="n">05 — CONTRACT &amp; CARE</span><h2>맡기기 전에 걱정되는 것,<br><em>미리 공개해요</em></h2><p>비용을 내고 결과물을 제대로 받을 수 있을지. 계약과 소유권, 결제, 사후관리 기준을 정리했어요.</p></div>
-  <div class="trust">
+  <details class="termsview"><summary>계약서 주요 항목 미리보기</summary><p>계약 전 확인용 예시입니다. 실제 범위와 금액은 협의 후 계약서에 작성해요.</p><ol>
+<li><strong>작업 범위</strong>　선택 플랜, 페이지 목록, 기능, 수정 횟수와 납품 파일을 정합니다.</li>
+<li><strong>일정</strong>　자료 전달과 기획 확정일을 기준으로 시안 제출일과 최종 검수일을 정합니다.</li>
+<li><strong>대금</strong>　계약 시 50%, 디자인 시안 확정 후 30%, 최종 검수 후 20%를 지급합니다. 외부 서비스 비용은 별도로 확인합니다.</li>
+<li><strong>인수 및 지원</strong>　잔금 지급 후 제공할 소스코드와 관리 권한, 외부 라이선스 및 오픈 후 지원 범위를 명시합니다.</li>
+<li><strong>중도 해지</strong>　착수 전 전액 환불하며, 착수 후에는 실제 완료된 작업 비용을 차감하고 관련 법령에 따라 정산합니다.</li></ol></details><div class="trust">
    <article class="tr rv"><span class="k">01 · 계약과 소유권</span><h3>완성된 홈페이지는 고객의 것</h3><ul><li>제작 전 계약서를 작성합니다.</li><li>잔금 완납 후 약정된 소스코드와 관리 권한을 이전합니다.</li><li>도메인은 고객 명의로 등록합니다.</li><li>유료 폰트, 이미지, 외부 라이브러리는 각 라이선스 정책을 따릅니다.</li><li>기존에 개발한 공용 코드와 자체 제작 도구의 권리는 제작자에게 귀속됩니다.</li></ul></article>
    <article class="tr rv"><span class="k">02 · 결제 방식</span><h3>3단계로 나눠서 결제</h3><ul><li><b>계약금 50%</b> <small>계약 체결 시</small></li><li><b>중도금 30%</b> <small>디자인 시안 확정 후</small></li><li><b>잔금 20%</b> <small>최종 검수 완료 후</small></li><li>도메인 · 호스팅 · 유료 외부 서비스 비용은 제작비와 별도예요.</li></ul></article>
    <article class="tr rv"><span class="k">03 · 제작 기간</span><h3>플랜별 예상 기간 (영업일)</h3><ul><li>STARTER 3~7일 · BUSINESS 7~14일</li><li>PROFESSIONAL 14~21일 · E-COMMERCE 20~30일</li><li>ENTERPRISE는 별도 협의해요.</li><li><small>자료 전달과 기획 확정 이후부터 계산하며, 피드백 지연이나 추가 요청이 있으면 달라질 수 있어요.</small></li></ul></article>
    <article class="tr rv"><span class="k">04 · 오픈 후 30일 무상 지원</span><h3>만들고 끝나지 않아요</h3><ul><li>오탈자 · 간단한 문구 수정, 기존 이미지 교체 <small>(30일 이내 최대 3회)</small></li><li>모바일 화면 오류, 제작 과정에서 생긴 기능 오류는 횟수와 관계없이 무상으로 고쳐요.</li><li>새 페이지 · 기능 추가는 별도 견적이에요.</li><li>30일 이후에는 월 5만원부터 유지보수를 맡길 수 있어요.</li></ul></article>
-   <article class="tr rv"><span class="k">05 · 작업 범위와 수정</span><h3>추가 비용, 미리 말씀드려요</h3><ul><li>작업 범위는 계약 전에 함께 확정해요.</li><li>제작 중 기본 수정 2~4회가 포함돼요. <small>(STARTER 2회 · BUSINESS 3회 · PROFESSIONAL 4회)</small></li><li>범위 밖 변경이 생기면 작업 전에 비용을 먼저 안내해요.</li><li>오픈 후 네이버 서치어드바이저 · 구글 서치콘솔 등록을 지원해요.</li></ul></article>
+   <article class="tr rv"><span class="k">05 · 작업 범위와 수정</span><h3>추가 비용, 미리 말씀드려요</h3><ul><li>작업 범위는 계약 전에 함께 확정해요.</li><li>제작 중 기본 수정 2~4회가 포함돼요. <small>(STARTER 2회 · BUSINESS 3회 · PROFESSIONAL 4회)</small> 쇼핑몰과 맞춤 개발은 별도 협의해요.</li><li>범위 밖 변경이 생기면 작업 전에 비용을 먼저 안내해요.</li><li>오픈 후 네이버 서치어드바이저 · 구글 서치콘솔 등록을 지원해요.</li></ul></article>
    <article class="tr rv"><span class="k">06 · 중도 취소 · 환불</span><h3>진행한 만큼만 정산해요</h3><ul><li>작업 착수 전 취소: 전액 환불</li><li>착수 후 취소: 실제 완료된 작업 비용을 뺀 금액을 환불</li><li>환불은 실제 작업 진행 내역과 계약서를 기준으로 하며, 관련 소비자보호 법령을 우선 적용해요.</li></ul></article>
    <article class="tr wide rv"><div><span class="k">07 · 검색 노출에 대해</span><h3>검색 등록과 상위 노출은 달라요</h3><ul><li>검색에 필요한 구조와 등록은 꼼꼼히 챙겨요.</li><li>다만 검색 순위와 AI 답변 인용은 검색 서비스가 정하기 때문에 누구도 보장할 수 없어요.</li></ul></div><div class="seo2"><div class="o"><b>✓ 해 드려요</b><small>제목 · 설명 · 구조 정리, 사이트맵, 네이버 · 구글 등록 지원</small></div><div><b>✕ 보장하지 않아요</b><small>검색 1페이지 · 상위 노출, AI 답변 인용</small></div></div></article>
   </div>
@@ -572,9 +597,9 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
      <div class="f"><label class="l" for="f-when">희망 제작 일정</label><input id="f-when" placeholder="예) 2월 중 오픈 희망"></div>
      <div class="f"><label class="l" for="f-ref">참고 사이트</label><input id="f-ref" type="url" inputmode="url" placeholder="https://"></div>
     </div>
-    <div class="f"><label class="l" for="f-opt">관심 있는 플랜</label><select id="f-opt"><option>상담 후 결정</option><option>STARTER</option><option>BUSINESS</option><option>PROFESSIONAL</option><option>ENTERPRISE</option><option>E-COMMERCE</option></select></div>
-    <div class="f"><label class="l" for="f-msg">문의 내용</label><textarea id="f-msg" placeholder="업종, 원하는 분위기, 꼭 필요한 기능 등을 편하게 적어 주세요."></textarea></div>
-    <div class="agree v"><label><input type="checkbox" id="f-agree">[필수] 개인정보 수집 · 이용에 동의합니다.</label><p>수집 항목: 이름(상호), 연락처, 문의 내용 · 이용 목적: 제작 상담 및 견적 안내 · 보유 기간: 상담 목적 달성 후 파기 (관계 법령에 따라 보관이 필요한 경우 해당 기간까지). 동의하지 않으실 수 있으며, 이 경우 폼 대신 문자로 상담하실 수 있어요.</p></div>
+    <div class="f"><label class="l" for="f-opt">관심 있는 플랜</label><select id="f-opt"><option>상담 후 결정</option><option>STARTER</option><option>BUSINESS</option><option>PROFESSIONAL</option><option>E-COMMERCE</option><option>ENTERPRISE</option></select></div>
+    <div id="attached" aria-live="polite"></div><div class="f"><label class="l" for="f-msg">문의 내용</label><textarea id="f-msg" placeholder="업종, 원하는 분위기, 꼭 필요한 기능 등을 편하게 적어 주세요."></textarea></div>
+    <div class="agree v"><label><input type="checkbox" id="f-agree">[필수] 개인정보 수집 · 이용에 동의합니다.</label><p>수집 항목: 이름(상호), 연락처, 홈페이지 종류, 예산, 희망 일정, 참고 사이트, 선택 플랜과 견적, 문의 내용 · 이용 목적: 제작 상담 및 견적 안내 · 보유 기간: 상담 목적 달성 후 파기 (관계 법령에 따라 보관이 필요한 경우 해당 기간까지). 동의하지 않으실 수 있으며, 이 경우 폼 대신 문자로 상담하실 수 있어요.</p></div>
     <button class="btn b-or" type="submit" id="f-send">제작 상담 신청하기</button>
     <div class="ok" id="ok" role="status"></div>
    </form>
@@ -625,7 +650,7 @@ const samples=[
 const shot=$('#shot');shot.insertAdjacentHTML('afterbegin',samples.map((s,i)=>`<img src="samples/${s[0]}/thumb.jpg" alt="" width="800" height="500"${i?' loading="lazy"':' class="on"'}>`).join(''));
 let si=0;const imgs=shot.querySelectorAll('img');const cap=$('#shotcap');cap.textContent=samples[0][2];
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{imgs[si].classList.remove('on');si=(si+1)%imgs.length;imgs[si].classList.add('on');cap.textContent=samples[si][2];},2600);
-const tk=['39만원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','기본 수정 2~4회','랜딩페이지','기업 홈페이지','쇼핑몰'];
+const tk=['39만원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
 $('#tick').innerHTML=[...tk,...tk,...tk,...tk].map(x=>`<span>${x}</span><i></i>`).join('');
 
 /* portfolio */
@@ -637,12 +662,12 @@ const works=[
  ['shop','리빙 쇼핑몰','E-COMMERCE','오안나니 홈','상품 목록 · 상세, 장바구니, 주문 · 결제 흐름, 관리자 페이지'],
  ['starter-hair','헤어 · 뷰티 살롱','STARTER','오안나니 헤어','메뉴 · 가격표, 스타일 갤러리, 방문 순서, 예약 안내']
 ];
-$('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<a class="wk rv" href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p}</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a>`).join('');
+$('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<article class="wk rv"><a href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p} · ${({STARTER:39,BUSINESS:99,PROFESSIONAL:199,'E-COMMERCE':299})[p]}만원~</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a><a class="btn b-ln similar" href="#contact" data-plan="${p}" data-example="${d}">이런 사이트 의뢰하기</a></article>`).join('');
 
 const steps=[
  ['상담 및 자료 전달',['주요 서비스와 고객층 확인','참고 사이트와 원하는 분위기 공유','필요한 자료와 기능 범위 안내']],
  ['키워드 · 구조 기획',['고객이 검색할 핵심 키워드 선정','페이지 · 정보 구조 기획','문의 전환 동선 설계']],
- ['디자인 · 개발',['PC · 태블릿 · 모바일 반응형','플랜별 기본 수정 2~4회 포함','플랜별 예상 기간 3~30영업일']],
+ ['디자인 · 개발',['PC · 태블릿 · 모바일 반응형','기본 수정 2~4회 · 쇼핑몰과 맞춤 개발은 협의','플랜별 예상 기간 3~30영업일']],
  ['검색엔진 등록',['네이버 · 구글 검색 도구 등록 지원','제목 · 설명 · 메타 정보 설정','사이트맵과 노출 상태 확인']]
 ];
 $('#steps').innerHTML=steps.map(([t,l],i)=>`<article class="rv"><div class="dot">${i+1}</div><h3>${t}</h3>${ck(l)}</article>`).join('');
@@ -651,22 +676,61 @@ const plans=[
  ['01','STARTER','390,000','원~','소규모 사업자와 개인 브랜드를 위한 가성비 홈페이지',['1페이지 랜딩페이지','기본 맞춤형 디자인','PC 및 모바일 반응형','기본 애니메이션','문의 버튼 연결','기본 SEO 설정','기본 수정 2회'],'개인사업자, 소상공인, 스타트업','','samples/#starter'],
  ['02','BUSINESS','990,000','원~','기업과 브랜드를 위한 전문적인 홈페이지',['최대 5페이지','브랜드 맞춤형 디자인','PC 및 모바일 반응형','문의 양식 및 지도 연동','기본 SEO 설정','기본 애니메이션 및 인터랙션','기본 수정 3회'],'중소기업, 일반 기업, 전문 서비스 업체','hot','samples/#business'],
  ['03','PROFESSIONAL','1,990,000','원~','차별화된 디자인과 기능을 갖춘 프리미엄 홈페이지',['최대 10페이지','고급 맞춤형 UI/UX 디자인','고급 애니메이션 및 인터랙션','게시판 및 콘텐츠 관리 기능','관리자 기능','검색엔진 최적화 기본 작업','방문자 분석 도구 연동','기본 수정 4회'],'전문 기업, 브랜드, 성장 기업','','samples/#professional'],
- ['04','ENTERPRISE','별도 견적','','기업의 요구사항에 맞춘 맞춤형 웹 개발',['프로젝트 맞춤 기획 및 설계','대규모 웹사이트 개발','데이터베이스 구축 및 연동','외부 API 연동','다국어 웹사이트','맞춤형 관리자 시스템','보안 및 성능 최적화','프로젝트별 기술 지원'],'중견기업, 대기업, 기관 및 대규모 프로젝트',''],
- ['05','E-COMMERCE','2,990,000','원~','브랜드와 비즈니스를 위한 맞춤형 온라인 쇼핑몰',['쇼핑몰 UI/UX 디자인','상품 및 카테고리 관리','회원가입 및 로그인','장바구니 및 주문 기능','결제 시스템 연동','관리자 페이지','반응형 쇼핑몰','기본 SEO 설정'],'온라인 브랜드, 쇼핑몰, 유통 및 판매 기업','','samples/#e-commerce']
+ ['04','E-COMMERCE','2,990,000','원~','브랜드와 비즈니스를 위한 맞춤형 온라인 쇼핑몰',['쇼핑몰 UI/UX 디자인','상품 및 카테고리 관리','회원가입 및 로그인','장바구니 및 주문 기능','결제 시스템 연동','관리자 페이지','반응형 쇼핑몰','기본 SEO 설정','기본 수정 협의'],'온라인 브랜드, 쇼핑몰, 유통 및 판매 기업','','samples/#e-commerce'],
+ ['05','ENTERPRISE','별도 견적','','기업의 요구사항에 맞춘 맞춤형 웹 개발',['프로젝트 맞춤 기획 및 설계','대규모 웹사이트 개발','데이터베이스 구축 및 연동','외부 API 연동','다국어 웹사이트','맞춤형 관리자 시스템','보안 및 성능 최적화','프로젝트별 기술 지원','기본 수정 협의'],'중견기업, 대기업, 기관 및 대규모 프로젝트','']
 ];
 
 const days={STARTER:'3~7영업일',BUSINESS:'7~14영업일',PROFESSIONAL:'14~21영업일',ENTERPRISE:'별도 협의','E-COMMERCE':'20~30영업일'};
 const inds={STARTER:'카페 · 공방 · 1인 샵 · 개인 브랜드',BUSINESS:'병원 · 학원 · 매장 · 중소기업',PROFESSIONAL:'건축 · IT · 브랜드 · 성장 기업',ENTERPRISE:'중견기업 · 기관 · 대규모 프로젝트','E-COMMERCE':'온라인 브랜드 · 쇼핑몰 · 유통'};
-$('#plans').innerHTML=plans.map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">가장 많이 찾아요</span>':''}<span class="no">${no}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p>${ck(f)}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>제작 기간</b>${days[n]}</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="#contact" data-plan="${n}" aria-label="${n} 플랜으로 상담하기">이 플랜으로 상담</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
+$('#plans').innerHTML=plans.map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">${no}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p>${ck(f)}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>제작 기간</b>${days[n]}</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="#contact" data-plan="${n}" aria-label="${n} 플랜으로 상담하기">이 플랜으로 상담</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
 /* comparison table */
-const cmpRows=[['시작 가격',['39만원~','99만원~','199만원~','별도 견적','299만원~']],['추천 대상',['간단한 홍보','기업 · 매장','전문 · 성장 기업','대규모 · 맞춤 개발','온라인 판매']],['페이지 수',['1페이지','최대 5페이지','최대 10페이지','협의','협의']],['모바일 반응형',[1,1,1,1,1]],['검색 등록 지원',[1,1,1,1,1]],['문의 양식',['문의 버튼','✓','✓','✓','✓']],['지도 연동',[0,1,1,1,'선택']],['게시판 · 관리자',[0,0,1,1,1]],['회원 · 장바구니 · 결제',[0,0,0,'선택',1]],['방문자 분석 연동',[0,0,1,1,'선택']],['예상 제작 기간',['3~7영업일','7~14영업일','14~21영업일','별도 협의','20~30영업일']],['기본 수정',['2회','3회','4회','협의','협의']],['오픈 후 무상 지원',['30일','30일','30일','30일','30일']],['도메인 · 호스팅',['별도','별도','별도','별도','별도']]];
+const cmpRows=[["시작 가격",["39만원~","99만원~","199만원~","299만원~","별도 견적"]],["추천 대상",["간단한 홍보","기업 · 매장","전문 · 성장 기업","온라인 판매","대규모 · 맞춤 개발"]],["페이지 수",["1페이지","최대 5페이지","최대 10페이지","협의","협의"]],["모바일 반응형",[1,1,1,1,1]],["검색 등록 지원",[1,1,1,1,1]],["문의 양식",["문의 버튼","✓","✓","✓","✓"]],["지도 연동",[0,1,1,"선택",1]],["게시판 · 관리자",[0,0,1,1,1]],["회원 · 장바구니 · 결제",[0,0,0,1,"선택"]],["방문자 분석 연동",[0,0,1,"선택",1]],["예상 제작 기간",["3~7영업일","7~14영업일","14~21영업일","20~30영업일","별도 협의"]],["기본 수정",["2회","3회","4회","협의","협의"]],["오픈 후 무상 지원",["30일","30일","30일","30일","30일"]],["도메인 · 호스팅",["별도","별도","별도","별도","별도"]]];
 const cell=v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">추가 가능</td>':`<td>${v}</td>`;
 $('#cmp').innerHTML=`<table><caption style="position:absolute;left:-9999px">플랜별 비교표</caption><thead><tr><th scope="col">항목</th>${plans.map(p=>`<th scope="col"${p[7]==='hot'?' class="hot"':''}>${p[1]}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([k,v])=>`<tr><th scope="row">${k}</th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
 const cb=$('#cmpbtn'),cm=$('#cmp');cb.addEventListener('click',()=>{const o=cm.hidden;cm.hidden=!o;cb.setAttribute('aria-expanded',o);cb.textContent=o?'비교표 접기 ↑':'전체 플랜 비교표 보기 ↓';});
-$('#opts').innerHTML=[['추가 페이지','페이지 1개','100,000원~'],['고급 애니메이션','스크롤 인터랙션','200,000원~'],['다국어 지원','언어 전환','300,000원~'],['예약 시스템','날짜 · 시간 예약','500,000원~'],['회원가입 및 로그인','회원 관리','300,000원~'],['관리자 페이지','콘텐츠 직접 관리','500,000원~'],['외부 API 연동','결제 · 외부 서비스','별도 견적'],['로고 및 브랜드 디자인','로고 · 컬러 가이드','200,000원~']].map(([a,s,b])=>`<div><span style="margin:0;color:var(--ink);font-size:14.5px">${a}<span>${s}</span></span><b>${b}</b></div>`).join('');
+const addons=[['추가 페이지','페이지 1개','100,000원~'],['고급 애니메이션','스크롤 인터랙션','200,000원~'],['다국어 지원','언어 전환','300,000원~'],['예약 시스템','날짜 · 시간 예약','500,000원~'],['회원가입 및 로그인','회원 관리','300,000원~'],['관리자 페이지','콘텐츠 직접 관리','500,000원~'],['외부 API 연동','결제 · 외부 서비스','별도 견적'],['로고 및 브랜드 디자인','로고 · 컬러 가이드','200,000원~']];
+$('#opts').innerHTML=addons.map(([a,s,b])=>`<div><span style="margin:0;color:var(--ink);font-size:14.5px">${a}<span>${s}</span></span><b>${b}</b></div>`).join('');
 $('#care').innerHTML=[['Basic Care','월 50,000원',['기본 상태 점검','오류 확인','콘텐츠 수정 월 1회']],['Standard Care','월 100,000원',['정기 점검','텍스트 · 이미지 수정 월 3회','업데이트 · 백업 확인']],['Premium Care','월 200,000원',['정기 점검 · 백업 관리','콘텐츠 수정 월 5회','성능 점검','우선 기술 지원']]].map(([t,p,l])=>`<div><p class="t">${t}<span>${p}</span></p>${ck(l)}</div>`).join('');
 $('#policy').innerHTML=['최종 제작 비용은 요구사항과 기능에 따라 달라질 수 있습니다.','도메인, 호스팅, 유료 플러그인 및 외부 서비스 비용은 별도입니다.','기본 수정 횟수를 초과하는 변경 및 추가 개발은 별도 비용이 발생합니다.','제작 기간은 자료 전달 및 기획 확정 후 영업일 기준이며, 피드백 지연이나 추가 요청 시 달라질 수 있습니다.','결제는 계약금 50%(계약 시), 중도금 30%(디자인 시안 확정 후), 잔금 20%(최종 검수 후)입니다.','오픈 후 30일간 무상 지원(간단한 문구 · 이미지 수정 최대 3회, 제작상 오류는 무상 수정)을 제공합니다.','착수 전 취소는 전액 환불, 착수 후에는 완료된 작업 비용을 차감하고 관련 법령에 따라 환불합니다.','검색 등록은 지원하지만 검색 순위와 AI 답변 인용은 보장하지 않습니다.'].map(x=>`<li>${x}</li>`).join('');
-document.addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(!a)return;const sel=$('#f-opt');if(sel)sel.value=a.dataset.plan;});
+
+const goal=$('#goal'), money=n=>n.toLocaleString('ko-KR')+'원', asNum=v=>Number(v.replace(/\D/g,'')), formPlan=$('#f-opt');
+let estimateNote='',attachedNote='';
+function calculate(){
+ const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>addons[Number(el.value)]);
+ const extra=chosen.reduce((sum,item)=>sum+asNum(item[2]),0),total=base+extra,unknown=chosen.some(item=>!asNum(item[2]));
+ const line=(l,r)=>`<div class="billrow">${l}<b>${r}</b></div>`;
+ const split=['계약금 50%','중도금 30%','잔금 20%'].map((l,k)=>line(l,money(total*[.5,.3,.2][k]))).join('');
+ const amount=base?money(total)+'~':'별도 견적';
+ $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적')+(base?line('선택 옵션',money(extra)+(extra?'~':'')):'')+`<p>${unknown?'외부 API 연동 비용 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);
+ estimateNote=`${name} · ${chosen.map(item=>item[0]==='추가 페이지'?'추가 페이지 1개':item[0]).join(', ')||'기본 구성'} · 예상 ${amount}${unknown?' (API 비용 별도)':''}`;
+ $('#useBill').dataset.plan=name;
+}
+function recommend(){
+ const i=goal.selectedIndex, [,name,, ,desc]=plans[i];
+ $('#suggest').innerHTML=`<b style="color:var(--or)">${name} 추천</b><p>${desc}</p>`;
+ $('#extras').hidden=i===4;
+ $('#extraList').innerHTML=i===4?'':addons.map(([title,,price],k)=>{
+ const included=(i===2&&[1,5].includes(k))||(i===3&&[4,5].includes(k));
+ return `<label><input type="checkbox" value="${k}" ${included?'disabled':''}>${k===0?'추가 페이지 1개':title}<small>${included?'기본 포함':price}</small></label>`;
+ }).join('');
+ calculate();
+}
+goal.onchange=recommend;$('#extraList').onchange=calculate;recommend();
+function attach(note){
+ attachedNote=note;const box=$('#attached');box.textContent=note;
+ if(note){const btn=document.createElement('button');btn.type='button';btn.textContent='선택 내역 삭제';btn.onclick=()=>attach('');box.append(btn)}
+}
+formPlan.addEventListener('change',()=>attach(''));
+$('#form').addEventListener('reset',()=>attach(''));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-plan]');if(!a)return;
+ formPlan.value=a.dataset.plan;
+ const example=a.dataset.example;
+ attach(example?'참고 샘플 · '+new URL('samples/'+example+'/',document.baseURI).href:a.id==='useBill'?estimateNote:'');
+ const kind=document.querySelectorAll('input[name=type]')[[1,0,0,2,3][plans.findIndex(p=>p[1]===formPlan.value)]];
+ if(kind)kind.checked=true;
+});
+
 
 const worries=[
  ['홈페이지는 처음이라 뭘 준비해야 할지 모르겠어요.','업종과 원하는 분위기만 알려주세요. 필요한 자료는 목록으로 정리해 드려요.'],
@@ -679,13 +743,13 @@ const worries=[
 $('#chat').innerHTML=worries.map(([q,a])=>`<div class="ch rv"><span class="q">${q}</span><div class="a"><span>${a}</span></div></div>`).join('');
 
 const qa=[
- ['수정은 몇 번까지 가능한가요?','플랜에 따라 기본 수정 2~4회가 포함됩니다(STARTER 2회, BUSINESS 3회, PROFESSIONAL 4회). 기본 수정 횟수를 넘는 변경이나 추가 개발은 별도 비용이 발생합니다.'],
+ ['수정은 몇 번까지 가능한가요?','플랜에 따라 기본 수정 2~4회가 포함됩니다(STARTER 2회, BUSINESS 3회, PROFESSIONAL 4회). 쇼핑몰과 맞춤 개발의 수정 횟수는 계약 전에 협의해요. 기본 수정 횟수를 넘는 변경이나 추가 개발은 별도 비용이 발생합니다.'],
  ['랜딩페이지와 기업 홈페이지는 무엇이 다른가요?','랜딩페이지(STARTER)는 한 페이지에 소개와 문의를 담아 한 가지 행동에 집중합니다. 기업 홈페이지(BUSINESS 이상)는 회사소개, 서비스, 실적, 문의처럼 여러 페이지로 나눠 정보를 깊이 있게 전합니다.'],
  ['문의폼이나 게시판도 추가할 수 있나요?','가능합니다. 추가 페이지, 예약 시스템, 회원가입·로그인, 관리자 페이지, 다국어 등을 추가 서비스로 더할 수 있습니다. 가격은 위의 추가 서비스 표를 참고해 주세요.'],
  ['도메인과 호스팅도 포함되나요?','도메인, 호스팅, 유료 플러그인 및 외부 서비스 비용은 제작비와 별도입니다. 운영 규모에 맞는 상품을 안내해 드리며, 이미 쓰고 계신 도메인이나 호스팅이 있다면 그대로 연결할 수 있습니다.'],
  ['제작 기간은 얼마나 걸리나요?','자료 전달과 기획 확정 이후 영업일 기준으로 STARTER 3~7일, BUSINESS 7~14일, PROFESSIONAL 14~21일, E-COMMERCE 20~30일 정도 걸려요. ENTERPRISE는 별도 협의합니다. 피드백이 늦어지거나 추가 요청이 생기면 기간이 달라질 수 있어요.'],
  ['결제와 환불은 어떻게 되나요?','계약금 50%(계약 체결 시), 중도금 30%(디자인 시안 확정 후), 잔금 20%(최종 검수 완료 후)로 나눠 결제해요. 작업 착수 전 취소는 전액 환불하고, 착수 후에는 실제 완료된 작업 비용을 차감한 뒤 관련 법령에 따라 환불합니다.'],
- ['오픈 후에 고칠 게 생기면요?','제작 완료 후 30일간 무상으로 지원해요. 오탈자 · 간단한 문구 수정과 기존 이미지 교체는 최대 3회, 모바일 화면 오류나 제작 과정에서 생긴 기능 오류는 횟수와 관계없이 무상으로 고칩니다. 새 페이지나 기능 추가는 별도 견적이에요.'],
+ ['오픈 후에 고칠 게 생기면요?','오픈 후 30일간 무상으로 지원해요. 오탈자 · 간단한 문구 수정과 기존 이미지 교체는 최대 3회, 모바일 화면 오류나 제작 과정에서 생긴 기능 오류는 횟수와 관계없이 무상으로 고칩니다. 새 페이지나 기능 추가는 별도 견적이에요.'],
  ['구글과 네이버에 검색되나요?','검색될 수 있습니다. 다만 검색 순위는 보장할 수 없습니다. 페이지 제목·설명·본문 구조를 정리하고 네이버 서치어드바이저와 구글 서치콘솔 등록을 지원해 검색에 필요한 기본을 갖춥니다.'],
  ['전화 상담도 되나요?','상담은 문자로만 진행하고 있어요. 010-5308-4833으로 평일 07시부터 24시까지 문자 주시거나 아래 상담 신청 폼을 남겨 주세요.']
 ];
@@ -693,7 +757,13 @@ $('#qa').innerHTML=qa.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</sum
 
 const radios=(id,name,l)=>{$(id).innerHTML=l.map((k,i)=>`<label><input type="radio" name="${name}" value="${k}"${i===l.length-1?' checked':''}><span>${k}</span></label>`).join('');};
 radios('#type-opt','type',['기업 홈페이지','랜딩페이지','쇼핑몰','기타 · 상담 후 결정']);
-radios('#bud-opt','bud',['50만원 이하','50~100만원','100~300만원','상담 후 결정']);
+const requestedSample=samples.find(s=>s[0]===new URLSearchParams(location.search).get('sample'));
+if(requestedSample){
+ formPlan.value=requestedSample[1];
+ attach('참고 샘플 · '+new URL('samples/'+requestedSample[0]+'/',document.baseURI).href);
+ document.querySelectorAll('input[name=type]')[({STARTER:1,BUSINESS:0,PROFESSIONAL:0,'E-COMMERCE':2})[requestedSample[1]]].checked=true;
+}
+radios('#bud-opt','bud',['50만원 이하','50~100만원','100~200만원','200~300만원','300~500만원','500만원 이상','상담 후 결정']);
 
 /* reveal + count */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
@@ -712,7 +782,7 @@ $('#form').addEventListener('submit',async e=>{
  const n=$('#f-name').value.trim(),t=$('#f-tel').value.trim();
  if(!n||!t){ok.textContent='이름과 연락처를 입력해 주세요.';return;}
  if(!$('#f-agree').checked){ok.textContent='개인정보 수집 및 이용에 동의해 주세요.';return;}
- const typ=document.querySelector('input[name=type]:checked').value,bud=document.querySelector('input[name=bud]:checked').value,when=$('#f-when').value.trim()||'-',ref=$('#f-ref').value.trim()||'-',opt=$('#f-opt').value,msg=$('#f-msg').value.trim()||'-';
+ const typ=document.querySelector('input[name=type]:checked').value,bud=document.querySelector('input[name=bud]:checked').value,when=$('#f-when').value.trim()||'-',ref=$('#f-ref').value.trim()||'-',opt=$('#f-opt').value,msg=[attachedNote,$('#f-msg').value.trim()].filter(Boolean).join('\n')||'-';
  const sms=`[오안나니 견적 문의]\n이름/상호: ${n}\n연락처: ${t}\n종류: ${typ}\n예산: ${bud}\n희망 일정: ${when}\n참고 사이트: ${ref}\n관심 플랜: ${opt}\n문의 내용: ${msg}`;
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  const smsHref='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(sms);
