@@ -138,6 +138,7 @@ header.on{border-color:var(--line)}
 .plan.hot .ds,.plan.hot .for,.plan.hot .amt small{color:#5f5b54}.plan.hot .for b,.plan.hot .no{color:#121110}
 .plan.hot ul{border-color:#cfc8bb}
 .plan.hot .tag{position:absolute;top:-12px;right:18px;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--or);color:#fff}
+.plans-hint{display:none;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin:-4px 0 12px}.plans-hint i{font-style:normal;color:var(--or);animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(5px)}}
 .extra{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
 .box{border-radius:var(--r);background:var(--paper);border:1px solid var(--line);padding:30px}
 .box h3{font-size:20px;font-weight:800;letter-spacing:-.04em;display:flex;justify-content:space-between;align-items:baseline}
@@ -303,6 +304,33 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  .box{padding:24px}
  .tick span{font-size:18px}
  footer .cols{grid-template-columns:1fr}
+ /* mobile polish */
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+ .sec{padding:72px 0}
+ .hero{padding:28px 0 56px}
+ .hero h1{margin-top:28px;font-size:clamp(42px,12.5vw,60px)}
+ .hero h1 .pill{width:1.6em}
+ .bento{grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
+ .t-intro,.t-seo,.t-sms{grid-column:1/-1}
+ .tile{padding:22px}
+ .t-price,.t-shot{min-height:170px}
+ .t-price b{font-size:48px}
+ .t-price .s{font-size:12.5px}
+ .t-intro{gap:22px}
+ .sh h2{font-size:clamp(30px,8.6vw,40px)}
+ .pr .k{font-size:44px}.pr h3{margin-top:16px;font-size:20px}
+ .tl h3{margin-top:18px}
+ .plans-hint{display:flex}
+ .wl h3{font-size:19px}
+ .why .st h2,.ct .lp h2{font-size:clamp(30px,8.6vw,40px)}
+ .ch{padding:18px}.ch .q,.ch .a span{font-size:14px}
+ .si h3{font-size:19px}
+ .qa summary{font-size:16px;padding:20px 0}
+ .qa details p{padding-right:0}
+ footer nav a{padding:6px 0}
+ footer{padding-top:70px}
+ .stats{padding:64px 0}
+ #how{padding-top:84px!important}
 }
 </style>
 </head>
@@ -358,6 +386,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <section class="sec" id="price">
  <div class="wrap">
   <div class="sh rv"><span class="n">03 — PRICING</span><h2>규모별 5가지 플랜,<br><em>가격은 모두 공개</em></h2><p>한 장짜리 랜딩페이지부터 쇼핑몰, 맞춤 개발까지. 모든 가격은 부가세 별도예요.</p></div>
+  <p class="plans-hint" aria-hidden="true">옆으로 넘겨서 5가지 플랜을 비교해 보세요 <i>→</i></p>
   <div class="plans" id="plans"></div>
   <div class="extra">
    <div class="box rv"><h3>추가 서비스 <small>어떤 플랜이든 추가 가능</small></h3><div class="opts" id="opts"></div></div>
