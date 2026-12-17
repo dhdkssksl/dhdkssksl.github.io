@@ -443,7 +443,18 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 .termsview summary{cursor:pointer}.termsview li{margin:12px 0}.termsview{font-size:16px}.termsview strong{color:var(--or)}
 #attached:not(:empty){background:#212120;border-left:3px solid var(--or);padding:14px}#attached button{display:block;text-decoration:underline;color:white;margin-top:8px}
 @media(max-width:800px){#estimate{grid-template-columns:100%;gap:14px}#estimate label{font-size:14px}#estimate label small{font-size:12px}}
-#smsDraft{margin:auto;width:min(450px,94vw);max-height:92dvh;border:1px solid #484843;background:#1c1c1a;color:white;border-radius:20px;padding:clamp(16px,4vw,26px);text-align:left}#smsDraft::backdrop{background:#000b}#smsDraft h2{font-size:22px}#smsDraft p,#smsStatus{display:block;font-size:14px;line-height:1.55;color:#ccc;margin-top:10px}#smsClose{float:right;font-size:26px;color:white;width:32px}#smsText{box-sizing:border-box;width:100%;font-family:inherit;font-size:16px;line-height:1.55;background:#101010;border:1px solid #555;color:white;padding:12px;margin:16px 0;border-radius:10px;resize:vertical}#smsDraft div{display:flex;gap:8px}#smsDraft .btn{flex:1;padding:10px 4px;font-size:14px;border:1px solid #777}#smsDraft .b-or{background:#ff642d;color:#131312;border-color:#ff642d}</style>
+#smsDraft{margin:auto;width:min(450px,94vw);max-height:92dvh;border:1px solid #484843;background:#1c1c1a;color:white;border-radius:20px;padding:clamp(16px,4vw,26px);text-align:left}#smsDraft::backdrop{background:#000b}#smsDraft h2{font-size:22px}#smsDraft p,#smsStatus{display:block;font-size:14px;line-height:1.55;color:#ccc;margin-top:10px}#smsClose{float:right;font-size:26px;color:white;width:32px}#smsText{box-sizing:border-box;width:100%;font-family:inherit;font-size:16px;line-height:1.55;background:#101010;border:1px solid #555;color:white;padding:12px;margin:16px 0;border-radius:10px;resize:vertical}#smsDraft div{display:flex;gap:8px}#smsDraft .btn{flex:1;padding:10px 4px;font-size:14px;border:1px solid #777}#smsDraft .b-or{background:#ff642d;color:#131312;border-color:#ff642d}#smsScan{display:none}
+@media(min-width:760px) and (pointer:fine){
+#smsDraft{width:min(816px,94vw)}
+#smsDraft[open]{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:26px;align-items:start}
+#smsDraft>*{grid-column:1}
+#smsDraft #smsClose{position:absolute;top:12px;right:14px;grid-column:auto}
+#smsDraft #smsScan{display:block;grid-column:2;grid-row:1/7;text-align:center;align-self:center;padding-top:24px}
+#smsScan canvas{max-width:100%;height:auto;image-rendering:pixelated;margin-top:12px}
+#smsDraft #smsOpen{display:none}
+#smsDraft #smsText{min-height:215px}
+#smsDraft #smsStatus{font-size:13px}
+}</style>
 </head>
 <body>
 
@@ -820,11 +831,12 @@ $('#form').addEventListener('submit',async e=>{
 });
 }
 </script>
+<script defer src="sms-qr.js"></script>
 <dialog id="smsDraft" aria-labelledby="smsTitle">
 <button type="button" aria-label="닫기" id="smsClose">×</button>
 <h2 id="smsTitle">문자 상담 양식</h2><p>010-5308-4833 · 문자만 가능</p>
 <p>아는 항목만 채워 주세요. 문자 앱에서 내용을 확인하고 직접 전송해 주세요.</p>
-<textarea id="smsText" aria-label="상담 문자 내용" rows="10"></textarea>
+<aside id="smsScan"><b>휴대폰으로 문자 보내기</b><br><canvas id="smsQR" hidden aria-label="상담 내용이 담긴 문자 QR코드"></canvas><p id="smsTip" role="status"></p></aside><textarea id="smsText" aria-label="상담 문자 내용" rows="10"></textarea>
 <div><button class="btn b-ln" type="button" id="smsCopy">양식 복사</button><a id="smsOpen" class="btn b-or" href="sms:01053084833">문자 앱 열기</a></div>
 <small role="status" id="smsStatus">문자 앱에 내용이 안 보이면 양식을 복사해 붙여 넣어 주세요.</small>
 </dialog>
@@ -832,7 +844,32 @@ $('#form').addEventListener('submit',async e=>{
 (()=>{
 const box=document.getElementById('smsDraft'),field=document.getElementById('smsText'),open=document.getElementById('smsOpen'),status=document.getElementById('smsStatus'),hint=status.textContent;
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function sync(){open.href='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(field.value);status.textContent=hint}
+const canvas=document.getElementById('smsQR'),tip=document.getElementById('smsTip'),desktop=matchMedia('(min-width:760px) and (pointer:fine)');
+let timer;
+function drawQR(){
+ if(!desktop.matches)return;
+ try{
+  if(!window.qrcode)throw Error('load');
+  qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+  const code=qrcode(0,'M');
+  code.addData('SMSTO:01053084833:'+field.value,'Byte');code.make();
+  const n=code.getModuleCount(),size=Math.max(2,Math.floor(320/(n+8)));
+  canvas.width=canvas.height=(n+8)*size;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(code.isDark(r,c))ctx.fillRect((c+4)*size,(r+4)*size,size,size);
+  canvas.hidden=false;
+  tip.textContent='휴대폰 카메라로 스캔한 뒤 문자 앱에서 내용을 확인하고 전송해 주세요.';
+ }catch(err){canvas.hidden=true;tip.textContent=window.qrcode?'내용이 너무 길어요. 줄이거나 양식을 복사해 주세요.':'QR코드를 불러오지 못했어요. 양식을 복사해 주세요.'}
+}
+function refreshQR(){
+ clearTimeout(timer);canvas.hidden=true;
+ status.textContent=desktop.matches?'QR코드에 작성 내용이 담겨요. 다른 사람이 스캔하지 않도록 주의해 주세요.':hint;
+ if(desktop.matches){tip.textContent='QR코드 생성 중…';timer=setTimeout(drawQR,180)}
+}
+desktop.addEventListener('change',refreshQR);
+window.addEventListener('load',()=>{if(box.open)refreshQR()});
+function sync(){open.href='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(field.value);refreshQR()}
 field.oninput=sync;
 document.getElementById('smsClose').onclick=()=>box.close();
 document.getElementById('smsCopy').onclick=async()=>{
