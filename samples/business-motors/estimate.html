@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예상 견적 계산 | 오안나니 모터스 (BUSINESS 샘플)</title>
+<meta name="description" content="차급과 정비 항목을 고르면 예상 비용 범위를 바로 계산해 주는 견적 계산기 샘플 (예시 금액).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오안나니 모터스 (BUSINESS 샘플)">
+<meta property="og:title" content="예상 견적 계산 | 오안나니 모터스 (BUSINESS 샘플)">
+<meta property="og:description" content="차급과 정비 항목을 고르면 예상 비용 범위를 바로 계산해 주는 견적 계산기 샘플 (예시 금액).">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/business-motors/img/hero.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23ffc21a'/%3E%3Cpath d='M20 7.5l10.8 6.25v12.5L20 32.5 9.2 26.25v-12.5z' fill='none' stroke='%23111' stroke-width='2.6'/%3E%3Cpath d='M14.8 20.4l3.8 3.8 6.8-7.6' fill='none' stroke='%23111' stroke-width='2.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body class="pg-estimate">
+<div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(990,000원~)</span></b><span class="s-t">으로 만든 5페이지 자동차 정비 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.html" aria-label="오안나니 모터스 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#ffc21a"/><path d="M20 7.5l10.8 6.25v12.5L20 32.5 9.2 26.25v-12.5z" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M14.8 20.4l3.8 3.8 6.8-7.6" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>오안나니 모터스</b><small>AUTO SERVICE CENTER</small></span></a>
+  <nav class="gnb" aria-label="주 메뉴"><a href="service.html">정비 서비스</a><a href="estimate.html" aria-current="page">예상 견적</a><a href="garage.html">정비소 소개</a><a href="booking.html">예약 · 오시는 길</a></nav>
+  <div class="hact"><a class="tel" href="tel:020000000"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>02-000-0000</a><a class="btn b-ac" href="booking.html">정비 예약</a></div>
+  <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="index.html">홈</a><a href="service.html">정비 서비스</a><a href="estimate.html" aria-current="page">예상 견적</a><a href="garage.html">정비소 소개</a><a href="booking.html">예약 · 오시는 길</a><a class="btn b-ac" href="booking.html">정비 예약</a></nav>
+</header>
+<main id="top">
+<section class="sub"><img src="img/oil.jpg" alt="" width="1400" height="900" fetchpriority="high"><div class="wrap sub-in"><p class="tag">ESTIMATE</p><h1>예상 견적 계산</h1><p>차급과 정비 항목을 고르면 예상 비용 범위가 바로 나와요. (샘플용 예시 금액)</p></div><div class="stripe" aria-hidden="true"></div></section>
+<section class="sec est">
+ <div class="wrap est-g">
+  <form id="est" class="est-f" novalidate>
+   <fieldset><legend><span class="mono">STEP 1</span>차급을 골라 주세요</legend><div class="ccs"><label class="cc"><input type="radio" name="cls" value="k" data-m="0.8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>경차</b><small>×0.80</small></label><label class="cc"><input type="radio" name="cls" value="c" data-m="1.0" checked><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>소형 · 준중형</b><small>×1.00</small></label><label class="cc"><input type="radio" name="cls" value="m" data-m="1.15"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>중형 · 대형</b><small>×1.15</small></label><label class="cc"><input type="radio" name="cls" value="s" data-m="1.3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>SUV · RV</b><small>×1.30</small></label><label class="cc"><input type="radio" name="cls" value="i" data-m="1.7"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg><b>수입차</b><small>×1.70</small></label></div></fieldset>
+   <fieldset><legend><span class="mono">STEP 2</span>필요한 정비를 모두 골라 주세요</legend><div class="its"><div class="it"><label class="it-c"><input type="checkbox" name="it" value="oil" data-k="oil"><span><b>엔진오일 교환</b><small>준중형 기준</small></span></label><select data-for="oil" aria-label="엔진오일 교환 오일 종류"><option value="60000">일반 (광유) · 60,000원~</option><option value="95000">합성유 · 95,000원~</option></select></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="brake-f" data-k="brake-f" data-p="80000"><span><b>앞 브레이크 패드</b><small>80,000원~ · 준중형 기준</small></span></label></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="brake-r" data-k="brake-r" data-p="70000"><span><b>뒤 브레이크 패드</b><small>70,000원~ · 준중형 기준</small></span></label></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="disc" data-k="disc" data-p="140000"><span><b>브레이크 디스크 (앞 2개)</b><small>140,000원~ · 준중형 기준</small></span></label></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="tire" data-k="tire" data-p="120000"><span><b>타이어 교체</b><small>1개 120,000원~ · 준중형 기준</small></span></label><div class="stp" data-for="tire"><button type="button" data-d="-1" aria-label="타이어 개수 줄이기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output>4</output><button type="button" data-d="1" aria-label="타이어 개수 늘리기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="align" data-k="align" data-p="50000"><span><b>3D 휠 얼라인먼트</b><small>50,000원~ · 준중형 기준</small></span></label></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="ac" data-k="ac" data-p="70000"><span><b>에어컨 가스 충전 · 필터</b><small>70,000원~ · 준중형 기준</small></span></label></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="bat" data-k="bat" data-p="130000"><span><b>배터리 교체</b><small>130,000원~ · 준중형 기준</small></span></label></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="wiper" data-k="wiper" data-p="25000"><span><b>와이퍼 블레이드 (1쌍)</b><small>25,000원~ · 준중형 기준</small></span></label></div><div class="it"><label class="it-c"><input type="checkbox" name="it" value="check" data-k="check" data-p="30000"><span><b>종합 점검 · 진단</b><small>30,000원~ · 준중형 기준</small></span></label></div></div></fieldset>
+  </form>
+  <aside class="rcpt" aria-label="예상 견적서">
+   <div class="rc-in">
+    <div class="rc-h"><b class="mono">ESTIMATE</b><span class="mono" id="rc-no"></span></div>
+    <p class="rc-c" id="rc-c">소형 · 준중형</p>
+    <ul id="rc-l"><li class="empty">정비 항목을 선택해 주세요</li></ul>
+    <div class="rc-t"><span>예상 범위</span><b class="mono" id="rc-t">0원</b></div>
+    <p class="rc-n">부품 브랜드와 차량 상태에 따라 달라질 수 있어요. 실제 비용은 점검 후 승인받고 진행해요. (샘플용 예시)</p>
+    <button class="btn b-ac" type="button" id="rc-go">이 견적으로 예약하기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="btn b-ln" type="button" id="rc-reset">다시 고르기</button>
+   </div>
+  </aside>
+ </div>
+</section>
+<section class="sec sch">
+ <div class="wrap">
+  <div class="sh rv"><p class="tag">SCHEDULE</p><h2>주행거리별 <span class="hl">정비 시기표</span></h2><p class="note">일반적인 국산 승용차 기준 예시예요. 정확한 주기는 차량 설명서를 따라 주세요.</p></div>
+  <ol class="tl rv"><li><b class="mono">5,000km</b><span>타이어 공기압 · 위치 교환</span></li><li><b class="mono">10,000km</b><span>엔진오일 · 오일 필터</span></li><li><b class="mono">15,000km</b><span>에어컨 필터 · 와이퍼</span></li><li><b class="mono">20,000km</b><span>에어 필터 · 브레이크액 점검</span></li><li><b class="mono">40,000km</b><span>브레이크 패드 · 브레이크액</span></li><li><b class="mono">50,000km</b><span>타이어 · 휠 얼라인먼트</span></li><li><b class="mono">60,000km</b><span>미션 오일 · 배터리 점검</span></li><li><b class="mono">80,000km</b><span>점화 플러그 · 냉각수</span></li><li><b class="mono">100,000km</b><span>타이밍 벨트 (해당 차종)</span></li></ol>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="stripe" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="ft-big" aria-hidden="true">OANNANI<br>MOTORS<span>.</span></div>
+  <div class="ft-cols">
+   <div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#ffc21a"/><path d="M20 7.5l10.8 6.25v12.5L20 32.5 9.2 26.25v-12.5z" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M14.8 20.4l3.8 3.8 6.8-7.6" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>오안나니 모터스</b><small>AUTO SERVICE CENTER</small></span></a><p>고치기 전에 보여 드리고, 승인받고 작업합니다.</p></div>
+   <nav aria-label="바로가기"><h4>MENU</h4><a href="service.html">정비 서비스</a><a href="estimate.html">예상 견적</a><a href="garage.html">정비소 소개</a><a href="booking.html">예약 · 오시는 길</a></nav>
+   <div><h4>OPEN</h4><p>평일 08:30–19:00<br>토 09:00–15:00<br>일 · 공휴일 휴무</p></div>
+   <div><h4>CALL</h4><p><a class="ft-tel" href="tel:020000000">02-000-0000</a></p></div>
+  </div>
+  <div class="cp"><span>오안나니 모터스 (가상 정비소) · 대표 ○○○ · 사업자등록번호 000-00-00000 · 자동차관리사업 등록번호 제0000-00호 (예시) · 경기도 ○○시 ○○구 정비단지로 000</span><span>© 2026 오안나니 BUSINESS 샘플 · 사진: Unsplash</span></div>
+ </div>
+</footer>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="tel:020000000">전화</a><a class="btn b-ink" href="estimate.html">견적 계산</a><a class="btn b-ac" href="booking.html">예약</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
+
+<script src="assets/app.js?v=1"></script>
+<script>
+(()=>{const f=$('#est');const no=$('#rc-no');const d=new Date();no.textContent='No. '+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+let tn=4;const r=n=>Math.round(n/1000)*1000;
+function calc(){const c=$('input[name=cls]:checked');const m=+c.dataset.m;$('#rc-c').textContent=c.parentElement.querySelector('b').textContent;
+ const L=[];let lo=0,hi=0;
+ $$('input[name=it]:checked').forEach(i=>{const it=i.closest('.it');let p,n=it.querySelector('b').textContent;
+  if(i.value==='oil'){p=+$('select[data-for=oil]').value;n+=' · '+$('select[data-for=oil]').selectedOptions[0].text.split(' · ')[0]}
+  else if(i.value==='tire'){p=120000*tn;n+=` × ${tn}`}else p=+i.dataset.p;
+  const a=r(p*m*.9),b=r(p*m*1.2);lo+=a;hi+=b;L.push([n,a,b])});
+ $$('.it').forEach(it=>it.classList.toggle('on',it.querySelector('input').checked));
+ $('#rc-l').innerHTML=L.length?L.map(([n,a,b])=>`<li><span>${n}</span><b class="mono">${won(a)}–${won(b)}</b></li>`).join(''):'<li class="empty">정비 항목을 선택해 주세요</li>';
+ $('#rc-t').textContent=L.length?`${won(lo)}–${won(hi)}원`:'0원';
+ const sel=$$('input[name=it]:checked').map(i=>i.value);localStorage.setItem('om-est',JSON.stringify({cls:c.value,items:sel,lo,hi}));}
+f.addEventListener('change',calc);
+$$('.stp[data-for=tire] button').forEach(b=>b.addEventListener('click',()=>{tn=Math.max(1,Math.min(4,tn+ +b.dataset.d));$('.stp[data-for=tire] output').textContent=tn;$('input[value=tire]').checked=true;calc()}));
+$('select[data-for=oil]').addEventListener('change',()=>{$('input[value=oil]').checked=true;calc()});
+$('#rc-reset').onclick=()=>{f.reset();tn=4;$('.stp[data-for=tire] output').textContent=4;calc()};
+$('#rc-go').onclick=()=>{if(!$$('input[name=it]:checked').length){say('항목을 골라 주세요','예상 견적을 낼 정비 항목을 하나 이상 선택해 주세요.');return}location.href='booking.html?from=est'};
+calc()})();
+</script>
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>

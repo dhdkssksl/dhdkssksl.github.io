@@ -468,7 +468,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  <div class="wrap">
   <div class="sh rv"><span class="n">01 — PORTFOLIO</span><h2>업종별로 직접 만든<br><em>샘플 사이트</em></h2><p>모두 오안나니가 직접 기획하고 만든 자체 제작 샘플이에요. PC와 휴대폰 화면을 함께 확인해 보세요.</p></div>
   <div class="work" id="workl"></div><p style="margin-top:18px;color:var(--mut)">샘플 가격은 해당 플랜의 시작 금액이에요. 실제 예약·결제 연동 등 추가 기능은 별도 협의해요.</p>
-  <div class="wnote rv"><span>※ 아래 사례는 실제 고객 납품작이 아닌 <b style="color:var(--ink)">자체 제작 샘플</b>이며, 업체명·연락처·수치는 모두 예시입니다.</span><a class="btn b-ink" href="samples/">샘플 12개 전체 보기 →</a></div>
+  <div class="wnote rv"><span>※ 아래 사례는 실제 고객 납품작이 아닌 <b style="color:var(--ink)">자체 제작 샘플</b>이며, 업체명·연락처·수치는 모두 예시입니다.</span><a class="btn b-ink" href="samples/">샘플 15개 전체 보기 →</a></div>
  </div>
 </section>
 
@@ -504,7 +504,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
   <div class="nums">
    <div class="rv"><b><span data-count="39">0</span><small>만원~</small></b><span>STARTER 시작 가격</span></div>
    <div class="rv"><b><span data-count="5">0</span><small>가지</small></b><span>규모별 맞춤 플랜</span></div>
-   <div class="rv"><b><span data-count="12">0</span><small>개</small></b><span>직접 보는 자체 제작 샘플</span></div>
+   <div class="rv"><b><span data-count="15">0</span><small>개</small></b><span>직접 보는 자체 제작 샘플</span></div>
    <div class="rv"><b>2~<span data-count="4">0</span><small>회</small></b><span>기본 수정 · 쇼핑몰과 맞춤 개발은 협의</span></div>
   </div>
  </div>
@@ -644,6 +644,9 @@ const samples=[
  ['business-clinic','BUSINESS','오안나니 메디컬','병원 · 의원'],
  ['business-advisory','BUSINESS','오안나니 어드바이저리','컨설팅 · 전문 서비스'],
  ['business','BUSINESS','오안나니 테크','제조 · B2B 기업'],
+ ['business-stay','BUSINESS','오안나니 스테이','숙박 · 스테이'],
+ ['business-motors','BUSINESS','오안나니 모터스','자동차 정비'],
+ ['business-realty','BUSINESS','오안나니 부동산','부동산 중개'],
  ['pro-ai','PROFESSIONAL','오안나니 AI 랩스','IT · AI 기업'],
  ['pro-architects','PROFESSIONAL','오안나니 아키텍츠','건축 · 인테리어'],
  ['shop','E-COMMERCE','오안나니 홈','리빙 쇼핑몰 · 10페이지']
@@ -664,7 +667,9 @@ const works=[
  ['shop','리빙 쇼핑몰','E-COMMERCE','오안나니 홈','상품 목록 · 상세, 장바구니, 주문 · 결제 흐름, 관리자 페이지'],
  ['starter-cafe','카페 · 베이커리','STARTER','오안나니 스타터 카페','메뉴판 · 가격, 원두 소개, 영업시간 · 매장 위치 지도, 단체 주문 문의'],
  ['starter-academy','학원 · 교육','STARTER','오안나니 스타터 아카데미','학년별 과정, 강사진 소개, 시간표, 레벨 테스트 · 수강 상담 신청'],
- ['starter-hair','헤어 · 뷰티 살롱','STARTER','오안나니 헤어','메뉴 · 가격표, 스타일 갤러리, 방문 순서, 예약 안내']
+ ['starter-hair','헤어 · 뷰티 살롱','STARTER','오안나니 헤어','메뉴 · 가격표, 스타일 갤러리, 방문 순서, 예약 안내'],
+ ['business-stay','숙박 · 스테이','BUSINESS','오안나니 스테이','객실 안내, 예약 달력 · 요금 자동 계산, 즐길거리, 오시는 길'],
+ ['business-realty','부동산 중개','BUSINESS','오안나니 부동산','매물 검색 · 필터 · 상세 보기, 관심 매물, 동네 정보, 매물 의뢰']
 ];
 $('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<article class="wk rv"><a href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p} · ${({STARTER:39,BUSINESS:99,PROFESSIONAL:199,'E-COMMERCE':299})[p]}만원~</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a><a class="btn b-ln similar" href="#contact" data-plan="${p}" data-example="${d}">이런 사이트 의뢰하기</a></article>`).join('');
 
