@@ -442,7 +442,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 .termsview summary{cursor:pointer}.termsview li{margin:12px 0}.termsview{font-size:16px}.termsview strong{color:var(--or)}
 #attached:not(:empty){background:#212120;border-left:3px solid var(--or);padding:14px}#attached button{display:block;text-decoration:underline;color:white;margin-top:8px}
 @media(max-width:800px){#estimate{grid-template-columns:100%;gap:14px}#estimate label{font-size:14px}#estimate label small{font-size:12px}}
-</style>
+#smsDraft{margin:auto;width:min(450px,94vw);max-height:92dvh;border:1px solid #484843;background:#1c1c1a;color:white;border-radius:20px;padding:clamp(16px,4vw,26px);text-align:left}#smsDraft::backdrop{background:#000b}#smsDraft h2{font-size:22px}#smsDraft p,#smsStatus{display:block;font-size:14px;line-height:1.55;color:#ccc;margin-top:10px}#smsClose{float:right;font-size:26px;color:white;width:32px}#smsText{box-sizing:border-box;width:100%;font-family:inherit;font-size:16px;line-height:1.55;background:#101010;border:1px solid #555;color:white;padding:12px;margin:16px 0;border-radius:10px;resize:vertical}#smsDraft div{display:flex;gap:8px}#smsDraft .btn{flex:1;padding:10px 4px;font-size:14px;border:1px solid #777}#smsDraft .b-or{background:#ff642d;color:#131312;border-color:#ff642d}</style>
 </head>
 <body>
 
@@ -495,7 +495,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <details id="extras"><summary style="cursor:pointer;font-weight:700">추가 서비스 선택</summary><div id="extraList"></div></details></div>
 <div class="bill"><h3>예상 제작 견적</h3><div id="summaryBill" aria-live="polite"></div>
 <p>기본 구성 기준이며 도메인·호스팅과 외부 서비스 이용료는 별도예요. 추가 작업에 따라 비용과 일정이 달라질 수 있어요.</p>
-<a href="#contact" class="btn b-or" id="useBill">이 견적으로 상담 신청</a></div></div><div class="plans" id="plans"></div>
+<a href="#contact" class="btn b-or" id="useBill">이 견적으로 상담 신청</a><a class="btn b-ln" id="smsBill" href="sms:01053084833">이 견적으로 문자 작성</a></div></div><div class="plans" id="plans"></div>
   <div class="cmpbar rv"><p>어떤 플랜이 맞을지 모르겠다면, 한눈에 비교해 보세요.</p><button class="btn b-ln" type="button" id="cmpbtn" aria-expanded="false" aria-controls="cmp">전체 플랜 비교표 보기 ↓</button></div>
   <div class="cmp" id="cmp" hidden></div>
   <div class="inc">
@@ -727,7 +727,7 @@ function calculate(){
  const amount=base?money(total)+'~':'별도 견적';
  $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적')+(base?line('선택 옵션',money(extra)+(extra?'~':'')):'')+`<p>${unknown?'외부 API 연동 비용 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);
  estimateNote=`${name} · ${chosen.map(item=>item[0]==='추가 페이지'?'추가 페이지 1개':item[0]).join(', ')||'기본 구성'} · 예상 ${amount}${unknown?' (API 비용 별도)':''}`;
- $('#useBill').dataset.plan=name;
+ $('#useBill').dataset.plan=name;$('#useBill').dataset.note=estimateNote;
 }
 function recommend(){
  const i=goal.selectedIndex, [,name,, ,desc]=plans[i];
@@ -825,6 +825,41 @@ $('#form').addEventListener('submit',async e=>{
  }finally{btn.disabled=false;btn.textContent='제작 상담 신청하기';}
 });
 }
+</script>
+<dialog id="smsDraft" aria-labelledby="smsTitle">
+<button type="button" aria-label="닫기" id="smsClose">×</button>
+<h2 id="smsTitle">문자 상담 양식</h2><p>010-5308-4833 · 문자만 가능</p>
+<p>아는 항목만 채워 주세요. 문자 앱에서 내용을 확인하고 직접 전송해 주세요.</p>
+<textarea id="smsText" aria-label="상담 문자 내용" rows="10"></textarea>
+<div><button class="btn b-ln" type="button" id="smsCopy">양식 복사</button><a id="smsOpen" class="btn b-or" href="sms:01053084833">문자 앱 열기</a></div>
+<small role="status" id="smsStatus">문자 앱에 내용이 안 보이면 양식을 복사해 붙여 넣어 주세요.</small>
+</dialog>
+<script>
+(()=>{
+const box=document.getElementById('smsDraft'),field=document.getElementById('smsText'),open=document.getElementById('smsOpen'),status=document.getElementById('smsStatus'),hint=status.textContent;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function sync(){open.href='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(field.value);status.textContent=hint}
+field.oninput=sync;
+document.getElementById('smsClose').onclick=()=>box.close();
+document.getElementById('smsCopy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(field.value);status.textContent='복사했어요. 문자 앱에 붙여 넣어 주세요.'}
+ catch{field.focus();field.select();status.textContent='선택된 내용을 직접 복사해 주세요.'}
+};
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="sms:"]');
+ if(!link||link===open||!box.showModal)return;
+ e.preventDefault();
+ const read=id=>document.getElementById(id)?.value.trim()||'';
+ const quote=link.id==='smsBill', bill=document.getElementById('useBill');
+ const note=quote?bill.dataset.note:document.getElementById('attached')?.firstChild?.nodeValue||'';
+ const plan=quote?bill.dataset.plan:read('f-opt');
+ const budget=document.querySelector('input[name=bud]:checked')?.value||'';
+ const blank=x=>x==='상담 후 결정'?'':x;
+ const draft=['[오안나니 홈페이지 제작 문의]','업종 / 상호: '+read('f-name'),'희망 플랜: '+blank(plan),...(note?['선택 내역: '+note]:[]),'예산: '+blank(budget),'희망 일정: '+read('f-when'),'참고 사이트: '+read('f-ref'),'문의 내용: '+read('f-msg')].join('\n');
+ if(field.dataset.original!==draft){field.value=draft;field.dataset.original=draft}
+ sync();box.showModal();
+});
+})();
 </script>
 </body>
 </html>
