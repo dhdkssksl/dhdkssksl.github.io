@@ -121,7 +121,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;padding:8px;background:rgba(27,26,24,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px}
  .mbar .btn{flex:1;height:46px;font-size:14.5px}
 }
-</style>
+.ask-sample{margin:auto 16px 18px;padding:12px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:14px;font-weight:700}.ask-sample:hover{border-color:var(--or);color:var(--or)}</style>
 <link rel="stylesheet" href="vendor/mobile.css?v=20261217">
 </head>
 <body>
@@ -187,7 +187,7 @@ const id=n=>n.toLowerCase();
 document.getElementById('chips').innerHTML=groups.map(([n,p,d,it])=>`<a href="#${id(n)}">${n}<b>${it.length}</b></a>`).join('');
 const tk=['STARTER 39만원~','BUSINESS 99만원~','PROFESSIONAL 199만원~','E-COMMERCE 299만원~','반응형 · 검색 등록까지','디자이너 직접 제작'];
 document.getElementById('tr').innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>${t}</span><i></i>`).join('');
-document.getElementById('groups').innerHTML=groups.map(([n,p,d,items],gi)=>`<section class="grp" id="${id(n)}"><div class="sh rv"><span class="n">0${gi+1} — ${items.length} SAMPLE${items.length>1?'S':''}</span><h2>${n}<em>${p}</em></h2><p>${d}</p></div><div class="list">${items.map(([s,t,h,x])=>`<a class="item rv" href="${s}/"><figure><img src="${s}/thumb.jpg" alt="${h} 샘플 사이트 첫 화면" width="800" height="500" loading="lazy"></figure><div class="bd"><span class="tag">${t}</span><h3>${h}</h3><p>${x}</p><span class="go">샘플 사이트 보기<i aria-hidden="true">→</i></span></div></a>`).join('')}</div></section>`).join('');
+document.getElementById('groups').innerHTML=groups.map(([n,p,d,items],gi)=>`<section class="grp" id="${id(n)}"><div class="sh rv"><span class="n">0${gi+1} — ${items.length} SAMPLE${items.length>1?'S':''}</span><h2>${n}<em>${p}</em></h2><p>${d}</p></div><div class="list">${items.map(([s,t,h,x])=>`<article class="item rv"><a href="${s}/"><figure><img src="${s}/thumb.jpg" alt="${h} 샘플 사이트 첫 화면" width="800" height="500" loading="lazy"></figure><div class="bd"><span class="tag">${t}</span><h3>${h}</h3><p>${x}</p><span class="go">샘플 사이트 보기<i aria-hidden="true">→</i></span></div></a><a class="ask-sample" href="../?sample=${s}#contact">${p} · 이런 사이트 의뢰하기</a></article>`).join('')}</div></section>`).join('');
 const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('on',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
 const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e));}else els.forEach(e=>e.classList.add('in'));
