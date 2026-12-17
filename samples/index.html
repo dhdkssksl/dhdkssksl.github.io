@@ -121,7 +121,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;padding:8px;background:rgba(27,26,24,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px}
  .mbar .btn{flex:1;height:46px;font-size:14.5px}
 }
-.ask-sample{margin:auto 16px 18px;padding:12px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:14px;font-weight:700}.ask-sample:hover{border-color:var(--or);color:var(--or)}</style>
+.ask-sample{margin:auto 16px 18px;padding:12px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:14px;font-weight:700}.ask-sample:hover{border-color:var(--or);color:var(--or)}#smsDraft{margin:auto;width:min(450px,94vw);max-height:92dvh;border:1px solid #484843;background:#1c1c1a;color:white;border-radius:20px;padding:clamp(16px,4vw,26px);text-align:left}#smsDraft::backdrop{background:#000b}#smsDraft h2{font-size:22px}#smsDraft p,#smsStatus{display:block;font-size:14px;line-height:1.55;color:#ccc;margin-top:10px}#smsClose{float:right;font-size:26px;color:white;width:32px}#smsText{box-sizing:border-box;width:100%;font-family:inherit;font-size:16px;line-height:1.55;background:#101010;border:1px solid #555;color:white;padding:12px;margin:16px 0;border-radius:10px;resize:vertical}#smsDraft div{display:flex;gap:8px}#smsDraft .btn{flex:1;padding:10px 4px;font-size:14px;border:1px solid #777}#smsDraft .b-or{background:#ff642d;color:#131312;border-color:#ff642d}</style>
 <link rel="stylesheet" href="vendor/mobile.css?v=20261217">
 </head>
 <body>
@@ -197,6 +197,41 @@ const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('on',sc
 const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e));}else els.forEach(e=>e.classList.add('in'));
 }
+</script>
+<dialog id="smsDraft" aria-labelledby="smsTitle">
+<button type="button" aria-label="닫기" id="smsClose">×</button>
+<h2 id="smsTitle">문자 상담 양식</h2><p>010-5308-4833 · 문자만 가능</p>
+<p>아는 항목만 채워 주세요. 문자 앱에서 내용을 확인하고 직접 전송해 주세요.</p>
+<textarea id="smsText" aria-label="상담 문자 내용" rows="10"></textarea>
+<div><button class="btn b-ln" type="button" id="smsCopy">양식 복사</button><a id="smsOpen" class="btn b-or" href="sms:01053084833">문자 앱 열기</a></div>
+<small role="status" id="smsStatus">문자 앱에 내용이 안 보이면 양식을 복사해 붙여 넣어 주세요.</small>
+</dialog>
+<script>
+(()=>{
+const box=document.getElementById('smsDraft'),field=document.getElementById('smsText'),open=document.getElementById('smsOpen'),status=document.getElementById('smsStatus'),hint=status.textContent;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function sync(){open.href='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(field.value);status.textContent=hint}
+field.oninput=sync;
+document.getElementById('smsClose').onclick=()=>box.close();
+document.getElementById('smsCopy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(field.value);status.textContent='복사했어요. 문자 앱에 붙여 넣어 주세요.'}
+ catch{field.focus();field.select();status.textContent='선택된 내용을 직접 복사해 주세요.'}
+};
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="sms:"]');
+ if(!link||link===open||!box.showModal)return;
+ e.preventDefault();
+ const read=id=>document.getElementById(id)?.value.trim()||'';
+ const quote=link.id==='smsBill', bill=document.getElementById('useBill');
+ const note=quote?bill.dataset.note:document.getElementById('attached')?.firstChild?.nodeValue||'';
+ const plan=quote?bill.dataset.plan:read('f-opt');
+ const budget=document.querySelector('input[name=bud]:checked')?.value||'';
+ const blank=x=>x==='상담 후 결정'?'':x;
+ const draft=['[오안나니 홈페이지 제작 문의]','업종 / 상호: '+read('f-name'),'희망 플랜: '+blank(plan),...(note?['선택 내역: '+note]:[]),'예산: '+blank(budget),'희망 일정: '+read('f-when'),'참고 사이트: '+read('f-ref'),'문의 내용: '+read('f-msg')].join('\n');
+ if(field.dataset.original!==draft){field.value=draft;field.dataset.original=draft}
+ sync();box.showModal();
+});
+})();
 </script>
 </body>
 </html>
