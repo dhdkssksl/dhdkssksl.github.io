@@ -672,7 +672,8 @@ const works=[
  ['starter-academy','학원 · 교육','STARTER','오안나니 스타터 아카데미','학년별 과정, 강사진 소개, 시간표, 레벨 테스트 · 수강 상담 신청'],
  ['starter-hair','헤어 · 뷰티 살롱','STARTER','오안나니 헤어','메뉴 · 가격표, 스타일 갤러리, 방문 순서, 예약 안내'],
  ['business-stay','숙박 · 스테이','BUSINESS','오안나니 스테이','객실 안내, 예약 달력 · 요금 자동 계산, 즐길거리, 오시는 길'],
- ['business-realty','부동산 중개','BUSINESS','오안나니 부동산','매물 검색 · 필터 · 상세 보기, 관심 매물, 동네 정보, 매물 의뢰']
+ ['business-realty','부동산 중개','BUSINESS','오안나니 부동산','매물 검색 · 필터 · 상세 보기, 관심 매물, 동네 정보, 매물 의뢰'],
+ ['business-motors','자동차 정비','BUSINESS','오안나니 모터스','정비 항목 안내, 주행거리별 정비 알림, 견적 계산기, 날짜 · 시간 예약']
 ];
 $('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<article class="wk rv"><a href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p} · ${({STARTER:39,BUSINESS:99,PROFESSIONAL:199,'E-COMMERCE':299})[p]}만원~</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a><a class="btn b-ln similar" href="#contact" data-plan="${p}" data-example="${d}">이런 사이트 의뢰하기</a></article>`).join('');
 
