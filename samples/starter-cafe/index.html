@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오안나니 커피 로스터스 | 매일 볶는 동네 로스터리 카페 (STARTER 샘플)</title>
+<meta name="description" content="매일 아침 직접 볶는 스페셜티 커피와 그날 구운 빵. 메뉴, 원두, 공간, 영업시간과 오시는 길을 한 페이지에 담은 카페 홈페이지 샘플 (가상 업체).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오안나니 커피 로스터스 (STARTER 샘플)">
+<meta property="og:description" content="매일 아침 직접 볶는 커피와 그날 구운 빵. 카페 1페이지 홈페이지 샘플.">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/starter-cafe/img/hero.jpg">
+<meta name="theme-color" content="#1e3a2f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%231e3a2f'/%3E%3Cellipse cx='20' cy='20' rx='8' ry='11' fill='%23f3ecdf'/%3E%3Cpath d='M20 9c-3 5 3 17 0 22' stroke='%231e3a2f' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--g:#1e3a2f;--g2:#28493c;--cr:#f3ecdf;--cr2:#e9dfcc;--tm:#e4572e;--ink:#1a1a17;--mut:#6b6658;--line:#d9cdb6;--serif:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--cr);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.015em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tm);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.sample{background:var(--ink);color:#d8d2c4;font-size:13px;text-align:center;padding:9px 16px;line-height:1.5}
+.sample b{color:#fff}.sample a{color:#ffb39c;margin-left:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.b-tm{background:var(--tm);color:#fff}.b-tm:hover{background:#cc4520}
+.b-cr{background:var(--cr);color:var(--g)}.b-cr:hover{background:#fff}
+.b-ln{border:1.5px solid currentColor;background:transparent}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(243,236,223,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.on{border-color:var(--line)}
+.nav{height:72px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.1;color:var(--g)}
+.logo small{display:block;font-size:10px;letter-spacing:.24em;color:var(--mut);font-weight:600}
+.gnb{margin-left:auto;display:flex;gap:4px;font-weight:600;font-size:15px}
+.gnb a{padding:8px 14px;border-radius:999px}.gnb a:hover{background:var(--cr2)}
+.nav .btn{height:44px;padding:0 20px;font-size:14px}
+/* hero */
+.hero{padding:22px 0 0}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;min-height:min(78vh,720px)}
+.ht{background:var(--g);color:var(--cr);border-radius:30px;padding:clamp(30px,4.4vw,60px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ht::after{content:"";position:absolute;right:-90px;bottom:-90px;width:280px;height:280px;border-radius:50%;border:1.5px dashed rgba(243,236,223,.18)}
+.open{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:rgba(243,236,223,.1);border:1px solid rgba(243,236,223,.18);padding:7px 14px;border-radius:999px}
+.open i{width:8px;height:8px;border-radius:50%;background:#7ee08a;box-shadow:0 0 0 4px rgba(126,224,138,.2)}
+.open.off i{background:#e9a26b;box-shadow:0 0 0 4px rgba(233,162,107,.2)}
+.ht .en{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,32px);color:#c9d8b5;margin-top:auto;padding-top:40px}
+.ht h1{font-size:clamp(40px,5.4vw,78px);line-height:1.08;letter-spacing:-.055em;font-weight:800;margin-top:8px}
+.ht h1 em{font-style:normal;color:#ffb39c}
+.ht p{color:#cfd6c8;margin-top:20px;max-width:440px;font-size:16.5px}
+.ht .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.ht .b-ln{color:var(--cr)}.ht .b-ln:hover{background:var(--cr);color:var(--g)}
+.hp{position:relative;border-radius:30px;overflow:hidden;min-height:460px}
+.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;right:22px;top:22px;width:132px;height:132px;border-radius:50%;background:var(--tm);color:#fff;display:grid;place-items:center}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.stamp b{font-family:var(--serif);font-size:30px;line-height:1;text-align:center}
+.stamp b small{display:block;font-family:Pretendard,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hp .note{position:absolute;left:22px;bottom:22px;background:var(--cr);border-radius:18px;padding:16px 20px;max-width:300px}
+.hp .note small{font-size:12px;font-weight:700;color:var(--tm);letter-spacing:.06em}
+.hp .note b{display:block;font-size:16px;letter-spacing:-.03em;margin-top:2px}
+/* marquee */
+.mq{margin-top:16px;background:var(--tm);color:#fff;overflow:hidden;padding:16px 0}
+.mq .tr{display:flex;gap:30px;width:max-content;animation:mq 34s linear infinite;align-items:center}
+.mq span{font-family:var(--serif);font-size:24px;font-style:italic;white-space:nowrap}
+.mq i{width:8px;height:8px;border-radius:50%;background:var(--cr);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:clamp(90px,11vw,140px) 0}
+.eye{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--tm)}
+.h2{font-size:clamp(32px,4vw,54px);line-height:1.15;letter-spacing:-.05em;font-weight:800;margin-top:10px}
+.h2 .serif{color:var(--g);font-style:italic}
+.lead{color:var(--mut);margin-top:16px;max-width:460px}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.story .pics{position:relative;height:clamp(420px,46vw,560px)}
+.story .pics img{position:absolute;border-radius:24px;object-fit:cover}
+.story .pics .a{left:0;top:0;width:68%;height:78%}
+.story .pics .b{right:0;bottom:0;width:52%;height:56%;border:8px solid var(--cr)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1.5px solid var(--ink)}
+.facts div{padding:18px 12px 0 0}
+.facts b{display:block;font-family:var(--serif);font-size:30px;color:var(--g);line-height:1.1}
+.facts small{color:var(--mut);font-size:13.5px}
+/* menu */
+.menu-sec{background:var(--g);color:var(--cr)}
+.menu-sec .eye{color:#ffb39c}.menu-sec .h2 .serif{color:#c9d8b5}.menu-sec .lead{color:#b9c4b4}
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,236,223,.25);background:transparent;cursor:pointer;font-weight:700;font-size:14.5px;transition:.2s}
+.tabs button:hover{border-color:var(--cr)}
+.tabs button[aria-selected=true]{background:var(--cr);color:var(--g);border-color:var(--cr)}
+.mgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.board{list-style:none}
+.board li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px dashed rgba(243,236,223,.22)}
+.board li b{font-size:18px;letter-spacing:-.03em}
+.board li b span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:var(--tm);color:#fff;margin-left:8px;vertical-align:3px}
+.board li b span.n{background:#c9d8b5;color:var(--g)}
+.board li .dots{border-bottom:1.5px dotted rgba(243,236,223,.35);transform:translateY(-5px)}
+.board li em{font-style:normal;font-family:var(--serif);font-size:20px;color:#ffd2c3}
+.board li small{grid-column:1/-1;color:#aeb9a8;font-size:14px;margin-top:-8px}
+.mpic{position:sticky;top:100px;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--g2)}
+.mpic img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.mpic span{position:absolute;left:16px;bottom:16px;background:var(--cr);color:var(--g);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.mnote{margin-top:22px;font-size:13.5px;color:#aeb9a8}
+/* beans */
+.beans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.bean{background:#fff9ef;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.bean:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(30,58,47,.12)}
+.bean .org{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
+.bean h3{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--g);margin-top:6px;letter-spacing:-.02em}
+.bean .notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.bean .notes span{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--cr)}
+.roast{margin-top:22px;font-size:13px;color:var(--mut)}
+.roast .bar{display:flex;gap:5px;margin-top:8px}
+.roast .bar i{flex:1;height:8px;border-radius:4px;background:var(--cr2)}
+.roast .bar i.on{background:var(--g)}
+.bean .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px;font-weight:700}
+.bean .pr em{font-style:normal;font-family:var(--serif);font-size:22px;color:var(--tm)}
+/* space */
+.space{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px;margin-top:44px}
+.space figure{position:relative;border-radius:22px;overflow:hidden}
+.space figure:first-child{grid-row:span 2}
+.space img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.space figure:hover img{transform:scale(1.05)}
+.space figcaption{position:absolute;left:14px;bottom:14px;background:rgba(243,236,223,.94);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.vcard{background:var(--ink);color:var(--cr);border-radius:28px;padding:clamp(28px,4vw,50px)}
+.vcard .eye{color:#ffb39c}
+.vcard h2{color:var(--cr)}
+.hours{width:100%;border-collapse:collapse;margin-top:26px;font-size:15.5px}
+.hours th,.hours td{padding:14px 0;border-bottom:1px solid rgba(243,236,223,.12);text-align:left}
+.hours th{font-weight:600;color:#b8b2a4;width:40%}
+.hours tr.today th,.hours tr.today td{color:#ffb39c}
+.hours tr.today th::after{content:"오늘";font-size:11px;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(255,179,156,.15)}
+.vcard dl{margin-top:24px;display:grid;gap:10px;font-size:15px}
+.vcard dl div{display:grid;grid-template-columns:70px 1fr;gap:10px}
+.vcard dt{color:#b8b2a4}
+.vcard .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.vcard .b-ln{color:var(--cr)}.vcard .b-ln:hover{background:var(--cr);color:var(--ink)}
+.map{border-radius:28px;overflow:hidden;min-height:420px;background:var(--cr2)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.85)}
+/* order */
+.order{margin-top:16px;background:var(--tm);color:#fff;border-radius:28px;padding:clamp(28px,4vw,50px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.order h3{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.04em;line-height:1.25}
+.order p{opacity:.9;margin-top:8px}
+.order .b-cr{color:var(--tm)}
+footer{padding:60px 0 40px;color:var(--mut);font-size:14px}
+footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding-top:30px}
+footer .big{font-family:var(--serif);font-size:clamp(44px,8vw,110px);font-weight:700;color:var(--g);line-height:.95;letter-spacing:-.03em}
+footer .big i{color:var(--tm)}
+.mbar{display:none}
+.dlg{position:fixed;inset:0;z-index:100;background:rgba(26,26,23,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.dlg.open{opacity:1;pointer-events:auto}
+.dlg .in{background:var(--cr);border-radius:22px;padding:30px;max-width:420px;text-align:center}
+.dlg b{font-size:19px}.dlg p{color:var(--mut);margin:10px 0 20px;font-size:15px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.mq .tr,.stamp svg{animation:none}html{scroll-behavior:auto}}
+@media (max-width:960px){
+ .gnb{display:none}.nav .btn{margin-left:auto}
+ .hg,.story,.mgrid,.visit,.order{grid-template-columns:1fr}
+ .hp{min-height:380px}
+ .mpic{position:relative;top:0;aspect-ratio:16/10;order:-1}
+ .beans{grid-template-columns:1fr}
+ .space{grid-template-columns:1fr 1fr;grid-template-rows:260px 170px 170px}.space figure:first-child{grid-column:1/-1;grid-row:auto}
+}
+@media (max-width:600px){
+ .wrap{width:calc(100% - 32px)}
+ .nav{height:62px}.logo b{font-size:17px}.logo svg{width:34px;height:34px}.nav .btn{height:40px;padding:0 15px}
+ .hero{padding-top:12px}
+ .ht,.hp{border-radius:22px}
+ .ht h1{font-size:clamp(36px,11vw,48px)}
+ .ht .cta .btn{flex:1}
+ .stamp{width:100px;height:100px;right:14px;top:14px}.stamp b{font-size:22px}
+ .hp .note{left:14px;right:14px;bottom:14px;max-width:none}
+ .mq span{font-size:19px}
+ .facts b{font-size:24px}
+ .story .pics{height:380px}
+ .board li b{font-size:16.5px}
+ .space{grid-template-rows:220px 140px 140px;gap:8px}
+ .map,.map iframe{min-height:300px}
+ .order .btn{width:100%}
+ footer{padding-bottom:100px}
+ .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;padding:8px;border-radius:999px;background:rgba(30,58,47,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ .mbar .btn{flex:1;height:46px;font-size:14.5px}
+ .mbar .b-ln{color:var(--cr)}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"오안나니 커피 로스터스 (샘플)","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 카페입니다.","image":"https://dhdkssksl.github.io/samples/starter-cafe/img/hero.jpg"}</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body>
+<div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(390,000원~)</span></b><span class="s-t">으로 만든 1페이지 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<header id="hd">
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="오안나니 커피 로스터스 처음으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1e3a2f"/><ellipse cx="20" cy="20" rx="8" ry="11" fill="#f3ecdf"/><path d="M20 9c-3 5 3 17 0 22" stroke="#1e3a2f" stroke-width="2" fill="none"/></svg><span><b>Oannani Coffee</b><small>ROASTERS · 오안나니</small></span></a>
+  <nav class="gnb" aria-label="주 메뉴"><a href="#story">이야기</a><a href="#menu">메뉴</a><a href="#beans">원두</a><a href="#space">공간</a><a href="#visit">오시는 길</a></nav>
+  <a class="btn b-tm" href="#order">단체 주문 문의</a>
+ </div>
+</header>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div class="hg">
+  <div class="ht">
+   <span class="open" id="open"><i></i>영업 시간 확인 중</span>
+   <span class="en rv">slow brewed, every morning</span>
+   <h1 class="rv">매일 아침<br>직접 <em>볶는</em> 커피,<br>그날 구운 빵.</h1>
+   <p class="rv">골목 끝 작은 로스터리. 그 주에 볶은 원두로만 내리고, 빵은 오전에 구운 만큼만 팔아요.</p>
+   <div class="cta rv"><a class="btn b-cr" href="#menu">메뉴 보기</a><a class="btn b-ln" href="#visit">오시는 길</a></div>
+  </div>
+  <div class="hp rv"><img src="img/hero.jpg" alt="바리스타가 핸드드립 커피를 내리는 모습" width="1800" height="1200" fetchpriority="high">
+   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 132 132"><defs><path id="cp" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#fff"><textPath href="#cp">ROASTED DAILY · HAND DRIP · BAKERY ·</textPath></text></svg><b>daily<small>ROASTING</small></b></div>
+   <div class="note"><small>THIS WEEK</small><b>이번 주 원두 — 에티오피아 예가체프</b></div>
+  </div>
+ </div>
+</div>
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+</section>
+
+<section class="sec" id="story"><div class="wrap story">
+ <div class="pics rv"><img class="a" src="img/counter.jpg" alt="원목 선반과 커피 머신이 있는 카페 카운터" width="1200" height="675" loading="lazy"><img class="b" src="img/beans.jpg" alt="갓 볶은 커피 원두" width="1200" height="915" loading="lazy"></div>
+ <div>
+  <span class="eye rv">Our story</span>
+  <h2 class="h2 rv">작은 로스터기 한 대로<br><span class="serif">시작했어요</span></h2>
+  <p class="lead rv">원두는 소량씩 자주 볶아야 가장 맛있다고 믿어요. 그래서 매일 아침 그날 쓸 만큼만 로스팅하고, 볶은 지 2주가 지난 원두는 쓰지 않습니다.</p>
+  <p class="lead rv">커피와 어울리는 빵도 같은 마음으로 구워요. 버터와 밀가루를 아끼지 않고, 오전에 구운 만큼만 진열합니다.</p>
+  <div class="facts rv"><div><b>2주</b><small>볶은 지 2주 안의 원두만</small></div><div><b>매일</b><small>아침 소량 로스팅</small></div><div><b>오전</b><small>그날 구운 빵만 진열</small></div></div>
+ </div>
+</div></section>
+
+<section class="sec menu-sec" id="menu"><div class="wrap">
+ <div class="mh">
+  <div><span class="eye rv">Menu</span><h2 class="h2 rv">오늘은 <span class="serif">어떤 한 잔?</span></h2></div>
+  <div class="tabs rv" role="tablist" aria-label="메뉴 종류" id="tabs"></div>
+ </div>
+ <div class="mgrid">
+  <ul class="board" id="board" role="tabpanel" aria-live="polite"></ul>
+  <div class="mpic rv"><img id="mimg" src="img/latte.jpg" alt="" width="900" height="1350" loading="lazy"><span id="mcap">커피</span></div>
+ </div>
+ <p class="mnote rv">※ 메뉴와 가격은 샘플용 예시입니다. 원두 선택(+500원), 디카페인 변경(+500원), 오트 밀크 변경(+700원)이 가능해요.</p>
+</div></section>
+
+<section class="sec" id="beans"><div class="wrap">
+ <span class="eye rv">Beans</span>
+ <h2 class="h2 rv">집에서도 같은 맛으로,<br><span class="serif">원두 판매</span></h2>
+ <p class="lead rv">매장에서 쓰는 원두를 200g 단위로 판매해요. 원하시면 추출 도구에 맞게 분쇄해 드립니다.</p>
+ <div class="beans" data-stagger>
+  <article class="bean rv"><span class="org">ETHIOPIA · YIRGACHEFFE</span><h3>Morning Bloom</h3><div class="notes"><span>자스민</span><span>레몬</span><span>홍차</span></div><div class="roast">로스팅 · 라이트<div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></div></div><div class="pr"><span>200g</span><em>17,000원</em></div></article>
+  <article class="bean rv"><span class="org">COLOMBIA · HUILA</span><h3>Golden Hour</h3><div class="notes"><span>캐러멜</span><span>오렌지</span><span>밀크초콜릿</span></div><div class="roast">로스팅 · 미디엄<div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div><div class="pr"><span>200g</span><em>16,000원</em></div></article>
+  <article class="bean rv"><span class="org">HOUSE BLEND</span><h3>Alley Blend</h3><div class="notes"><span>다크초콜릿</span><span>견과</span><span>묵직한 바디</span></div><div class="roast">로스팅 · 미디엄 다크<div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><div class="pr"><span>200g</span><em>14,000원</em></div></article>
+ </div>
+</div></section>
+
+<section class="sec" id="space" style="padding-top:0"><div class="wrap">
+ <span class="eye rv">Space</span>
+ <h2 class="h2 rv">오래 머물고 싶은<br><span class="serif">자리</span></h2>
+ <div class="space rv">
+  <figure><img src="img/room2.jpg" alt="식물과 원목 테이블이 있는 카페 내부" width="1200" height="823" loading="lazy"><figcaption>1층 · 바 좌석</figcaption></figure>
+  <figure><img src="img/room1.jpg" alt="창가 좌석" width="1200" height="800" loading="lazy"><figcaption>2층 · 창가 자리</figcaption></figure>
+  <figure><img src="img/bread.jpg" alt="진열대의 빵" width="1200" height="893" loading="lazy"><figcaption>베이커리</figcaption></figure>
+  <figure><img src="img/terrace.jpg" alt="야외 테라스" width="1200" height="800" loading="lazy"><figcaption>테라스</figcaption></figure>
+  <figure><img src="img/cheers.jpg" alt="라떼 잔을 부딪히는 손" width="1200" height="800" loading="lazy"><figcaption>함께 마시는 시간</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sec" id="visit" style="padding-top:0"><div class="wrap">
+ <div class="visit">
+  <div class="vcard rv">
+   <span class="eye">Visit us</span>
+   <h2 class="h2">영업시간과<br>오시는 길</h2>
+   <table class="hours"><caption style="position:absolute;left:-9999px">영업시간</caption><tbody>
+    <tr data-d="1,2,3,4,5"><th>평일</th><td>08:00 – 20:00</td></tr>
+    <tr data-d="6,0"><th>주말 · 공휴일</th><td>10:00 – 21:00</td></tr>
+    <tr><th>라스트 오더</th><td>마감 30분 전</td></tr>
+    <tr><th>정기 휴무</th><td>매월 첫째 주 월요일</td></tr>
+   </tbody></table>
+   <dl><div><dt>주소</dt><dd>서울특별시 ○○구 ○○로 00길 00, 1–2층</dd></div><div><dt>전화</dt><dd>02-000-0000</dd></div><div><dt>주차</dt><dd>매장 주차 불가 · 인근 공영주차장 이용</dd></div></dl>
+   <div class="cta"><a class="btn b-tm" href="tel:020000000">전화하기</a><a class="btn b-ln" href="#" data-demo>길찾기</a></div>
+  </div>
+  <div class="map rv"><iframe title="카페 주변 지도 (예시 위치)" src="https://maps.google.com/maps?q=%EC%84%B1%EC%88%98%EC%97%AD&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+ </div>
+ <div class="order rv" id="order"><div><h3>단체 주문 · 케이터링도 해요</h3><p>회의, 행사, 선물용 커피와 빵을 미리 주문하실 수 있어요. 하루 전까지 연락 주세요.</p></div><a class="btn b-cr" href="tel:020000000">전화로 주문 문의</a></div>
+ <p class="rv" style="color:var(--mut);font-size:13.5px;margin-top:14px">※ 업체명, 주소, 전화번호, 영업시간, 지도 위치는 모두 샘플용 예시입니다.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div class="row"><div class="big">Oannani<i>.</i><br>Coffee</div><div>오안나니 커피 로스터스 (가상 업체) · 대표 ○○○ · 사업자등록번호 000-00-00000<br>© 2026 오안나니 STARTER 샘플 · 사진: Unsplash</div></div>
+</div></footer>
+<div class="mbar"><a class="btn b-ln" href="tel:020000000">전화</a><a class="btn b-tm" href="#visit">오시는 길</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="in"><b id="dlg-t">샘플 사이트 안내</b><p>실제 제작 시에는 네이버 지도 · 카카오맵 길찾기로 바로 연결됩니다.</p><button class="btn b-tm" type="button" data-x>확인</button></div></div>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const hd=$('#hd');const onS=()=>hd.classList.toggle('on',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
+const mq=['Hand Drip','Signature Latte','Fresh Bakery','Roasted Daily','Beans To Go'];
+$('#mq').innerHTML=[...mq,...mq,...mq,...mq].map(t=>`<span>${t}</span><i></i>`).join('');
+// open now (example hours)
+const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;const t=(d===0||d===6)?[10,21]:[8,20];
+const firstMon=d===1&&now.getDate()<=7;const open=!firstMon&&h>=t[0]&&h<t[1];
+const op=$('#open');op.classList.toggle('off',!open);op.innerHTML=`<i></i>${open?`지금 영업 중 · ${t[1]}:00까지`:firstMon?'오늘은 정기 휴무예요':`영업 준비 중 · ${String(t[0]).padStart(2,'0')}:00 오픈`}`;
+$$('tr[data-d]').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(d)))tr.classList.add('today')});
+// menu tabs
+const M={
+ '커피':{img:'latte.jpg',cap:'커피',items:[['아메리카노','','이번 주 원두로 진하게','4,500'],['카페라떼','best','고소한 우유와 부드럽게','5,000'],['플랫화이트','','에스프레소를 더 진하게','5,300'],['핸드드립','','원두를 골라 한 잔씩 내려요','6,500~'],['에스프레소','','싱글 · 도피오','4,000']]},
+ '시그니처':{img:'cheers.jpg',cap:'시그니처',items:[['골목 크림 라떼','best','달콤한 크림을 올린 대표 메뉴','6,000'],['흑임자 라떼','new','고소한 흑임자와 에스프레소','6,300'],['오렌지 콜드브루','','상큼한 오렌지와 콜드브루','6,500'],['바닐라빈 라떼','','직접 만든 바닐라빈 시럽','5,800']]},
+ '논커피':{img:'room1.jpg',cap:'논커피',items:[['말차 라떼','','진한 말차와 우유','5,800'],['밀크티','','직접 우린 홍차 밀크티','5,800'],['레몬 에이드','','생레몬을 짜서','5,500'],['허브티','','캐모마일 · 페퍼민트','5,000']]},
+ '베이커리':{img:'croissant.jpg',cap:'베이커리',items:[['버터 크루아상','best','매일 아침 굽는 결 살아 있는 크루아상','4,200'],['소금빵','','겉은 바삭, 속은 촉촉','3,500'],['캄파뉴','new','천천히 발효한 시골빵','7,500'],['초코 스콘','','진한 초콜릿 청크','4,000']]}
+};
+const tabs=$('#tabs'),board=$('#board'),mimg=$('#mimg'),mcap=$('#mcap');
+tabs.innerHTML=Object.keys(M).map((k,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-k="${k}">${k}</button>`).join('');
+const show=k=>{const m=M[k];$$('button',tabs).forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ board.innerHTML=m.items.map(([n,b,s,p])=>`<li><b>${n}${b?`<span class="${b==='new'?'n':''}">${b.toUpperCase()}</span>`:''}</b><span class="dots"></span><em>${p}</em><small>${s}</small></li>`).join('');
+ mimg.style.opacity=0;setTimeout(()=>{mimg.src='img/'+m.img;mimg.alt=k+' 메뉴 사진';mcap.textContent=k;mimg.style.opacity=1},200)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show('커피');
+// dialog
+const dlg=$('#dlg');let last;$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();last=a;dlg.classList.add('open');$('[data-x]',dlg).focus()}));
+const close=()=>{dlg.classList.remove('open');last&&last.focus()};dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
+// reveal
+const els=$$('.rv');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+ els.forEach(el=>{const p=el.parentElement;if(p&&p.dataset.stagger!==undefined)el.style.transitionDelay=([...p.children].indexOf(el)%3)*.08+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'));
+})();
+</script>
+<script src="../vendor/mobile.js?v=20261217" defer></script>
+</body>
+</html>
