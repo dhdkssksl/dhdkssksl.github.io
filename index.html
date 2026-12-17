@@ -361,6 +361,18 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 .wk .go{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
 .wk .go i{font-style:normal;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:.3s}
 .wk:hover .go i{background:var(--or);border-color:var(--or);color:#fff;transform:rotate(-45deg)}
+.wk-all{background:radial-gradient(120% 80% at 100% 0%,rgba(255,100,45,.22),transparent 60%),var(--paper)}
+.wk-all>a{position:relative;display:flex;flex-direction:column;flex:1;padding:70px 32px 30px}
+.wk-all .own{left:22px;top:22px}
+.all-n{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.all-n b{font-size:clamp(84px,9vw,132px);line-height:.9;font-weight:800;letter-spacing:-.06em;color:var(--or)}
+.all-n span{font-size:22px;font-weight:800;letter-spacing:-.04em}
+.wk-all p{color:var(--mut);font-size:16px;margin:18px 0 26px;max-width:420px}
+.wk-all ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wk-all li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wk-all li span{color:var(--mut);font-weight:700;letter-spacing:.04em}
+.wk-all .go{margin-top:auto;padding-top:26px}
+.work>.wk-all:nth-child(odd){display:none}
 .wnote{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--mut);font-size:14.5px}
 /* price extras */
 .plan:hover,.plan:focus-within{border-color:var(--or)}
@@ -676,6 +688,8 @@ const works=[
  ['business-motors','자동차 정비','BUSINESS','오안나니 모터스','정비 항목 안내, 주행거리별 정비 알림, 견적 계산기, 날짜 · 시간 예약']
 ];
 $('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<article class="wk rv"><a href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p} · ${({STARTER:39,BUSINESS:99,PROFESSIONAL:199,'E-COMMERCE':299})[p]}만원~</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a><a class="btn b-ln similar" href="#contact" data-plan="${p}" data-example="${d}">이런 사이트 의뢰하기</a></article>`).join('');
+{const cnt={};samples.forEach(s=>cnt[s[1]]=(cnt[s[1]]||0)+1);
+$('#workl').insertAdjacentHTML('beforeend',`<article class="wk wk-all rv"><a href="samples/"><span class="own">전체 샘플</span><div class="all-n"><b>${samples.length}</b><span>개의 자체 제작 샘플</span></div><p>업종과 플랜별로 더 많은 샘플을 직접 둘러보세요. PC와 모바일 화면 모두 확인할 수 있어요.</p><ul>${Object.entries(cnt).map(([k,v])=>`<li><span>${k}</span><b>${v}개</b></li>`).join('')}</ul><span class="go">샘플 전체 보기<i aria-hidden="true">→</i></span></a></article>`);}
 
 const steps=[
  ['상담 및 자료 전달',['주요 서비스와 고객층 확인','참고 사이트와 원하는 분위기 공유','필요한 자료와 기능 범위 안내']],
