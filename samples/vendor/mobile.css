@@ -1,0 +1,28 @@
+/* 오안나니 샘플 공통 모바일 보정 */
+@media (max-width:900px){
+ /* iOS: 16px 미만 입력칸은 탭할 때 화면이 확대됨 */
+ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important}
+ /* 탭 하이라이트 · 가로 넘침 방지 */
+ a,button{-webkit-tap-highlight-color:rgba(0,0,0,.06)}
+ html,body{overflow-x:clip}
+ img,video{max-width:100%}
+}
+@media (max-width:600px){
+ /* 상단 샘플 안내 바: 한 줄로 */
+ .sample:not([role=note]){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;line-height:1.4!important;padding-top:8px!important;padding-bottom:8px!important}
+ .sample .s-t{display:none}
+ .sample .s-m{display:inline!important}
+ .sample:not([role=note]) a{margin-left:10px!important}
+ /* 하단 샘플 알약: 작게, 내려갈 때 숨김 */
+ .sample[role=note]{left:12px!important;right:auto!important;transform:none!important;max-width:calc(100vw - 84px);font-size:11.5px!important;transition:opacity .3s,translate .35s}
+ .sample[role=note]>span{display:none!important}
+ body.m-down .sample[role=note]{translate:0 160%;opacity:0;pointer-events:none}
+ /* 헤더: 로고 · 버튼 줄바꿈 방지 */
+ header .logo,header .logo span,header .logo b,header .btn,header [class*=cta]{white-space:nowrap}
+ header .btn{flex:none}
+ header .logo>img:not(.mk){width:38px!important;height:38px!important}
+}
+@media (max-width:380px){
+ header .logo b{font-size:16px!important}
+ header .btn{padding-left:14px!important;padding-right:14px!important}
+}

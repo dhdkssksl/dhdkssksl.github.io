@@ -116,10 +116,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"오안나니 세라믹 스튜디오 (샘플)","logo":"https://dhdkssksl.github.io/samples/starter/img/logo-full.png","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 업체입니다.","image":"https://dhdkssksl.github.io/samples/starter/img/hero.jpg"}</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 </head>
 <body>
 
-<div class="sample">오안나니 <b>STARTER 플랜(390,000원~)</b>으로 만든 1페이지 샘플 사이트입니다.<a href="../">다른 샘플 보기</a><a href="../../#price">오안나니로 돌아가기</a></div>
+<div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(390,000원~)</span></b><span class="s-t">으로 만든 1페이지 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
 
 <header>
  <div class="nav">
@@ -225,5 +226,6 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('open')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('open')});
 }
 </script>
+<script src="../vendor/mobile.js?v=20261217" defer></script>
 </body>
 </html>

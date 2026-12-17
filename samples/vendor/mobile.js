@@ -1,0 +1,13 @@
+/* 오안나니 샘플 공통 모바일 보정: 아래로 스크롤할 때 하단 샘플 알약 숨기기 */
+(function(){
+  if(!matchMedia('(max-width:600px)').matches)return;
+  var last=scrollY,tick=false;
+  addEventListener('scroll',function(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){
+      var y=scrollY,d=y-last;
+      if(Math.abs(d)>6){document.body.classList.toggle('m-down',d>0&&y>200);last=y;}
+      tick=false;
+    });
+  },{passive:true});
+})();

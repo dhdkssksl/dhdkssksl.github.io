@@ -260,3 +260,6 @@ footer ul{list-style:none;display:grid;gap:8px}footer a:hover{color:#fff}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}
  .sample a{margin-left:8px}
 }
+
+/* mobile */
+@media (max-width:600px){.lg small{font-size:8.5px;letter-spacing:.08em}}

@@ -921,3 +921,6 @@ body:has(.hd.hide) .pd-tabs{top:0}
 .pt .mk.lg .d,.ft .mk.lg .d,.aside .mk.lg .d{display:block}
 .pt .mk.lg{height:72px!important}
 @media (max-width:600px){.hd .mk.lg{height:32px!important}}
+
+/* mobile tap targets */
+@media (max-width:600px){.sw-list button{width:34px;height:34px}.g-dots{gap:10px}.g-dots button{position:relative}.g-dots button::before{content:"";position:absolute;inset:-14px -5px}}
