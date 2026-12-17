@@ -343,6 +343,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 .t-seo .nt{margin-top:14px;font-size:12.5px;color:#a8a298}
 /* portfolio */
 .work{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (min-width:1101px){.work{grid-template-columns:repeat(4,1fr)}.work .wk .bd{padding:20px 20px 22px}.work .wk h3{font-size:20px}.work .wk p{font-size:14px}.work .wk .ind{flex-direction:column;gap:2px}.work .wk .similar{margin:auto 18px 18px}.work .wk .ph{border-width:3px;border-radius:12px}.work .wk .ph img{border-radius:8px}}
 .wk{display:flex;flex-direction:column;border-radius:20px;background:var(--paper);border:1px solid var(--line);overflow:hidden;transition:border-color .3s,transform .3s}
 .wk:hover{border-color:var(--or);transform:translateY(-4px)}
 .wk .stage{position:relative;aspect-ratio:16/10.5;background:radial-gradient(120% 90% at 30% 0%,#2a2825,#151514);overflow:hidden}
@@ -672,17 +673,10 @@ $('#tick').innerHTML=[...tk,...tk,...tk,...tk].map(x=>`<span>${x}</span><i></i>`
 
 /* portfolio */
 const works=[
- ['business-clinic','병원 · 의원','BUSINESS','오안나니 메디컬','진료과목 안내, 진료 시간, 3단계 온라인 예약, 오시는 길 지도'],
- ['starter-pilates','필라테스 · 운동 스튜디오','STARTER','오안나니 필라테스','프로그램 · 회원권 소개, 공간 안내, 자주 묻는 질문, 체험 예약 폼'],
- ['pro-architects','건축 · 인테리어','PROFESSIONAL','오안나니 아키텍츠','시공 사례 갤러리, 프로젝트 필터 · 상세, 저널 게시판'],
- ['business','제조 · B2B 기업','BUSINESS','오안나니 테크','사업 · 제품 소개, 탭 · 필터, 문의 양식 검증, 지도'],
- ['shop','리빙 쇼핑몰','E-COMMERCE','오안나니 홈','상품 목록 · 상세, 장바구니, 주문 · 결제 흐름, 관리자 페이지'],
  ['starter-cafe','카페 · 베이커리','STARTER','오안나니 스타터 카페','메뉴판 · 가격, 원두 소개, 영업시간 · 매장 위치 지도, 단체 주문 문의'],
- ['starter-academy','학원 · 교육','STARTER','오안나니 스타터 아카데미','학년별 과정, 강사진 소개, 시간표, 레벨 테스트 · 수강 상담 신청'],
- ['starter-hair','헤어 · 뷰티 살롱','STARTER','오안나니 헤어','메뉴 · 가격표, 스타일 갤러리, 방문 순서, 예약 안내'],
- ['business-stay','숙박 · 스테이','BUSINESS','오안나니 비즈니스 스테이','객실 안내, 예약 달력 · 요금 자동 계산, 즐길거리, 오시는 길'],
- ['business-realty','부동산 중개','BUSINESS','오안나니 비즈니스 리얼티','매물 검색 · 필터 · 상세 보기, 관심 매물, 동네 정보, 매물 의뢰'],
- ['business-motors','자동차 정비','BUSINESS','오안나니 비즈니스 모터스','정비 항목 안내, 주행거리별 정비 알림, 견적 계산기, 날짜 · 시간 예약']
+ ['business-clinic','병원 · 의원','BUSINESS','오안나니 메디컬','진료과목 안내, 진료 시간, 3단계 온라인 예약, 오시는 길 지도'],
+ ['pro-architects','건축 · 인테리어','PROFESSIONAL','오안나니 아키텍츠','시공 사례 갤러리, 프로젝트 필터 · 상세, 저널 게시판'],
+ ['shop','리빙 쇼핑몰','E-COMMERCE','오안나니 홈','상품 목록 · 상세, 장바구니, 주문 · 결제 흐름, 관리자 페이지']
 ];
 $('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<article class="wk rv"><a href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p} · ${({STARTER:39,BUSINESS:99,PROFESSIONAL:199,'E-COMMERCE':299})[p]}만원~</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a><a class="btn b-ln similar" href="#contact" data-plan="${p}" data-example="${d}">이런 사이트 의뢰하기</a></article>`).join('');
 {const cnt={};samples.forEach(s=>cnt[s[1]]=(cnt[s[1]]||0)+1);
