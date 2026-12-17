@@ -836,7 +836,7 @@ $('#form').addEventListener('submit',async e=>{
 <button type="button" aria-label="닫기" id="smsClose">×</button>
 <h2 id="smsTitle">문자 상담 양식</h2><p>010-5308-4833 · 문자만 가능</p>
 <p>아는 항목만 채워 주세요. 문자 앱에서 내용을 확인하고 직접 전송해 주세요.</p>
-<aside id="smsScan"><b>휴대폰으로 문자 보내기</b><br><canvas id="smsQR" hidden aria-label="상담 내용이 담긴 문자 QR코드"></canvas><p id="smsTip" role="status"></p></aside><textarea id="smsText" aria-label="상담 문자 내용" rows="10"></textarea>
+<aside id="smsScan"><b>휴대폰으로 문자 보내기</b><br><canvas id="smsQR" hidden aria-label="상담 내용이 담긴 문자 QR코드"></canvas><p id="smsTip" role="status"></p><label style="font-size:14px;cursor:pointer"><input id="directSMS" type="checkbox"> 문자 앱 바로 연결 QR 사용</label></aside><textarea id="smsText" aria-label="상담 문자 내용" rows="10"></textarea>
 <div><button class="btn b-ln" type="button" id="smsCopy">양식 복사</button><a id="smsOpen" class="btn b-or" href="sms:01053084833">문자 앱 열기</a></div>
 <small role="status" id="smsStatus">문자 앱에 내용이 안 보이면 양식을 복사해 붙여 넣어 주세요.</small>
 </dialog>
@@ -852,14 +852,14 @@ function drawQR(){
   if(!window.qrcode)throw Error('load');
   qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
   const code=qrcode(0,'M');
-  code.addData('SMSTO:01053084833:'+field.value,'Byte');code.make();
+  code.addData(document.getElementById('directSMS').checked?'sms:01053084833?body='+encodeURIComponent(field.value):'https://dhdkssksl.github.io/sms.html#'+btoa(String.fromCharCode(...new TextEncoder().encode(field.value))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,''),'Byte');code.make();
   const n=code.getModuleCount(),size=Math.max(2,Math.floor(320/(n+8)));
   canvas.width=canvas.height=(n+8)*size;
   const ctx=canvas.getContext('2d');
   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(code.isDark(r,c))ctx.fillRect((c+4)*size,(r+4)*size,size,size);
   canvas.hidden=false;
-  tip.textContent='휴대폰 카메라로 스캔한 뒤 문자 앱에서 내용을 확인하고 전송해 주세요.';
+  tip.textContent=document.getElementById('directSMS').checked?'문자 앱이 열리지 않으면 체크를 해제해 주세요.':'스캔한 링크에서 ‘문자 앱 열기’를 누르세요.';
  }catch(err){canvas.hidden=true;tip.textContent=window.qrcode?'내용이 너무 길어요. 줄이거나 양식을 복사해 주세요.':'QR코드를 불러오지 못했어요. 양식을 복사해 주세요.'}
 }
 function refreshQR(){
@@ -870,6 +870,7 @@ function refreshQR(){
 desktop.addEventListener('change',refreshQR);
 window.addEventListener('load',()=>{if(box.open)refreshQR()});
 function sync(){open.href='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(field.value);refreshQR()}
+document.getElementById('directSMS').onchange=refreshQR;
 field.oninput=sync;
 document.getElementById('smsClose').onclick=()=>box.close();
 document.getElementById('smsCopy').onclick=async()=>{
