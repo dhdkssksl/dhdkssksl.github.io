@@ -1,3 +1,5 @@
+/* 이미지 WebP 전환(2026-12-19): 예전에 저장된 img/*.jpg 경로를 .webp로 바꿔요 */
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k);if(v&&/img\/[\w-]+\.jpg/.test(v))localStorage.setItem(k,v.replace(/(img\/[\w-]+)\.jpg/g,'$1.webp'))}}catch(e){}
 /* 오안나니 홈 — 쇼핑몰 기능 (장바구니 · 찜 · 검색 · 주문 · 관리자 데모). 데이터는 브라우저 localStorage 에만 저장됩니다. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -12,7 +14,7 @@ const IC={heart:SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c
  star:SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/>'),edit:SV('<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>'),trash:SV('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')};
 const FREE=50000,SHIP=3000;
 const CAT=Object.fromEntries(S.cats.map(c=>[c.id,c]));
-const LIFE={furniture:['img/e-lounge.jpg','img/e-yellow.jpg'],lighting:['img/e-gallery.jpg','img/e-white.jpg'],kitchen:['img/e-white.jpg','img/e-cozy.jpg'],deco:['img/e-green.jpg','img/e-look.jpg'],fragrance:['img/e-bed.jpg','img/e-cozy.jpg']};
+const LIFE={furniture:['img/e-lounge.webp','img/e-yellow.webp'],lighting:['img/e-gallery.webp','img/e-white.webp'],kitchen:['img/e-white.webp','img/e-cozy.webp'],deco:['img/e-green.webp','img/e-look.webp'],fragrance:['img/e-bed.webp','img/e-cozy.webp']};
 
 /* ---------- products (관리자 수정 반영) ---------- */
 const ov=LS.get('pov',{}),added=LS.get('padd',[]);
@@ -456,8 +458,8 @@ if(page==='account'){
 }
 
 /* ================= MYPAGE ================= */
-const SAMPLE_ORD=()=>{const d=Date.now();return[{no:'OH20261128-4821',date:new Date(d-17*864e5).toISOString(),items:[{id:'p08',name:'모닝 스톤웨어 머그',img:'img/p-mug.jpg',opt:'밀크 · 350ml',qty:2,price:24000},{id:'p15',name:'우드윅 캔들 · 앰버',img:'img/p-candle.jpg',opt:'앰버 · 200g',qty:1,price:39000}],total:87000,payName:'신용 · 체크카드',sample:1},
- {no:'OH20261103-1290',date:new Date(d-42*864e5).toISOString(),items:[{id:'p11',name:'문 세라믹 화병',img:'img/p-vase.jpg',opt:'아이보리 · M',qty:1,price:68000}],total:68000,payName:'간편결제',sample:1}]};
+const SAMPLE_ORD=()=>{const d=Date.now();return[{no:'OH20261128-4821',date:new Date(d-17*864e5).toISOString(),items:[{id:'p08',name:'모닝 스톤웨어 머그',img:'img/p-mug.webp',opt:'밀크 · 350ml',qty:2,price:24000},{id:'p15',name:'우드윅 캔들 · 앰버',img:'img/p-candle.webp',opt:'앰버 · 200g',qty:1,price:39000}],total:87000,payName:'신용 · 체크카드',sample:1},
+ {no:'OH20261103-1290',date:new Date(d-42*864e5).toISOString(),items:[{id:'p11',name:'문 세라믹 화병',img:'img/p-vase.webp',opt:'아이보리 · M',qty:1,price:68000}],total:68000,payName:'간편결제',sample:1}]};
 const STEPS=['결제완료','상품준비','배송중','배송완료'];
 const ordStatus=o=>{const ov=LS.get('ostat',{})[o.no];if(ov)return ov;const m=(Date.now()-Date.parse(o.date))/6e4;return m<3?'결제완료':m<10?'상품준비':m<30?'배송중':'배송완료'};
 if(page==='mypage'){
@@ -545,7 +547,7 @@ if(page==='admin'){
  $('#pForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),pr=parseInt($('#fPrice').value.replace(/\D/g,'')),og=parseInt(($('#fOrig').value||'0').replace(/\D/g,''))||0,stk=parseInt($('#fStock').value.replace(/\D/g,''));
   if(!n||!pr||isNaN(stk)){pm.querySelector('.err').textContent='상품명, 판매가, 재고를 확인해 주세요.';return}
   if(og&&og<=pr){pm.querySelector('.err').textContent='정가는 판매가보다 커야 해요.';return}
-  const img=$('#fImg').value,patch={name:n,cat:$('#fCat').value,badge:$('#fBadge').value,price:pr,orig:og,stock:stk,img,img2:img.replace('.jpg','-2.jpg')};
+  const img=$('#fImg').value,patch={name:n,cat:$('#fCat').value,badge:$('#fBadge').value,price:pr,orig:og,stock:stk,img,img2:img.replace('.webp','-2.webp')};
   if(editing)setOv(editing,patch);else{const src=S.products.find(p=>p.img===img)||S.products[0];LS.set('padd',[...padd(),{...src,...patch,id:'n'+Date.now().toString(36),brand:'오안나니 오리지널',rating:5,reviews:0,sold:0,order:99,en:'New Item',desc:'관리자 페이지에서 새로 등록한 상품입니다.'}])}
   closeModal(pm);renderProd();toast(editing?'상품 정보를 저장했어요 · 쇼핑몰에 바로 반영돼요':'새 상품을 등록했어요 · 쇼핑몰에서 확인해 보세요',{icon:IC.check,link:['쇼핑몰 보기','shop.html']})});
  // members

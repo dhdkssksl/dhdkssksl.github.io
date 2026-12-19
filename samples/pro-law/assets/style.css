@@ -170,7 +170,7 @@ html:not(.has-cursor) .cursor{display:none}
 img{filter:grayscale(1) contrast(1.04)}
 /* page head */
 .ph{position:relative;background:var(--dark);color:#fff;overflow:hidden;isolation:isolate;padding:96px 0 76px}
-.ph::before{content:"";position:absolute;inset:0;background:url(../img/city.jpg) center 40%/cover;filter:grayscale(1);opacity:.26;z-index:-1}
+.ph::before{content:"";position:absolute;inset:0;background:url(../img/city.webp) center 40%/cover;filter:grayscale(1);opacity:.26;z-index:-1}
 .ph p{color:rgba(255,255,255,.72)}.ph .crumb,.ph .crumb a{color:rgba(255,255,255,.6)}.ph .eyebrow{color:#b4c2e6}
 .ph+.sec{padding-top:64px!important}
 /* quick bar */

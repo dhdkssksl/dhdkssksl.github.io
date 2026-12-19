@@ -187,7 +187,7 @@ footer b{color:#fff}
    <div class="cta"><a class="btn b-tr" href="#book">첫 방문 체험 레슨 신청</a><a class="btn b-ln" href="#programs">프로그램 보기</a></div>
   </div>
   <div class="ph rv">
-   <img src="img/hero.jpg" alt="따뜻한 햇살이 드는 실내에서 스트레칭하는 여성" width="1000" height="1250" fetchpriority="high">
+   <img src="img/hero.webp" alt="따뜻한 햇살이 드는 실내에서 스트레칭하는 여성" width="1000" height="1250" fetchpriority="high">
    <div class="float"><div><b>1:1</b><span>전담 강사</span></div><div><b>50분</b><span>맞춤 레슨</span></div><div><b>4명↓</b><span>소그룹 정원</span></div></div>
   </div>
  </div>
@@ -196,7 +196,7 @@ footer b{color:#fff}
 <section class="band phil" id="philosophy">
  <div class="wrap">
   <div class="top">
-   <img class="rv" src="img/about.jpg" alt="밝은 벽 앞에서 팔을 뻗어 스트레칭하는 모습" width="900" height="675" loading="lazy">
+   <img class="rv" src="img/about.webp" alt="밝은 벽 앞에서 팔을 뻗어 스트레칭하는 모습" width="900" height="675" loading="lazy">
    <div class="rv">
     <span class="kick">OUR PHILOSOPHY</span>
     <h2>우리 스튜디오가<br>특별한 이유</h2>
@@ -218,8 +218,8 @@ footer b{color:#fff}
  <div class="wrap">
   <div class="rv"><span class="kick">STUDIO SPACE</span><h2>머무는 것만으로<br>쉼이 되는 공간</h2><p class="lead">원목 마루와 은은한 아로마, 쾌적한 공기까지. 운동 전후로도 기분 좋은 휴식을 드립니다.</p></div>
   <div class="sp">
-   <figure class="rv"><img src="img/studio.jpg" alt="흰 아치 복도가 이어진 넓고 밝은 공간" width="1000" height="625" loading="lazy"><figcaption><b>1:1 프라이빗 레슨 룸</b>1인 1실, 타인의 시선 없이 호흡에 집중</figcaption></figure>
-   <figure class="rv"><img src="img/lounge.jpg" alt="원형 거울과 소파가 놓인 아늑한 라운지" width="800" height="600" loading="lazy"><figcaption><b>웜업 라운지</b>수업 전후 이완과 티 타임</figcaption></figure>
+   <figure class="rv"><img src="img/studio.webp" alt="흰 아치 복도가 이어진 넓고 밝은 공간" width="1000" height="625" loading="lazy"><figcaption><b>1:1 프라이빗 레슨 룸</b>1인 1실, 타인의 시선 없이 호흡에 집중</figcaption></figure>
+   <figure class="rv"><img src="img/lounge.webp" alt="원형 거울과 소파가 놓인 아늑한 라운지" width="800" height="600" loading="lazy"><figcaption><b>웜업 라운지</b>수업 전후 이완과 티 타임</figcaption></figure>
   </div>
   <div class="am rv"><span>운동복 · 수건 제공</span><span>개인 락커</span><span>파우더룸 · 샤워실</span><span>건물 내 주차 2시간</span><span>공기청정 시스템</span><span>허브티 라운지</span></div>
  </div>
@@ -281,7 +281,7 @@ $('#three').innerHTML=three.map(([t,d],i)=>`<article class="rv"><span class="n">
 const progs=[['private','50분 · 1인 전담','1:1 프라이빗 기구 필라테스','그날의 컨디션과 목표에 맞춘 100% 맞춤 수업. 처음 시작하거나 빠른 변화를 원하는 분께 추천합니다.',['매 회차 체형 밸런스 기록','리포머 · 캐딜락 · 체어 복합 활용','자유로운 예약 변경'],'체험 레슨 신청하기',1],
 ['care','50분 · 전문 케어','체형 교정 · 재활 · 산전후','허리 · 목 통증 완화, 수술 후 회복, 산전 호흡과 산후 골반 회복에 맞춘 전문 프로그램입니다.',['재활 전문 강사 배정','관절에 무리 없는 코어 훈련','홈 스트레칭 가이드 제공'],'전문 케어 상담하기',0],
 ['group','50분 · 정원 2~4명','듀엣 · 소그룹 클래스','가족, 친구와 함께하는 2:1 듀엣과 4명 이하 소그룹. 세심한 자세 교정을 합리적인 가격으로.',['강사가 모든 회원 자세 교정','입문 · 중급 난이도별 시간표','꾸준한 운동 습관 만들기'],'시간표 문의하기',0]];
-$('#progs').innerHTML=progs.map(([f,s,t,d,l,b,p])=>`<article class="prog rv${p?' pop':''}">${p?'<span class="badge">MOST POPULAR</span>':''}<img src="img/${f}.jpg" alt="${t} 수업 모습" width="800" height="600" loading="lazy"><div class="in"><small>${s}</small><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li><svg><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><a class="btn ${p?'b-tr':'b-sg'}" href="#book" data-prog="${t}">${b}</a></div></article>`).join('');
+$('#progs').innerHTML=progs.map(([f,s,t,d,l,b,p])=>`<article class="prog rv${p?' pop':''}">${p?'<span class="badge">MOST POPULAR</span>':''}<img src="img/${f}.webp" alt="${t} 수업 모습" width="800" height="600" loading="lazy"><div class="in"><small>${s}</small><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li><svg><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><a class="btn ${p?'b-tr':'b-sg'}" href="#book" data-prog="${t}">${b}</a></div></article>`).join('');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-prog]');if(!a)return;const sel=document.querySelector('#form select');if(!sel)return;[...sel.options].forEach(o=>{if(a.dataset.prog.startsWith(o.text.slice(0,4)))sel.value=o.text})});
 
 const faqs=[['필라테스를 한 번도 해 본 적이 없는데 괜찮을까요?','네, 많은 회원님이 운동 경험 없이 시작하십니다. 첫 체험 레슨에서 호흡법과 기본 코어 인지부터 1:1로 차근차근 안내해 드려요.'],['첫 체험 레슨은 어떻게 진행되나요?','약 60분 동안 체형 분석과 상담(15분) 후, 체형에 맞춘 기구 필라테스 레슨(45분)을 경험해 보실 수 있습니다.'],['예약 변경 · 취소 규정이 궁금해요.','수업 시작 24시간 전까지는 횟수 차감 없이 일정을 변경하실 수 있습니다.'],['운동복을 챙겨 가야 하나요?','운동복과 수건, 개인 락커를 무료로 제공하니 편하게 오시면 됩니다. 미끄럼 방지 양말만 챙겨 주세요.']];

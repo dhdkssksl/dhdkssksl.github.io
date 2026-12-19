@@ -218,7 +218,7 @@ footer .big i{color:var(--tm)}
    <p class="rv">골목 끝 작은 로스터리. 그 주에 볶은 원두로만 내리고, 빵은 오전에 구운 만큼만 팔아요.</p>
    <div class="cta rv"><a class="btn b-cr" href="#menu">메뉴 보기</a><a class="btn b-ln" href="#visit">오시는 길</a></div>
   </div>
-  <div class="hp rv"><img src="img/hero.jpg" alt="바리스타가 핸드드립 커피를 내리는 모습" width="1800" height="1200" fetchpriority="high">
+  <div class="hp rv"><img src="img/hero.webp" alt="바리스타가 핸드드립 커피를 내리는 모습" width="1800" height="1200" fetchpriority="high">
    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 132 132"><defs><path id="cp" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#fff"><textPath href="#cp">ROASTED DAILY · HAND DRIP · BAKERY ·</textPath></text></svg><b>daily<small>ROASTING</small></b></div>
    <div class="note"><small>THIS WEEK</small><b>이번 주 원두 — 에티오피아 예가체프</b></div>
   </div>
@@ -228,7 +228,7 @@ footer .big i{color:var(--tm)}
 </section>
 
 <section class="sec" id="story"><div class="wrap story">
- <div class="pics rv"><img class="a" src="img/counter.jpg" alt="원목 선반과 커피 머신이 있는 카페 카운터" width="1200" height="675" loading="lazy"><img class="b" src="img/beans.jpg" alt="갓 볶은 커피 원두" width="1200" height="915" loading="lazy"></div>
+ <div class="pics rv"><img class="a" src="img/counter.webp" alt="원목 선반과 커피 머신이 있는 카페 카운터" width="1200" height="675" loading="lazy"><img class="b" src="img/beans.webp" alt="갓 볶은 커피 원두" width="1200" height="915" loading="lazy"></div>
  <div>
   <span class="eye rv">Our story</span>
   <h2 class="h2 rv">작은 로스터기 한 대로<br><span class="serif">시작했어요</span></h2>
@@ -245,7 +245,7 @@ footer .big i{color:var(--tm)}
  </div>
  <div class="mgrid">
   <ul class="board" id="board" role="tabpanel" aria-live="polite"></ul>
-  <div class="mpic rv"><img id="mimg" src="img/latte.jpg" alt="" width="900" height="1350" loading="lazy"><span id="mcap">커피</span></div>
+  <div class="mpic rv"><img id="mimg" src="img/latte.webp" alt="" width="900" height="1350" loading="lazy"><span id="mcap">커피</span></div>
  </div>
  <p class="mnote rv">※ 메뉴와 가격은 샘플용 예시입니다. 원두 선택(+500원), 디카페인 변경(+500원), 오트 밀크 변경(+700원)이 가능해요.</p>
 </div></section>
@@ -265,11 +265,11 @@ footer .big i{color:var(--tm)}
  <span class="eye rv">Space</span>
  <h2 class="h2 rv">오래 머물고 싶은<br><span class="serif">자리</span></h2>
  <div class="space rv">
-  <figure><img src="img/room2.jpg" alt="식물과 원목 테이블이 있는 카페 내부" width="1200" height="823" loading="lazy"><figcaption>1층 · 바 좌석</figcaption></figure>
-  <figure><img src="img/room1.jpg" alt="창가 좌석" width="1200" height="800" loading="lazy"><figcaption>2층 · 창가 자리</figcaption></figure>
-  <figure><img src="img/bread.jpg" alt="진열대의 빵" width="1200" height="893" loading="lazy"><figcaption>베이커리</figcaption></figure>
-  <figure><img src="img/terrace.jpg" alt="야외 테라스" width="1200" height="800" loading="lazy"><figcaption>테라스</figcaption></figure>
-  <figure><img src="img/cheers.jpg" alt="라떼 잔을 부딪히는 손" width="1200" height="800" loading="lazy"><figcaption>함께 마시는 시간</figcaption></figure>
+  <figure><img src="img/room2.webp" alt="식물과 원목 테이블이 있는 카페 내부" width="1200" height="823" loading="lazy"><figcaption>1층 · 바 좌석</figcaption></figure>
+  <figure><img src="img/room1.webp" alt="창가 좌석" width="1200" height="800" loading="lazy"><figcaption>2층 · 창가 자리</figcaption></figure>
+  <figure><img src="img/bread.webp" alt="진열대의 빵" width="1200" height="893" loading="lazy"><figcaption>베이커리</figcaption></figure>
+  <figure><img src="img/terrace.webp" alt="야외 테라스" width="1200" height="800" loading="lazy"><figcaption>테라스</figcaption></figure>
+  <figure><img src="img/cheers.webp" alt="라떼 잔을 부딪히는 손" width="1200" height="800" loading="lazy"><figcaption>함께 마시는 시간</figcaption></figure>
  </div>
 </div></section>
 
@@ -311,10 +311,10 @@ const op=$('#open');op.classList.toggle('off',!open);op.innerHTML=`<i></i>${open
 $$('tr[data-d]').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(d)))tr.classList.add('today')});
 // menu tabs
 const M={
- '커피':{img:'latte.jpg',cap:'커피',items:[['아메리카노','','이번 주 원두로 진하게','4,500'],['카페라떼','best','고소한 우유와 부드럽게','5,000'],['플랫화이트','','에스프레소를 더 진하게','5,300'],['핸드드립','','원두를 골라 한 잔씩 내려요','6,500~'],['에스프레소','','싱글 · 도피오','4,000']]},
- '시그니처':{img:'cheers.jpg',cap:'시그니처',items:[['골목 크림 라떼','best','달콤한 크림을 올린 대표 메뉴','6,000'],['흑임자 라떼','new','고소한 흑임자와 에스프레소','6,300'],['오렌지 콜드브루','','상큼한 오렌지와 콜드브루','6,500'],['바닐라빈 라떼','','직접 만든 바닐라빈 시럽','5,800']]},
- '논커피':{img:'room1.jpg',cap:'논커피',items:[['말차 라떼','','진한 말차와 우유','5,800'],['밀크티','','직접 우린 홍차 밀크티','5,800'],['레몬 에이드','','생레몬을 짜서','5,500'],['허브티','','캐모마일 · 페퍼민트','5,000']]},
- '베이커리':{img:'croissant.jpg',cap:'베이커리',items:[['버터 크루아상','best','매일 아침 굽는 결 살아 있는 크루아상','4,200'],['소금빵','','겉은 바삭, 속은 촉촉','3,500'],['캄파뉴','new','천천히 발효한 시골빵','7,500'],['초코 스콘','','진한 초콜릿 청크','4,000']]}
+ '커피':{img:'latte.webp',cap:'커피',items:[['아메리카노','','이번 주 원두로 진하게','4,500'],['카페라떼','best','고소한 우유와 부드럽게','5,000'],['플랫화이트','','에스프레소를 더 진하게','5,300'],['핸드드립','','원두를 골라 한 잔씩 내려요','6,500~'],['에스프레소','','싱글 · 도피오','4,000']]},
+ '시그니처':{img:'cheers.webp',cap:'시그니처',items:[['골목 크림 라떼','best','달콤한 크림을 올린 대표 메뉴','6,000'],['흑임자 라떼','new','고소한 흑임자와 에스프레소','6,300'],['오렌지 콜드브루','','상큼한 오렌지와 콜드브루','6,500'],['바닐라빈 라떼','','직접 만든 바닐라빈 시럽','5,800']]},
+ '논커피':{img:'room1.webp',cap:'논커피',items:[['말차 라떼','','진한 말차와 우유','5,800'],['밀크티','','직접 우린 홍차 밀크티','5,800'],['레몬 에이드','','생레몬을 짜서','5,500'],['허브티','','캐모마일 · 페퍼민트','5,000']]},
+ '베이커리':{img:'croissant.webp',cap:'베이커리',items:[['버터 크루아상','best','매일 아침 굽는 결 살아 있는 크루아상','4,200'],['소금빵','','겉은 바삭, 속은 촉촉','3,500'],['캄파뉴','new','천천히 발효한 시골빵','7,500'],['초코 스콘','','진한 초콜릿 청크','4,000']]}
 };
 const tabs=$('#tabs'),board=$('#board'),mimg=$('#mimg'),mcap=$('#mcap');
 tabs.innerHTML=Object.keys(M).map((k,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-k="${k}">${k}</button>`).join('');

@@ -173,7 +173,7 @@ footer b{color:#fff}
    <p class="lead">상담부터 마무리까지 한 명의 디자이너가 처음부터 끝까지. 손질이 쉬운, 매일 예쁜 머리를 함께 고민합니다.</p>
    <div class="cta"><a class="btn b-ink" href="#visit">예약하기</a><a class="btn b-ln" href="#menu">가격 보기</a></div>
   </div>
-  <figure class="rv"><img src="img/hero.jpg" alt="분홍 벽 앞에서 긴 웨이브 머리를 넘기는 뒷모습" width="1000" height="1250" fetchpriority="high"><div class="badge" aria-hidden="true"><span><b>1:1</b>예약제<br>살롱</span></div></figure>
+  <figure class="rv"><img src="img/hero.webp" alt="분홍 벽 앞에서 긴 웨이브 머리를 넘기는 뒷모습" width="1000" height="1250" fetchpriority="high"><div class="badge" aria-hidden="true"><span><b>1:1</b>예약제<br>살롱</span></div></figure>
  </div>
 </section>
 
@@ -181,7 +181,7 @@ footer b{color:#fff}
 
 <section class="band about" id="about">
  <div class="wrap">
-  <img class="rv" src="img/salon.jpg" alt="밝은 조명과 큰 거울이 있는 살롱 내부" width="1000" height="750" loading="lazy">
+  <img class="rv" src="img/salon.webp" alt="밝은 조명과 큰 거울이 있는 살롱 내부" width="1000" height="750" loading="lazy">
   <div class="rv">
    <span class="kick">ABOUT</span>
    <h2>시간에 쫓기지 않는<br>조용한 살롱</h2>
@@ -214,7 +214,7 @@ footer b{color:#fff}
 
 <section class="band team" style="padding-top:0">
  <div class="wrap">
-  <img class="rv" src="img/team.jpg" alt="가위와 빗을 들고 웃고 있는 디자이너들" width="1000" height="667" loading="lazy">
+  <img class="rv" src="img/team.webp" alt="가위와 빗을 들고 웃고 있는 디자이너들" width="1000" height="667" loading="lazy">
   <div class="rv">
    <span class="kick">HOW IT WORKS</span>
    <h2>방문은 이렇게<br>진행돼요</h2>
@@ -259,9 +259,9 @@ const menu=[['cut','CUT','커트',[['여성 커트','30,000원~'],['남성 커�
 ['color','COLOR','컬러',[['전체 염색','90,000원~'],['뿌리 염색','60,000원~'],['탈색 (1회)','80,000원~']]],
 ['blow','PERM','펌',[['디자인 펌','120,000원~'],['볼륨 매직','150,000원~'],['다운 펌','30,000원']]],
 ['spa','CARE','클리닉 · 헤드스파',[['모발 클리닉','50,000원~'],['헤드스파','60,000원'],['두피 스케일링','40,000원']]]];
-$('#mgrid').innerHTML=menu.map(([f,e,t,l])=>`<article class="mcard rv"><figure><img src="img/${f}.jpg" alt="${t} 시술 모습" width="800" height="1000" loading="lazy"></figure><div class="in"><small>${e}</small><h3>${t}</h3><dl>${l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
+$('#mgrid').innerHTML=menu.map(([f,e,t,l])=>`<article class="mcard rv"><figure><img src="img/${f}.webp" alt="${t} 시술 모습" width="800" height="1000" loading="lazy"></figure><div class="in"><small>${e}</small><h3>${t}</h3><dl>${l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 const gal=[['blow','레이어드 웨이브'],['color','라벤더 컬러'],['hero','롱 히피펌'],['cut','단발 커트'],['spa','헤드스파'],['tools','스타일링']];
-const g=$('#gal');g.innerHTML=gal.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c} 스타일 예시" width="800" height="1000" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const g=$('#gal');g.innerHTML=gal.map(([f,c])=>`<figure><img src="img/${f}.webp" alt="${c} 스타일 예시" width="800" height="1000" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 const mv=d=>g.scrollBy({left:d*(g.firstElementChild.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 $('#prev').addEventListener('click',()=>mv(-1));$('#next').addEventListener('click',()=>mv(1));
 

@@ -16,11 +16,11 @@ function chips(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',
 const ARR='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const gTag=g=>`<span class="gt-tag" style="--g:${GENRE[g].c}">${GENRE[g].ko}</span>`;
 const stTag=p=>{const s=status(p);return `<span class="st st-${{'공연 중':'on','예매 중':'sale','오픈 예정':'soon','종료':'end'}[s]}">${s}</span>`};
-const card=p=>`<a class="pc" href="program.html?id=${p.id}" data-cursor="VIEW"><figure><img src="img/${p.img}.jpg" alt="${esc(p.t)} 대표 이미지" loading="lazy" width="900" height="1200">${stTag(p)}</figure><span class="pc-b">${gTag(p.g)}<b>${esc(p.t)}</b><i>${range(p)}</i><i>${VENUE[p.v].ko}</i></span></a>`;
+const card=p=>`<a class="pc" href="program.html?id=${p.id}" data-cursor="VIEW"><figure><img src="img/${p.img}.webp" alt="${esc(p.t)} 대표 이미지" loading="lazy" width="900" height="1200">${stTag(p)}</figure><span class="pc-b">${gTag(p.g)}<b>${esc(p.t)}</b><i>${range(p)}</i><i>${VENUE[p.v].ko}</i></span></a>`;
 
 /* hero slider */
 if($('#hsTrack')){const H=[P[1],P[0],P[6],P[5]];let i=0,timer=null,paused=false;
- $('#hsTrack').innerHTML=H.map((p,k)=>`<a class="hs-s" href="program.html?id=${p.id}" role="group" aria-roledescription="slide" aria-label="${k+1} / ${H.length}"><figure><img src="img/${p.img}.jpg" alt="" ${k<2?'fetchpriority="high"':'loading="lazy"'} width="1400" height="933"></figure><span class="hs-c"><small>${p.sub} · ${GENRE[p.g].ko}</small><b>${esc(p.t)}</b><i>${range(p)} · ${VENUE[p.v].ko}</i></span></a>`).join('');
+ $('#hsTrack').innerHTML=H.map((p,k)=>`<a class="hs-s" href="program.html?id=${p.id}" role="group" aria-roledescription="slide" aria-label="${k+1} / ${H.length}"><figure><img src="img/${p.img}.webp" alt="" ${k<2?'fetchpriority="high"':'loading="lazy"'} width="1400" height="933"></figure><span class="hs-c"><small>${p.sub} · ${GENRE[p.g].ko}</small><b>${esc(p.t)}</b><i>${range(p)} · ${VENUE[p.v].ko}</i></span></a>`).join('');
  const per=()=>innerWidth>900?2:1;
  const go=n=>{const max=H.length-per();i=n<0?max:n>max?0:n;$('#hsTrack').style.transform=`translateX(${-i*100/per()}%)`;$('#hsNum').textContent=`${i+1} / ${max+1}`};
  const play=()=>{clearInterval(timer);if(!paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(i+1),5000)};
@@ -34,7 +34,7 @@ function monthCells(y,m){const f=new Date(y,m,1),cells=[];for(let k=0;k<f.getDay
 if($('#cal')){let y=T0.getFullYear(),m=T0.getMonth(),sel=ymd(T0);
  $('#legend').innerHTML=Object.values(GENRE).map(g=>`<li><i style="background:${g.c}"></i>${g.ko}</li>`).join('');
  const drawDay=()=>{const d=new Date(sel+'T00:00:00'),L=onDay(sel);$('#dayT').innerHTML=`<b>${d.getMonth()+1}월 ${d.getDate()}일 (${WK[d.getDay()]})</b> ${L.length?L.length+'개의 일정':'일정이 없어요'}`;
-  $('#dayL').innerHTML=L.length?L.map(p=>`<li><a href="program.html?id=${p.id}&d=${sel}"><span class="dl-t">${gTag(p.g)}<b>${esc(p.t)}</b><dl><dt>장소</dt><dd>${VENUE[p.v].ko}</dd><dt>시간</dt><dd>${p.tm.join(' · ')}</dd></dl><span class="dl-go">상세보기</span></span><img src="img/${p.img}.jpg" alt="" loading="lazy" width="600" height="400">${ymd(T0)===sel?'<em>Today</em>':''}</a></li>`).join(''):'<li class="none">휴관일이거나 예정된 공연이 없어요. 다른 날짜를 선택해 보세요.</li>'};
+  $('#dayL').innerHTML=L.length?L.map(p=>`<li><a href="program.html?id=${p.id}&d=${sel}"><span class="dl-t">${gTag(p.g)}<b>${esc(p.t)}</b><dl><dt>장소</dt><dd>${VENUE[p.v].ko}</dd><dt>시간</dt><dd>${p.tm.join(' · ')}</dd></dl><span class="dl-go">상세보기</span></span><img src="img/${p.img}.webp" alt="" loading="lazy" width="600" height="400">${ymd(T0)===sel?'<em>Today</em>':''}</a></li>`).join(''):'<li class="none">휴관일이거나 예정된 공연이 없어요. 다른 날짜를 선택해 보세요.</li>'};
  const draw=()=>{$('#cmT').textContent=`${y} . ${String(m+1).padStart(2,'0')}`;
   $('#cal').innerHTML=WK.map((w,k)=>`<span class="cw${k===0?' sun':k===6?' sat':''}">${['SUN','MON','TUE','WED','THU','FRI','SAT'][k]}</span>`).join('')+monthCells(y,m).map(d=>{if(!d)return '<span class="cd e"></span>';const k=ymd(d),L=onDay(k);
    return `<button type="button" class="cd${k===sel?' on':''}${k===ymd(T0)?' today':''}${d.getDay()===0?' sun':''}" data-k="${k}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일, 일정 ${L.length}개" aria-pressed="${k===sel}"><b>${d.getDate()}</b><span class="dots">${[...new Set(L.map(p=>p.g))].slice(0,4).map(g=>`<i style="background:${GENRE[g].c}"></i>`).join('')}</span></button>`}).join('')};
@@ -60,7 +60,7 @@ if($('#pd')){const qs=new URLSearchParams(location.search);const p=P.find(x=>x.i
  const future=p.days.filter(d=>d>=T0);let day=qs.get('d')&&future.some(d=>ymd(d)===qs.get('d'))?qs.get('d'):(future[0]?ymd(future[0]):''),time='',qty=2,seats=[];
  const free=p.g==='exhibit';
  $('#pd').innerHTML=`<p class="crumb"><a href="index.html">홈</a><span>›</span><a href="performances.html">공연 · 전시</a><span>›</span><span>${GENRE[p.g].ko}</span></p>
- <div class="pd-g"><figure class="pd-img"><img src="img/${p.img}.jpg" alt="${esc(p.t)} 대표 이미지" width="900" height="1200">${stTag(p)}</figure>
+ <div class="pd-g"><figure class="pd-img"><img src="img/${p.img}.webp" alt="${esc(p.t)} 대표 이미지" width="900" height="1200">${stTag(p)}</figure>
  <div class="pd-i"><p class="pd-sub">${gTag(p.g)}<span>${p.sub}</span></p><h1>${esc(p.t)}</h1>
   <dl class="pd-dl"><dt>기간</dt><dd>${range(p)}</dd><dt>장소</dt><dd>${VENUE[p.v].ko}</dd><dt>시간</dt><dd>${p.tm.join(' · ')}</dd><dt>관람 연령</dt><dd>${p.age}</dd><dt>소요 시간</dt><dd>약 ${p.rt}분</dd><dt>출연</dt><dd>${p.who}</dd><dt>가격</dt><dd>${p.pr.map(([k,w])=>`${k} ${won(w)}`).join(' · ')}</dd></dl>
   <div class="bk"><h2>예매하기</h2>${future.length?`

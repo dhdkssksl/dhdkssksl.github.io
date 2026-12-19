@@ -15,9 +15,9 @@ function chips(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',
 
 const ARR='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const badges=r=>`<span class="bdg"><b>${HOTEL[r.h].ko.replace('오안나니 ','')}</b><i>${CAT[r.cat]}</i></span>`;
-const card=r=>`<a class="rc" href="restaurant.html?id=${r.id}" data-cursor="VIEW"><figure><img src="img/${r.img[0]}.jpg" alt="${r.n} 대표 이미지" loading="lazy" width="1400" height="933"></figure>${badges(r)}<b class="rc-n">${r.n}</b><dl><dt>타입</dt><dd>${r.type}</dd><dt>위치</dt><dd>${HOTEL[r.h].loc} · ${r.fl}</dd><dt>문의</dt><dd>${r.tel} (예시)</dd></dl></a>`;
+const card=r=>`<a class="rc" href="restaurant.html?id=${r.id}" data-cursor="VIEW"><figure><img src="img/${r.img[0]}.webp" alt="${r.n} 대표 이미지" loading="lazy" width="1400" height="933"></figure>${badges(r)}<b class="rc-n">${r.n}</b><dl><dt>타입</dt><dd>${r.type}</dd><dt>위치</dt><dd>${HOTEL[r.h].loc} · ${r.fl}</dd><dt>문의</dt><dd>${r.tel} (예시)</dd></dl></a>`;
 const offStatus=o=>o.s>0?'soon':o.e<=14?'end':'on';
-const offCard=o=>`<button type="button" class="oc" data-o="${o.id}"><figure><img src="img/${o.img}.jpg" alt="" loading="lazy" width="1200" height="800"><span class="os os-${offStatus(o)}">${{on:'진행 중',soon:'오픈 예정',end:'마감 임박'}[offStatus(o)]}</span></figure><b>${o.t}</b><i>${R.find(r=>r.id===o.r).n} · ${fmtD(o.from)} – ${fmtD(o.to)}</i><span class="oc-p">${o.p}</span></button>`;
+const offCard=o=>`<button type="button" class="oc" data-o="${o.id}"><figure><img src="img/${o.img}.webp" alt="" loading="lazy" width="1200" height="800"><span class="os os-${offStatus(o)}">${{on:'진행 중',soon:'오픈 예정',end:'마감 임박'}[offStatus(o)]}</span></figure><b>${o.t}</b><i>${R.find(r=>r.id===o.r).n} · ${fmtD(o.from)} – ${fmtD(o.to)}</i><span class="oc-p">${o.p}</span></button>`;
 
 /* hero fade */
 if($('.hero')){const S=$$('.hr-s');let i=0,tm;$('#hrDots').innerHTML=S.map((_,k)=>`<button type="button" role="tab" aria-selected="${k===0}" aria-label="${k+1}번 이미지" class="${k===0?'on':''}"></button>`).join('');
@@ -29,7 +29,7 @@ if($('#qr')){$('#qrR').innerHTML=R.filter(r=>r.cat!=='banquet').map(r=>`<option 
 
 /* featured slider (home / dining) */
 if($('#fsTrack')){const F=[R[0],R[3],R[2],R[4]];let i=0;
- $('#fsTrack').innerHTML=F.map((r,k)=>`<div class="fs" aria-hidden="${k!==0}"><figure><img src="img/${r.img[0]}.jpg" alt="${r.n}" ${k?'loading="lazy"':''} width="1400" height="933"></figure><div class="fs-t">${badges(r)}<h2>${r.n}</h2><p>${r.sum}</p><a class="lnk" href="restaurant.html?id=${r.id}" tabindex="${k?-1:0}">자세히 보기</a></div></div>`).join('');
+ $('#fsTrack').innerHTML=F.map((r,k)=>`<div class="fs" aria-hidden="${k!==0}"><figure><img src="img/${r.img[0]}.webp" alt="${r.n}" ${k?'loading="lazy"':''} width="1400" height="933"></figure><div class="fs-t">${badges(r)}<h2>${r.n}</h2><p>${r.sum}</p><a class="lnk" href="restaurant.html?id=${r.id}" tabindex="${k?-1:0}">자세히 보기</a></div></div>`).join('');
  const go=n=>{i=(n+F.length)%F.length;$('#fsTrack').style.transform=`translateX(${-i*100}%)`;$$('.fs').forEach((s,k)=>{s.setAttribute('aria-hidden',k!==i);$('a',s).tabIndex=k===i?0:-1});$('#fsN').textContent=`${i+1} / ${F.length}`;$('#fsBar').style.width=`${(i+1)/F.length*100}%`};
  $('#fsP').onclick=()=>go(i-1);$('#fsX').onclick=()=>go(i+1);
  let sx=null;$('.ft-view').addEventListener('pointerdown',e=>sx=e.clientX);$('.ft-view').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null});go(0);}
@@ -50,8 +50,8 @@ if($('#rd')){const r=R.find(x=>x.id===+new URLSearchParams(location.search).get(
  const now=new Date(),open=r.hours.length>0;
  $('#rd').innerHTML=`<p class="crumb"><a href="index.html">홈</a><span>›</span><a href="dining.html">다이닝</a><span>›</span><span>${r.n}</span></p>
  <header class="rd-h">${badges(r)}<h1>${r.n}</h1><p class="rd-en">${r.en}</p></header>
- <div class="gal"><div class="gal-m" id="galM">${r.img.map((m,k)=>`<img src="img/${m}.jpg" alt="${r.n} 사진 ${k+1}" class="${k===0?'on':''}" width="1400" height="933" ${k?'loading="lazy"':''}>`).join('')}</div>
-  <div class="gal-t" id="galT">${r.img.map((m,k)=>`<button type="button" class="${k===0?'on':''}" data-k="${k}" aria-label="사진 ${k+1} 보기"><img src="img/${m}.jpg" alt="" loading="lazy" width="400" height="267"></button>`).join('')}</div></div>
+ <div class="gal"><div class="gal-m" id="galM">${r.img.map((m,k)=>`<img src="img/${m}.webp" alt="${r.n} 사진 ${k+1}" class="${k===0?'on':''}" width="1400" height="933" ${k?'loading="lazy"':''}>`).join('')}</div>
+  <div class="gal-t" id="galT">${r.img.map((m,k)=>`<button type="button" class="${k===0?'on':''}" data-k="${k}" aria-label="사진 ${k+1} 보기"><img src="img/${m}.webp" alt="" loading="lazy" width="400" height="267"></button>`).join('')}</div></div>
  <div class="rd-g"><div><p class="rd-sum">${r.sum}</p>
   <div class="mn"><div class="tabs sm" role="tablist" id="mnT">${Object.keys(r.menu).map((k,i)=>`<button role="tab" class="${i?'':'on'}" aria-selected="${!i}" data-v="${k}">${k}</button>`).join('')}</div><ul class="mn-l" id="mnL"></ul><p class="disc">※ 메뉴와 가격은 예시이며, 실제와 다를 수 있습니다. (봉사료 · 부가세 포함 예시)</p></div></div>
   <aside class="rd-i"><dl><dt>위치</dt><dd>${HOTEL[r.h].ko} ${r.fl}</dd>${r.hours.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>드레스 코드</dt><dd>${r.dress}</dd><dt>문의</dt><dd>${r.tel} (예시)</dd></dl>
@@ -65,16 +65,16 @@ if($('#rd')){const r=R.find(x=>x.id===+new URLSearchParams(location.search).get(
 /* offers */
 if($('#oList')){const draw=v=>{const L=OFF.filter(o=>!v||offStatus(o)===v);$('#oList').innerHTML=L.map(offCard).join('');$('#oEmpty').hidden=L.length>0};tabs($('#oTabs'),draw);draw('')}
 if($('#md')){document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=OFF.find(x=>x.id===+b.dataset.o),r=R.find(x=>x.id===o.r);
- openMd(`<div class="omd"><img src="img/${o.img}.jpg" alt="" width="1200" height="800"><div><p class="hr-k dk">PROMOTION · ${r.n}</p><h2>${o.t}</h2><p class="mut">${o.d}</p><dl><dt>기간</dt><dd>${fmtD(o.from)} – ${fmtD(o.to)}</dd><dt>가격</dt><dd>${o.p}</dd><dt>장소</dt><dd>${HOTEL[r.h].ko} ${r.fl} · ${r.n}</dd></dl><p class="disc">※ 가상의 프로모션입니다. 가격 · 구성은 예시입니다.</p>${o.s>0?'<button type="button" class="btn b-ln" disabled>오픈 예정</button>':`<a class="btn b-ink" href="reservation.html?r=${r.id}">이 프로모션 예약하기 ${ARR}</a>`}</div></div>`)})}
+ openMd(`<div class="omd"><img src="img/${o.img}.webp" alt="" width="1200" height="800"><div><p class="hr-k dk">PROMOTION · ${r.n}</p><h2>${o.t}</h2><p class="mut">${o.d}</p><dl><dt>기간</dt><dd>${fmtD(o.from)} – ${fmtD(o.to)}</dd><dt>가격</dt><dd>${o.p}</dd><dt>장소</dt><dd>${HOTEL[r.h].ko} ${r.fl} · ${r.n}</dd></dl><p class="disc">※ 가상의 프로모션입니다. 가격 · 구성은 예시입니다.</p>${o.s>0?'<button type="button" class="btn b-ln" disabled>오픈 예정</button>':`<a class="btn b-ink" href="reservation.html?r=${r.id}">이 프로모션 예약하기 ${ARR}</a>`}</div></div>`)})}
 else if($('#hOff')){document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)location.href='offers.html'})}
 
 /* reservation wizard */
 if($('#steps')){const qs=new URLSearchParams(location.search);let st=0,rid=+qs.get('r')||0,day=qs.get('d')||'',time='',a=+qs.get('g')||2,k=0,occ='';
  const cm=new Date(T0.getFullYear(),T0.getMonth(),1);if(day){const d=new Date(day+'T00:00:00');cm.setFullYear(d.getFullYear(),d.getMonth(),1)}
- $('#rvR').innerHTML=R.filter(r=>r.cat!=='banquet').map(r=>`<button type="button" data-r="${r.id}" aria-pressed="false"><img src="img/${r.img[0]}.jpg" alt="" loading="lazy" width="400" height="267"><span><b>${r.n}</b><i>${r.type} · ${HOTEL[r.h].ko.replace('오안나니 ','')}</i></span></button>`).join('');
+ $('#rvR').innerHTML=R.filter(r=>r.cat!=='banquet').map(r=>`<button type="button" data-r="${r.id}" aria-pressed="false"><img src="img/${r.img[0]}.webp" alt="" loading="lazy" width="400" height="267"><span><b>${r.n}</b><i>${r.type} · ${HOTEL[r.h].ko.replace('오안나니 ','')}</i></span></button>`).join('');
  const R_=()=>R.find(r=>r.id===rid);
  const sum=()=>{const r=R_(),dd=$$('#sum dd');dd[0].textContent=r?r.n:'-';dd[1].textContent=day?`${day.replaceAll('-','.')} (${WK[new Date(day+'T00:00:00').getDay()]}) ${time}`:'-';dd[2].textContent=`성인 ${a}${k?` · 어린이 ${k}`:''}`;dd[3].textContent=$('input[name=seat]:checked').value+(occ?` · ${occ}`:'');
-  $('#sumImg').innerHTML=r?`<img src="img/${r.img[0]}.jpg" alt="" width="1400" height="933">`:''};
+  $('#sumImg').innerHTML=r?`<img src="img/${r.img[0]}.webp" alt="" width="1400" height="933">`:''};
  const mcal=()=>{$('#mcT').textContent=`${cm.getFullYear()}.${String(cm.getMonth()+1).padStart(2,'0')}`;const f=new Date(cm),cells=[];for(let i=0;i<f.getDay();i++)cells.push(null);const n=new Date(cm.getFullYear(),cm.getMonth()+1,0).getDate();for(let d=1;d<=n;d++)cells.push(new Date(cm.getFullYear(),cm.getMonth(),d));
   const max=dOff(60);$('#mc').innerHTML=WK.map(w=>`<span class="mw">${w}</span>`).join('')+cells.map(d=>{if(!d)return '<span></span>';const key=ymd(d),dis=d<dOff(1)||d>max;return `<button type="button" data-d="${key}" ${dis?'disabled':''} class="${key===day?'on':''}" aria-pressed="${key===day}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일">${d.getDate()}</button>`}).join('')};
  const slots=()=>{const r=R_();if(!r||!day){$('#rvSlots').innerHTML='<p class="hint">날짜를 먼저 선택해 주세요.</p>';return}let h=0;for(const c of day+r.id)h=(h*31+c.charCodeAt(0))%997;
@@ -102,7 +102,7 @@ if($('#steps')){const qs=new URLSearchParams(location.search);let st=0,rid=+qs.g
 if($('#prList')){let g=10,h='';$('#prH').innerHTML+=Object.entries(HOTEL).map(([k,v])=>`<option value="${k}">${v.ko}</option>`).join('');
  $('#iqR').innerHTML+=ROOMS.map(x=>`<option value="${x.id}">${x.n} (${R.find(r=>r.id===x.r).n})</option>`).join('');$('#iqD').min=ymd(dOff(3));
  const draw=()=>{$('#prO').textContent=g+'명';const L=ROOMS.filter(x=>g>=x.cap[0]&&g<=x.cap[1]&&(!h||R.find(r=>r.id===x.r).h===h));
-  $('#prList').innerHTML=L.map(x=>{const r=R.find(y=>y.id===x.r);return `<article class="prc"><figure><img src="img/${x.img}.jpg" alt="" loading="lazy" width="1400" height="933"></figure><div>${badges(r)}<b>${x.n}</b><p class="mut">${r.n} · ${HOTEL[r.h].ko}</p><p class="cap">수용 인원 <em>${x.cap[0]} – ${x.cap[1]}명</em></p><ul>${x.f.map(f=>`<li>${f}</li>`).join('')}</ul><button type="button" class="btn b-ln" data-room="${x.id}">이 공간으로 상담 ${ARR}</button></div></article>`}).join('');$('#prEmpty').hidden=L.length>0};
+  $('#prList').innerHTML=L.map(x=>{const r=R.find(y=>y.id===x.r);return `<article class="prc"><figure><img src="img/${x.img}.webp" alt="" loading="lazy" width="1400" height="933"></figure><div>${badges(r)}<b>${x.n}</b><p class="mut">${r.n} · ${HOTEL[r.h].ko}</p><p class="cap">수용 인원 <em>${x.cap[0]} – ${x.cap[1]}명</em></p><ul>${x.f.map(f=>`<li>${f}</li>`).join('')}</ul><button type="button" class="btn b-ln" data-room="${x.id}">이 공간으로 상담 ${ARR}</button></div></article>`}).join('');$('#prEmpty').hidden=L.length>0};
  $('#prG').oninput=e=>{g=+e.target.value;draw()};$('#prH').onchange=e=>{h=e.target.value;draw()};draw();
  document.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b)return;$('#iqR').value=b.dataset.room;$('#inqF').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>$('#iqD').focus(),500)});
  $('#inqF').onsubmit=e=>{e.preventDefault();let ok=vField($('#iqR'),!!$('#iqR').value,'희망 공간을 선택해 주세요.');ok=vField($('#iqD'),!!$('#iqD').value,'희망 날짜를 선택해 주세요.')&&ok;ok=vField($('#iqN'),$('#iqN').value.trim().length>=2,'이름을 입력해 주세요.')&&ok;ok=vField($('#iqP'),/^01\d-\d{3,4}-\d{4}$/.test($('#iqP').value),'연락처를 확인해 주세요.')&&ok;const a=$('#iqA').checked;$('#inqF .agree').classList.toggle('bad',!a);if(!ok||!a)return;
@@ -110,7 +110,7 @@ if($('#prList')){let g=10,h='';$('#prH').innerHTML+=Object.entries(HOTEL).map(([
 
 /* gift cart */
 if($('#gList')){let cart=[];
- $('#gList').innerHTML=GIFT.map(gv=>`<article class="gv"><figure><img src="img/${gv.img}.jpg" alt="" loading="lazy" width="1400" height="933"><span class="gv-l">GIFT</span></figure><div><b>${gv.t}</b><p class="mut">${gv.d}</p>
+ $('#gList').innerHTML=GIFT.map(gv=>`<article class="gv"><figure><img src="img/${gv.img}.webp" alt="" loading="lazy" width="1400" height="933"><span class="gv-l">GIFT</span></figure><div><b>${gv.t}</b><p class="mut">${gv.d}</p>
   <div class="gv-o"><label class="sel"><span class="sr">금액 선택</span><select data-g="${gv.id}">${gv.opts.map(o=>`<option value="${o}">${won(o)}</option>`).join('')}</select></label><button type="button" class="btn b-ink" data-add="${gv.id}">담기</button></div></div></article>`).join('');
  const draw=()=>{const dl=$('input[name=dl]:checked').value==='실물'?3000:0;const tot=cart.reduce((s,c)=>s+c.p*c.q,0)+(cart.length?dl:0);$('#cN').textContent=cart.reduce((s,c)=>s+c.q,0);
   $('#cart').innerHTML=cart.map((c,i)=>`<li><span><b>${c.t}</b><i>${won(c.p)}</i></span><div class="cnt sm"><button type="button" data-q="${i}" data-d="-1" aria-label="수량 줄이기">−</button><output>${c.q}</output><button type="button" data-q="${i}" data-d="1" aria-label="수량 늘리기">+</button></div></li>`).join('');

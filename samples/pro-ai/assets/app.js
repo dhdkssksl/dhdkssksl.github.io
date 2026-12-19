@@ -1,3 +1,5 @@
+/* 이미지 WebP 전환(2026-12-19): 예전에 저장된 img/*.jpg 경로를 .webp로 바꿔요 */
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k);if(v&&/img\/[\w-]+\.jpg/.test(v))localStorage.setItem(k,v.replace(/(img\/[\w-]+)\.jpg/g,'$1.webp'))}}catch(e){}
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

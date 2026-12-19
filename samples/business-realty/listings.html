@@ -74,7 +74,7 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
 
 <script src="assets/app.js?v=1"></script>
-<script src="assets/data.js?v=1"></script><script>
+<script src="assets/data.js?v=20261219w"></script><script>
 (()=>{const q=new URLSearchParams(location.search);const S={deal:q.get('deal')||'',type:q.get('type')?[q.get('type')]:[],area:'',rm:'',op:[],q:q.get('q')||'',fav:false,sort:'new'};
 $$('input[name=deal]').forEach(i=>i.checked=i.value===S.deal);$$('input[name=type]').forEach(i=>i.checked=S.type.includes(i.value));$('#f-q').value=S.q;
 const read=()=>{S.deal=$('input[name=deal]:checked').value;S.type=$$('input[name=type]:checked').map(i=>i.value);S.area=$('#f-area').value;S.rm=$('#f-rm').value;S.op=$$('input[name=op]:checked').map(i=>i.value);S.q=$('#f-q').value.trim();S.fav=$('#f-fav').checked;S.sort=$('#f-sort').value};

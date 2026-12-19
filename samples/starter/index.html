@@ -139,13 +139,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
    <p class="sub">오안나니는 매일 손이 가는 생활 도자기를 빚는 작은 공방입니다. 한 점씩 물레로 만들고, 같은 모양이 두 번 나오지 않습니다.</p>
    <div class="cta"><a class="btn fill" href="#works">작품 보기</a><a class="btn line" href="#class">클래스 안내</a></div>
   </div>
-  <figure class="rv"><img src="img/hero.jpg" alt="나무 받침대 위에 놓인 흰 도자기 화병" width="900" height="1350" fetchpriority="high"><figcaption>Moon Jar, 2026</figcaption></figure>
+  <figure class="rv"><img src="img/hero.webp" alt="나무 받침대 위에 놓인 흰 도자기 화병" width="900" height="1350" fetchpriority="high"><figcaption>Moon Jar, 2026</figcaption></figure>
  </div>
 </section>
 
 <section class="band about" id="about">
  <div class="wrap">
-  <img class="rv" src="img/studio.jpg" alt="물레 옆에 놓인 도예 도구들" width="700" height="467" loading="lazy">
+  <img class="rv" src="img/studio.webp" alt="물레 옆에 놓인 도예 도구들" width="700" height="467" loading="lazy">
   <div class="rv">
    <span class="eyebrow">ABOUT</span>
    <h2>천천히 만들어<br>오래 쓰는 그릇</h2>
@@ -168,7 +168,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <section class="band class" id="class">
  <div class="wrap">
-  <img class="rv" src="img/wheel.jpg" alt="물레 위에서 흙을 빚는 손" width="900" height="539" loading="lazy">
+  <img class="rv" src="img/wheel.webp" alt="물레 위에서 흙을 빚는 손" width="900" height="539" loading="lazy">
   <div class="rv">
    <span class="eyebrow">ONE DAY CLASS</span>
    <h2>나만의 컵을 빚는<br>원데이 물레 클래스</h2>
@@ -192,7 +192,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
    </div>
    <div class="cta"><button class="btn fill" type="button" id="ask">문의하기</button><a class="btn line" href="#works">작품 다시 보기</a></div>
   </div>
-  <img class="rv" src="img/room.jpg" alt="햇빛이 드는 하얀 공간과 원목 테이블" width="700" height="1050" loading="lazy">
+  <img class="rv" src="img/room.webp" alt="햇빛이 드는 하얀 공간과 원목 테이블" width="700" height="1050" loading="lazy">
  </div>
 </section>
 </main>
@@ -213,7 +213,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 {
 const $=s=>document.querySelector(s);
 const works=[['vase','달항아리 화병 세트','무광 백자토 · 3점 구성','128,000원'],['cup','모래결 머그','거친 질감의 손잡이 없는 컵','32,000원'],['plate','물빛 접시','청자 유약 · 지름 21cm','45,000원']];
-$('#wk').innerHTML=works.map(([f,n,d,p])=>`<article class="work rv"><figure><img src="img/${f}.jpg" alt="${n}" width="700" height="467" loading="lazy"></figure><h3>${n}</h3><p>${d}</p><p class="pr">${p}</p></article>`).join('');
+$('#wk').innerHTML=works.map(([f,n,d,p])=>`<article class="work rv"><figure><img src="img/${f}.webp" alt="${n}" width="700" height="467" loading="lazy"></figure><h3>${n}</h3><p>${d}</p><p class="pr">${p}</p></article>`).join('');
 const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});

@@ -78,10 +78,10 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
 
 <script src="assets/app.js?v=1"></script>
-<script src="assets/data.js?v=1"></script><script>
+<script src="assets/data.js?v=20261219w"></script><script>
 (()=>{const q=new URLSearchParams(location.search);const setM=m=>{$$('input[name=mode]').forEach(i=>i.checked=i.value===m);$$('.fx').forEach(f=>f.hidden=f.dataset.m!==m)};
 $$('input[name=mode]').forEach(i=>i.addEventListener('change',()=>setM(i.value)));if(q.get('mode')==='sell')setM('sell');
-const id=+q.get('item');const x=LIST.find(v=>v.id===id);if(x){setM('buy');const p=$('#pick');p.hidden=false;p.innerHTML=`<img src="img/${x.img[0]}.jpg" alt="" width="1000" height="667"><div><small>문의할 매물 · No.${x.id} (예시)</small><b>${x.t}</b><span>${x.deal} ${priceTxt(x)} · ${x.type} · ${x.area}㎡</span></div><button type="button" aria-label="선택한 매물 지우기">${'×'}</button>`;
+const id=+q.get('item');const x=LIST.find(v=>v.id===id);if(x){setM('buy');const p=$('#pick');p.hidden=false;p.innerHTML=`<img src="img/${x.img[0]}.webp" alt="" width="1000" height="667"><div><small>문의할 매물 · No.${x.id} (예시)</small><b>${x.t}</b><span>${x.deal} ${priceTxt(x)} · ${x.type} · ${x.area}㎡</span></div><button type="button" aria-label="선택한 매물 지우기">${'×'}</button>`;
  $('#c-deal').value=x.deal;$('#c-type').value=x.type;$('#c-msg').value=`No.${x.id} 매물 방문 상담 원해요.`;p.querySelector('button').onclick=()=>{p.hidden=true;$('#c-msg').value=''}}
 $('#cf').addEventListener('submit',e=>{e.preventDefault();const n=$('#c-name'),t=$('#c-tel');const m=$('input[name=mode]:checked').value;let ok=vField(n,n.value.trim().length>1,'이름을 입력해 주세요');
  ok=vField(t,/^01\d-\d{3,4}-\d{4}$/.test(t.value),'연락처를 정확히 입력해 주세요')&&ok;if(m==='sell')ok=vField($('#s-addr'),$('#s-addr').value.trim().length>2,'매물 주소를 입력해 주세요')&&ok;
