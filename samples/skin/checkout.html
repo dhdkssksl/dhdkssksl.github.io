@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>주문 · 결제 — 오안나니 스킨 (E-COMMERCE 샘플)</title>
+<meta name="description" content="배송지, 쿠폰, 적립금, 결제 수단 선택을 갖춘 주문서 샘플입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="오안나니 스킨 (E-COMMERCE 샘플)">
+<meta property="og:title" content="주문 · 결제 — 오안나니 스킨 (E-COMMERCE 샘플)"><meta property="og:description" content="배송지, 쿠폰, 적립금, 결제 수단 선택을 갖춘 주문서 샘플입니다.">
+<meta property="og:url" content="https://dhdkssksl.github.io/samples/skin/checkout.html"><meta property="og:image" content="https://dhdkssksl.github.io/samples/skin/thumb.jpg">
+<meta name="theme-color" content="#f8f3f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23a4566a'/%3E%3Cpath d='M20 9.5c4.6 5.6 7 9.6 7 13a7 7 0 0 1-14 0c0-3.4 2.4-7.4 7-13Z' fill='%23f8f3f0'/%3E%3Ccircle cx='17.4' cy='23.6' r='2' fill='%23f2c4c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261219s">
+<script>document.documentElement.classList.add('js-pm')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"오안나니 스킨 (샘플)","url":"https://dhdkssksl.github.io/samples/skin/","description":"오안나니 E-COMMERCE 플랜 샘플 사이트의 가상 스킨케어 브랜드몰입니다."}</script>
+</head>
+<body class="mk-site checkout" data-page="checkout">
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="pt" aria-hidden="true"><span><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="currentColor"/><path d="M20 9.5c4.6 5.6 7 9.6 7 13a7 7 0 0 1-14 0c0-3.4 2.4-7.4 7-13Z" style="fill:var(--mkf,#f8f3f0)"/><circle cx="17.4" cy="23.6" r="2" fill="#f2c4c8"/></svg></span></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<header class="hd">
+ <div class="ann" aria-label="공지"><div class="ann-in"><p class="on">3만원 이상 구매 시 <b>무료배송</b></p><p>모든 주문에 <b>미니 샘플 2종</b> 증정 (예시)</p><p>평일 오후 2시 이전 주문 <b>당일 출고</b></p></div></div>
+ <div class="wrap nav">
+  <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+  <a class="logo" href="index.html" aria-label="오안나니 스킨 메인"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="currentColor"/><path d="M20 9.5c4.6 5.6 7 9.6 7 13a7 7 0 0 1-14 0c0-3.4 2.4-7.4 7-13Z" style="fill:var(--mkf,#f8f3f0)"/><circle cx="17.4" cy="23.6" r="2" fill="#f2c4c8"/></svg><span class="wm"><b>OANNANI</b><i>skin</i></span></a>
+  <nav class="gnb" aria-label="카테고리"><a href="shop.html" class="g" data-nav="shop.html"><span>Shop All</span></a><a href="shop.html?cat=cleanse" class="g" data-nav="shop.html?cat=cleanse"><span>Cleanse</span></a><a href="shop.html?cat=toner" class="g" data-nav="shop.html?cat=toner"><span>Toner</span></a><a href="shop.html?cat=serum" class="g" data-nav="shop.html?cat=serum"><span>Serum</span></a><a href="shop.html?cat=cream" class="g" data-nav="shop.html?cat=cream"><span>Cream</span></a><a href="shop.html?cat=sun" class="g" data-nav="shop.html?cat=sun"><span>Sun</span></a><a href="shop.html?cat=body" class="g" data-nav="shop.html?cat=body"><span>Body</span></a></nav>
+  <div class="hicons">
+   <button class="hi" type="button" data-open-search aria-label="검색"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <a class="hi hide-m" href="mypage.html" data-acc aria-label="마이페이지"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+   <a class="hi hide-m" href="mypage.html#wish" aria-label="찜한 상품"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><b class="cnt" data-wish-count hidden>0</b></a>
+   <button class="hi" type="button" data-open-cart aria-label="장바구니 열기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" data-cart-count hidden>0</b></button>
+  </div>
+ </div>
+ <div class="mega" id="mega"><div class="wrap mg">
+ <div><h4>카테고리</h4><ul class="mg-cats"><li><a href="shop.html"><span>전체 상품</span><small>All</small></a></li><li><a href="shop.html?cat=cleanse"><span>클렌징</span><small>Cleanse</small></a></li><li><a href="shop.html?cat=toner"><span>토너 · 미스트</span><small>Toner & Mist</small></a></li><li><a href="shop.html?cat=serum"><span>세럼 · 앰플</span><small>Serum</small></a></li><li><a href="shop.html?cat=cream"><span>크림 · 로션</span><small>Cream</small></a></li><li><a href="shop.html?cat=sun"><span>선케어</span><small>Sun Care</small></a></li><li><a href="shop.html?cat=body"><span>바디 · 립</span><small>Body & Lip</small></a></li></ul></div>
+ <div><h4>추천</h4><ul class="mg-links"><li><a href="shop.html?sort=new">신상품</a></li><li><a href="shop.html?sort=best">베스트</a></li><li><a href="shop.html?sale=1">세일</a></li><li><a href="index.html#quiz">피부 타입 테스트</a></li><li><a href="index.html#routine">아침 · 저녁 루틴</a></li></ul></div>
+ <a class="mg-card" href="index.html#quiz"><figure><img src="img/e-hands.webp" alt="" loading="lazy"></figure><span>Skin Test</span><b>1분 피부 타입 테스트 &rarr;</b></a>
+ <a class="mg-card" href="index.html#refill"><figure><img src="img/e-refill.webp" alt="" loading="lazy"></figure><span>Refill</span><b>리필 파우치 알아보기 &rarr;</b></a>
+</div></div>
+ <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="mmenu" id="mmenu"><div class="wrap mmw"><ul><li><a class="mi" href="shop.html"><span>전체</span><small>Shop All</small></a></li><li><a class="mi" href="shop.html?cat=cleanse"><span>클렌징</span><small>Cleanse</small></a></li><li><a class="mi" href="shop.html?cat=toner"><span>토너</span><small>Toner</small></a></li><li><a class="mi" href="shop.html?cat=serum"><span>세럼</span><small>Serum</small></a></li><li><a class="mi" href="shop.html?cat=cream"><span>크림</span><small>Cream</small></a></li><li><a class="mi" href="shop.html?cat=sun"><span>선케어</span><small>Sun</small></a></li><li><a class="mi" href="shop.html?cat=body"><span>바디</span><small>Body</small></a></li></ul><div class="mfoot"><a href="mypage.html">마이페이지</a><a href="mypage.html#wish">찜한 상품</a><a href="cart.html">장바구니</a><a href="index.html#quiz">피부 타입 테스트</a><a href="admin.html">관리자 데모</a></div></div></div>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="상품 검색"><div class="wrap">
+ <form class="sf" action="shop.html"><label class="sr" for="sq">검색어</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sq" name="q" type="search" placeholder="제품명이나 성분으로 검색해 보세요" autocomplete="off"><button type="button" class="sx" data-close-search aria-label="검색 닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+ <div class="s-hot"><span>인기 검색어</span><a href="shop.html?q=선크림">선크림</a><a href="shop.html?q=세럼">세럼</a><a href="shop.html?q=세라마이드">세라마이드</a><a href="shop.html?q=히알루론산">히알루론산</a><a href="shop.html?q=클렌징">클렌징</a></div>
+ <div class="s-res" id="sres"></div>
+</div></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t" aria-hidden="true">
+ <div class="dr-in">
+  <div class="dr-h"><h2 id="dr-t">장바구니 <b data-cart-count2>0</b></h2><button type="button" data-close-cart aria-label="장바구니 닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ship-bar" data-shipbar><p></p><div><i></i></div></div>
+  <div class="dr-list" id="drlist"></div>
+  <div class="dr-f"><div class="dr-sum"><span>합계</span><b data-cart-total>0원</b></div><a class="btn b-dark full" href="checkout.html" data-go-checkout><span>주문하기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="dr-cart" href="cart.html">장바구니 전체 보기</a></div>
+ </div>
+</aside>
+<div class="dim" id="dim"></div>
+<main id="main">
+
+<section class="co-s"><div class="wrap">
+ <div class="co-head"><h1 data-split="chars" data-now>Checkout</h1><ol class="steps"><li class="done"><b>01</b>장바구니</li><li class="on"><b>02</b>주문 · 결제</li><li class=""><b>03</b>주문 완료</li></ol></div>
+ <form class="co" id="coForm" novalidate>
+  <div class="co-main">
+   <fieldset class="box"><legend>주문 상품 <b id="coCnt"></b></legend><ul class="co-items" id="coItems"></ul></fieldset>
+   <fieldset class="box"><legend>주문자 정보</legend>
+    <div class="row2"><label class="fld"><span>이름 *</span><input id="oName" required autocomplete="name"></label><label class="fld"><span>연락처 *</span><input id="oTel" required inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"></label></div>
+    <label class="fld"><span>이메일 *</span><input id="oMail" type="email" required placeholder="name@example.com" autocomplete="email"></label>
+   </fieldset>
+   <fieldset class="box"><legend>배송지</legend>
+    <label class="chk sm"><input type="checkbox" id="sameOrd" checked><span></span>주문자 정보와 같아요</label>
+    <div class="row2"><label class="fld"><span>받는 분 *</span><input id="rName" required></label><label class="fld"><span>연락처 *</span><input id="rTel" required inputmode="tel"></label></div>
+    <div class="addr"><label class="fld"><span>우편번호 *</span><input id="zip" required readonly placeholder="주소 검색을 눌러 주세요"></label><button type="button" class="btn b-line" id="findAddr"><span>주소 검색</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>
+    <label class="fld"><span>주소 *</span><input id="addr1" required readonly></label>
+    <label class="fld"><span>상세 주소 *</span><input id="addr2" required placeholder="동 · 호수 등"></label>
+    <label class="fld"><span>배송 메모</span><div class="sel"><select id="memo"><option>문 앞에 놓아 주세요</option><option>경비실에 맡겨 주세요</option><option>배송 전 연락 부탁드립니다</option><option>선물 포장 부탁드려요</option></select><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></label>
+   </fieldset>
+   <fieldset class="box"><legend>할인 · 적립금</legend>
+    <label class="fld"><span>쿠폰</span><div class="sel"><select id="coupon"><option value="0">사용 안 함</option><option value="r10">신규 회원 10% (최대 30,000원)</option><option value="f5">5,000원 할인 (5만원 이상)</option></select><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></label>
+    <div class="addr"><label class="fld"><span>적립금 <small>보유 <b id="ptHave">3,000</b>원</small></span><input id="pt" inputmode="numeric" value="0"></label><button type="button" class="btn b-line" id="ptAll"><span>전액 사용</span></button></div>
+   </fieldset>
+   <fieldset class="box"><legend>결제 수단</legend>
+    <div class="pays" role="radiogroup"><label class="pay"><input type="radio" name="pay" value="card" checked><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>신용 · 체크카드</span></label><label class="pay"><input type="radio" name="pay" value="easy" ><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>간편결제</span></label><label class="pay"><input type="radio" name="pay" value="bank" ><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></svg>실시간 계좌이체</span></label><label class="pay"><input type="radio" name="pay" value="vbank" ><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7v9H4z"/></svg>무통장 입금</span></label><label class="pay"><input type="radio" name="pay" value="phone" ><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>휴대폰 결제</span></label></div>
+    <div class="pay-note" id="payNote"></div>
+   </fieldset>
+  </div>
+  <aside class="co-side"><div class="sum">
+   <h2>최종 결제 금액</h2>
+   <dl><div><dt>상품 금액</dt><dd id="kGoods">0원</dd></div><div><dt>상품 · 리필 할인</dt><dd id="kDisc" class="minus">0원</dd></div><div><dt>쿠폰 할인</dt><dd id="kCoupon" class="minus">0원</dd></div><div><dt>적립금 사용</dt><dd id="kPt" class="minus">0원</dd></div><div><dt>배송비</dt><dd id="kShip">0원</dd></div></dl>
+   <div class="s-total"><span>총 결제 금액</span><b id="kTotal">0원</b></div>
+   <div class="agree"><label class="chk"><input type="checkbox" id="agAll"><span></span><b>주문 내용을 확인했으며 모두 동의합니다</b></label>
+    <label class="chk sm"><input type="checkbox" class="ag" required><span></span>(필수) 구매 조건 확인 및 결제 진행 동의</label>
+    <label class="chk sm"><input type="checkbox" class="ag" required><span></span>(필수) 개인정보 수집 · 이용 및 제3자 제공 동의</label></div>
+   <p class="err" id="coErr" role="alert"></p>
+   <button type="submit" class="btn b-dark full" id="payBtn"><span>결제하기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></button>
+   <p class="m-note">샘플 사이트라 실제 결제는 이루어지지 않습니다. </p>
+  </div></aside>
+ </form>
+</div></section>
+
+</main>
+
+<div class="sample" role="note"><b>E-COMMERCE</b><span>오안나니 2,990,000원~ 플랜 샘플</span><a href="../">다른 샘플</a><a href="../../#price">오안나니로</a><button type="button" aria-label="안내 닫기" onclick="this.parentNode.remove()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div><h3 id="dlg-t">샘플 사이트의 예시 버튼입니다</h3><p>실제 제작 시에는 카카오톡 상담, 인스타그램, 고객센터 게시판 등 원하시는 기능으로 연결해 드립니다.</p><div class="acts"><a class="btn b-dark" href="../../#contact"><span>오안나니에 제작 문의</span></a><button class="btn b-line" type="button" data-x><span>닫기</span></button></div></div></div>
+<div class="modal pgm" id="pgModal" role="dialog" aria-modal="true" aria-labelledby="pg-t"><div class="m-box pg-box">
+ <div class="pg-top"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> 안전결제 (데모)</span><button type="button" data-mx aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="pg-body" id="pgStep1"><h3 id="pg-t">결제 확인</h3><p class="pg-amt" id="pgAmt"></p><p class="pg-m" id="pgMethod"></p>
+  <p class="m-note">실제 쇼핑몰에서는 이 자리에 계약한 PG사(토스페이먼츠, KG이니시스, 나이스페이 등)의 결제창이 열립니다. 이 샘플은 카드 번호 등 결제 정보를 받지 않습니다.</p>
+  <button type="button" class="btn b-dark full" id="pgOk"><span>결제 승인 (데모)</span></button></div>
+ <div class="pg-body" id="pgStep2" hidden><div class="spin"></div><h3>결제를 승인하고 있어요</h3><ul class="pg-steps"><li>결제 정보 확인</li><li>승인 요청</li><li>주문 생성</li></ul></div>
+</div></div>
+<div class="modal" id="addrModal" role="dialog" aria-modal="true" aria-labelledby="ad-t"><div class="m-box">
+ <div class="m-h"><h3 id="ad-t">주소 검색 (데모)</h3><button type="button" data-mx aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <p class="m-note">실제 제작 시 우편번호 검색 서비스가 연동됩니다. 아래 예시 주소 중 하나를 고르세요.</p>
+ <ul class="ad-list"><li><button type="button" data-zip="04700" data-a="서울특별시 성동구 ○○로 00 (예시동)">04700 · 서울특별시 성동구 ○○로 00 (예시동)</button></li><li><button type="button" data-zip="13500" data-a="경기도 성남시 분당구 ○○로 000 (샘플아파트)">13500 · 경기도 성남시 분당구 ○○로 000 (샘플아파트)</button></li><li><button type="button" data-zip="48000" data-a="부산광역시 해운대구 ○○로 00 (예시아파트)">48000 · 부산광역시 해운대구 ○○로 00 (예시아파트)</button></li></ul>
+</div></div>
+<script src="../vendor/gsap.min.js" defer></script><script src="../vendor/ScrollTrigger.min.js" defer></script><script src="../vendor/SplitText.min.js" defer></script><script src="../vendor/lenis.min.js" defer></script>
+<script src="assets/data.js?v=20261219s" defer></script><script src="assets/ing.js?v=20261219s" defer></script><script src="../vendor/pro-motion.js?v=20261219w" defer></script><script src="assets/app.js?v=20261219s" defer></script>
+</body>
+</html>
