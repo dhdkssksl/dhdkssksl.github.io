@@ -424,7 +424,7 @@ if(page==='checkout'){
 /* ================= ORDER ================= */
 if(page==='order'){
  const o=LS.get('orders',[]).find(x=>x.no===params.get('no'));
- if(!o){$('#doneT').textContent='주문 정보를 찾을 수 없어요';$('#doneP').textContent='주문 내역은 마이페이지에서 확인할 수 있어요.';$('.ck').style.display='none'}
+ if(!o){$('#doneT').textContent='주문 정보를 찾을 수 없어요';$('#doneP').textContent='주문 내역은 마이페이지에서 확인할 수 있어요.';$('.ck').style.display='none';$('#doneCard').style.display='none';$('#done .kick').style.display='none'}
  else{$('#doneP').innerHTML=`${esc(o.name)}님, 주문해 주셔서 감사합니다.<br>${esc(o.arrive)} 도착 예정이에요.`;
   $('#doneCard').innerHTML=`<dl><div><dt>주문 번호</dt><dd>${esc(o.no)}</dd></div><div><dt>주문 상품</dt><dd>${esc(o.items[0].name)}${o.items.length>1?` 외 ${o.items.length-1}건`:''}</dd></div><div><dt>결제 수단</dt><dd>${esc(o.payName)}</dd></div><div><dt>배송지</dt><dd>${esc(o.rname)} · ${esc(o.addr)}</dd></div><div><dt>결제 금액</dt><dd style="font-size:20px">${won(o.total)}</dd></div></dl>`+
    (o.pay==='vbank'?`<div class="vb"><b>입금 계좌 안내 (예시)</b><br>○○은행 000-000000-00-000 · 예금주 (주)오안나니홈<br>${dayStr(new Date(Date.parse(o.date)+864e5),true)}까지 입금해 주세요.</div>`:'')}
