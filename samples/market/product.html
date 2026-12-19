@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>상품 상세 — 오안나니 마켓 (E-COMMERCE 샘플)</title>
+<meta name="description" content="산지 · 보관 정보, 정기배송 선택, 리뷰, Q&A를 갖춘 상품 상세 페이지 샘플입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="오안나니 마켓 (E-COMMERCE 샘플)">
+<meta property="og:title" content="상품 상세 — 오안나니 마켓 (E-COMMERCE 샘플)"><meta property="og:description" content="산지 · 보관 정보, 정기배송 선택, 리뷰, Q&A를 갖춘 상품 상세 페이지 샘플입니다.">
+<meta property="og:url" content="https://dhdkssksl.github.io/samples/market/product.html"><meta property="og:image" content="https://dhdkssksl.github.io/samples/market/thumb.jpg">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232e6b3f'/%3E%3Cpath d='M19 32V21h2v11Z' fill='%23f6f3ea'/%3E%3Cpath d='M20 23c-6.6 0-9.6-3.8-9.6-9.6 6.6 0 9.6 3.8 9.6 9.6Z' fill='%23f6f3ea'/%3E%3Cpath d='M20 20.5c0-5.8 3.1-8.7 9.2-8.7 0 5.8-3.1 8.7-9.2 8.7Z' fill='%23f2c94c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261219m">
+<script>document.documentElement.classList.add('js-pm')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"오안나니 마켓 (샘플)","url":"https://dhdkssksl.github.io/samples/market/","description":"오안나니 E-COMMERCE 플랜 샘플 사이트의 가상 신선식품 마켓입니다."}</script>
+</head>
+<body class="mk-site product" data-page="product">
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="pt" aria-hidden="true"><span><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M19 32V21h2v11Z" style="fill:var(--mkf,#f6f3ea)"/><path d="M20 23c-6.6 0-9.6-3.8-9.6-9.6 6.6 0 9.6 3.8 9.6 9.6Z" style="fill:var(--mkf,#f6f3ea)"/><path d="M20 20.5c0-5.8 3.1-8.7 9.2-8.7 0 5.8-3.1 8.7-9.2 8.7Z" fill="#f2c94c"/></svg></span></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+<header class="hd">
+ <div class="ann" aria-label="공지"><div class="ann-in"><p class="on">밤 11시까지 주문하면 <b>내일 아침 7시 전</b> 도착</p><p>4만원 이상 구매 시 <b>무료배송</b></p><p>정기배송은 언제나 <b>10% 할인</b></p></div></div>
+ <div class="wrap nav">
+  <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
+  <a class="logo" href="index.html" aria-label="오안나니 마켓 메인"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M19 32V21h2v11Z" style="fill:var(--mkf,#f6f3ea)"/><path d="M20 23c-6.6 0-9.6-3.8-9.6-9.6 6.6 0 9.6 3.8 9.6 9.6Z" style="fill:var(--mkf,#f6f3ea)"/><path d="M20 20.5c0-5.8 3.1-8.7 9.2-8.7 0 5.8-3.1 8.7-9.2 8.7Z" fill="#f2c94c"/></svg><span class="wm"><b>OANNANI</b><i>market</i></span></a>
+  <nav class="gnb" aria-label="카테고리"><a href="shop.html" class="g" data-nav="shop.html"><span>Shop All</span></a><a href="shop.html?cat=fruit" class="g" data-nav="shop.html?cat=fruit"><span>Fruit</span></a><a href="shop.html?cat=veg" class="g" data-nav="shop.html?cat=veg"><span>Vegetable</span></a><a href="shop.html?cat=meat" class="g" data-nav="shop.html?cat=meat"><span>Meat & Fish</span></a><a href="shop.html?cat=dairy" class="g" data-nav="shop.html?cat=dairy"><span>Dairy</span></a><a href="shop.html?cat=pantry" class="g" data-nav="shop.html?cat=pantry"><span>Pantry</span></a></nav>
+  <div class="hicons">
+   <button class="hi" type="button" data-open-search aria-label="검색"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <a class="hi hide-m" href="mypage.html" data-acc aria-label="마이페이지"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+   <a class="hi hide-m" href="mypage.html#wish" aria-label="찜한 상품"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><b class="cnt" data-wish-count hidden>0</b></a>
+   <button class="hi" type="button" data-open-cart aria-label="장바구니 열기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="cnt" data-cart-count hidden>0</b></button>
+  </div>
+ </div>
+ <div class="mega" id="mega"><div class="wrap mg">
+ <div><h4>카테고리</h4><ul class="mg-cats"><li><a href="shop.html"><span>전체 상품</span><small>All</small></a></li><li><a href="shop.html?cat=fruit"><span>과일</span><small>Fruit</small></a></li><li><a href="shop.html?cat=veg"><span>채소</span><small>Vegetable</small></a></li><li><a href="shop.html?cat=meat"><span>정육 · 수산</span><small>Meat & Fish</small></a></li><li><a href="shop.html?cat=dairy"><span>유제품 · 달걀</span><small>Dairy & Eggs</small></a></li><li><a href="shop.html?cat=pantry"><span>쌀 · 빵 · 꿀</span><small>Pantry</small></a></li></ul></div>
+ <div><h4>추천</h4><ul class="mg-links"><li><a href="shop.html?sort=new">신상품</a></li><li><a href="shop.html?sort=best">베스트</a></li><li><a href="shop.html?sale=1">오늘의 특가</a></li><li><a href="index.html#sub">정기배송</a></li><li><a href="index.html#season">제철 달력</a></li></ul></div>
+ <a class="mg-card" href="index.html#farm"><figure><img src="img/e-farm.webp" alt="" loading="lazy"></figure><span>Farm Story</span><b>산지에서 문 앞까지 &rarr;</b></a>
+ <a class="mg-card" href="product.html?id=p10"><figure><img src="img/e-baskets.webp" alt="" loading="lazy"></figure><span>Veggie Box</span><b>이번 주 채소 꾸러미 &rarr;</b></a>
+</div></div>
+ <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="mmenu" id="mmenu"><div class="wrap mmw"><ul><li><a class="mi" href="shop.html"><span>전체</span><small>Shop All</small></a></li><li><a class="mi" href="shop.html?cat=fruit"><span>과일</span><small>Fruit</small></a></li><li><a class="mi" href="shop.html?cat=veg"><span>채소</span><small>Vegetable</small></a></li><li><a class="mi" href="shop.html?cat=meat"><span>정육 · 수산</span><small>Meat & Fish</small></a></li><li><a class="mi" href="shop.html?cat=dairy"><span>유제품</span><small>Dairy</small></a></li><li><a class="mi" href="shop.html?cat=pantry"><span>쌀 · 빵</span><small>Pantry</small></a></li></ul><div class="mfoot"><a href="mypage.html">마이페이지</a><a href="mypage.html#wish">찜한 상품</a><a href="cart.html">장바구니</a><a href="index.html#sub">정기배송</a><a href="admin.html">관리자 데모</a></div></div></div>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="상품 검색"><div class="wrap">
+ <form class="sf" action="shop.html"><label class="sr" for="sq">검색어</label><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sq" name="q" type="search" placeholder="오늘 저녁 뭐 먹지? 식재료를 검색해 보세요" autocomplete="off"><button type="button" class="sx" data-close-search aria-label="검색 닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+ <div class="s-hot"><span>인기 검색어</span><a href="shop.html?q=딸기">딸기</a><a href="shop.html?q=한우">한우</a><a href="shop.html?q=유정란">유정란</a><a href="shop.html?q=샐러드">샐러드</a><a href="shop.html?q=꾸러미">꾸러미</a></div>
+ <div class="s-res" id="sres"></div>
+</div></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t" aria-hidden="true">
+ <div class="dr-in">
+  <div class="dr-h"><h2 id="dr-t">장바구니 <b data-cart-count2>0</b></h2><button type="button" data-close-cart aria-label="장바구니 닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ship-bar" data-shipbar><p></p><div><i></i></div></div>
+  <div class="dr-list" id="drlist"></div>
+  <div class="dr-f"><div class="dr-sum"><span>합계</span><b data-cart-total>0원</b></div><a class="btn b-dark full" href="checkout.html" data-go-checkout><span>주문하기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="dr-cart" href="cart.html">장바구니 전체 보기</a></div>
+ </div>
+</aside>
+<div class="dim" id="dim"></div>
+<main id="main">
+
+<section class="pd-s"><div class="wrap">
+ <nav class="crumb" aria-label="현재 위치"><a href="index.html">Home</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><a href="shop.html" id="pdCatLink">전체</a><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span id="pdCrumb"></span></nav>
+ <div class="pd">
+  <div class="gal">
+   <div class="g-thumbs" id="gThumbs" role="tablist" aria-label="상품 이미지"></div>
+   <div class="g-main" id="gMain" data-cursor="Zoom"><img id="gImg" src="" alt=""><div class="g-lens" id="gLens"></div><span class="g-badge" id="gBadge" hidden></span><div class="g-dots" id="gDots"></div></div>
+  </div>
+  <div class="info" id="pdInfo">
+   <a class="brand" id="pdBrand" href="shop.html"></a>
+   <h1 id="pdName"></h1>
+   <p class="en" id="pdEn"></p>
+   <a class="rate" href="#reviews" id="pdRate"><span class="stars" style="--r:5"></span><b></b><span></span></a>
+   <div class="price" id="pdPrice"></div>
+   <div class="coupon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>신규 회원 <b>10% 쿠폰</b> 적용 시 <b id="pdCoupon"></b></span><a href="account.html#signup">받기</a></div>
+   <dl class="meta">
+    <div><dt>배송</dt><dd><b id="pdShip"></b><span id="pdArrive"></span></dd></div>
+    <div><dt>산지</dt><dd id="pdOrigin"></dd></div>
+    <div><dt>보관</dt><dd id="pdKeep"></dd></div>
+    <div><dt>적립</dt><dd id="pdPoint"></dd></div>
+   </dl>
+   <div class="opt" id="pdSubOpt"><h3>구매 방식</h3>
+    <div class="buy-mode" role="radiogroup" aria-label="구매 방식"><button type="button" role="radio" class="on" aria-checked="true" data-mode="once"><b>한 번 구매</b><small id="pdOncePrice"></small></button><button type="button" role="radio" aria-checked="false" data-mode="sub"><b>정기배송 <em>10%</em></b><small id="pdSubPrice"></small></button></div>
+    <div class="cycle" id="pdCycle" role="radiogroup" aria-label="배송 주기" hidden><button type="button" role="radio" class="on" aria-checked="true" data-cyc="매주">매주</button><button type="button" role="radio" aria-checked="false" data-cyc="격주">격주</button><button type="button" role="radio" aria-checked="false" data-cyc="4주마다">4주마다</button><span>배송 전날까지 건너뛰기 · 해지 가능</span></div>
+   </div>
+   <div class="opt"><h3>옵션</h3><div class="sz" id="pdSizes" role="radiogroup" aria-label="옵션 선택"></div></div>
+   <div class="qtyrow"><div class="qty" data-qty><button type="button" data-q="-1" aria-label="수량 줄이기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><input id="pdQty" type="number" value="1" min="1" max="99" aria-label="수량"><button type="button" data-q="1" aria-label="수량 늘리기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><p class="stock" id="pdStock"></p></div>
+   <div class="total"><span>총 상품 금액</span><b id="pdTotal">0원</b></div>
+   <div class="acts" id="pdActs">
+    <button type="button" class="wish-b" id="pdWish" aria-pressed="false" aria-label="찜하기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+    <button type="button" class="btn b-line" id="pdCart"><span>장바구니</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>
+    <button type="button" class="btn b-dark" id="pdBuy"><span>바로 구매</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+   <ul class="perks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>새벽배송</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>4만원 이상 무료배송</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>냉장 포장</li></ul>
+   <details class="acc"><summary>상품 정보 제공 고시<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><table class="tbl"><tbody id="pdNotice"></tbody></table></div></details>
+   <details class="acc"><summary>배송 · 교환 · 환불<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p>· 밤 11시 이전 결제 시 다음 날 아침 7시 전 도착 (새벽배송 가능 지역 · 예시)<br>· 그 밖의 지역은 택배로 1–2일 안에 도착해요.<br>· 4만원 미만 주문 시 배송비 3,000원<br>· 신선식품 특성상 단순 변심에 의한 반품은 어려워요. 받은 상품에 문제가 있으면 사진과 함께 알려 주세요. (샘플 정책)</p></div></details>
+  </div>
+ </div>
+</div></section>
+<nav class="pd-tabs" id="pdTabs" aria-label="상품 상세 메뉴"><div class="wrap"><a href="#detail" class="on">상세 정보</a><a href="#reviews">리뷰 <b id="tabRv"></b></a><a href="#qna">Q&amp;A</a><a href="#related">함께 보면 좋은</a></div></nav>
+<section class="dt-s" id="detail"><div class="wrap dt">
+ <span class="kick">Detail</span>
+ <h2 id="dtTitle" data-split></h2>
+ <p class="dt-lead" id="dtLead" data-up></p>
+ <figure class="dt-img" data-reveal="up"><img id="dtImg1" src="" alt="" loading="lazy"></figure>
+ <div class="dt-two"><figure data-reveal="left"><img id="dtImg2" src="" alt="" loading="lazy"></figure><div data-up><h3>산지에서 문 앞까지</h3><p>오안나니 마켓은 산지와 직접 거래해요. 주문이 모이면 수확하고, 선별한 뒤 냉장 상태로 밤사이 옮겨 아침 전에 도착합니다.</p><ul class="dt-points"><li><b>01</b>수확 · 선별 후 바로 출고</li><li><b>02</b>0–5℃ 콜드체인 배송</li><li><b>03</b>종이 박스 · 재사용 보냉 팩</li></ul></div></div>
+ <figure class="dt-img wide" data-expand><img id="dtImg3" src="" alt="" loading="lazy"></figure>
+</div></section>
+<section class="rvw-s" id="reviews"><div class="wrap">
+ <div class="s-head"><div><span class="kick">Reviews</span><h2>구매 후기 <small class="rv-ex">예시</small></h2></div><button type="button" class="btn b-dark" id="rvWrite"><span>리뷰 쓰기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></button></div>
+ <div class="rv-top">
+  <div class="rv-avg"><b id="rvAvg">0</b><span class="stars" id="rvStars" style="--r:5"></span><p id="rvCnt"></p></div>
+  <ul class="rv-dist" id="rvDist"></ul>
+  <div class="rv-photos" id="rvPhotos"></div>
+ </div>
+ <div class="rv-bar"><div class="tabs sm" id="rvSort"><button class="on" data-s="best">베스트순</button><button data-s="new">최신순</button><button data-s="photo">포토 리뷰</button></div></div>
+ <ul class="rv-list" id="rvList"></ul>
+ <button type="button" class="btn b-line" id="rvMore"><span>리뷰 더 보기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div></section>
+<section class="qna-s" id="qna"><div class="wrap">
+ <div class="s-head"><div><span class="kick">Q&amp;A</span><h2>상품 문의</h2></div><a class="btn b-line" href="#" data-demo><span>문의하기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></a></div>
+ <div class="qna">
+  <details class="acc"><summary><em>답변완료</em>새벽배송 지역이 아니면 어떻게 받나요?<small>김○○ · 2026.12.10</small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p><b>A.</b> 새벽배송이 어려운 지역은 택배로 보내 드려요. 평일 기준 1–2일 안에 받아 보실 수 있어요. (예시 답변)</p></div></details>
+  <details class="acc"><summary><em>답변완료</em>정기배송은 언제 결제되나요?<small>이○○ · 2026.12.07</small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p><b>A.</b> 배송 전날 오후에 결제돼요. 그 전까지 마이페이지에서 건너뛰기나 해지를 할 수 있어요. (예시 답변)</p></div></details>
+  <details class="acc"><summary><em>답변완료</em>보냉 팩은 어떻게 버리나요?<small>박○○ · 2026.12.02</small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><p><b>A.</b> 다음 배송 때 문 앞에 내놓아 주시면 회수해 가요. 종이 박스는 종이류로 분리배출해 주세요. (예시 답변)</p></div></details>
+ </div>
+</div></section>
+<section class="rel-s" id="related"><div class="wrap">
+ <div class="s-head"><div><span class="kick">You may also like</span><h2>함께 담으면 좋은 상품</h2></div></div>
+ <div class="grid g4" id="relGrid"></div>
+ <div id="recentWrap" hidden><h3 class="rc-t">최근 본 상품</h3><div class="recent" id="recent"></div></div>
+</div></section>
+<div class="mbuy" id="mbuy"><button type="button" class="wish-b" data-mwish aria-label="찜하기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button><button type="button" class="btn b-line" data-mcart><span>장바구니</span></button><button type="button" class="btn b-dark" data-mbuy><span>구매하기</span></button></div>
+
+</main>
+<section class="nl"><div class="wrap nl-in">
+ <div><span class="kick">Newsletter</span><h2 data-split>첫 장보기 <em>10%</em> 쿠폰을<br>메일로 보내 드려요</h2></div>
+ <form class="nl-f" data-newsletter novalidate><label class="sr" for="nle">이메일</label><input id="nle" type="email" placeholder="이메일 주소" required><button class="btn b-dark" type="submit"><span>구독하기</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p>매주 금요일, 제철 소식과 간단한 레시피를 보내 드립니다. 언제든 구독을 해지할 수 있어요.</p></form>
+</div></section>
+<footer class="ft">
+ <div class="wrap">
+  <div class="fgrid">
+   <div class="f-brand"><a class="logo" href="index.html" aria-label="오안나니 마켓 메인"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M19 32V21h2v11Z" style="fill:var(--mkf,#f6f3ea)"/><path d="M20 23c-6.6 0-9.6-3.8-9.6-9.6 6.6 0 9.6 3.8 9.6 9.6Z" style="fill:var(--mkf,#f6f3ea)"/><path d="M20 20.5c0-5.8 3.1-8.7 9.2-8.7 0 5.8-3.1 8.7-9.2 8.7Z" fill="#f2c94c"/></svg><span class="wm"><b>OANNANI</b><i>market</i></span></a><p>산지에서 문 앞까지,<br>제철 식재료 새벽배송 마켓</p></div>
+   <div><h4>고객센터</h4><p class="f-tel">1600-0000</p><p>매일 07:00 – 19:00 (예시)<br>새벽배송 문의는 1:1 문의로 남겨 주세요</p><a class="f-chat" href="#" data-demo><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span>1:1 문의하기</span></a></div>
+   <div><h4>Shop</h4><ul><li><a href="shop.html">전체 상품</a></li><li><a href="shop.html?cat=fruit">과일</a></li><li><a href="shop.html?cat=veg">채소</a></li><li><a href="shop.html?cat=meat">정육 · 수산</a></li><li><a href="shop.html?cat=dairy">유제품</a></li><li><a href="shop.html?cat=pantry">쌀 · 빵</a></li></ul></div>
+   <div><h4>Help</h4><ul><li><a href="mypage.html">주문 · 배송 조회</a></li><li><a href="index.html#sub">정기배송 안내</a></li><li><a href="#" data-demo>신선 상품 교환 · 환불 안내</a></li><li><a href="#" data-demo>새벽배송 가능 지역</a></li><li><a href="admin.html">관리자 데모</a></li></ul></div>
+  </div>
+  <div class="f-info">
+   <p><b>(주)오안나니마켓 (가상)</b> · 대표 홍길동 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-서울○○-0000호<br>서울특별시 ○○구 ○○로 00 · help@example.com · 개인정보보호책임자 홍길동</p>
+   <p class="f-esc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>고객님의 안전 거래를 위해 결제 시 구매안전서비스(에스크로)를 이용하실 수 있습니다. (샘플 문구)</span></p>
+  </div>
+  <div class="fbt"><span>© 2026 OANNANI MARKET. 가상의 쇼핑몰이며 상품 · 가격 · 산지 · 생산자 · 리뷰 · 회사 정보는 모두 예시입니다. 실제 결제와 배송은 이루어지지 않습니다. 사진: Unsplash</span><span>Made by <a href="../../"><b>오안나니</b></a> · E-COMMERCE 플랜 샘플</span></div>
+ </div>
+</footer>
+<div class="sample" role="note"><b>E-COMMERCE</b><span>오안나니 2,990,000원~ 플랜 샘플</span><a href="../">다른 샘플</a><a href="../../#price">오안나니로</a><button type="button" aria-label="안내 닫기" onclick="this.parentNode.remove()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div><h3 id="dlg-t">샘플 사이트의 예시 버튼입니다</h3><p>실제 제작 시에는 카카오톡 상담, 인스타그램, 고객센터 게시판 등 원하시는 기능으로 연결해 드립니다.</p><div class="acts"><a class="btn b-dark" href="../../#contact"><span>오안나니에 제작 문의</span></a><button class="btn b-line" type="button" data-x><span>닫기</span></button></div></div></div>
+<div class="modal" id="rvModal" role="dialog" aria-modal="true" aria-labelledby="rvm-t"><form class="m-box" id="rvForm" novalidate>
+ <div class="m-h"><h3 id="rvm-t">리뷰 쓰기</h3><button type="button" data-mx aria-label="닫기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <p class="m-p" id="rvmProd"></p>
+ <div class="star-in" id="starIn" role="radiogroup" aria-label="별점"><button type="button" data-v="1" aria-label="1점"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg></button><button type="button" data-v="2" aria-label="2점"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg></button><button type="button" data-v="3" aria-label="3점"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg></button><button type="button" data-v="4" aria-label="4점"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg></button><button type="button" data-v="5" aria-label="5점"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></svg></button><span id="starTxt">별점을 선택해 주세요</span></div>
+ <label class="fld"><span>리뷰 내용</span><textarea id="rvText" rows="4" maxlength="500" placeholder="맛과 신선도는 어땠나요? (10자 이상)"></textarea><small><b id="rvLen">0</b> / 500</small></label>
+ <p class="m-note">샘플 사이트라 작성한 리뷰는 이 브라우저에만 저장됩니다.</p>
+ <button type="submit" class="btn b-dark full"><span>등록하기</span></button>
+</form></div>
+<script src="../vendor/gsap.min.js" defer></script><script src="../vendor/ScrollTrigger.min.js" defer></script><script src="../vendor/SplitText.min.js" defer></script><script src="../vendor/lenis.min.js" defer></script>
+<script src="assets/data.js?v=20261219m" defer></script><script src="../vendor/pro-motion.js?v=20261219w" defer></script><script src="assets/app.js?v=20261219m" defer></script>
+</body>
+</html>

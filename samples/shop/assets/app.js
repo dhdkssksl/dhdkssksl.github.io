@@ -62,9 +62,9 @@ function addToCart(id,o={}){
  const p=byId(id);if(!p)return false;
  if(p.stock<=0){toast('품절된 상품이에요. 재입고 알림을 신청해 주세요.',{icon:IC.x});return false}
  const color=o.color||(p.colors[0]||{}).n||'',size=o.size||(p.sizes[0]||{}).n||'',qty=Math.max(1,o.qty||1);
- const c=cart(),key=[id,color,size].join('|'),f=c.find(it=>it.key===key);
- if(f)f.qty=Math.min(99,f.qty+qty);else c.unshift({key,id,color,size,qty});
- fly(o.img);setTimeout(()=>setCart(c,true),RM?0:700);
+ const key=[id,color,size].join('|');
+ const apply=()=>{const c=cart(),f=c.find(it=>it.key===key);if(f)f.qty=Math.min(99,f.qty+qty);else c.unshift({key,id,color,size,qty});setCart(c,true)};
+ fly(o.img);setTimeout(apply,RM?0:700);
  if(!o.silent)toast(`장바구니에 담았어요`,{img:p.img,link:['보기','cart.html']});
  return true;
 }
