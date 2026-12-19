@@ -134,7 +134,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 #smsDraft #smsStatus{font-size:13px}
 }</style>
 <link rel="stylesheet" href="vendor/mobile.css?v=20261217">
-<style>#industry{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid #ffffff30}#sector{background:#242421;color:white;border:1px solid #ffffff45;border-radius:12px;font:inherit;font-size:16px;padding:12px 16px;max-width:100%;min-width:0}#found{color:#ff8357;font-weight:700}#groups [hidden]{display:none!important}#groups .sampleMeta{display:block;color:#ddd;margin:12px 0;font-size:14px}@media(max-width:600px){#industry{gap:10px;justify-content:space-between}#sector{order:3;width:100%}}</style></head>
+<style>#industry{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid #ffffff30}#sector{background:#242421;color:white;border:1px solid #ffffff45;border-radius:12px;font:inherit;font-size:16px;padding:12px 16px;max-width:100%;min-width:0}#found{color:#ff8357;font-weight:700}#groups [hidden]{display:none!important}#groups .sampleMeta{display:block;color:#ddd;margin:12px 0;font-size:14px}@media(max-width:600px){#industry{gap:10px;justify-content:space-between}#sector{order:3;width:100%}}</style><style>#categories{display:flex;gap:8px;flex-wrap:wrap;margin-top:38px}#categories button{font:inherit;font-size:15px;cursor:pointer;border-radius:30px;padding:10px 16px;background:#222;color:#eee;border:1px solid #444}#categories button[aria-pressed=true]{color:#141414;background:#ff773f;border-color:#ff773f;font-weight:750}#categories button:hover{border-color:#ff773f}#industry{padding-top:18px}@media(max-width:480px){#categories button{font-size:14px;padding:9px 12px}}</style></head>
 <body>
 <header id="hd">
  <div class="wrap nav">
@@ -156,7 +156,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 </section>
 <div class="tickw" aria-hidden="true"><div class="tick"><div class="tr" id="tr"></div></div></div>
 <div class="wrap">
- <div id="industry"><label for="sector">업종별로 보기</label><select id="sector"></select><span role="status" id="found"></span></div><div id="groups"></div>
+ <div id="categories" role="group" aria-label="분야 선택"></div><div id="industry"><label for="sector">업종별로 보기</label><select id="sector"></select><span role="status" id="found"></span></div><div id="groups"></div>
  <section class="cta rv"><div><h2>마음에 드는<br>스타일이 있으신가요?</h2><p>원하는 샘플을 알려 주시면 그 분위기로 맞춤 제작해 드립니다.</p></div><div class="bt"><a class="btn b-ink" href="../#contact">상담 신청하기 →</a><a class="btn b-ln" href="../#price">가격 보기</a></div></section>
 </div>
 </main>
@@ -164,7 +164,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  <div class="wrap">
   <div class="big" aria-hidden="true">O ANNANI<em>.</em></div>
   <div class="cols">
-   <div><dl><dt>상호</dt><dd>오안나니</dd><dt>대표</dt><dd>김강현</dd><dt>문자 상담</dt><dd><a href="sms:01053084833">010-5308-4833</a> (문자만 가능 · 매일 07–24시)</dd><dt style="white-space:nowrap">업무용 이메일</dt><dd><a href="mailto:dhdkssksl555@gmail.com">dhdkssksl555@gmail.com</a></dd></dl></div>
+   <div><dl><dt>상호</dt><dd>오안나니</dd><dt>대표</dt><dd>김강현</dd><dt>문자 상담</dt><dd><a href="sms:01053084833">010-5308-4833</a> (문자만 가능 · 매일 07–24시 · 답변까지 1~2시간 소요 가능)</dd><dt style="white-space:nowrap">업무용 이메일</dt><dd><a href="mailto:dhdkssksl555@gmail.com">dhdkssksl555@gmail.com</a></dd></dl></div>
    <nav><h4>더 알아보기</h4><a href="../#how">일하는 방식</a><a href="../#process">진행 과정</a><a href="../#price">가격</a><a href="../#why">선택하는 이유</a><a href="../#faq">자주 묻는 질문</a></nav>
    <nav><h4>샘플 사이트</h4><a href="#starter">STARTER 샘플</a><a href="#business">BUSINESS 샘플</a><a href="#professional">PROFESSIONAL 샘플</a><a href="#e-commerce">E-COMMERCE 샘플</a></nav>
   </div>
@@ -210,15 +210,23 @@ document.getElementById('tr').innerHTML=[...tk,...tk,...tk,...tk].map(t=>`<span>
 document.getElementById('groups').innerHTML=groups.map(([n,p,d,items],gi)=>`<section class="grp" id="${id(n)}"><div class="sh rv"><span class="n">0${gi+1} — ${items.length} SAMPLE${items.length>1?'S':''}</span><h2>${n}<em>${p}</em></h2><p>${d}</p></div><div class="list">${items.map(([s,t,h,x])=>`<article class="item rv" data-industry="${t}"><a href="${s}/"><figure><img src="${s}/thumb.jpg" alt="${h} 샘플 사이트 첫 화면" width="800" height="500" loading="lazy"></figure><div class="bd"><span class="tag">${t}</span><h3>${h}</h3><p>${x}</p><span class="sampleMeta">${["1페이지 · 3~7영업일","최대 5페이지 · 7~14영업일","최대 10페이지 · 14~21영업일","페이지 수 협의 · 20~30영업일"][gi]}</span><span class="go">샘플 사이트 보기<i aria-hidden="true">→</i></span></div></a><a class="ask-sample" href="../?sample=${s}#contact">${p} · 이런 사이트 의뢰하기</a></article>`).join('')}</div></section>`).join('');
 (()=>{
  const selector=document.getElementById('sector'),cards=[...document.querySelectorAll('#groups .item')];
- selector.add(new Option('전체 업종',''));
- [...new Set(cards.map(c=>c.dataset.industry))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(t=>selector.add(new Option(t,t)));
+ const categories={'전체':[],'기업·전문직':['business','business-advisory','business-realty','business-motors','pro-bio','pro-ai','pro-law'],'외식·숙박':['starter-cafe','business-stay','pro-dining'],'공간·문화':['pro-architects','starter-space','starter','pro-arts'],'뷰티·운동':['starter-hair','starter-pilates'],'교육·의료':['starter-academy','business-clinic'],'쇼핑몰':['shop']};
+ let active='전체';
+ const matches=c=>active==='전체'||categories[active].includes(c.querySelector('a').getAttribute('href').split('/')[0]);
+ const bar=document.getElementById('categories');
+ function choose(name){
+ active=name;bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)));
+ selector.replaceChildren(new Option('전체 업종',''));
+ [...new Set(cards.filter(matches).map(c=>c.dataset.industry))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(t=>selector.add(new Option(t,t)));filter();
+ }
+ Object.keys(categories).forEach(name=>{const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>choose(name);bar.append(btn)});
  function filter(){
- cards.forEach(c=>{c.hidden=!!selector.value&&c.dataset.industry!==selector.value});
+ cards.forEach(c=>{c.hidden=!matches(c)||!!selector.value&&c.dataset.industry!==selector.value});
  document.querySelectorAll('#groups .grp').forEach(g=>{const count=g.querySelectorAll('.item:not([hidden])').length;g.hidden=!count;g.querySelector('.sh .n').textContent=g.querySelector('.sh .n').textContent.split(' — ')[0]+' — '+count+' SAMPLE'+(count===1?'':'S')});
  document.getElementById('found').textContent='샘플 '+cards.filter(c=>!c.hidden).length+'개';
  }
- selector.onchange=filter;filter();
- function clearFilter(){selector.value='';filter()}
+ selector.onchange=filter;choose('전체');
+ function clearFilter(){choose('전체')}
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',clearFilter));window.addEventListener('hashchange',clearFilter);
 })();
 const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('on',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
@@ -229,7 +237,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 <script defer src="../sms-qr.js"></script>
 <dialog id="smsDraft" aria-labelledby="smsTitle">
 <button type="button" aria-label="닫기" id="smsClose">×</button>
-<h2 id="smsTitle">문자 상담 양식</h2><p>010-5308-4833 · 문자만 가능</p>
+<h2 id="smsTitle">문자 상담 양식</h2><p>010-5308-4833 · 문자만 가능</p><p>운영 시간에도 답변까지 1~2시간이 걸릴 수 있어요. 자정 이후 접수한 문의는 오전 7시부터 순서대로 답변드려요.</p>
 <p>아는 항목만 채워 주세요. 문자 앱에서 내용을 확인하고 직접 전송해 주세요.</p>
 <aside id="smsScan"><b>휴대폰으로 문자 보내기</b><br><canvas id="smsQR" hidden aria-label="상담 내용이 담긴 문자 QR코드"></canvas><p id="smsTip" role="status"></p><label style="font-size:14px;cursor:pointer"><input id="directSMS" type="checkbox"> 문자 앱 바로 연결 QR 사용</label></aside><textarea id="smsText" aria-label="상담 문자 내용" rows="10"></textarea>
 <div><button class="btn b-ln" type="button" id="smsCopy">양식 복사</button><a id="smsOpen" class="btn b-or" href="sms:01053084833">문자 앱 열기</a></div>
