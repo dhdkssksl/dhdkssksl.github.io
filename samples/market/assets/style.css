@@ -1114,3 +1114,16 @@ h2 em{font-weight:500}
 .season-s .pc-wish{color:var(--ink)}
 .season-s h2{font-size:clamp(30px,3vw,44px)}
 @media (max-width:600px){.m-hero .h-btns{display:flex;gap:8px}.m-hero .h-btns .btn{flex:1 1 auto;padding:0 14px;font-size:14.5px;gap:6px}}
+
+/* 브랜드 로고 (2026-12-20, 대표 제공 로고 이미지) */
+.logo{gap:12px}
+.lgm,.lgw,.lgf{display:inline-flex;flex:none}
+.lgm img,.lgw img,.lgf img{display:block;height:100%;width:auto}
+.lgm{height:44px}.lgw{height:30px}
+.lgf{height:150px}
+.lgm .d,.lgw .d,.lgf .l{display:none}
+.ft .lgm .l,.ft .lgw .l,.aside .lgm .l{display:none}
+.ft .lgm .d,.ft .lgw .d,.aside .lgm .d{display:block}
+.ft .lgm{height:52px}.ft .lgw{height:36px}
+.alogo .lgm{height:34px}
+@media (max-width:600px){.lgm{height:36px}.lgw{height:24px}.lgf{height:120px}}
