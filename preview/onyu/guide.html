@@ -19,7 +19,8 @@ h1{font-family:"Noto Serif KR",serif;font-weight:400;font-size:34px;line-height:
 .sum{margin-top:30px;background:#2f2d2b;color:#f5f1ea;padding:24px 24px}
 .sum b{display:block;font-size:17px;margin-bottom:8px}
 .sum ol{padding-left:20px}
-.sum li{margin:4px 0}
+.sum li{margin:4px 0;color:#f5f1ea}
+.wrap p a,.wrap td a{color:#8a5a3c;text-decoration:underline;text-underline-offset:3px}
 section{margin-top:52px;scroll-margin-top:20px}
 h2{font-family:"Noto Serif KR",serif;font-weight:400;font-size:25px;padding-bottom:10px;border-bottom:1px solid #2f2c29}
 h3{font-size:17px;font-weight:600;margin-top:24px}
@@ -37,7 +38,7 @@ code{background:#f3ede4;padding:1px 6px;font-size:.95em}
 .contact{margin-top:52px;padding:26px 24px;border:1px solid rgba(47,44,41,.15);background:#fff}
 .contact strong{font-size:22px;font-weight:600;display:block;margin-top:6px}
 .foot{margin-top:36px;font-size:13.5px;color:#8a8278;text-align:center}
-@media print{body{background:#fff}.toc{display:none}.wrap{padding:0}}
+@media print{body{background:#fff}.toc{display:none}.wrap{padding:0}section,.box,.warn,table,.sum,.contact{break-inside:avoid}h2{break-after:avoid}}
 @media (max-width:600px){h1{font-size:28px}h2{font-size:22px}th{width:40%}}
 </style>
 </head>
@@ -45,8 +46,8 @@ code{background:#f3ede4;padding:1px 6px;font-size:.95em}
 <div class="wrap">
  <div class="logo">ONYU<small>PILATES</small></div>
  <h1>홈페이지 관리 안내서</h1>
- <p class="lead">원장님이 홈페이지를 운영하면서 알아 두시면 좋은 내용을 정리했어요. 휴대폰에서도 보실 수 있고, 인쇄해 두셔도 좋아요.</p>
- <nav class="toc" aria-label="목차"><a href="#s1">구성</a><a href="#s2">체험 신청 처리</a><a href="#s3">개인정보 관리</a><a href="#s4">방문자 통계</a><a href="#s5">수정 요청</a><a href="#s6">계정 · 소유권</a><a href="#s7">이럴 땐</a></nav>
+ <p class="lead"><b>연습용 샘플 · 가상 업체(온유필라테스)용 예시 안내서예요.</b><br>원장님이 홈페이지를 운영하면서 알아 두시면 좋은 내용을 정리했어요. 휴대폰에서도 보실 수 있고, 인쇄해 두셔도 좋아요.</p>
+ <nav class="toc" aria-label="목차"><a href="#s1">구성</a><a href="#s2">체험 신청 처리</a><a href="#s3">개인정보 관리</a><a href="#s4">방문자 통계</a><a href="#s5">수정 요청 · 무상 유지보수</a><a href="#s6">계정 · 소유권</a><a href="#s7">이럴 땐</a></nav>
 
  <div class="sum">
   <b>꼭 기억해 주세요</b>
@@ -54,7 +55,7 @@ code{background:#f3ede4;padding:1px 6px;font-size:.95em}
    <li>체험 신청이 들어오면 이메일 알림이 와요. 영업시간 안에 전화로 연락해 주세요.</li>
    <li>신청 메일은 상담이 끝나고 6개월이 지나면 삭제해 주세요. (매월 1일 정리 추천)</li>
    <li>방문자 통계는 Cloudflare에 로그인해서 Web Analytics에서 봐요.</li>
-   <li>내용 수정이 필요하면 오안나니로 문자 주세요. 010-5308-4833</li>
+   <li>오픈 후 30일 동안은 오류 수정과 간단한 수정을 무료로 해 드려요. 오안나니로 문자 주세요. 010-5308-4833</li>
   </ol>
  </div>
 
@@ -66,6 +67,7 @@ code{background:#f3ede4;padding:1px 6px;font-size:.95em}
    <tr><th>강사 소개</th><td>강사 4명의 사진, 인사말, 담당 수업, 자격 · 이력</td></tr>
    <tr><th>시설 · 오시는 길</th><td>사진 갤러리, 공간 안내, 주소 복사 · 네이버 지도 길찾기, 주차 안내</td></tr>
    <tr><th>체험 레슨 신청</th><td>신청서. 접수되면 원장님 이메일로 알림이 가요.</td></tr>
+   <tr><th>개인정보 처리방침</th><td>모든 페이지 맨 아래 링크. 어떤 정보를 왜, 얼마나 보관하는지 안내해요. 운영 방식이 바뀌면 이 내용도 함께 고쳐야 해요.</td></tr>
   </table>
   <p>원장님이 직접 글을 고치는 관리자 화면은 계약에 포함되지 않았어요. 수정은 <a href="#s5">5. 수정 요청</a>을 봐 주세요.</p>
  </section>
@@ -111,10 +113,14 @@ code{background:#f3ede4;padding:1px 6px;font-size:.95em}
  </section>
 
  <section id="s5">
-  <h2>5. 수정이 필요할 때</h2>
+  <h2>5. 수정이 필요할 때 · 무상 유지보수</h2>
+  <div class="box"><b>오픈 후 30일 무상 유지보수</b>
+   오픈일부터 30일 동안 아래 작업은 비용 없이 해 드려요. 기간과 내용은 납품 완료 확인서에 적어 드려요.
+   <ul class="list"><li>홈페이지 오류 수정 (화면 깨짐, 신청서 · 메일 알림 오류 등)</li><li>간단한 문구 · 사진 교체 (총 3회까지)</li></ul>
+   <p style="margin-top:8px">새 페이지 추가, 새 기능, 디자인 변경은 무상 범위에 포함되지 않아요. 작업 전에 비용을 먼저 안내해 드려요.</p></div>
   <ul class="list">
    <li>오안나니로 <b>문자</b>를 보내 주세요. 어느 페이지의 어떤 내용을 어떻게 바꿀지 적어 주시면 빨라요. 사진은 원본 파일로 보내 주세요.</li>
-   <li>계약서에 정한 무상 수정 범위를 넘는 수정은 작업 전에 비용을 먼저 안내해 드려요.</li>
+   <li>무상 범위를 넘거나 30일이 지난 뒤의 수정은 작업 전에 비용을 먼저 안내해 드려요.</li>
    <li>시간표 변경, 휴무 공지처럼 자주 바뀌는 내용이 많다면 <b>유지보수(월 5만원~)</b>를 상담해 주세요.</li>
   </ul>
  </section>
@@ -148,7 +154,7 @@ code{background:#f3ede4;padding:1px 6px;font-size:.95em}
   <strong>010-5308-4833</strong>
   <p>전화 대신 문자로 남겨 주시면 확인 후 답장드려요.</p>
  </div>
- <p class="foot">오안나니 · 온유필라테스 홈페이지 관리 안내서 · 연습용 샘플이며 스튜디오 정보는 가상이에요.</p>
+ <p class="foot">오안나니 · 온유필라테스 홈페이지 관리 안내서 v1.0 · 연습용 샘플이며 스튜디오 정보는 가상이에요.</p>
 </div>
 </body>
 </html>

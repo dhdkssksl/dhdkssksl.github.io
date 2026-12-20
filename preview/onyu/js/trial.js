@@ -1,5 +1,6 @@
 (function(){
  var f=document.getElementById('trialForm');if(!f)return;
+ var t0=Date.now();
  var phone=document.getElementById('fPhone');
  phone.addEventListener('input',function(){var d=phone.value.replace(/\D/g,'').slice(0,11);
   phone.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)});
@@ -16,7 +17,17 @@
   var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var rows=[['이름',f.name.value.trim()],['연락처',phone.value],['희망 수업',val('cls')],['시간대',vals('when').join(', ')]];
   document.getElementById('doneSum').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
-  f.style.display='none';var d=document.getElementById('done');d.classList.add('show');d.focus();scrollTo({top:d.getBoundingClientRect().top+scrollY-120,behavior:'smooth'});
+  function done(){f.style.display='none';var d=document.getElementById('done');d.classList.add('show');d.focus();scrollTo({top:d.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
+  var ep=f.getAttribute('data-endpoint'),demo=!ep||location.protocol==='file:'||/github\.io$/.test(location.hostname);
+  if(demo){document.getElementById('fDemo').hidden=false;done();return}
+  var btn=document.getElementById('fSubmit'),err=document.getElementById('fErr'),label=btn.textContent;
+  btn.disabled=true;btn.textContent='보내는 중…';err.hidden=true;
+  var data={name:f.name.value.trim(),phone:phone.value,cls:val('cls'),when:vals('when'),exp:val('exp'),memo:f.memo.value.trim(),agree:document.getElementById('fAgree').checked,website:f.website.value,elapsed:Date.now()-t0};
+  var ts=f.querySelector('[name="cf-turnstile-response"]');if(ts)data.turnstile=ts.value;
+  fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   .then(function(r){if(!r.ok)throw new Error(r.status);done()})
+   .catch(function(){err.hidden=false;err.focus&&err.scrollIntoView({block:'center'})})
+   .then(function(){btn.disabled=false;btn.textContent=label});
  });
 })();
 /* 수업 페이지에서 넘어오면 해당 수업 자동 선택 */

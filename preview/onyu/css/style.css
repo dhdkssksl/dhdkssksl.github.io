@@ -585,3 +585,25 @@ body.lock .totop{opacity:0;visibility:hidden}
 @media (max-width:768px){.help,.keep{font-size:15px}.cred li{font-size:16px}}
 .done .hours{margin-top:14px;padding:14px 18px;background:var(--linen);font-weight:500;font-size:16px}
 .done .hours span{display:block;font-weight:400;font-size:14.5px;color:var(--grey);margin-top:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-err{margin-top:14px;padding:12px 16px;background:#fbeee8;color:#9a4526;font-size:15px;text-align:center}
+.f-err a{text-decoration:underline}
+.submit:disabled{opacity:.6;cursor:wait}
+/* v7 표준 납품: 개인정보 처리방침 */
+.ft-links{grid-column:1/-1;margin-top:8px}
+.ft-links a{color:#f5f1ea;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.policy{max-width:860px;padding-top:56px;padding-bottom:120px}
+.policy h2{font-family:var(--serif);font-weight:400;font-size:22px;margin-top:44px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.policy p,.policy li{color:#4a4540;margin-top:10px}
+.policy ul{padding-left:20px}
+.policy .small{font-size:15px;color:var(--grey)}
+.policy-note{background:#fbf3e6;border-left:3px solid var(--oak-d);padding:14px 16px;font-size:15px}
+.policy-note span{color:var(--grey)}
+.pt{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;background:#fff}
+.pt th,.pt td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.pt th{background:var(--linen);font-weight:500}
+@media (max-width:768px){.pt thead{display:none}.pt tr{display:block;border:1px solid var(--line);margin-bottom:10px}.pt td{display:block;border:0;border-bottom:1px solid var(--line)}.pt td:last-child{border-bottom:0}.policy p,.policy li{font-size:16px}}
+@media (max-width:768px){.pt td::before{content:attr(data-l);display:block;font-size:13.5px;color:var(--oak-d);font-weight:500}}
+
+/* 미리보기 전용 */
+.sample-note{margin-bottom:22px}
