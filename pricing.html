@@ -119,5 +119,14 @@
 <small role="status" id="smsStatus">문자 앱에 내용이 안 보이면 양식을 복사해 붙여 넣어 주세요.</small>
 </dialog>
 <script src="assets/sms.js?v=20261220a"></script>
+<script>
+// Apply the clinic example once. Subsequent changes use the normal calculator.
+(()=>{
+ const query=new URLSearchParams(location.search);
+ if(query.get('plan')!=='2'||query.get('option')!=='booking')return;
+ const booking=[...document.querySelectorAll('#extraList label')].find(label=>label.textContent.includes('예약 시스템'))?.querySelector('input');
+ if(booking&&!booking.checked)booking.click();
+})();
+</script>
 </body>
 </html>
