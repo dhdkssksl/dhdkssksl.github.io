@@ -1,0 +1,30 @@
+(function(){
+ var f=document.getElementById('trialForm');if(!f)return;
+ var phone=document.getElementById('fPhone');
+ phone.addEventListener('input',function(){var d=phone.value.replace(/\D/g,'').slice(0,11);
+  phone.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)});
+ var duo=document.getElementById('duo');
+ f.querySelectorAll('input[name=cls]').forEach(function(r){r.addEventListener('change',function(){duo.classList.toggle('show',r.value.indexOf('듀엣')>-1&&r.checked)})});
+ function val(n){var el=f.querySelector('[name='+n+']:checked');return el?el.value:''}
+ function vals(n){return [].map.call(f.querySelectorAll('[name='+n+']:checked'),function(e){return e.value})}
+ var rules={name:function(){return f.name.value.trim().length>0},phone:function(){return /^01[016789]-?\d{3,4}-?\d{4}$/.test(phone.value)},
+  cls:function(){return !!val('cls')},when:function(){return vals('when').length>0},agree:function(){return document.getElementById('fAgree').checked}};
+ function check(k){var ok=rules[k](),box=f.querySelector('[data-f='+k+']');box.classList.toggle('err',!ok);
+  var inp=box.querySelector('.inp');if(inp)inp.setAttribute('aria-invalid',!ok);return ok}
+ Object.keys(rules).forEach(function(k){var box=f.querySelector('[data-f='+k+']');box.addEventListener('change',function(){if(box.classList.contains('err'))check(k)});box.addEventListener('input',function(){if(box.classList.contains('err'))check(k)})});
+ f.addEventListener('submit',function(e){e.preventDefault();var first=null;
+  Object.keys(rules).forEach(function(k){if(!check(k)&&!first)first=f.querySelector('[data-f='+k+']')});
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});var x=first.querySelector('input,textarea');if(x)x.focus({preventScroll:true});return}
+  var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var rows=[['이름',f.name.value.trim()],['연락처',phone.value],['희망 수업',val('cls')+(f.duo.value.trim()?' (함께: '+f.duo.value.trim()+')':'')],['시간대',vals('when').join(', ')]];
+  document.getElementById('doneSum').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
+  f.style.display='none';var d=document.getElementById('done');d.classList.add('show');d.focus();scrollTo({top:d.getBoundingClientRect().top+scrollY-120,behavior:'smooth'});
+ });
+})();
+/* 수업 페이지에서 넘어오면 해당 수업 자동 선택 */
+(function(){
+ var f=document.getElementById('trialForm');if(!f)return;
+ var map={private:'1:1',duet:'2:1',group:'6:1'},k=new URLSearchParams(location.search).get('cls');
+ if(!map[k])return;
+ f.querySelectorAll('input[name=cls]').forEach(function(r){if(r.value.indexOf(map[k])===0){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}});
+})();

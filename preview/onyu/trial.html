@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>체험 레슨 신청 | 온유필라테스 ONYU PILATES</title>
+<meta name="description" content="온유필라테스 체험 레슨 신청. 50분 1회 30,000원. 신청을 남겨 주시면 원장이 직접 연락드려 일정을 정해요.">
+<meta name="theme-color" content="#faf7f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body class="trial">
+<header class="hd solid" id="hd" data-solid>
+ <div class="wrap">
+  <a href="index.html" class="logo" aria-label="온유필라테스 홈"><b>ONYU</b><span>PILATES</span></a>
+  <nav class="nav" aria-label="주요 메뉴">
+   <a href="classes.html">수업 소개</a>
+   <a href="team.html">강사 소개</a>
+   <a href="space.html">시설 · 오시는 길</a>
+   <a href="trial.html" class="btn btn-char" aria-current="page">체험 레슨 신청</a>
+  </nav>
+  <button class="menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i></button>
+ </div>
+</header>
+
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="메뉴">
+ <div class="top"><span class="logo"><b>ONYU</b><span>PILATES</span></span><button class="x" id="menuClose" aria-label="메뉴 닫기">×</button></div>
+ <nav>
+  <a href="classes.html">수업 소개<small>Classes</small></a>
+  <a href="team.html">강사 소개<small>Instructors</small></a>
+  <a href="space.html">시설 안내<small>Space</small></a>
+  <a href="space.html#location">오시는 길<small>Location</small></a>
+ </nav>
+ <a href="trial.html" class="btn btn-char">체험 레슨 신청 · 1회 30,000원</a>
+</div>
+
+<main>
+ <section class="tp-head">
+  <div class="wrap">
+   <p class="crumb"><a href="index.html">홈</a> · 체험 레슨 신청</p>
+   <p class="eyebrow">Trial Lesson</p>
+   <h1 class="h2">체험 레슨 신청</h1>
+   <p class="lead">신청을 남겨 주시면 담당자가 연락드려 편한 일정을 함께 정해요.</p>
+   <div class="tp-sum"><span>50분 · <strong>1회 30,000원</strong></span><span>상담 + 기구 수업</span><span>처음 오시는 분 환영</span></div>
+  </div>
+ </section>
+
+ <div class="wrap tp">
+  <div>
+   <form id="trialForm" novalidate>
+    <fieldset class="f-sec">
+     <legend><em>01</em>기본 정보</legend>
+     <div class="field" data-f="name"><label for="fName">이름<span class="req" aria-hidden="true">*</span></label>
+      <input class="inp" id="fName" name="name" autocomplete="name" placeholder="홍길동" required aria-describedby="eName"><p class="emsg" id="eName">이름을 입력해 주세요.</p></div>
+     <div class="field" data-f="phone"><label for="fPhone">연락처<span class="req" aria-hidden="true">*</span></label>
+      <input class="inp" id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required aria-describedby="ePhone"><p class="emsg" id="ePhone">연락 가능한 휴대폰 번호를 입력해 주세요.</p></div>
+    </fieldset>
+
+    <fieldset class="f-sec">
+     <legend><em>02</em>희망 수업</legend>
+     <div class="field" data-f="cls"><span class="lbl" id="lCls">어떤 수업이 궁금하세요?<span class="req" aria-hidden="true">*</span></span>
+      <div class="choices" role="radiogroup" aria-labelledby="lCls">
+       <label class="ch"><input type="radio" name="cls" value="1:1 개인 레슨"><span>1:1 개인 레슨<small>내 몸에 꼭 맞춘 수업</small></span></label>
+       <label class="ch"><input type="radio" name="cls" value="2:1 듀엣 레슨"><span>2:1 듀엣 레슨<small>둘이 함께 시작</small></span></label>
+       <label class="ch"><input type="radio" name="cls" value="6:1 소그룹 레슨"><span>6:1 소그룹 레슨<small>부담 없이 규칙적으로</small></span></label>
+       <label class="ch"><input type="radio" name="cls" value="상담 후 결정"><span>잘 모르겠어요<small>상담 후 추천받을게요</small></span></label>
+      </div>
+      <p class="emsg">희망 수업을 골라 주세요.</p>
+      <div class="duo" id="duo"><label for="fDuo" class="lbl" style="margin-top:6px">함께 오실 분 이름<span class="opt">선택</span></label><input class="inp" id="fDuo" name="duo" placeholder="예) 김민지" aria-describedby="duoHelp"><p class="help" id="duoHelp">비워 두셔도 신청돼요. 연락드릴 때 함께 여쭤볼게요.</p></div>
+     </div>
+     <div class="field" data-f="when"><span class="lbl" id="lWhen">편한 시간대<span class="req" aria-hidden="true">*</span><span class="opt">여러 개 선택 가능</span></span>
+      <div class="choices c4" role="group" aria-labelledby="lWhen">
+       <label class="ch"><input type="checkbox" name="when" value="평일 오전"><span>평일 오전</span></label>
+       <label class="ch"><input type="checkbox" name="when" value="평일 오후"><span>평일 오후</span></label>
+       <label class="ch"><input type="checkbox" name="when" value="평일 저녁"><span>평일 저녁</span></label>
+       <label class="ch"><input type="checkbox" name="when" value="토요일"><span>토요일</span></label>
+      </div>
+      <p class="emsg">편한 시간대를 하나 이상 골라 주세요.</p>
+     </div>
+    </fieldset>
+
+    <fieldset class="f-sec">
+     <legend><em>03</em>추가 정보<span class="opt" style="font-family:var(--sans)">선택</span></legend>
+     <div class="field"><span class="lbl" id="lExp">필라테스 경험<span class="opt">선택</span></span>
+      <div class="choices" role="radiogroup" aria-labelledby="lExp">
+       <label class="ch"><input type="radio" name="exp" value="처음이에요"><span>처음이에요</span></label>
+       <label class="ch"><input type="radio" name="exp" value="해 본 적 있어요"><span>해 본 적 있어요</span></label>
+      </div></div>
+     <div class="field"><label for="fMemo">기타 문의사항<span class="opt">선택</span></label>
+      <textarea class="inp" id="fMemo" name="memo" placeholder="궁금한 점이 있으면 편하게 남겨 주세요."></textarea></div>
+    </fieldset>
+
+    <div class="field agree" data-f="agree">
+     <label><input type="checkbox" id="fAgree" name="agree">[필수] 개인정보 수집 · 이용에 동의합니다.</label>
+     <details><summary>자세히 보기</summary><ul><li>수집 항목: 이름, 연락처, 희망 수업 · 시간대, 필라테스 경험, 문의사항</li><li>이용 목적: 체험 레슨 일정 안내 및 상담</li><li>보관 기간: 상담 완료 후 6개월 뒤 파기</li><li>동의하지 않으실 수 있으나, 이 경우 체험 레슨 신청이 어려워요.</li></ul></details>
+     <p class="keep">신청 정보는 상담 완료 후 <strong>6개월</strong>이 지나면 파기해요.</p>
+     <p class="emsg">개인정보 수집 · 이용에 동의해 주세요.</p>
+    </div>
+    <button type="submit" class="btn btn-char submit">체험 레슨 신청하기</button>
+    <p class="f-note">신청 후 담당자가 연락드려 일정을 정하면 예약이 확정돼요. 결제는 방문하신 날 스튜디오에서 해요.</p>
+   </form>
+
+   <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#2f2d2b" stroke-width="1.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>체험 레슨 신청이 접수되었습니다.</h2>
+    <p class="confirm">담당자가 연락드린 후 예약이 확정됩니다.</p>
+    <p>아직 예약이 확정된 상태는 아니에요. 남겨 주신 연락처로 연락드려 편한 일정을 함께 정할게요.</p>
+    <dl class="sum" id="doneSum"></dl>
+    <div class="btns"><a href="index.html" class="btn btn-char">홈으로</a><a href="space.html#location" class="btn btn-line">오시는 길 보기</a></div>
+    <p class="demo">시안 화면이라 실제로 전송되지 않아요. 실제 사이트에서는 원장님 이메일로 알림이 가요.</p>
+   </div>
+  </div>
+
+  <aside class="aside">
+   <div class="card"><h3>체험 레슨은 이렇게 진행돼요</h3>
+    <ol class="flow"><li><b>온라인 신청</b>지금 이 화면에서 신청해요.</li><li><b>담당자 연락 · 예약 확정</b>전화로 일정을 정하면 예약이 확정돼요.</li><li><b>상담 · 체험 수업</b>몸 상태를 살펴본 뒤 50분 기구 수업을 해요.</li><li><b>맞춤 안내</b>나에게 맞는 수업과 수강료를 안내받아요.</li></ol></div>
+   <div class="card"><h3>처음 오실 때 준비해 주세요</h3>
+    <ul class="bring"><li><span class="ic" aria-hidden="true">👕</span>편한 운동복</li><li><span class="ic" aria-hidden="true">🧦</span>미끄럼 방지 양말</li><li><span class="ic" aria-hidden="true">💧</span>개인 물병</li></ul>
+    <p class="tip">수업 10분 전에 오시면 여유 있게 상담하고 시작할 수 있어요.</p></div>
+   <div class="card"><h3>스튜디오 안내</h3>
+    <dl><div><dt>주소</dt><dd>성남시 분당구 정자일로 123 온유빌딩 4층</dd></div><div><dt>운영</dt><dd>평일 07–22시 · 토 09–16시</dd></div><div><dt>주차</dt><dd>지하 2시간 무료</dd></div></dl></div>
+  </aside>
+ </div>
+</main>
+
+<footer class="ft">
+ <div class="wrap">
+  <div><span class="logo"><b>ONYU</b><span>PILATES</span></span><p>나를 온전히 돌보는 시간<br>분당 정자동 필라테스 스튜디오</p></div>
+  <div><h4>스튜디오</h4>경기도 성남시 분당구 정자일로 123 온유빌딩 4층<br>대표 이서윤 · 010-0000-0000</div>
+  <div><h4>운영 시간</h4>평일 07:00 – 22:00<br>토요일 09:00 – 16:00 · 일요일 · 공휴일 휴무</div>
+  <p class="copy">© 2026 ONYU PILATES. 시안용 가상 정보이며, 사진은 AI로 생성한 예시 이미지입니다.</p>
+ </div>
+</footer>
+
+<script src="js/main.js?v=6"></script>
+<script src="js/trial.js?v=6"></script>
+</body>
+</html>
