@@ -583,3 +583,5 @@ body.lock .totop{opacity:0;visibility:hidden}
 .cred li{position:relative;padding-left:14px;margin-bottom:4px;color:#55504a}
 .cred li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--oak-d)}
 @media (max-width:768px){.help,.keep{font-size:15px}.cred li{font-size:16px}}
+.done .hours{margin-top:14px;padding:14px 18px;background:var(--linen);font-weight:500;font-size:16px}
+.done .hours span{display:block;font-weight:400;font-size:14.5px;color:var(--grey);margin-top:2px}
