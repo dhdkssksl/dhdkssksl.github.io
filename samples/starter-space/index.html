@@ -186,7 +186,7 @@ footer b{color:#fff}
  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol>
 </svg>
 
-<div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(390,000원~)</span></b><span class="s-t">으로 만든 1페이지 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(390,000원~)</span></b><span class="s-t">으로 만든 1페이지 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
 
 <header>
  <div class="wrap nav">
@@ -313,14 +313,14 @@ const open=html=>{last=document.activeElement;box.innerHTML=html;dlg.classList.a
 const close=()=>{dlg.classList.remove('open');last&&last.focus()};
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const [f,cat,t,a,p,s,d,m]=works[c.dataset.i];
  open(`<img src="img/${f}.webp" alt="${t} 인테리어"><div class="in"><span class="kick" style="margin:0">${cat}</span><h3 id="dlg-t">${t}</h3><dl><div><dt>공간 면적</dt><dd>${a}</dd></div><div><dt>소요 기간</dt><dd>${p}</dd></div><div><dt>진행 범위</dt><dd>${s}</dd></div></dl><p>${d}</p><p style="margin-top:8px"><b style="color:var(--ink)">주요 마감재</b> · ${m}</p><div class="acts"><a class="btn b-am" href="#contact" data-x>이 스타일로 상담하기</a><button class="btn x" type="button" data-x>닫기</button></div></div>`)});
-const demo=()=>open(`<div class="in" style="text-align:center;padding:34px 26px"><h3 id="dlg-t">샘플 사이트의 문의 버튼입니다</h3><p style="margin-top:10px">실제 제작 시에는 전화, 문자, 카카오톡 채널, 이메일 등 원하시는 연락 방법으로 연결해 드립니다.</p><div class="acts" style="justify-content:center"><a class="btn b-nv" href="../../#contact">오안나니에 제작 문의</a><button class="btn x" type="button" data-x>닫기</button></div></div>`);
+const demo=()=>open(`<div class="in" style="text-align:center;padding:34px 26px"><h3 id="dlg-t">샘플 사이트의 문의 버튼입니다</h3><p style="margin-top:10px">실제 제작 시에는 전화, 문자, 카카오톡 채널, 이메일 등 원하시는 연락 방법으로 연결해 드립니다.</p><div class="acts" style="justify-content:center"><a class="btn b-nv" href="../../contact.html">오안나니에 제작 문의</a><button class="btn x" type="button" data-x>닫기</button></div></div>`);
 document.querySelectorAll('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();demo()}));
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
 
 $('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(!f.checkValidity()){f.reportValidity();return}
- f.innerHTML=`<div class="done"><svg class="ic" style="width:44px;height:44px;color:var(--am);margin:0 auto"><use href="#i-check"/></svg><b>상담 신청이 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-nv" href="../../#contact" style="margin-top:18px">오안나니에 제작 문의</a></div>`});
+ f.innerHTML=`<div class="done"><svg class="ic" style="width:44px;height:44px;color:var(--am);margin:0 auto"><use href="#i-check"/></svg><b>상담 신청이 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-nv" href="../../contact.html" style="margin-top:18px">오안나니에 제작 문의</a></div>`});
 
 const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){

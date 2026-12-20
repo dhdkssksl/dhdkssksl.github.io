@@ -117,6 +117,6 @@ if(cf){const t=new URLSearchParams(location.search).get('type');if(t){const r=$(
  Object.keys(rules).forEach(k=>cf.elements[k].addEventListener('blur',()=>{if(cf.elements[k].value)chk(k)}));
  cf.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(rules).filter(k=>!chk(k));const ag=cf.elements.agree.checked;$('#e-agree').textContent=ag?'':'개인정보 수집 · 이용에 동의해 주세요.';
   if(bad.length||!ag){(bad.length?cf.elements[bad[0]]:cf.elements.agree).focus();return}
-  cf.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><b>Thank you.<br>상담 신청이 접수되었습니다.</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 사이트에서는 담당자 메일 · 문자로 바로 전달됩니다.</p><a class="btn b-dark" href="../../#contact"><span class="bt-t"><i>오안나니에 제작 문의</i></span><span class="bt-i">${ur}</span></a></div>`;
+  cf.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><b>Thank you.<br>상담 신청이 접수되었습니다.</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 사이트에서는 담당자 메일 · 문자로 바로 전달됩니다.</p><a class="btn b-dark" href="../../contact.html"><span class="bt-t"><i>오안나니에 제작 문의</i></span><span class="bt-i">${ur}</span></a></div>`;
   $('#done').focus();if(G()&&!RM)G().from('#done>*',{y:40,autoAlpha:0,duration:1,stagger:.1,ease:'expo.out'})});}
 })();

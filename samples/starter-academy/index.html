@@ -228,7 +228,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 </head>
 <body>
-<div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(390,000원~)</span></b><span class="s-t">으로 만든 1페이지 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(390,000원~)</span></b><span class="s-t">으로 만든 1페이지 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
 <header id="hd">
  <div class="wrap nav">
   <a class="logo" href="#top" aria-label="오안나니 스타터 아카데미 처음으로"><img src="img/logo.png" alt="" width="40" height="40"><span><b>오안나니 스타터 아카데미</b><small>OANNANI STARTER ACADEMY</small></span></a>
@@ -373,7 +373,7 @@ Object.keys(rules).forEach(n=>f.elements[n].addEventListener('blur',()=>chk(n)))
 f.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(rules).filter(n=>!chk(n));const ag=f.elements.agree.checked;$('#e-agree').textContent=ag?'':'개인정보 수집 · 이용에 동의해 주세요.';
  if(bad.length||!ag){(bad.length?f.elements[bad[0]]:f.elements.agree).focus();return}
  const nm=f.elements.name.value.trim().replace(/[<>&"']/g,'');
- f.innerHTML=`<div class="done" role="status" tabindex="-1" id="done"><span class="hand">참 잘했어요!</span><b>${nm} 학생 레벨 테스트 신청 완료 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않아요.<br>실제 제작 시에는 원장님 문자나 이메일로 바로 받아보실 수 있어요.</p><a class="btn b-y" href="../../#contact" style="margin-top:20px;width:auto">오안나니에 제작 문의</a></div>`;$('#done').focus()});
+ f.innerHTML=`<div class="done" role="status" tabindex="-1" id="done"><span class="hand">참 잘했어요!</span><b>${nm} 학생 레벨 테스트 신청 완료 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않아요.<br>실제 제작 시에는 원장님 문자나 이메일로 바로 받아보실 수 있어요.</p><a class="btn b-y" href="../../contact.html" style="margin-top:20px;width:auto">오안나니에 제작 문의</a></div>`;$('#done').focus()});
 // reveal
 const els=$$('.rv');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
  els.forEach(el=>{const p=el.parentElement;if(p&&p.dataset.stagger!==undefined)el.style.transitionDelay=([...p.children].indexOf(el)%3)*.08+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'));

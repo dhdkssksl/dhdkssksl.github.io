@@ -78,7 +78,7 @@ if(f){
  f.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const n=+b.dataset.go;
   if(n>cur&&!rules[cur]())return;go(n)});
  f.addEventListener('submit',e=>{e.preventDefault();if(!rules[2]())return;
-  f.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><b>예약 신청이 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 병원 담당자 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-tl" href="../../#contact" style="margin-top:24px">오안나니에 제작 문의</a></div>`;
+  f.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><b>예약 신청이 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 병원 담당자 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-tl" href="../../contact.html" style="margin-top:24px">오안나니에 제작 문의</a></div>`;
   $('#done').focus()});
  go(0,true);
 }

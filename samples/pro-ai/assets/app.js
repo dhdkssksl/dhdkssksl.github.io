@@ -116,7 +116,7 @@ if(wz){let s=1;const N=3,sol=new URLSearchParams(location.search).get('sol');if(
  $('#wbar').style.width=(1/N*100)+'%';
  $('#wprev').addEventListener('click',()=>show(s-1));
  wz.addEventListener('submit',e=>{e.preventDefault();if(!valid(s))return;if(s<N){show(s+1);return}
-  wz.innerHTML=`<div class="done" role="status" tabindex="-1" id="done"><div class="dcheck"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>도입 문의가 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 사이트에서는 관리자 화면과 담당자 메일 · 문자로 바로 전달됩니다.</p><a class="btn b-pri" href="../../#contact"><span>오안나니에 제작 문의</span>${arrow}</a></div>`;
+  wz.innerHTML=`<div class="done" role="status" tabindex="-1" id="done"><div class="dcheck"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><b>도입 문의가 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 사이트에서는 관리자 화면과 담당자 메일 · 문자로 바로 전달됩니다.</p><a class="btn b-pri" href="../../contact.html"><span>오안나니에 제작 문의</span>${arrow}</a></div>`;
   $('#done').focus();if(G()&&!RM){G().from('#done',{y:30,autoAlpha:0,duration:.8,ease:'expo.out'});$$('.dcheck path,.dcheck circle').forEach((p,i)=>{const L=p.getTotalLength();G().fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:.9,delay:.2+i*.4,ease:'power2.out'})})}});}
 
 /* ---------- admin ---------- */

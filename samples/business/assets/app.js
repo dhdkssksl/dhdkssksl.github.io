@@ -63,6 +63,6 @@ if(f){const q=new URLSearchParams(location.search).get('type');if(q){const r=$(`
  f.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(rules).filter(n=>!check(n));
   const ag=f.elements.agree,ae=$('#e-agree');ae.textContent=ag.checked?'':'개인정보 수집 · 이용에 동의해 주세요.';
   if(bad.length||!ag.checked){(bad.length?f.elements[bad[0]]:ag).focus();return}
-  f.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><b>문의가 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 담당자 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-pri" href="../../#contact" style="margin-top:20px">오안나니에 제작 문의</a></div>`;
+  f.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><b>문의가 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 담당자 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-pri" href="../../contact.html" style="margin-top:20px">오안나니에 제작 문의</a></div>`;
   $('#done').focus()});}
 })();
