@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <title>체험 레슨 신청 | 온유필라테스 ONYU PILATES</title>
 <meta name="description" content="온유필라테스 체험 레슨 신청. 50분 1회 30,000원. 신청을 남겨 주시면 원장이 직접 연락드려 일정을 정해요.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="온유필라테스">
+<meta property="og:title" content="체험 레슨 신청 | 온유필라테스 ONYU PILATES">
+<meta property="og:description" content="온유필라테스 체험 레슨 신청. 50분 1회 30,000원. 신청을 남겨 주시면 원장이 직접 연락드려 일정을 정해요.">
 <meta name="theme-color" content="#faf7f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,13 +28,13 @@
    <a href="space.html">시설 · 오시는 길</a>
    <a href="trial.html" class="btn btn-char" aria-current="page">체험 레슨 신청</a>
   </nav>
-  <button class="menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i></button>
+  <button type="button" class="menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i></button>
  </div>
 </header>
 
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="메뉴">
- <div class="top"><span class="logo"><b>ONYU</b><span>PILATES</span></span><button class="x" id="menuClose" aria-label="메뉴 닫기">×</button></div>
- <nav>
+ <div class="top"><span class="logo"><b>ONYU</b><span>PILATES</span></span><button type="button" class="x" id="menuClose" aria-label="메뉴 닫기">×</button></div>
+ <nav aria-label="모바일 메뉴">
   <a href="classes.html">수업 소개<small>Classes</small></a>
   <a href="team.html">강사 소개<small>Instructors</small></a>
   <a href="space.html">시설 안내<small>Space</small></a>
@@ -52,13 +58,13 @@
   <div>
    <p class="policy-note sample-note"><b>연습용 샘플 화면이에요.</b> 가상 업체의 신청서라 입력한 내용은 어디에도 전송·저장되지 않아요. 실제 이름·연락처는 입력하지 마세요.</p>
    <form id="trialForm" novalidate>
-    <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <fieldset class="f-sec">
      <legend><em>01</em>기본 정보</legend>
      <div class="field" data-f="name"><label for="fName">이름<span class="req" aria-hidden="true">*</span></label>
-      <input class="inp" id="fName" name="name" autocomplete="name" placeholder="홍길동" required aria-describedby="eName"><p class="emsg" id="eName">이름을 입력해 주세요.</p></div>
+      <input class="inp" id="fName" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" required aria-describedby="eName"><p class="emsg" id="eName">이름을 입력해 주세요.</p></div>
      <div class="field" data-f="phone"><label for="fPhone">연락처<span class="req" aria-hidden="true">*</span></label>
-      <input class="inp" id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required aria-describedby="ePhone"><p class="emsg" id="ePhone">연락 가능한 휴대폰 번호를 입력해 주세요.</p></div>
+      <input class="inp" id="fPhone" name="phone" type="tel" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required aria-describedby="ePhone"><p class="emsg" id="ePhone">연락 가능한 휴대폰 번호를 입력해 주세요.</p></div>
     </fieldset>
 
     <fieldset class="f-sec">
@@ -91,7 +97,7 @@
        <label class="ch"><input type="radio" name="exp" value="해 본 적 있어요"><span>해 본 적 있어요</span></label>
       </div></div>
      <div class="field"><label for="fMemo">기타 문의사항<span class="opt">선택</span></label>
-      <textarea class="inp" id="fMemo" name="memo" placeholder="궁금한 점이 있으면 편하게 남겨 주세요."></textarea></div>
+      <textarea class="inp" id="fMemo" name="memo" maxlength="1000" placeholder="궁금한 점이 있으면 편하게 남겨 주세요."></textarea></div>
     </fieldset>
 
     <div class="field agree" data-f="agree">

@@ -24,9 +24,12 @@
   btn.disabled=true;btn.textContent='보내는 중…';err.hidden=true;
   var data={name:f.name.value.trim(),phone:phone.value,cls:val('cls'),when:vals('when'),exp:val('exp'),memo:f.memo.value.trim(),agree:document.getElementById('fAgree').checked,website:f.website.value,elapsed:Date.now()-t0};
   var ts=f.querySelector('[name="cf-turnstile-response"]');if(ts)data.turnstile=ts.value;
-  fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  // 서버는 3초 미만 제출을 봇으로 보고 메일을 보내지 않으므로, 자동완성으로 빨리 쓴 사람도 놓치지 않게 3초가 지날 때까지 기다렸다 보냄
+  var wait=Math.max(0,3200-(Date.now()-t0));
+  new Promise(function(r){setTimeout(r,wait)}).then(function(){data.elapsed=Date.now()-t0;
+   return fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})})
    .then(function(r){if(!r.ok)throw new Error(r.status);done()})
-   .catch(function(){err.hidden=false;err.focus&&err.scrollIntoView({block:'center'})})
+   .catch(function(){err.hidden=false;err.focus&&err.scrollIntoView({block:'center'});if(window.turnstile)try{turnstile.reset()}catch(x){}})
    .then(function(){btn.disabled=false;btn.textContent=label});
  });
 })();
