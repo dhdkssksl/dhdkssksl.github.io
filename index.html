@@ -505,6 +505,18 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 @media(prefers-reduced-motion:no-preference){#steps:has(.in)::before{transform-origin:left;animation:joinSteps 1.15s ease-out both}@keyframes joinSteps{from{scale:0 1}to{scale:1 1}}.btn:hover{transition:transform .22s ease}}
 @media(max-width:420px){#hours{flex-wrap:wrap;font-size:11px;letter-spacing:-.045em}.showControls button{width:38px;height:40px}#showName{bottom:9px}}
 #extras{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}#extraList{margin-top:8px}#extraList label{border-bottom:1px solid var(--line);padding:12px 2px}#extraList label:last-child{border-bottom:0}#extraList label:has(input:disabled){opacity:.55;cursor:default}
+</style><style>
+@media(max-width:420px){.ct .grid,.ct .fm .row{grid-template-columns:minmax(0,1fr)}.ct .fm .btn{white-space:normal;padding:8px;font-size:14px}.ct .grid>*,.ct .fm .f,.careActions,.careActions a,.ct>*,.ways>*{min-width:0;max-width:100%}.careActions a,#estimate .btn{white-space:normal;text-align:center;padding:8px;font-size:14px}.ct .lp{padding:28px 16px}.ways{grid-template-columns:minmax(0,1fr)}.ways>*{overflow-wrap:anywhere}.quoteHead{flex-wrap:wrap}}
+.quickFacts{margin:16px 0 0;padding:14px 0;border-top:1px solid currentColor;font-size:14px;line-height:1.8;word-break:keep-all}
+.quoteHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:54px 0 18px;scroll-margin-top:110px}
+.quoteHead h3{font-size:clamp(21px,3vw,34px);letter-spacing:-.045em}
+#clearQuote,.qty button{background:transparent;border:1px solid var(--line);color:inherit;border-radius:12px;min-height:44px;padding:0 12px;cursor:pointer}
+#clearQuote{font-size:13px;white-space:nowrap}
+.qty{display:flex;gap:12px;align-items:center;padding:8px 0;font-size:14px}
+.qty button{width:44px;font-size:20px}.qty button:disabled{opacity:.4}
+#extraList label span em{display:block;font:inherit;font-size:12px;color:var(--mut)}
+#miniBill{display:none}
+@media(max-width:800px){#miniBill:not(:empty){display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;position:sticky;top:76px;background:#242321;color:white;padding:12px;border-radius:12px;z-index:3;font-size:14px}#miniBill b{color:#ff905f}#summaryBill{scroll-margin-top:100px}#estimate label{flex-wrap:wrap}#extraList label span{flex:1;min-width:92px}}
 </style></head>
 <body>
 
@@ -544,14 +556,16 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  <div class="wrap">
   <div class="sh rv"><span class="n">02 — PRICING</span><h2>예산에 맞는<br><em>홈페이지를 선택하세요</em></h2><p>1페이지 랜딩페이지는 39만원부터, 기업 홈페이지는 99만원부터 시작해요. 표시 금액은 기본 구성 기준이며, 추가 작업 비용은 계약 전에 안내해요.</p></div>
   
-  <div id="estimate">
+  <p class="plans-hint" aria-hidden="true">옆으로 넘겨서 5가지 플랜을 비교해 보세요 <i>→</i></p><div class="plans" id="plans"></div>
+<div class="quoteHead" id="quoteStart"><h3>맞춤 견적 계산기</h3><button type="button" id="clearQuote">견적 초기화 ↺</button></div>
+<div id="estimate">
 <div><h3><label for="goal" style="font-size:inherit;padding:0">어떤 홈페이지가 필요한가요?</label></h3>
 <select id="goal"><option>STARTER · 한 페이지로 가게나 브랜드 홍보</option><option>BUSINESS · 기업 소개와 문의 접수</option><option>PROFESSIONAL · 게시판과 콘텐츠 직접 관리</option><option>E-COMMERCE · 상품 판매와 온라인 결제</option><option>ENTERPRISE · 맞춤 시스템과 외부 서비스 연동</option></select>
-<div id="suggest"></div>
-<details id="extras" open><summary style="cursor:pointer;font-weight:700">추가 서비스 선택 <small style="font-weight:500;color:#9a9893">체크하면 오른쪽 견적이 바로 바뀌어요</small></summary><div id="extraList"></div></details></div>
+<div id="suggest"></div><a id="miniBill" href="#summaryBill"></a>
+<details id="extras" open><summary style="cursor:pointer;font-weight:700">추가 서비스 선택 <small style="font-weight:500;color:#9a9893">선택한 항목을 견적에 바로 반영해요</small></summary><div id="extraList"></div></details></div>
 <div class="bill"><h3>예상 제작 견적</h3><div id="summaryBill" aria-live="polite"></div>
 <p>기본 구성 기준이며 도메인·호스팅과 외부 서비스 이용료는 별도예요. 추가 작업에 따라 비용과 일정이 달라질 수 있어요.</p>
-<a href="#contact" class="btn b-or" id="useBill">이 견적으로 상담 신청</a><a class="btn b-ln" id="smsBill" href="sms:01053084833">이 견적으로 문자 작성</a><button type="button" id="quotePrint" class="btn b-ln">예상 견적 인쇄 / PDF 저장</button></div></div><p class="plans-hint" aria-hidden="true">옆으로 넘겨서 5가지 플랜을 비교해 보세요 <i>→</i></p><div class="plans" id="plans"></div>
+<a href="#contact" class="btn b-or" id="useBill">이 견적으로 상담 신청</a><a class="btn b-ln" id="smsBill" href="sms:01053084833">이 견적으로 문자 작성</a><button type="button" id="quotePrint" class="btn b-ln">예상 견적 인쇄 / PDF 저장</button></div></div>
   <div class="cmpbar rv"><p>플랜 비교표, 추가 서비스 · 유지보수 가격, 결제 · 수정 · 환불 기준은 한 페이지에 따로 정리했어요.</p><a class="btn b-ln" href="pricing.html">가격 · 계약 안내 전체 보기 →</a></div>
  </div>
 </section>
@@ -756,16 +770,16 @@ const steps=[
 $('#steps').innerHTML=steps.map(([t,l],i)=>`<article class="rv"><div class="dot">${i+1}</div><h3>${t}</h3>${ck(l)}</article>`).join('');
 
 const plans=[
- ['01','STARTER','390,000','원~','소규모 사업자와 개인 브랜드를 위한 가성비 홈페이지',['1페이지 랜딩페이지','기본 맞춤형 디자인','PC 및 모바일 반응형','기본 애니메이션','문의 버튼 연결','기본 SEO 설정','기본 수정 2회'],'개인사업자, 소상공인, 스타트업','','samples/#starter'],
- ['02','BUSINESS','990,000','원~','기업과 브랜드를 위한 전문적인 홈페이지',['최대 5페이지','브랜드 맞춤형 디자인','PC 및 모바일 반응형','문의 양식 및 지도 연동','기본 SEO 설정','기본 애니메이션 및 인터랙션','기본 수정 3회'],'중소기업, 일반 기업, 전문 서비스 업체','hot','samples/#business'],
- ['03','PROFESSIONAL','1,990,000','원~','차별화된 디자인과 기능을 갖춘 프리미엄 홈페이지',['최대 10페이지','고급 맞춤형 UI/UX 디자인','고급 애니메이션 및 인터랙션','게시판 및 콘텐츠 관리 기능','관리자 기능','검색엔진 최적화 기본 작업','방문자 분석 도구 연동','기본 수정 4회'],'전문 기업, 브랜드, 성장 기업','','samples/#professional'],
- ['04','E-COMMERCE','2,990,000','원~','브랜드와 비즈니스를 위한 맞춤형 온라인 쇼핑몰',['쇼핑몰 UI/UX 디자인','상품 및 카테고리 관리','회원가입 및 로그인','장바구니 및 주문 기능','실제 결제 연동 범위 협의','관리자 페이지','반응형 쇼핑몰','기본 SEO 설정','기본 수정 협의'],'온라인 브랜드, 쇼핑몰, 유통 및 판매 기업','','samples/#e-commerce'],
- ['05','ENTERPRISE','별도 견적','','기업의 요구사항에 맞춘 맞춤형 웹 개발',['프로젝트 맞춤 기획 및 설계','대규모 웹사이트 개발','데이터베이스 구축 및 연동','외부 API 연동','다국어 웹사이트','맞춤형 관리자 시스템','보안 및 성능 최적화','프로젝트별 기술 지원','기본 수정 협의'],'중견기업, 대기업, 기관 및 대규모 프로젝트','']
+ ['01','STARTER','390,000','원~','가게나 브랜드를 한 페이지로 소개해요',['1페이지 랜딩페이지','기본 맞춤형 디자인','PC 및 모바일 반응형','기본 애니메이션','문의 버튼 연결','기본 SEO 설정','기본 수정 2회'],'개인사업자, 소상공인, 스타트업','','samples/#starter'],
+ ['02','BUSINESS','990,000','원~','기업 소개부터 지도와 문의 접수까지 연결해요',['최대 5페이지','브랜드 맞춤형 디자인','PC 및 모바일 반응형','문의 양식 및 지도 연동','기본 SEO 설정','기본 애니메이션 및 인터랙션','기본 수정 3회'],'중소기업, 일반 기업, 전문 서비스 업체','hot','samples/#business'],
+ ['03','PROFESSIONAL','1,990,000','원~','게시판과 콘텐츠를 직접 관리해요',['최대 10페이지','고급 맞춤형 UI/UX 디자인','고급 애니메이션 및 인터랙션','게시판 및 콘텐츠 관리 기능','관리자 기능','검색엔진 최적화 기본 작업','방문자 분석 도구 연동','기본 수정 4회'],'전문 기업, 브랜드, 성장 기업','','samples/#professional'],
+ ['04','E-COMMERCE','2,990,000','원~','상품과 주문을 관리해요. 결제 연동 범위는 별도 협의해요',['쇼핑몰 UI/UX 디자인','상품 및 카테고리 관리','회원가입 및 로그인','장바구니 및 주문 기능','실제 결제 연동 범위 협의','관리자 페이지','반응형 쇼핑몰','기본 SEO 설정','기본 수정 협의'],'온라인 브랜드, 쇼핑몰, 유통 및 판매 기업','','samples/#e-commerce'],
+ ['05','ENTERPRISE','별도 견적','','사내 시스템과 외부 서비스를 연결해요',['프로젝트 맞춤 기획 및 설계','대규모 웹사이트 개발','데이터베이스 구축 및 연동','외부 API 연동','다국어 웹사이트','맞춤형 관리자 시스템','보안 및 성능 최적화','프로젝트별 기술 지원','기본 수정 협의'],'중견기업, 대기업, 기관 및 대규모 프로젝트','']
 ];
 
 const days={STARTER:'3~7영업일',BUSINESS:'7~14영업일',PROFESSIONAL:'14~21영업일',ENTERPRISE:'별도 협의','E-COMMERCE':'20~30영업일'};
 const inds={STARTER:'카페 · 공방 · 1인 샵 · 개인 브랜드',BUSINESS:'병원 · 학원 · 매장 · 중소기업',PROFESSIONAL:'건축 · IT · 브랜드 · 성장 기업',ENTERPRISE:'중견기업 · 기관 · 대규모 프로젝트','E-COMMERCE':'온라인 브랜드 · 쇼핑몰 · 유통'};
-$('#plans').innerHTML=plans.map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">${no}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p>${ck(f)}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>제작 기간</b>${days[n]}</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="#contact" data-plan="${n}" aria-label="${n} 플랜으로 상담하기">이 플랜으로 상담</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
+$('#plans').innerHTML=plans.map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">${no}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p><div class="quickFacts"><b>${["1페이지","최대 5페이지","최대 10페이지","페이지 수 협의","페이지 수 협의"][Number(no)-1]}</b> · ${days[n]}<br>${f[f.length-1]}</div>${ck(f.slice(Number(no)<4?1:0,-1))}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>오픈 후</b>30일 무상 지원</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="#quoteStart" data-quote="${no}" aria-label="${n} 견적 계산하기">내 견적 계산하기</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
 /* comparison table */
 const cmpRows=[["시작 가격",["39만원~","99만원~","199만원~","299만원~","별도 견적"]],["추천 대상",["간단한 홍보","기업 · 매장","전문 · 성장 기업","온라인 판매","대규모 · 맞춤 개발"]],["페이지 수",["1페이지","최대 5페이지","최대 10페이지","협의","협의"]],["모바일 반응형",[1,1,1,1,1]],["검색 등록 지원",[1,1,1,1,1]],["문의 양식",["문의 버튼","✓","✓","✓","✓"]],["지도 연동",[0,1,1,"선택",1]],["게시판 · 관리자",[0,0,1,1,1]],["회원 · 장바구니 · 결제",[0,0,0,"연동 협의","선택"]],["방문자 분석 연동",[0,0,1,"선택",1]],["예상 제작 기간",["3~7영업일","7~14영업일","14~21영업일","20~30영업일","별도 협의"]],["기본 수정",["2회","3회","4회","협의","협의"]],["오픈 후 무상 지원",["30일","30일","30일","30일","30일"]],["도메인 · 호스팅",["별도","별도","별도","별도","별도"]]];
 const cell=v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">추가 가능</td>':`<td>${v}</td>`;
@@ -778,15 +792,18 @@ if($('#policy'))$('#policy').innerHTML=['최종 제작 비용은 요구사항과
 
 const goal=$('#goal'), money=n=>n.toLocaleString('ko-KR')+'원', asNum=v=>Number(v.replace(/\D/g,'')), formPlan=$('#f-opt');
 let estimateNote='',attachedNote='';
+let pages=0;
+const selectedExtras=new Set();
 function calculate(){
- const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>addons[Number(el.value)]);
+ const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))+'~']:addons[Number(el.value)]);
  const extra=chosen.reduce((sum,item)=>sum+asNum(item[2]),0),total=base+extra,unknown=chosen.some(item=>!asNum(item[2]));
  const line=(l,r)=>`<div class="billrow">${l}<b>${r}</b></div>`;
  const split=['계약 시 50%','시안 확정 후 30%','최종 검수 후 20%'].map((l,k)=>line(l,money(total*[.5,.3,.2][k]))).join('');
  const amount=base?money(total)+'~':'별도 견적';
- $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적')+(base?line('선택 옵션',money(extra)+(extra?'~':'')):'')+`<p>${unknown?'외부 API 연동 비용 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);
+ $('#miniBill').innerHTML=base?'<span>견적 내역 ↓</span><b>'+amount+(unknown?' + 별도 비용':'')+'</b>':'';
+ $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적')+(base?chosen.map(item=>line(item[0],item[2])).join(''):'')+`<p>${unknown?'외부 API 연동 비용 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#summaryBill strong').animate?.([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240});
- estimateNote=`${name} · ${chosen.map(item=>item[0]==='추가 페이지'?'추가 페이지 1개':item[0]).join(', ')||'기본 구성'} · 예상 ${amount}${unknown?' (API 비용 별도)':''}`;
+ estimateNote=`${name} · ${chosen.map(item=>item[0]).join(', ')||'기본 구성'} · 예상 ${amount}${unknown?' (API 비용 별도)':''}`;
  $('#useBill').dataset.plan=name;$('#useBill').dataset.note=estimateNote;
 }
 $('#quotePrint').onclick=()=>{
@@ -801,11 +818,33 @@ function recommend(){
  $('#extras').hidden=i===4;
  $('#extraList').innerHTML=i===4?'':addons.map(([title,,price],k)=>{
  const included=(i===2&&[1,5].includes(k))||(i===3&&[4,5].includes(k));
- return `<label><input type="checkbox" value="${k}" ${included?'disabled':''}>${k===0?'추가 페이지 1개':title}<small>${included?'기본 포함':price}</small></label>`;
+ const checked=!included&&(k===0?pages>0:selectedExtras.has(k));
+ return `<label><input type="checkbox" value="${k}" ${included?'disabled':checked?'checked':''}><span>${title}<em>${addons[k][1]}</em></span><small>${included?'기본 포함':price}</small></label>`+(k===0?`<div class="qty"><button type="button" data-step="-1" aria-label="추가 페이지 줄이기">−</button><output></output><button type="button" data-step="1" aria-label="추가 페이지 늘리기">+</button></div>`:'');
  }).join('');
- calculate();
+ syncPages();calculate();
 }
-goal.onchange=recommend;$('#extraList').onchange=calculate;recommend();
+function syncPages(){
+ const row=$('#extraList .qty');
+ if(!row)return;
+ $('#extraList input').checked=pages>0;
+ row.querySelector('output').textContent=pages+'개';
+ row.querySelector('button').disabled=!pages;
+}
+$('#extraList').onclick=e=>{
+ if(!e.target.dataset.step)return;
+ pages=Math.max(0,pages+Number(e.target.dataset.step));syncPages();calculate();
+};
+$('#extraList').onchange=e=>{
+ const k=Number(e.target.value);
+ if(k===0)pages=e.target.checked?1:0;
+ else if(e.target.checked)selectedExtras.add(k);
+ else selectedExtras.delete(k);
+ syncPages();calculate();
+};
+goal.onchange=recommend;
+$('#clearQuote').onclick=()=>{pages=0;selectedExtras.clear();goal.selectedIndex=0;recommend()};
+document.querySelectorAll('[data-quote]').forEach(a=>a.onclick=()=>{goal.selectedIndex=Number(a.dataset.quote)-1;recommend()});
+recommend();
 document.getElementById('f-ref').addEventListener('invalid',()=>document.getElementById('moreFields').open=true);
 function attach(note){
  attachedNote=note;const box=$('#attached');box.textContent=note;
@@ -830,7 +869,7 @@ const qa=[
 
  ['수정은 몇 번까지 가능한가요?','플랜에 따라 기본 수정 2~4회가 포함됩니다(STARTER 2회, BUSINESS 3회, PROFESSIONAL 4회). 쇼핑몰과 맞춤 개발의 수정 횟수는 계약 전에 협의해요. 기본 수정 횟수를 넘는 변경이나 추가 개발은 별도 비용이 발생합니다.'],
  ['랜딩페이지와 기업 홈페이지는 무엇이 다른가요?','랜딩페이지(STARTER)는 한 페이지에 소개와 문의를 담아 한 가지 행동에 집중합니다. 기업 홈페이지(BUSINESS 이상)는 회사소개, 서비스, 실적, 문의처럼 여러 페이지로 나눠 정보를 깊이 있게 전합니다.'],
- ['문의폼이나 게시판도 추가할 수 있나요?','가능합니다. 추가 페이지, 예약 시스템, 회원가입·로그인, 관리자 페이지, 다국어 등을 추가 서비스로 더할 수 있습니다. 가격은 위의 추가 서비스 표를 참고해 주세요.'],
+ ['문의폼이나 게시판도 추가할 수 있나요?','가능합니다. 추가 페이지, 예약 시스템, 회원가입·로그인, 관리자 페이지, 다국어 등을 추가 서비스로 더할 수 있습니다. 비용은 <a href="pricing.html" style="text-decoration:underline">가격·계약 안내</a>에서 확인하세요.'],
  ['도메인과 호스팅도 포함되나요?','도메인, 호스팅, 유료 플러그인 및 외부 서비스 비용은 제작비와 별도입니다. 기존 도메인과 호스팅은 연결 가능 여부를 먼저 확인하고, 필요한 경우 운영 규모에 맞는 상품을 안내해 드려요.'],
  ['제작 기간은 얼마나 걸리나요?','자료 전달과 기획 확정 이후 영업일 기준으로 STARTER 3~7일, BUSINESS 7~14일, PROFESSIONAL 14~21일, E-COMMERCE 20~30일 정도 걸려요. ENTERPRISE는 별도 협의합니다. 피드백이 늦어지거나 추가 요청이 생기면 기간이 달라질 수 있어요.'],
  ['결제와 환불은 어떻게 되나요?','현재 계좌이체만 가능하며 카드 결제는 지원하지 않아요. 입금 계좌는 계약 체결 후 개별 안내해요. 계약금 50%(계약 체결 시), 중도금 30%(디자인 시안 확정 후), 잔금 20%(최종 검수 완료 후)로 나눠 결제해요. 작업 착수 전 취소는 전액 환불하고, 착수 후에는 실제 완료된 작업 비용을 차감한 뒤 관련 법령에 따라 환불합니다.'],
