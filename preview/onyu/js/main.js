@@ -21,8 +21,12 @@
  function go(n){sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');dots[i].classList.remove('on');dots[i].setAttribute('aria-pressed','false');
   i=(n+sl.length)%sl.length;var im=sl[i].querySelector('img');im.loading='eager';
   sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');dots[i].classList.add('on');dots[i].setAttribute('aria-pressed','true')}
- function play(){if(reduce)return;clearInterval(t);t=setInterval(function(){go(i+1)},6000)}
+ var paused=false,pb=document.querySelector('.hero-pause');
+ function play(){clearInterval(t);if(reduce||paused)return;t=setInterval(function(){go(i+1)},6000)}
  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);play()})});
+ /* 자동 넘김 일시정지 (웹 접근성: 움직이는 콘텐츠는 멈출 수 있어야 함) */
+ if(pb){if(reduce)pb.hidden=true;
+  pb.addEventListener('click',function(){paused=!paused;pb.setAttribute('aria-pressed',paused);pb.setAttribute('aria-label',paused?'사진 자동 넘김 다시 재생':'사진 자동 넘김 일시정지');pb.classList.toggle('is-paused',paused);play()})}
  document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(t):play()});
  play();
 })();

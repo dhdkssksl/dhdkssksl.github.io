@@ -21,7 +21,7 @@
 <body class="trial">
 <header class="hd solid" id="hd" data-solid>
  <div class="wrap">
-  <a href="index.html" class="logo" aria-label="온유필라테스 홈"><b>ONYU</b><span>PILATES</span></a>
+  <a href="index.html" class="logo" aria-label="ONYU PILATES 온유필라테스 홈"><b>ONYU</b> <span>PILATES</span></a>
   <nav class="nav" aria-label="주요 메뉴">
    <a href="classes.html">수업 소개</a>
    <a href="team.html">강사 소개</a>
@@ -33,7 +33,7 @@
 </header>
 
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="메뉴">
- <div class="top"><span class="logo"><b>ONYU</b><span>PILATES</span></span><button type="button" class="x" id="menuClose" aria-label="메뉴 닫기">×</button></div>
+ <div class="top"><span class="logo"><b>ONYU</b> <span>PILATES</span></span><button type="button" class="x" id="menuClose" aria-label="메뉴 닫기">×</button></div>
  <nav aria-label="모바일 메뉴">
   <a href="classes.html">수업 소개<small>Classes</small></a>
   <a href="team.html">강사 소개<small>Instructors</small></a>
@@ -57,21 +57,22 @@
  <div class="wrap tp">
   <div>
    <p class="policy-note sample-note"><b>연습용 샘플 화면이에요.</b> 가상 업체의 신청서라 입력한 내용은 어디에도 전송·저장되지 않아요. 실제 이름·연락처는 입력하지 마세요.</p>
-   <form id="trialForm" novalidate>
-    <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+   <form id="trialForm">
+    <div class="hp" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="rid" value="">
     <fieldset class="f-sec">
      <legend><em>01</em>기본 정보</legend>
      <div class="field" data-f="name"><label for="fName">이름<span class="req" aria-hidden="true">*</span></label>
       <input class="inp" id="fName" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" required aria-describedby="eName"><p class="emsg" id="eName">이름을 입력해 주세요.</p></div>
      <div class="field" data-f="phone"><label for="fPhone">연락처<span class="req" aria-hidden="true">*</span></label>
-      <input class="inp" id="fPhone" name="phone" type="tel" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required aria-describedby="ePhone"><p class="emsg" id="ePhone">연락 가능한 휴대폰 번호를 입력해 주세요.</p></div>
+      <input class="inp" id="fPhone" name="phone" type="tel" maxlength="13" pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required aria-describedby="ePhone"><p class="emsg" id="ePhone">연락 가능한 휴대폰 번호를 입력해 주세요.</p></div>
     </fieldset>
 
     <fieldset class="f-sec">
      <legend><em>02</em>희망 수업</legend>
      <div class="field" data-f="cls"><span class="lbl" id="lCls">어떤 수업이 궁금하세요?<span class="req" aria-hidden="true">*</span></span>
       <div class="choices" role="radiogroup" aria-labelledby="lCls">
-       <label class="ch"><input type="radio" name="cls" value="1:1 개인 레슨"><span>1:1 개인 레슨<small>내 몸에 꼭 맞춘 수업</small></span></label>
+       <label class="ch"><input type="radio" name="cls" value="1:1 개인 레슨" required><span>1:1 개인 레슨<small>내 몸에 꼭 맞춘 수업</small></span></label>
        <label class="ch"><input type="radio" name="cls" value="2:1 듀엣 레슨"><span>2:1 듀엣 레슨<small>둘이 함께 시작</small></span></label>
        <label class="ch"><input type="radio" name="cls" value="6:1 소그룹 레슨"><span>6:1 소그룹 레슨<small>부담 없이 규칙적으로</small></span></label>
        <label class="ch"><input type="radio" name="cls" value="상담 후 결정"><span>잘 모르겠어요<small>상담 후 추천받을게요</small></span></label>
@@ -101,7 +102,7 @@
     </fieldset>
 
     <div class="field agree" data-f="agree">
-     <label><input type="checkbox" id="fAgree" name="agree">[필수] 개인정보 수집 · 이용에 동의합니다.</label>
+     <label><input type="checkbox" id="fAgree" name="agree" required>[필수] 개인정보 수집 · 이용에 동의합니다.</label>
      <details><summary>자세히 보기</summary><ul><li>수집 항목: 이름, 연락처, 희망 수업 · 시간대, 필라테스 경험, 문의사항</li><li>이용 목적: 체험 레슨 일정 안내 및 상담</li><li>보관 기간: 상담 완료 후 6개월 뒤 파기</li><li>처리 위탁 · 국외 이전: 신청 알림 메일 발송(Resend, 미국), 홈페이지 운영(Cloudflare, 미국 등)</li><li>동의하지 않으실 수 있으나, 이 경우 체험 레슨 신청이 어려워요.</li><li><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전체 보기</a></li></ul></details>
      <p class="keep">신청 정보는 상담 완료 후 <strong>6개월</strong>이 지나면 파기해요.</p>
      <p class="emsg">개인정보 수집 · 이용에 동의해 주세요.</p>
@@ -110,8 +111,9 @@
     <div class="cf-turnstile" data-sitekey="여기에_사이트_키" data-language="ko" style="margin-bottom:14px"></div>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     -->
-    <button type="submit" class="btn btn-char submit" id="fSubmit">체험 레슨 신청하기</button>
-    <p class="f-err" id="fErr" role="alert" hidden>신청을 보내지 못했어요. 잠시 후 다시 시도하시거나 <a href="tel:010-0000-0000">010-0000-0000</a>으로 연락 주세요.</p>
+    <noscript><p class="policy-note">연습용 샘플: 스크립트가 꺼져 있어 신청 버튼을 사용할 수 없어요.</p></noscript>
+    <button type="submit" class="btn btn-char submit" id="fSubmit" disabled>체험 레슨 신청하기</button>
+    <p class="f-err" id="fErr" role="alert" hidden><span id="fErrMsg">신청을 보내지 못했어요.</span> 잠시 후 다시 눌러 주세요. 같은 신청이 두 번 접수되지는 않아요. 급하시면 <a href="tel:010-0000-0000">010-0000-0000</a>으로 연락 주세요.</p>
     <p class="f-note">신청 후 담당자가 연락드려 일정을 정하면 예약이 확정돼요. 결제는 방문하신 날 스튜디오에서 해요.</p>
    </form>
 
@@ -141,7 +143,7 @@
 
 <footer class="ft">
  <div class="wrap">
-  <div><span class="logo"><b>ONYU</b><span>PILATES</span></span><p>나를 온전히 돌보는 시간<br>분당 정자동 필라테스 스튜디오</p></div>
+  <div><span class="logo"><b>ONYU</b> <span>PILATES</span></span><p>나를 온전히 돌보는 시간<br>분당 정자동 필라테스 스튜디오</p></div>
   <div><h4>스튜디오</h4>경기도 성남시 분당구 정자일로 123 온유빌딩 4층<br>대표 이서윤 · 010-0000-0000</div>
   <div><h4>운영 시간</h4>평일 07:00 – 22:00<br>토요일 09:00 – 16:00 · 일요일 · 공휴일 휴무</div>
   <p class="ft-links"><a href="privacy.html"><b>개인정보 처리방침</b></a></p>
