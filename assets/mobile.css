@@ -131,3 +131,57 @@
  .phoneFold .cmp{max-width:100%;overflow:auto}
  .phoneHome .phoneHours{font-size:13px}
 }
+@media screen and (max-width:767px){
+ main:has(#price,#why,#contact,#faq) .sec{padding:16px 0!important}
+ main:has(#price,#why,#contact,#faq) :is(.sh,.st,.lp){margin-bottom:12px!important}
+ main:has(#price,#why,#contact,#faq) :is(.sh,.st,.lp) h1{font-size:25px!important}
+ .phoneFold>summary{min-height:48px;font-size:15px}
+ #quoteStart{margin:14px 0 8px}
+ #estimate{gap:10px;padding:12px;margin-bottom:12px}
+ #estimate h3{font-size:16px;margin:0}
+ #estimate #goal{height:48px;margin:8px 0 0}
+ #estimate #suggest{font-size:14px;line-height:1.5;margin:8px 0}
+ #estimate #miniBill{display:none}
+ #estimate:has(#extras[open]) #miniBill{display:flex}
+ #estimate #extras{margin-top:6px;padding-top:0}
+ #extras summary{padding:12px 0}
+ #estimate .bill{padding:12px}
+ #estimate .bill>h3{display:none}
+ #estimate .billrow{padding:5px 0;font-size:14px;gap:3px}
+ #estimate .bill p{font-size:14px;margin:9px 0 3px;line-height:1.45}
+ #estimate .bill strong{font-size:24px;line-height:1.3}
+ #estimate .bill .btn{margin-top:8px;min-height:45px;height:auto}
+ #process .sh p,#trust .sh p,#trust .careActions .b-ln{display:none}
+ #process .tl article{display:block;padding:0 14px;border-radius:12px}
+ #process .tl summary{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:56px}
+ #process .tl summary::-webkit-details-marker{display:none}
+ #process summary:after{content:'+';margin-left:auto;color:var(--or);font-size:22px}
+ #process details[open] summary:after{content:'−'}
+ #process .tl article h3{font-size:16px}
+ #process .tl ul{padding-bottom:12px}
+ #trust .trust{margin:0;gap:8px}
+ #trust .careActions{margin:8px 0}
+ #trust .careActions a{width:100%;font-size:14px;white-space:normal}
+ #qa summary{min-height:49px;align-items:center;padding:12px 0;line-height:1.45;gap:10px;font-size:15px}
+ #qa summary:after{height:24px;width:24px}
+ #qa details p{padding:0 0 14px;line-height:1.6}
+ #contact .fm .f{margin-bottom:12px}
+ #contact .fm .l{margin-bottom:4px;font-size:14px}
+ #contact .fm :is(input:not([type=checkbox],[type=radio]),select,textarea){font-size:16px;height:46px;padding:10px}
+ #contact .fm .btn{height:48px}
+ #contact #moreFields{padding:0;margin:0 0 10px}
+ #contact #moreFields summary{padding:11px 0}
+ #contact .agree.v{padding:10px;margin-bottom:12px}
+ #contact .agree.v p{line-height:1.5}
+ #contact .ways>a:first-child{padding:6px 0}
+ #contact .lp>p{margin:6px 0!important}
+ body:has(#contact) footer .cols{font-size:14px}
+ #groups .grp{padding:0!important;scroll-margin-top:70px}
+ #groups .grp .sh{display:block;margin:0!important;padding:0;border-top:1px solid #ffffff26}
+ #groups .grp .sh h2{width:100%;margin:0}
+ #groups .planToggle{display:flex;align-items:center;width:100%;min-height:58px;background:none;color:inherit;padding:0;border:0;font:inherit;font-size:16px;letter-spacing:-.02em;cursor:pointer;flex-wrap:wrap}
+ #groups .planToggle:after{content:'+';margin-left:auto;color:#ff8051;font-size:22px}
+ #groups .planToggle[aria-expanded=true]:after{content:'−'}
+ #groups .list.planClosed{display:none!important}
+ #groups .list:not(.planClosed){margin-bottom:14px;row-gap:10px}
+}
