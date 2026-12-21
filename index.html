@@ -49,7 +49,8 @@
 .examples a:hover,.answers a:hover{text-decoration:underline}
 @media(max-width:860px){.hero .leadCopy h1.rv{font-size:clamp(26px,8.75vw,51px)}.answers>div{grid-template-columns:1fr}.examples article{grid-template-columns:1fr 1fr;gap:8px}.examples article>div{grid-column:1/-1}.examples strong{grid-column:1/-1;color:var(--or)}.examples article a{border:1px solid var(--line);border-radius:12px}.examples .calcLink{color:var(--ink)}}
 @media(max-width:400px){.heroShow .leadActions .btn{padding-inline:5px;font-size:13px}.answers summary{font-size:14px}.answers details{padding:0 14px}}
-</style></head>
+</style><link rel="stylesheet" media="screen and (max-width: 767px)" href="assets/mobile.css?v=1">
+</head>
 <body>
 <header id="hd">
  <div class="wrap nav">
@@ -62,6 +63,30 @@
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="./" aria-current="page">홈</a><a href="samples/">샘플 사이트</a><a href="pricing.html">가격 · 견적</a><a href="about.html">소개 · 진행 과정</a><a href="faq.html">자주 묻는 질문</a><a href="contact.html">간편 견적 문의</a><p>문자 상담만 가능 · 매일 07–24시 · <a href="sms:01053084833">010-5308-4833</a></p></nav>
 
 <main id="top">
+<div class="phoneHome" hidden>
+  <div class="phoneIntro">
+    <h2 aria-level="1">홈페이지 제작<br><strong>39만원</strong>부터</h2>
+    <p>한 페이지 소개부터 쇼핑몰까지</p>
+    <a class="phoneQuote" href="pricing.html#quoteStart">무료 견적 계산하기 <span aria-hidden="true">↗</span></a>
+  </div>
+  <section id="phoneWork">
+    <div class="phoneHeading"><h2>샘플 사이트</h2><a href="samples/">전체 보기 →</a></div>
+    <div class="phoneRail">
+      <a href="samples/business-stay/"><img loading="lazy" src="samples/business-stay/thumb.jpg" width="800" height="500" alt="">숙박</a>
+      <a href="samples/starter-cafe/"><img loading="lazy" src="samples/starter-cafe/thumb.jpg" width="800" height="500" alt="">카페</a>
+      <a href="samples/shop/"><img loading="lazy" src="samples/shop/thumb.jpg" width="800" height="500" alt="">쇼핑몰</a>
+      <a href="samples/pro-architects/"><img loading="lazy" src="samples/pro-architects/thumb.jpg" width="800" height="500" alt="">건축</a>
+    </div>
+  </section>
+  <section class="phoneFees">
+    <div class="phoneHeading"><h2>제작비</h2><a href="pricing.html">상세 가격 →</a></div>
+    <div id="phonePlans"></div>
+    <p>도메인·호스팅 별도 · 오픈 후 30일 무상 지원</p>
+  </section>
+  <nav aria-label="제작 안내"><a href="about.html">제작 과정</a><a href="pricing.html#contract">계약·결제</a><a href="faq.html">자주 묻는 질문</a></nav>
+  <p class="phoneHours">문자 상담 매일 07–24시 · 답변까지 1~2시간 소요 가능</p>
+</div>
+
 <section class="hero">
  <div class="wrap">
   <div class="top"><span>WEB DESIGN STUDIO — O ANNANI</span><span id="hours"><i></i><b>문자 상담</b> · 매일 07–24시</span></div>
@@ -157,5 +182,6 @@
 </dialog>
 <script src="assets/sms.js?v=20261220a"></script>
 <script src="assets/mobile-bar.js" data-avoid=".showControls"></script>
+<script src="assets/mobile.js?v=1"></script>
 </body>
 </html>
