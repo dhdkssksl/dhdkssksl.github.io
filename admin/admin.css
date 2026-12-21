@@ -1,5 +1,6 @@
 /* 오안나니 관리자 페이지 */
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{--ink:#1f1d1b;--sub:#5f5a55;--line:#dedad4;--bg:#f6f4f0;--or:#d9531e;--ok:#1d6b3a;--err:#a8321b}
 body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;padding-bottom:90px}
 .top{display:flex;align-items:center;gap:8px;padding:14px 18px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
@@ -47,4 +48,46 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;positi
 .mention small{display:block;color:var(--sub)}
 .mention mark{background:#ffe1d2;padding:0 2px}
 ul.changes{padding-left:18px;font-size:14px}
+/* 2단계: 상담 · 프로젝트 */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:14px;border:1px solid var(--ink);border-radius:10px;overflow:hidden}
+.modes button{border:0;border-radius:0;background:#fff;color:var(--ink)}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.head2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.head2 h2{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+.head2 .tabs{flex:1;margin:0;min-width:0}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=date],input[type=tel],input[type=url],input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9c4bd;border-radius:8px;background:#fff;color:var(--ink);min-height:46px}
+button.wide{width:100%;margin-bottom:12px}
+button.danger{color:var(--err);border-color:#e3b5a8}
+button.link{background:none;border:0;color:var(--ink);text-decoration:underline;padding:4px 0;min-height:36px;text-align:left;font-weight:700}
+.tools2{margin-bottom:12px}
+.tools2 label{margin-top:0}
+ul.cards{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:400;padding:12px 14px}
+.cardbtn:hover{border-color:#b8b2aa}
+.cardbtn .l1{display:flex;align-items:center;gap:8px}.cardbtn .l1 b{flex:1;overflow-wrap:anywhere}
+.cardbtn .l2{font-size:14px;color:var(--sub)}
+.late{color:var(--err)!important;font-weight:700}
+.badge{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#eee9e2;color:var(--ink);white-space:nowrap}
+.badge.b0,.badge.b6{background:#ffe6d9;color:#8a3412}.badge.b3,.badge.b10{background:#e5f3ea;color:var(--ok)}
+.badge.b5,.badge.b12{background:#eee;color:#666}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column}
+.kpi b{font-size:20px}.kpi span{font-size:14px;color:var(--sub)}.kpi small{font-size:12.5px;color:var(--sub)}
+ul.todo{list-style:none;padding:0;margin:0}
+ul.todo li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:2px 0;font-size:14px;flex-wrap:wrap}
+ul.todo li:first-child{border-top:0}
+table.months{width:100%;border-collapse:collapse;font-size:14px}
+table.months th{text-align:left;font-weight:600;width:72px;padding:4px 0}
+table.months td:last-child{width:48px;text-align:right}
+.barfill{display:block;height:12px;background:var(--or);border-radius:6px;min-width:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.quick[hidden]{display:none}
+.quick{display:flex;gap:16px;margin:10px 0 0}.quick a{color:var(--ink);font-weight:700;padding:8px 0}
+.row3{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+fieldset.pay{border:1px solid var(--line);border-radius:8px;margin:12px 0 0;padding:4px 12px 12px}
+fieldset.pay legend{font-weight:700;font-size:14px;padding:0 4px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+.lockbtn{flex:none}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.head2 .tabs{flex-basis:100%;order:2}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.card,.item{padding:14px}}

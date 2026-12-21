@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>오안나니 관리자</title>
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 <header class="top"><b>O ANNANI</b> <span>관리자</span><button type="button" id="logout" class="ghost" hidden>로그아웃</button></header>
@@ -29,7 +29,7 @@
     <li>PC에서 GitHub에 로그인 → 오른쪽 위 프로필 사진 → <b>Settings</b></li>
     <li>왼쪽 맨 아래 <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
     <li>Token name: <code>오안나니 관리자</code> · Expiration: 90일 권장</li>
-    <li>Repository access: <b>Only select repositories</b> → <code>dhdkssksl/dhdkssksl.github.io</code></li>
+    <li>Repository access: <b>Only select repositories</b> → <code>dhdkssksl/dhdkssksl.github.io</code>, 상담 기록도 쓰려면 <code>dhdkssksl/oannani-crm</code>도 함께 선택</li>
     <li>Permissions → Repository permissions → <b>Contents: Read and write</b> (나머지는 그대로)</li>
     <li><b>Generate token</b> → 나온 키를 복사해 위 칸에 붙여 넣기. 키는 다시 볼 수 없으니 휴대폰과 PC에 각각 넣어 두세요</li>
    </ol>
@@ -38,6 +38,11 @@
  </section>
 
  <section id="editor" hidden>
+  <nav class="modes" aria-label="관리 메뉴">
+   <button type="button" data-mode="site" aria-pressed="true">사이트 내용</button>
+   <button type="button" data-mode="crm" aria-pressed="false">상담 · 프로젝트</button>
+  </nav>
+  <div id="siteMode">
   <div class="status card" id="statusBox" role="status" aria-live="polite"></div>
   <nav class="tabs" role="tablist" aria-label="수정할 내용">
    <button type="button" role="tab" data-tab="plans" aria-selected="true">가격 · 플랜</button>
@@ -47,6 +52,8 @@
    <button type="button" role="tab" data-tab="policy" aria-selected="false">안내 문구</button>
   </nav>
   <div id="panel" class="panel" role="tabpanel"></div>
+  </div>
+  <section id="crm" aria-label="상담 · 프로젝트 관리" hidden></section>
  </section>
 </main>
 
@@ -54,6 +61,11 @@
  <span id="dirtyMsg">바뀐 내용 없음</span>
  <button type="button" id="resetBtn" class="ghost" disabled>되돌리기</button>
  <button type="button" id="saveBtn" disabled>저장하기</button>
+</div>
+
+<div class="savebar" id="crmBar" hidden>
+ <span id="crmMsg">모두 저장됨</span>
+ <button type="button" id="crmSave" disabled>저장하기</button>
 </div>
 
 <dialog id="confirm" aria-labelledby="cfTitle">
@@ -64,6 +76,7 @@
  </form>
 </dialog>
 
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=2"></script>
+<script src="crm.js?v=1"></script>
 </body>
 </html>

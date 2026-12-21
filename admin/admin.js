@@ -73,6 +73,7 @@ async function login(e) {
   $('#token').value = '';
   await load();
   $('#login').hidden = true; $('#editor').hidden = false; $('#savebar').hidden = false; $('#logout').hidden = false;
+  if (location.hash === '#crm') mode('crm');
  } catch (err) {
   token = '';
   m.textContent = err.status === 401 ? '키가 올바르지 않거나 만료됐어요. 다시 확인해 주세요.'
@@ -303,9 +304,18 @@ async function verify(expect, btn) {
  btn.disabled = false;
 }
 
+// ── 사이트 내용 ↔ 상담 · 프로젝트 (crm.js)
+function mode(m) {
+ for (const b of document.querySelectorAll('.modes button')) b.setAttribute('aria-pressed', b.dataset.mode === m);
+ $('#siteMode').hidden = m !== 'site'; $('#savebar').hidden = m !== 'site';
+ if (m === 'crm') { history.replaceState(null, '', '#crm'); window.OA_CRM.show(); }
+ else { history.replaceState(null, '', location.pathname); window.OA_CRM.hide(); }
+}
+for (const b of document.querySelectorAll('.modes button')) b.addEventListener('click', () => mode(b.dataset.mode));
+
 // ── 연결
 $('#loginForm').addEventListener('submit', login);
-$('#logout').addEventListener('click', () => { if (changes().length && !confirm('저장하지 않은 내용이 있어요. 로그아웃할까요?')) return; localStorage.removeItem('oaToken'); sessionStorage.removeItem('oaToken'); location.reload(); });
+$('#logout').addEventListener('click', () => { if ((changes().length || (window.OA_CRM && OA_CRM.dirty())) && !confirm('저장하지 않은 내용이 있어요. 로그아웃할까요?')) return; localStorage.removeItem('oaToken'); sessionStorage.removeItem('oaToken'); location.reload(); });
 $('#saveBtn').addEventListener('click', confirmSave);
 $('#resetBtn').addEventListener('click', () => { if (confirm('저장하지 않은 수정을 모두 되돌릴까요?')) { data = clone(saved); render(); dirty(); } });
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => { tab = b.dataset.tab; render(); });
