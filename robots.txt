@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 # 내부 작업 기록 파일은 검색에서 제외
 Disallow: /*.md$
+Disallow: /admin/
 Disallow: /%EC%9E%91%EC%97%85%EA%B8%B0%EB%A1%9D
 Disallow: /%EC%98%A4%EC%95%88%EB%82%98%EB%8B%88-%ED%86%B5%ED%95%A9%EA%B8%B0%EB%A1%9D.md
 Sitemap: https://dhdkssksl.github.io/sitemap.xml

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>오안나니 관리자</title>
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<header class="top"><b>O ANNANI</b> <span>관리자</span><button type="button" id="logout" class="ghost" hidden>로그아웃</button></header>
+
+<main id="app">
+ <section id="login" class="card" aria-labelledby="loginTitle">
+  <h1 id="loginTitle">관리자 로그인</h1>
+  <p>GitHub에서 만든 <b>접근 키</b>를 넣어 주세요. 키는 이 기기의 브라우저에만 저장되고 GitHub 말고는 어디로도 보내지 않아요.</p>
+  <form id="loginForm">
+   <label for="token">접근 키</label>
+   <input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_로 시작">
+   <label class="chk"><input type="checkbox" id="remember" checked> 이 기기에서 기억하기 (공용 PC에서는 끄세요)</label>
+   <button type="submit" id="loginBtn">로그인</button>
+   <p class="msg" id="loginMsg" role="alert" hidden></p>
+  </form>
+  <details>
+   <summary>접근 키 만드는 방법 (처음 한 번, 약 3분)</summary>
+   <ol>
+    <li>PC에서 GitHub에 로그인 → 오른쪽 위 프로필 사진 → <b>Settings</b></li>
+    <li>왼쪽 맨 아래 <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+    <li>Token name: <code>오안나니 관리자</code> · Expiration: 90일 권장</li>
+    <li>Repository access: <b>Only select repositories</b> → <code>dhdkssksl/dhdkssksl.github.io</code></li>
+    <li>Permissions → Repository permissions → <b>Contents: Read and write</b> (나머지는 그대로)</li>
+    <li><b>Generate token</b> → 나온 키를 복사해 위 칸에 붙여 넣기. 키는 다시 볼 수 없으니 휴대폰과 PC에 각각 넣어 두세요</li>
+   </ol>
+   <p>휴대폰을 잃어버리면 같은 화면에서 키를 <b>Delete</b> 하면 바로 막혀요.</p>
+  </details>
+ </section>
+
+ <section id="editor" hidden>
+  <div class="status card" id="statusBox" role="status" aria-live="polite"></div>
+  <nav class="tabs" role="tablist" aria-label="수정할 내용">
+   <button type="button" role="tab" data-tab="plans" aria-selected="true">가격 · 플랜</button>
+   <button type="button" role="tab" data-tab="extras" aria-selected="false">추가 · 유지보수</button>
+   <button type="button" role="tab" data-tab="qa" aria-selected="false">FAQ</button>
+   <button type="button" role="tab" data-tab="works" aria-selected="false">포트폴리오</button>
+   <button type="button" role="tab" data-tab="policy" aria-selected="false">안내 문구</button>
+  </nav>
+  <div id="panel" class="panel" role="tabpanel"></div>
+ </section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+ <span id="dirtyMsg">바뀐 내용 없음</span>
+ <button type="button" id="resetBtn" class="ghost" disabled>되돌리기</button>
+ <button type="button" id="saveBtn" disabled>저장하기</button>
+</div>
+
+<dialog id="confirm" aria-labelledby="cfTitle">
+ <form method="dialog">
+  <h2 id="cfTitle">저장하기 전에 확인</h2>
+  <div id="cfBody"></div>
+  <div class="row"><button value="cancel" class="ghost">취소</button><button value="ok" id="cfOk">사이트에 저장</button></div>
+ </form>
+</dialog>
+
+<script src="admin.js?v=1"></script>
+</body>
+</html>
