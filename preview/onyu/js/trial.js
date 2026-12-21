@@ -15,7 +15,9 @@
  var rules={name:function(){return f.name.value.trim().length>0},phone:function(){return /^01[016789]-?\d{3,4}-?\d{4}$/.test(phone.value)},
   cls:function(){return !!val('cls')},when:function(){return vals('when').length>0},agree:function(){return document.getElementById('fAgree').checked}};
  function check(k){var ok=rules[k](),box=f.querySelector('[data-f='+k+']');box.classList.toggle('err',!ok);
-  var inp=box.querySelector('.inp');if(inp)inp.setAttribute('aria-invalid',!ok);return ok}
+  // 스크린리더용: 오류일 때만 칸(또는 선택지 묶음)에 오류 상태와 안내 문구를 연결 (평소에는 숨긴 문구를 읽지 않게)
+  var t=box.querySelector('.inp,[role=radiogroup],[role=group]')||box.querySelector('input'),m=box.querySelector('.emsg');
+  if(t){t.setAttribute('aria-invalid',!ok);if(!ok&&m&&m.id)t.setAttribute('aria-describedby',m.id);else t.removeAttribute('aria-describedby')}return ok}
  Object.keys(rules).forEach(function(k){var box=f.querySelector('[data-f='+k+']');box.addEventListener('change',function(){if(box.classList.contains('err'))check(k)});box.addEventListener('input',function(){if(box.classList.contains('err'))check(k)})});
  function fail(msg){errMsg.textContent=msg;err.hidden=false;err.scrollIntoView({block:'center'});if(window.turnstile)try{turnstile.reset()}catch(x){}}
  f.addEventListener('submit',function(e){e.preventDefault();if(sending)return;var first=null;

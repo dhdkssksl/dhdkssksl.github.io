@@ -63,9 +63,9 @@
     <fieldset class="f-sec">
      <legend><em>01</em>기본 정보</legend>
      <div class="field" data-f="name"><label for="fName">이름<span class="req" aria-hidden="true">*</span></label>
-      <input class="inp" id="fName" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" required aria-describedby="eName"><p class="emsg" id="eName">이름을 입력해 주세요.</p></div>
+      <input class="inp" id="fName" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" required><p class="emsg" id="eName">이름을 입력해 주세요.</p></div>
      <div class="field" data-f="phone"><label for="fPhone">연락처<span class="req" aria-hidden="true">*</span></label>
-      <input class="inp" id="fPhone" name="phone" type="tel" maxlength="13" pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required aria-describedby="ePhone"><p class="emsg" id="ePhone">연락 가능한 휴대폰 번호를 입력해 주세요.</p></div>
+      <input class="inp" id="fPhone" name="phone" type="tel" maxlength="13" pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required><p class="emsg" id="ePhone">연락 가능한 휴대폰 번호를 입력해 주세요.</p></div>
     </fieldset>
 
     <fieldset class="f-sec">
@@ -77,7 +77,7 @@
        <label class="ch"><input type="radio" name="cls" value="6:1 소그룹 레슨"><span>6:1 소그룹 레슨<small>부담 없이 규칙적으로</small></span></label>
        <label class="ch"><input type="radio" name="cls" value="상담 후 결정"><span>잘 모르겠어요<small>상담 후 추천받을게요</small></span></label>
       </div>
-      <p class="emsg">희망 수업을 골라 주세요.</p>
+      <p class="emsg" id="eCls">희망 수업을 골라 주세요.</p>
      </div>
      <div class="field" data-f="when"><span class="lbl" id="lWhen">편한 시간대<span class="req" aria-hidden="true">*</span><span class="opt">여러 개 선택 가능</span></span>
       <div class="choices c4" role="group" aria-labelledby="lWhen">
@@ -86,7 +86,7 @@
        <label class="ch"><input type="checkbox" name="when" value="평일 저녁"><span>평일 저녁</span></label>
        <label class="ch"><input type="checkbox" name="when" value="토요일"><span>토요일</span></label>
       </div>
-      <p class="emsg">편한 시간대를 하나 이상 골라 주세요.</p>
+      <p class="emsg" id="eWhen">편한 시간대를 하나 이상 골라 주세요.</p>
      </div>
     </fieldset>
 
@@ -105,7 +105,7 @@
      <label><input type="checkbox" id="fAgree" name="agree" required>[필수] 개인정보 수집 · 이용에 동의합니다.</label>
      <details><summary>자세히 보기</summary><ul><li>수집 항목: 이름, 연락처, 희망 수업 · 시간대, 필라테스 경험, 문의사항</li><li>이용 목적: 체험 레슨 일정 안내 및 상담</li><li>보관 기간: 상담 완료 후 6개월 뒤 파기</li><li>처리 위탁 · 국외 이전: 신청 알림 메일 발송(Resend, 미국), 홈페이지 운영(Cloudflare, 미국 등)</li><li>동의하지 않으실 수 있으나, 이 경우 체험 레슨 신청이 어려워요.</li><li><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침 전체 보기</a></li></ul></details>
      <p class="keep">신청 정보는 상담 완료 후 <strong>6개월</strong>이 지나면 파기해요.</p>
-     <p class="emsg">개인정보 수집 · 이용에 동의해 주세요.</p>
+     <p class="emsg" id="eAgree">개인정보 수집 · 이용에 동의해 주세요.</p>
     </div>
     <!-- [선택] 스팸이 많아지면 Cloudflare Turnstile 사용: 아래 주석을 풀고 사이트 키를 넣은 뒤, 서버에 TURNSTILE_SECRET 등록
     <div class="cf-turnstile" data-sitekey="여기에_사이트_키" data-language="ko" style="margin-bottom:14px"></div>

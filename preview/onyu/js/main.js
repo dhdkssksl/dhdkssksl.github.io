@@ -8,10 +8,12 @@
   els.forEach(function(e){io.observe(e)});
  }else els.forEach(function(e){e.classList.add('in')});
  var m=document.getElementById('mnav'),b=document.getElementById('menuBtn'),c=document.getElementById('menuClose');
- function tog(o){m.classList.toggle("open",o);document.body.classList.toggle("lock",o);b.setAttribute('aria-expanded',o);if(o)c.focus();else b.focus()}
+ function tog(o){m.classList.toggle("open",o);document.body.classList.toggle("lock",o);b.setAttribute('aria-expanded',o);if(o)c.focus();else b.focus()} // 열 때 바로 보이게(CSS) 해야 닫기 버튼으로 포커스가 감
  b.onclick=function(){tog(true)};c.onclick=function(){tog(false)};
  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){tog(false)})});
- addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))tog(false)});
+ addEventListener('keydown',function(e){if(!m.classList.contains('open'))return;if(e.key==='Escape')tog(false);
+  if(e.key==='Tab'){var f=m.querySelectorAll('a,button');var a=f[0],z=f[f.length-1]; // 메뉴가 열린 동안 Tab이 뒤 화면으로 나가지 않게
+   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 })();
 /* hero slides */
 (function(){
