@@ -8,7 +8,10 @@
   els.forEach(function(e){io.observe(e)});
  }else els.forEach(function(e){e.classList.add('in')});
  var m=document.getElementById('mnav'),b=document.getElementById('menuBtn'),c=document.getElementById('menuClose');
- function tog(o){m.classList.toggle("open",o);document.body.classList.toggle("lock",o);b.setAttribute('aria-expanded',o);if(o)c.focus();else b.focus()} // 열 때 바로 보이게(CSS) 해야 닫기 버튼으로 포커스가 감
+ function tog(o){m.classList.toggle("open",o);document.body.classList.toggle("lock",o);b.setAttribute('aria-expanded',o);
+  // 메뉴가 열린 동안 뒤 화면을 비활성(inert): 키보드뿐 아니라 스크린리더 쓸기로도 배경에 들어가지 않게. 닫을 때 원래대로
+  [].forEach.call(document.body.children,function(el){if(el!==m&&el.tagName!=='SCRIPT')el.inert=o});
+  if(o)c.focus();else b.focus()} // 열 때 바로 보이게(CSS) 해야 닫기 버튼으로 포커스가 감
  b.onclick=function(){tog(true)};c.onclick=function(){tog(false)};
  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){tog(false)})});
  addEventListener('keydown',function(e){if(!m.classList.contains('open'))return;if(e.key==='Escape')tog(false);

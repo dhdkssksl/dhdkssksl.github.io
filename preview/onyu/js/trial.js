@@ -4,9 +4,7 @@
  var t0=Date.now(),sending=false;
  var btn=document.getElementById('fSubmit'),err=document.getElementById('fErr'),errMsg=document.getElementById('fErrMsg');
  btn.disabled=false;
- // 신청 번호: 같은 신청을 다시 보내도 메일이 한 번만 가게 하는 값 (개인정보 아님)
- var rid=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));
- if(f.rid)f.rid.value=rid;
+ // 중복 방지는 서버가 메일 내용으로 처리 (같은 내용은 다시 보내도 알림 1통). 화면에서 따로 만드는 번호 없음
  var phone=document.getElementById('fPhone');
  phone.addEventListener('input',function(){var d=phone.value.replace(/\D/g,'').slice(0,11);
   phone.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)});
@@ -30,7 +28,7 @@
   var ep=f.getAttribute('data-endpoint'),demo=!ep||location.protocol==='file:'||/github\.io$/.test(location.hostname);
   if(demo){document.getElementById('fDemo').hidden=false;done();return}
   var label=btn.textContent;sending=true;btn.disabled=true;btn.textContent='보내는 중…';err.hidden=true;
-  var data={name:f.name.value.trim(),phone:phone.value,cls:val('cls'),when:vals('when'),exp:val('exp'),memo:f.memo.value.trim(),agree:document.getElementById('fAgree').checked,hp_field:f.hp_field.value,rid:rid};
+  var data={name:f.name.value.trim(),phone:phone.value,cls:val('cls'),when:vals('when'),exp:val('exp'),memo:f.memo.value.trim(),agree:document.getElementById('fAgree').checked,hp_field:f.hp_field.value};
   var ts=f.querySelector('[name="cf-turnstile-response"]');if(ts)data.turnstile=ts.value;
   // 서버는 3초 미만 제출을 '확인 필요'로 표시하므로, 자동완성으로 빨리 쓴 사람도 정상 처리되게 3초가 지날 때까지 기다렸다 보냄
   var wait=Math.max(0,3200-(Date.now()-t0)),limit=window.TRIAL_TIMEOUT_MS||15000,ctl=window.AbortController?new AbortController():null,timer;
@@ -40,7 +38,7 @@
    .then(function(r){ // 200이어도 JSON이 아니거나 ok:true가 아니면 실패로 봄 (점검 페이지 등)
      if(!/application\/json/.test(r.headers.get('content-type')||''))throw new Error('not_json');
      return r.json().then(function(j){if(!r.ok||!j||j.ok!==true)throw new Error(j&&j.error||'fail');done()})})
-   .catch(function(x){fail(x&&x.name==='AbortError'?'응답이 늦어 신청을 확인하지 못했어요.':'신청을 보내지 못했어요.')})
+   .catch(function(x){fail(x&&x.name==='AbortError'?'응답이 늦어 신청을 확인하지 못했어요.':x&&x.message==='in_progress'?'앞서 보낸 신청을 아직 확인하는 중이에요.':'신청을 보내지 못했어요.')})
    .then(function(){clearTimeout(timer);sending=false;btn.disabled=false;btn.textContent=label});
  });
 })();
