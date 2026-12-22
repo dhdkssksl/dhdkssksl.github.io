@@ -11,8 +11,8 @@ const PAGES = ['index.html', 'pricing.html', 'faq.html', 'about.html', 'contact.
 const HEADER = '/* 오안나니 사이트 내용 — 관리자 페이지(/admin/)가 이 파일을 고칩니다. 직접 고칠 때는 JSON 형식(큰따옴표, 마지막 쉼표 없음)을 지켜 주세요. */\nwindow.OA_CONTENT = ';
 // 가격을 바꿔도 계산으로 나온 숫자는 자동으로 못 바꾸므로 알려 준다
 const DERIVED = [
- { when: ['BUSINESS', '예약 시스템'], file: 'index.html', find: '149만원', note: '홈 "병원 소개와 진료 예약" 예시의 합계 (BUSINESS + 예약 시스템)' },
- { when: ['BUSINESS'], file: 'pricing.html', find: '495,000원', note: '가격 페이지 "견적서 예시"의 금액 · 분할 금액 (BUSINESS 기준)' },
+ { when: ['BUSINESS', '예약 시스템'], file: 'index.html', find: '79만원', note: '홈 "병원 소개와 진료 예약" 예시의 합계 (BUSINESS + 예약 시스템)' },
+ { when: ['BUSINESS'], file: 'pricing.html', find: '145,000원', note: '가격 페이지 "견적서 예시"의 금액 · 분할 금액 (BUSINESS 기준)' },
 ];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -124,7 +124,7 @@ const panels = {
    ...data.plans.map((p) => el('div', { class: 'item' },
     el('div', { class: 'head' }, el('h3', { text: p[0] + ' · ' + p[1] })),
     el('div', { class: 'grid' },
-     field('가격 (원)', num(p[2]) ? fmt(num(p[2])) : '', (v) => { p[2] = priceText(v); p[3] = num(v) ? '원~' : ''; }, { inputmode: 'numeric', hint: '예: 390000 → 390,000원~' }),
+     field('가격 (원)', num(p[2]) ? fmt(num(p[2])) : '', (v) => { p[2] = priceText(v); p[3] = num(v) ? '원~' : ''; }, { inputmode: 'numeric', hint: '예: 99000 → 99,000원~' }),
      field('제작 기간', data.days[p[1]] || '', (v) => { data.days[p[1]] = v.trim(); }, { hint: '예: 3~7영업일' })),
     field('한 줄 설명', toEdit(p[4]), (v) => { p[4] = fromEdit(v); }),
     field('포함 항목 (한 줄에 하나)', lines(p[5]), (v) => { p[5] = fromLines(v); }, { multi: true, rows: 6 }),
@@ -206,7 +206,7 @@ function findMentions(pc) {
  const counts = {}; for (const v of allPrices(saved)) counts[v] = (counts[v] || 0) + 1;
  for (const ch of pc) {
   const cands = [];
-  if (ch.old % 10000 === 0 && ch.new % 10000 === 0) cands.push([ch.old / 10000 + '만원', ch.new / 10000 + '만원']);
+  cands.push([ch.old / 10000 + '만원', ch.new / 10000 + '만원']);
   cands.push([fmt(ch.old) + '원', fmt(ch.new) + '원']);
   for (const file of PAGES) {
    const text = base.pages[file];

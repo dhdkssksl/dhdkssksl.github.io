@@ -36,7 +36,7 @@ const samples=[
  ['market','E-COMMERCE','오안나니 마켓','신선식품 · 새벽배송 · 정기배송'],
  ['skin','E-COMMERCE','오안나니 스킨','스킨케어 · 피부 타입 테스트']
 ];
-const tk=['39만원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
+const tk=[OA.plans[0][2]+'원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
 if($('#tick'))$('#tick').innerHTML=[...tk,...tk,...tk,...tk].map(x=>`<span>${x}</span><i></i>`).join('');
 
 /* portfolio */
@@ -109,7 +109,9 @@ function calculate(){
  const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))+'~']:addons[Number(el.value)]);
  const extra=chosen.reduce((sum,item)=>sum+asNum(item[2]),0),total=base+extra,unknown=chosen.some(item=>!asNum(item[2]));
  const line=(l,r)=>`<div class="billrow">${l}<b>${r}</b></div>`;
- const split=['계약 시 50%','시안 확정 후 30%','최종 검수 후 20%'].map((l,k)=>line(l,money(total*[.5,.3,.2][k]))).join('');
+ const half=Math.round(total/2), mid=Math.round(total*.3);
+ const split=i===0?line('계약 시 50%',money(half))+line('최종 검수 후 50%',money(total-half)):
+ line('계약 시 50%',money(half))+line('시안 확정 후 30%',money(mid))+line('최종 검수 후 20%',money(total-half-mid));
  const amount=base?money(total)+'~':'별도 견적';
  $('#miniBill').innerHTML=base?'<span>견적 내역 ↓</span><b>'+amount+(unknown?' + 별도 비용':'')+'</b>':'';
  $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적')+(base?chosen.map(item=>line(item[0],item[2])).join(''):'')+`<p>${unknown?'외부 API 연동 비용 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);

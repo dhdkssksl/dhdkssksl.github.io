@@ -198,7 +198,7 @@ function newConsult() {
 function newProject(from) {
  const now = new Date().toISOString();
  const p = { id: uid(), created: now, updated: now, name: from ? (from.name || '고객') + ' 홈페이지' : '', client: from ? from.name : '', phone: from ? from.phone : '', plan: from && from.plan !== '미정' ? from.plan : 'STARTER', amount: 0,
-  pays: PAYS.map(([label]) => ({ label, amount: 0, due: '', paid: '' })), status: '계약', start: ymd(), due: '', preview: '', care: 0, memo: '', consultId: from ? from.id : '' };
+  pays: (from?.plan==='STARTER' ? [['계약금 50%'],['잔금 50%']] : PAYS).map(([label]) => ({ label, amount: 0, due: '', paid: '' })), status: '계약', start: ymd(), due: '', preview: '', care: 0, memo: '', consultId: from ? from.id : '' };
  db.projects.unshift(p); touch(p);
  if (from) { from.projectId = p.id; if (from.status !== '계약') from.status = '계약'; touch(from); }
  return p;
@@ -334,12 +334,18 @@ function projectForm(p) {
    el('div', { class: 'grid' }, field(p, 'plan', '플랜', { options: PLANS }), field(p, 'care', '월 유지보수 (원)', { money: true, hint: '없으면 비워 두세요' })),
    field(p, 'preview', '검수용 미리보기 주소', { type: 'url', inputmode: 'url', ph: 'https://' }),
    field(p, 'memo', '메모', { multi: true, rows: 5, hint: '요구 사항, 수정 요청, 납품물 등' })),
-  el('div', { class: 'item' }, el('h3', { text: '금액 · 입금 (계좌이체 50 / 30 / 20)' }),
+  el('div', { class: 'item' }, el('h3', { text: '금액 · 입금 (계좌이체)' }),
    field(p, 'amount', '총 계약 금액 (원)', { money: true, after: updSum }),
-   btn('총액을 50 / 30 / 20으로 나누기', () => {
+   btn('플랜 기준 분납액 계산', () => {
     if (!p.amount) return alert('총 계약 금액을 먼저 넣어 주세요.');
-    if (p.pays.some((x) => x.amount) && !confirm('지금 나눠 둔 금액을 다시 계산할까요?')) return;
-    let rest = p.amount; p.pays.forEach((x, i) => { x.amount = i === p.pays.length - 1 ? rest : Math.round(p.amount * PAYS[i][1] / 1000) * 1000; rest -= x.amount; });
+    const starter = p.plan === 'STARTER';
+    const parts = starter ? [['계약금 50%',.5],['잔금 50%',.5]] : PAYS;
+    if (p.plan === 'ENTERPRISE' || p.plan === '미정') return alert('분납 조건을 협의한 뒤 금액을 직접 입력해 주세요.');
+    if (p.pays.some(x=>x.paid)) return alert('입금 내역이 있어 자동 재계산할 수 없어요.');
+    if (p.pays.length !== parts.length && p.pays.some(x=>x.due)) return alert('예정일을 확인하고 기존 일정을 비운 뒤 계산해 주세요.');
+    if (!confirm((starter?'50 / 50':'50 / 30 / 20')+'으로 금액을 다시 계산할까요?')) return;
+    p.pays = parts.map(([label],i)=>({label,amount:0,due:p.pays[i]?.due||'',paid:''}));
+    let rest = p.amount; p.pays.forEach((x, i) => { x.amount = i === p.pays.length - 1 ? rest : Math.round(p.amount * parts[i][1]); rest -= x.amount; });
     touch(p); drawPays();
    }), payBox, sumLine),
   el('div', { class: 'row3' },
