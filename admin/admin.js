@@ -11,7 +11,7 @@ const PAGES = ['index.html', 'pricing.html', 'faq.html', 'about.html', 'contact.
 const HEADER = '/* 오안나니 사이트 내용 — 관리자 페이지(/admin/)가 이 파일을 고칩니다. 직접 고칠 때는 JSON 형식(큰따옴표, 마지막 쉼표 없음)을 지켜 주세요. */\nwindow.OA_CONTENT = ';
 // 가격을 바꿔도 계산으로 나온 숫자는 자동으로 못 바꾸므로 알려 준다
 const DERIVED = [
- { when: ['BUSINESS', '예약 시스템'], file: 'index.html', find: '79만원', note: '홈 "병원 소개와 진료 예약" 예시의 합계 (BUSINESS + 예약 시스템)' },
+ { when: ['BUSINESS', '예약 시스템'], file: 'index.html', find: '54만원', note: '홈 "병원 소개와 진료 예약" 예시의 합계 (BUSINESS + 예약 시스템)' },
  { when: ['BUSINESS'], file: 'pricing.html', find: '145,000원', note: '가격 페이지 "견적서 예시"의 금액 · 분할 금액 (BUSINESS 기준)' },
 ];
 
