@@ -347,6 +347,61 @@ function projectForm(p) {
    btn('이 프로젝트 삭제', () => { if (confirm('이 프로젝트를 삭제할까요? 저장하기를 눌러야 반영돼요.')) { remove('projects', p.id); back(); } }, 'ghost danger'))];
 }
 
+// ── 문의 현황 (3단계): 상담 · 프로젝트 기록으로 계산. 방문 통계는 통계 서비스 연결 후
+const PERIODS = ['이번 달', '지난달', '최근 3개월', '올해', '전체'];
+let period = '이번 달';
+function range(name) {
+ const d = new Date(), y = d.getFullYear(), m = d.getMonth();
+ const first = (yy, mm) => ymd(new Date(yy, mm, 1)), last = (yy, mm) => ymd(new Date(yy, mm + 1, 0));
+ if (name === '이번 달') return [first(y, m), last(y, m)];
+ if (name === '지난달') return [first(y, m - 1), last(y, m - 1)];
+ if (name === '최근 3개월') return [first(y, m - 2), last(y, m)];
+ if (name === '올해') return [y + '-01-01', y + '-12-31'];
+ return ['0000-00-00', '9999-12-31'];
+}
+const won = (n) => fmt(n) + '원';
+const pct = (a, b) => (b ? Math.round(a / b * 100) : 0) + '%';
+const isWon = (c) => c.status === '계약' || !!c.projectId;
+function barTable(caption, rows, unit = '건') {
+ const max = Math.max(1, ...rows.map((r) => r[1]));
+ return el('table', { class: 'months' }, el('caption', { class: 'sr', text: caption }),
+  el('tbody', {}, ...rows.map(([k, v]) => el('tr', {}, el('th', { scope: 'row', text: k }), el('td', {}, el('span', { class: 'barfill', 'data-w': Math.round(v / max * 100) })), el('td', { text: v + unit })))));
+}
+function stats() {
+ const [from, to] = range(period); const inR = (s) => !!s && s >= from && s <= to;
+ const cs = db.consults.filter((c) => inR(c.date));
+ const won1 = cs.filter(isWon).length, lost = cs.filter((c) => c.status === '종료').length;
+ const count = (arr, f, order) => { const m = new Map((order || []).map((k) => [k, 0])); for (const x of arr) { const k = (f(x) || '').trim() || '미입력'; m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()]; };
+ const byChannel = count(cs, (c) => c.channel, CHANNELS);
+ const byPlan = count(cs, (c) => c.plan, PLANS);
+ const byInd = count(cs, (c) => c.industry).sort((a, b) => b[1] - a[1]).slice(0, 5);
+ const ps = db.projects.filter((p) => inR(p.start) && p.status !== '중단');
+ const contractSum = ps.reduce((a, p) => a + (p.amount || 0), 0);
+ let paid = 0; for (const p of db.projects) for (const x of p.pays) if (inR(x.paid)) paid += x.amount;
+ const sel = fid(); const s = el('select', { id: sel }, ...PERIODS.map((o) => el('option', { value: o, text: o }))); s.value = period;
+ s.addEventListener('change', () => { period = s.value; render(); const n = $('#crm select'); if (n) n.focus(); });
+ const kpi = (n, label, sub) => el('div', { class: 'kpi' }, el('b', { text: n }), el('span', { text: label }), sub ? el('small', { text: sub }) : null);
+ const months = []; for (let i = 11; i >= 0; i--) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); months.push(ymd(d).slice(0, 7)); }
+ const mRow = (m) => { const c = db.consults.filter((x) => (x.date || '').startsWith(m)); let pd = 0; for (const p of db.projects) for (const x of p.pays) if ((x.paid || '').startsWith(m)) pd += x.amount; return [m.replace('-', '.'), c.length, c.filter(isWon).length, pd]; };
+ return [
+  el('div', { class: 'grid tools2' }, el('div', {}, el('label', { for: sel, text: '기간' }), s), el('p', { class: 'hint', text: from === '0000-00-00' ? '모든 기록' : from + ' ~ ' + to }) ),
+  el('div', { class: 'kpis' },
+   kpi(cs.length + '건', '문의', '상담 접수일 기준'),
+   kpi(pct(won1, cs.length), '계약률', '계약 ' + won1 + '건 · 종료 ' + lost + '건'),
+   kpi(won(contractSum), '계약 금액', '프로젝트 ' + ps.length + '건 (시작일 기준)'),
+   kpi(won(paid), '입금', '입금 확인일 기준')),
+  el('div', { class: 'item' }, el('h3', { text: '들어온 곳' }), cs.length ? barTable('들어온 곳별 문의 수', byChannel) : el('p', { class: 'hint', text: '이 기간의 문의가 없어요.' })),
+  el('div', { class: 'item' }, el('h3', { text: '관심 플랜' }), cs.length ? barTable('관심 플랜별 문의 수', byPlan) : el('p', { class: 'hint', text: '이 기간의 문의가 없어요.' })),
+  el('div', { class: 'item' }, el('h3', { text: '많이 문의한 업종 (상위 5)' }), byInd.length ? barTable('업종별 문의 수', byInd) : el('p', { class: 'hint', text: '이 기간의 문의가 없어요.' })),
+  el('div', { class: 'item' }, el('h3', { text: '최근 12개월' }),
+   el('div', { class: 'scrollx' }, el('table', { class: 'trend' }, el('caption', { class: 'sr', text: '최근 12개월 문의 · 계약 · 입금' }),
+    el('thead', {}, el('tr', {}, ...['월', '문의', '계약', '입금'].map((h) => el('th', { scope: 'col', text: h })))),
+    el('tbody', {}, ...months.map(mRow).reverse().map(([m, a, b, c]) => el('tr', {}, el('th', { scope: 'row', text: m }), el('td', { text: a }), el('td', { text: b }), el('td', { text: c ? won(c) : '-' }))))))),
+  el('div', { class: 'item' }, el('h3', { text: '홈페이지 방문 통계' }),
+   el('p', { class: 'hint', text: '아직 연결 전이에요. 방문 수 · 많이 본 페이지 · 들어온 경로는 통계 서비스 계정을 만든 뒤 연결해요. 문의 수는 위처럼 상담 기록으로 계산해요.' })),
+ ];
+}
+
 function settings() {
  const o = fid(), n1 = fid(), n2 = fid();
  const msg = el('p', { class: 'msg', role: 'alert', hidden: true });
@@ -429,11 +484,11 @@ function render() {
   passForm('setup')]);
  else if (phase === 'locked') body = gate('상담 · 프로젝트 기록 열기', [el('p', { text: '처음 정한 상담 기록 암호를 넣어 주세요. 15분 동안 사용하지 않으면 자동으로 잠겨요.' }), passForm('unlock')]);
  else {
-  const tabs = [['summary', '요약'], ['consults', '상담 ' + db.consults.filter((c) => CS_ACTIVE.includes(c.status)).length], ['projects', '프로젝트 ' + db.projects.filter((p) => PS_ACTIVE.includes(p.status)).length], ['settings', '백업 · 암호']];
+  const tabs = [['summary', '요약'], ['consults', '상담 ' + db.consults.filter((c) => CS_ACTIVE.includes(c.status)).length], ['projects', '프로젝트 ' + db.projects.filter((p) => PS_ACTIVE.includes(p.status)).length], ['stats', '현황'], ['settings', '백업 · 암호']];
   const rec = editing && findRec(editing.kind, editing.id);
   body = [el('div', { class: 'head2' }, el('nav', { class: 'tabs', 'aria-label': '상담 · 프로젝트' }, ...tabs.map(([k, t]) => el('button', { type: 'button', 'aria-current': tab === k && !rec ? 'page' : null, class: tab === k ? 'on' : null, onclick: () => { tab = k; editing = null; render(); }, text: t }))),
    btn('잠그기', () => { if (isDirty() && !confirm('저장하지 않은 수정이 있어요. 잠그면 사라져요. 잠글까요?')) return; lock('잠갔어요.'); }, 'ghost small lockbtn')),
-   ...(rec ? (editing.kind === 'consults' ? consultForm(rec) : projectForm(rec)) : tab === 'summary' ? summary() : tab === 'consults' ? consults() : tab === 'projects' ? projects() : settings())];
+   ...(rec ? (editing.kind === 'consults' ? consultForm(rec) : projectForm(rec)) : tab === 'summary' ? summary() : tab === 'consults' ? consults() : tab === 'projects' ? projects() : tab === 'stats' ? stats() : settings())];
  }
  root.replaceChildren(status, ...body);
  for (const s of root.querySelectorAll('.barfill')) s.style.width = s.dataset.w + '%'; // CSP: 인라인 style 속성 대신 CSSOM

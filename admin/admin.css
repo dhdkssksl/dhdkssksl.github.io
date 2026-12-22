@@ -89,5 +89,10 @@ fieldset.pay{border:1px solid var(--line);border-radius:8px;margin:12px 0 0;padd
 fieldset.pay legend{font-weight:700;font-size:14px;padding:0 4px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
 .lockbtn{flex:none}
+.scrollx{overflow-x:auto}
+table.trend{width:100%;border-collapse:collapse;font-size:14px}
+table.trend th,table.trend td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+table.trend th:first-child,table.trend thead th:first-child{text-align:left}
+table.trend thead th{border-top:0;color:var(--sub);font-weight:600}
 @media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.head2 .tabs{flex-basis:100%;order:2}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.card,.item{padding:14px}}
