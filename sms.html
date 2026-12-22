@@ -16,4 +16,5 @@ if(!valid)draft.value='[오안나니 홈페이지 제작 문의]\n업종 / 상�
 function update(){send.href='sms:01053084833'+(ios?'&':'?')+'body='+encodeURIComponent(draft.value)}
 draft.oninput=update;update();
 document.getElementById('copy').onclick=async()=>{const msg=document.getElementById('msg');try{await navigator.clipboard.writeText(draft.value);msg.textContent='복사했어요. 문자 앱에 붙여 넣어 주세요.'}catch{draft.select();msg.textContent='선택한 내용을 직접 복사해 주세요.'}};
-</script></html>
+</script><script src="assets/stats.js?v=1" defer></script>
+</html>

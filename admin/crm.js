@@ -354,6 +354,8 @@ function projectForm(p) {
 }
 
 // ── 문의 현황 (3단계): 상담 · 프로젝트 기록으로 계산. 방문 통계는 통계 서비스 연결 후
+let statsOn = false; // 사이트의 assets/stats.js에 측정 토큰이 들어 있으면 true
+fetch('../assets/stats.js?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').then((t) => { statsOn = /var TOKEN = '[^']+'/.test(t); if (phase === 'open' && tab === 'stats') render(); }).catch(() => {});
 const PERIODS = ['이번 달', '지난달', '최근 3개월', '올해', '전체'];
 let period = '이번 달';
 function range(name) {
@@ -404,7 +406,9 @@ function stats() {
     el('thead', {}, el('tr', {}, ...['월', '문의', '계약', '입금'].map((h) => el('th', { scope: 'col', text: h })))),
     el('tbody', {}, ...months.map(mRow).reverse().map(([m, a, b, c]) => el('tr', {}, el('th', { scope: 'row', text: m }), el('td', { text: a }), el('td', { text: b }), el('td', { text: c ? won(c) : '-' }))))))),
   el('div', { class: 'item' }, el('h3', { text: '홈페이지 방문 통계' }),
-   el('p', { class: 'hint', text: '아직 연결 전이에요. 방문 수 · 많이 본 페이지 · 들어온 경로는 통계 서비스 계정을 만든 뒤 연결해요. 문의 수는 위처럼 상담 기록으로 계산해요.' })),
+   statsOn ? el('p', { class: 'hint', text: '방문 수 · 많이 본 페이지 · 들어온 경로는 Cloudflare 화면에서 봐요 (쿠키 없이 집계, 개인 식별 안 함).' })
+    : el('p', { class: 'hint', text: '아직 연결 전이에요. Cloudflare Web Analytics 측정 코드를 사이트에 넣으면 여기에 바로가기가 생겨요. 문의 수는 위처럼 상담 기록으로 계산해요.' }),
+   statsOn ? el('a', { class: 'btnlink', href: 'https://dash.cloudflare.com/?to=/:account/web-analytics', target: '_blank', rel: 'noopener noreferrer', text: 'Cloudflare에서 방문 통계 보기' }) : null),
  ];
 }
 

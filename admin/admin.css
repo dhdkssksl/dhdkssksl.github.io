@@ -90,6 +90,7 @@ fieldset.pay legend{font-weight:700;font-size:14px;padding:0 4px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
 .lockbtn{flex:none}
 .scrollx{overflow-x:auto}
+a.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;margin-top:8px}
 table.trend{width:100%;border-collapse:collapse;font-size:14px}
 table.trend th,table.trend td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 table.trend th:first-child,table.trend thead th:first-child{text-align:left}
