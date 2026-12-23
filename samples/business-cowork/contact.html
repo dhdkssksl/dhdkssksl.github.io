@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 투어 신청 | 오프닝 라운지 (BUSINESS 샘플)</title>
+<meta name="description" content="공유오피스 투어 날짜와 시간을 골라 신청하는 화면과 오시는 길 (샘플).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오프닝 라운지 (BUSINESS 샘플)">
+<meta property="og:title" content="무료 투어 신청 | 오프닝 라운지 (BUSINESS 샘플)">
+<meta property="og:description" content="공유오피스 투어 날짜와 시간을 골라 신청하는 화면과 오시는 길 (샘플).">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/business-cowork/img/hero.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23ffd43b'/%3E%3Cpath d='M13 27V15a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v12' fill='none' stroke='%231e1e1e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body class="pg-contact">
+<div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(990,000원~)</span></b><span class="s-t">으로 만든 5페이지 공유오피스 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#ffd43b"/><path d="M13 27V15a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v12" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="21" r="1.6" fill="#1e1e1e"/></svg><span><b>오프닝 라운지</b><small>OPENING LOUNGE</small></span></a>
+  <nav class="gnb" aria-label="주 메뉴"><a href="spaces.html">공간 · 멤버십</a><a href="booking.html">회의실 예약</a><a href="community.html">커뮤니티</a><a href="contact.html" aria-current="page">투어 신청</a></nav>
+  <div class="hact"><a class="btn b-ac" href="contact.html">무료 투어</a></div>
+  <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="index.html">홈</a><a href="spaces.html">공간 · 멤버십</a><a href="booking.html">회의실 예약</a><a href="community.html">커뮤니티</a><a href="contact.html" aria-current="page">투어 신청</a><a class="btn b-ac" href="contact.html">무료 투어</a></nav>
+</header>
+<main id="top">
+
+<section class="ph wrap"><span class="kick">TOUR</span><h1 class="h1">무료 투어 신청</h1><p class="lead">20분 동안 공간을 둘러보고, 투어 후에는 하루 이용권을 드려요.</p></section>
+<section class="wrap ct" style="padding-bottom:110px">
+ <form class="form" id="tour" novalidate>
+  <div class="two"><div class="f"><label for="t-name">이름</label><input id="t-name" autocomplete="name"></div><div class="f"><label for="t-tel">연락처</label><input id="t-tel" type="tel" inputmode="numeric" data-tel autocomplete="tel" placeholder="010-0000-0000"></div></div>
+  <div class="two"><div class="f"><label for="t-type">관심 있는 공간</label><select id="t-type"><option value="">선택</option><option>자유석</option><option>고정석</option><option>프라이빗 오피스</option><option>아직 모르겠어요</option></select></div><div class="f"><label for="t-team">인원</label><select id="t-team"><option>1명</option><option>2~4명</option><option>5~10명</option><option>10명 이상</option></select></div></div>
+  <div class="f"><label for="t-date">투어 날짜</label><input id="t-date" type="date"></div>
+  <div class="f"><span class="l" id="tsl">투어 시간</span><div class="slots" id="tslots" role="radiogroup" aria-labelledby="tsl"><label><input type="radio" name="slot" value="10:00"><span>10:00</span></label><label><input type="radio" name="slot" value="11:00"><span>11:00</span></label><label><input type="radio" name="slot" value="13:00"><span>13:00</span></label><label><input type="radio" name="slot" value="14:00"><span>14:00</span></label><label><input type="radio" name="slot" value="15:00"><span>15:00</span></label><label><input type="radio" name="slot" value="16:00"><span>16:00</span></label><label><input type="radio" name="slot" value="17:00"><span>17:00</span></label><label><input type="radio" name="slot" value="18:00"><span>18:00</span></label></div><p id="wenote" class="em" hidden>주말은 투어가 없어요. 평일을 골라 주세요.</p></div>
+  <label class="agree"><input type="checkbox" id="t-ok">투어 안내를 위해 이름 · 연락처를 받는 데 동의해요. (투어 후 6개월 뒤 파기)</label>
+  <button class="btn b-ac" type="submit" style="height:56px;font-size:17px">투어 신청하기</button>
+ </form>
+ <div style="display:grid;gap:14px">
+  <div class="bx ph" style="height:260px;border-radius:28px"><img src="img/w10.webp" alt="오프닝 라운지 입구 쪽 라운지" loading="lazy" width="1200" height="800"></div>
+  <div class="bx" style="min-height:0;gap:10px"><h3>오시는 길</h3><p>서울시 성동구 오프닝로 1, 2층 (가상 주소)<br>지하철역 4번 출구에서 걸어서 3분 · 건물 지하 주차 2시간 무료</p></div>
+  <div class="bx y" style="min-height:0;gap:10px"><h3>안내데스크</h3><p>평일 09:00 – 19:00 · 02-000-0000 (샘플 번호)</p></div>
+ </div>
+</section>
+
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#ffd43b"/><path d="M13 27V15a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v12" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="21" r="1.6" fill="#1e1e1e"/></svg><span><b>오프닝 라운지</b><small>OPENING LOUNGE</small></span></a><p>혼자 일해도, 같이 일해도 편한 곳.</p></div>
+ <div><b>바로가기</b><a href="spaces.html">공간 · 멤버십</a><a href="booking.html">회의실 예약</a><a href="community.html">커뮤니티</a><a href="contact.html">투어 신청</a></div>
+ <div><b>라운지</b><span>서울시 성동구 (가상 주소)</span><span>멤버 24시간 · 안내데스크 평일 09–19시</span><span>02-000-0000 (샘플)</span></div></div>
+ <p class="fb">오프닝 라운지는 가상의 공유오피스이며 요금 · 일정 · 행사는 모두 예시입니다. 사진: Unsplash · © 2026 오안나니</p>
+</div></footer>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="booking.html">회의실 예약</a><a class="btn b-ac" href="contact.html">무료 투어 신청</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
+
+<script src="assets/app.js?v=1"></script>
+
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
