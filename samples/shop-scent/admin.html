@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>관리자 — 소요 (E-COMMERCE 샘플)</title>
+<meta name="description" content="매출 대시보드, 주문 상태 변경, 재고 관리를 갖춘 쇼핑몰 관리자 데모입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="소요 (E-COMMERCE 샘플)">
+<meta property="og:title" content="관리자 — 소요 (E-COMMERCE 샘플)"><meta property="og:description" content="매출 대시보드, 주문 상태 변경, 재고 관리를 갖춘 쇼핑몰 관리자 데모입니다.">
+<meta property="og:url" content="https://dhdkssksl.github.io/samples/shop-scent/admin.html"><meta property="og:image" content="https://dhdkssksl.github.io/samples/shop-scent/img/hero.jpg">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231d1b18'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='Georgia' font-size='22' fill='%23f3f0ea'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261223">
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body data-page="admin" class="noh">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<main id="main">
+
+<div class="adw"><aside><div class="lg"><span style="font-family:Georgia;letter-spacing:4px">SOYO</span><span>관리자</span></div><div role="tablist" aria-label="관리자 메뉴" aria-orientation="vertical" class="atl"><button type="button" role="tab" id="at-dash" aria-controls="ap-dash" data-t="dash" aria-selected="true" ><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>대시보드</button><button type="button" role="tab" id="at-orders" aria-controls="ap-orders" data-t="orders" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>주문 관리</button><button type="button" role="tab" id="at-prods" aria-controls="ap-prods" data-t="prods" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>상품 · 재고</button><button type="button" role="tab" id="at-mem" aria-controls="ap-mem" data-t="mem" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/></svg>회원</button></div><a href="index.html" style="margin-top:auto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>쇼핑몰로 돌아가기</a></aside>
+ <div style="padding:28px 32px;min-width:0" class="adm"><div class="top"><h1 id="adT">대시보드</h1><p class="demo-n">관리자 데모예요. 실제 운영 시에는 관리자 로그인 후 사용해요. 바꾼 내용은 이 브라우저에만 저장돼요.</p></div>
+  <section id="ap-dash" role="tabpanel" aria-labelledby="at-dash"><div class="kpis"><div class="kpi"><small>오늘 매출</small><b id="k1"></b><em id="kMine"></em></div><div class="kpi"><small>오늘 주문</small><b id="k2"></b><em>예시 주문 포함</em></div><div class="kpi"><small>처리 대기</small><b id="k3"></b><em>결제완료 · 상품준비</em></div><div class="kpi"><small>재고 부족</small><b id="k4"></b><em>5개 이하</em></div></div>
+   <div class="g2a"><div class="pnl"><h2>최근 7일 매출 <small class="note" style="font-weight:500">예시 수치</small></h2><div id="chart"></div></div><div class="pnl"><h2>판매 상위</h2><ol class="lowl" id="best"></ol></div></div><div class="pnl"><h2>재고 알림</h2><ul class="lowl" id="lowL"></ul></div></section>
+  <section id="ap-orders" role="tabpanel" aria-labelledby="at-orders" hidden><div class="pnl"><h2>주문 목록 <span><label class="sr" for="oF">상태 필터</label><select id="oF" style="border:1px solid #d6d9df;border-radius:8px;padding:7px 10px"><option value="">전체 상태</option><option>결제완료</option><option>상품준비</option><option>배송중</option><option>배송완료</option><option>취소</option></select></span></h2><table class="tb"><thead><tr><th>주문번호</th><th>일시</th><th>주문자</th><th>상품</th><th>금액</th><th>상태</th></tr></thead><tbody id="oRows"></tbody></table><p class="note" style="margin-top:12px">주문자 이름은 예시예요. 상태를 바꾸면 마이페이지의 배송 단계에도 반영돼요.</p></div></section>
+  <section id="ap-prods" role="tabpanel" aria-labelledby="at-prods" hidden><div class="pnl"><h2>상품 · 재고 <span style="display:flex;gap:8px"><label class="sr" for="pQ">상품 검색</label><input id="pQ" type="search" placeholder="상품 검색" style="border:1px solid #d6d9df;border-radius:8px;padding:7px 10px"><button type="button" id="pReset" style="border:1px solid #d6d9df;border-radius:8px;padding:7px 10px;font-size:13px">데모 초기화</button></span></h2><table class="tb"><thead><tr><th>이미지</th><th>상품</th><th>가격</th><th>재고</th><th>상태</th><th>판매량</th></tr></thead><tbody id="pRows"></tbody></table><p class="note" style="margin-top:12px">재고를 0으로 바꾸면 쇼핑몰에서 품절로 표시돼요.</p></div></section>
+  <section id="ap-mem" role="tabpanel" aria-labelledby="at-mem" hidden><div class="kpis" id="mem" style="grid-template-columns:repeat(3,1fr)"></div><div class="pnl"><h2>회원 관리</h2><p class="note">실제 운영 시 회원 목록, 등급, 적립금 지급, 휴면 처리 기능이 들어가요. 샘플에서는 개인정보를 다루지 않도록 목록을 비워 두었어요.</p></div></section>
+ </div></div>
+</main>
+
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" aria-hidden="true"><div><h3 id="dlg-t"></h3><p id="dlg-m"></p><div class="acts"></div></div></div>
+<script src="assets/data.js?v=20261223" defer></script><script src="assets/app.js?v=20261223" defer></script><script src="../vendor/mobile.js?v=20261217" defer></script>
+</body>
+</html>
