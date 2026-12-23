@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몽글 펫살롱 | 우리 동네 강아지 · 고양이 미용실 (STARTER 샘플)</title>
+<meta name="description" content="몸무게와 털 종류만 고르면 미용 가격과 시간을 바로 알려 드리는 동네 반려동물 미용실 홈페이지 샘플 (가상 업체).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="몽글 펫살롱 (STARTER 샘플)">
+<meta property="og:description" content="미용 가격 계산기, 오늘의 미용 친구들, 동네 안내까지 담은 펫살롱 1페이지 홈페이지 샘플.">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/starter-pet/img/hero.jpg">
+<meta name="theme-color" content="#fff8f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23f06a1d'/%3E%3Ccircle cx='16' cy='19' r='6' fill='%23fff'/%3E%3Ccircle cx='9' cy='11' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='11' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#fff8f1;--card:#fff;--ink:#212124;--mut:#5f5f66;--line:#f0e4d8;--ac:#f06a1d;--acd:#c74f0b;--ac2:#ffeadb;--mint:#e2f5ec;--mintd:#17794b;--r:24px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,sans-serif;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:8px}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sample{background:var(--ink);color:#d6d6da;font-size:13px;text-align:center;padding:9px 16px;line-height:1.5}
+.sample b{color:#fff}.sample a{color:#ffb88f;margin-left:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--acd);color:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#a8420a}.btn:active{transform:scale(.98)}
+.btn.sub{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #e2d6ca}.btn.sub:hover{background:#fdf3ea}
+header{position:sticky;top:0;z-index:30;background:rgba(255,248,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border .3s}
+header.on{border-color:var(--line)}
+.nav{display:flex;align-items:center;height:64px;gap:24px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.04em}
+.logo svg{width:32px;height:32px}
+.menu{display:flex;gap:22px;font-size:15px;font-weight:600;color:var(--mut);margin-left:12px}.menu a:hover{color:var(--ink)}
+.nav .btn{margin-left:auto;height:42px;padding:0 16px;font-size:14.5px;border-radius:12px}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:40px 0 70px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--mint);color:var(--mintd);font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px}
+.badge.off{background:#f1f1f3;color:#5f5f66}
+h1{font-size:clamp(36px,4.8vw,60px);line-height:1.2;letter-spacing:-.05em;font-weight:800;margin:18px 0}
+h1 em{font-style:normal;color:var(--acd);position:relative;white-space:nowrap}
+.lead{font-size:18px;color:var(--mut);max-width:470px}
+.hb{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.facts div{font-size:14px;color:var(--mut)}.facts b{display:block;font-size:22px;color:var(--ink);letter-spacing:-.04em}
+.hpic{position:relative}
+.hpic .main{border-radius:36px;overflow:hidden;aspect-ratio:14/11;background:#f3e6d8}.hpic .main img{width:100%;height:100%;object-fit:cover}
+.bubble{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 14px 34px -14px rgba(120,70,20,.35);font-size:14px;display:flex;gap:10px;align-items:center}
+.bubble .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.bubble b{display:block;font-size:15px}
+.b1{left:-24px;bottom:34px}.b1 .ic{background:var(--ac2)}
+.b2{right:-14px;top:24px}.b2 .ic{background:var(--mint)}
+.float{animation:fl 5s ease-in-out infinite}.b2.float{animation-delay:-2.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+/* section */
+.sec{padding:84px 0}
+.tag{color:#b04709;font-weight:800;font-size:15px}
+.sec h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.05em;line-height:1.25;margin:8px 0 12px}
+.sec .sd{color:var(--mut);max-width:560px}
+.head{margin-bottom:34px}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+.qs{background:#fff;border-radius:28px;padding:30px;display:grid;gap:28px;border:1px solid var(--line)}
+fieldset{border:0;min-width:0}
+.q legend{font-weight:800;font-size:17px;margin-bottom:12px}.q legend small{color:var(--mut);font-weight:500;font-size:14px;margin-left:6px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+.opts.c3{grid-template-columns:repeat(3,1fr)}.opts.c2{grid-template-columns:repeat(2,1fr)}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;border-radius:16px;background:#faf5ef;border:2px solid transparent;font-weight:700;font-size:15px;text-align:center;padding:10px 6px;transition:all .15s}
+.opt span i{font-style:normal;font-size:22px;line-height:1.2}.opt span small{font-weight:500;color:var(--mut);font-size:12.5px}
+.opt input:checked+span{background:var(--ac2);border-color:var(--ac);color:#8f3a07}.opt input:checked+span small{color:#8f3a07}
+.opt input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.opt:hover span{border-color:#f3c9ad}
+.adds{display:flex;flex-wrap:wrap;gap:8px}
+.chk{position:relative}.chk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chk span{display:inline-flex;gap:6px;align-items:center;border-radius:999px;background:#faf5ef;border:2px solid transparent;padding:9px 15px;font-weight:600;font-size:14.5px}
+.chk span::before{content:"+";font-weight:800;color:var(--acd)}
+.chk input:checked+span{background:var(--ac2);border-color:var(--ac)}.chk input:checked+span::before{content:"✓"}
+.chk input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.res{background:var(--ink);color:#fff;border-radius:28px;padding:30px;position:sticky;top:84px;display:grid;gap:18px}
+.res .lb{color:#c7c7cc;font-size:14px}
+.res .price{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1.1}.res .price small{font-size:18px;font-weight:600}
+.res ul{list-style:none;display:grid;gap:8px;font-size:14.5px;border-top:1px solid #3a3a40;padding-top:16px}
+.res li{display:flex;justify-content:space-between;gap:10px;color:#dcdce0}
+.res .tm{display:flex;align-items:center;gap:10px;background:#2e2e33;border-radius:14px;padding:12px 14px;font-size:14.5px}
+.res .tm b{font-size:17px}
+.res .btn{width:100%}
+.res .nt{font-size:12.5px;color:#a8a8ae}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(120,70,20,.4)}
+.sv .e{font-size:34px}.sv b{font-size:18px}.sv p{font-size:14.5px;color:var(--mut)}.sv em{font-style:normal;font-weight:800;color:var(--acd);margin-top:auto;padding-top:8px}
+/* gallery */
+.gtabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.gtabs button{border:0;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.gtabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gc{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.gc[hidden]{display:none}
+.gc .im{aspect-ratio:1;overflow:hidden}.gc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gc:hover img{transform:scale(1.05)}
+.gc .tx{padding:13px 15px 15px}.gc b{font-size:16px}.gc b small{font-weight:500;color:var(--mut);font-size:13px;margin-left:5px}
+.gc p{font-size:13.5px;color:var(--mut);margin-top:3px}
+.gc .chips{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}.gc .chips span{background:#faf5ef;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:600;color:#7a5a3e}
+.gnote{font-size:13px;color:var(--mut);margin-top:14px}
+/* promise */
+.prom{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.prom .pic{border-radius:30px;overflow:hidden;aspect-ratio:3/2}.prom .pic img{width:100%;height:100%;object-fit:cover}
+.pl{list-style:none;display:grid;gap:12px}
+.pl li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.pl li .n{width:34px;height:34px;border-radius:11px;background:var(--ac2);color:var(--acd);font-weight:800;display:grid;place-items:center;flex:none}
+.pl b{display:block;font-size:16.5px}.pl p{font-size:14.5px;color:var(--mut)}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px}
+.hours{list-style:none;margin-top:10px}.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f6eee6;font-size:15px}
+.hours li.t{font-weight:800;color:var(--acd)}
+.near{display:grid;gap:10px;margin-top:6px}
+.near div{display:flex;gap:12px;align-items:center;background:#faf5ef;border-radius:16px;padding:14px 16px;font-size:15px}
+.near div i{font-style:normal;font-size:22px}.near small{display:block;color:var(--mut);font-size:13px}
+.sms{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+footer{background:#f6ebe0;padding:44px 0;margin-top:40px;font-size:14px;color:#5f564d}
+footer .fr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(33,33,36,.5);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{background:#fff;width:min(520px,100%);border-radius:28px 28px 0 0;padding:26px 24px calc(24px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:28px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h3{font-size:22px;letter-spacing:-.04em;margin-bottom:8px}.sheet p{color:var(--mut);font-size:15px}
+.sheet pre{white-space:pre-wrap;background:#faf5ef;border-radius:16px;padding:16px;font:14.5px/1.7 inherit;margin:16px 0;font-family:inherit}
+.sheet .row{display:flex;gap:8px}.sheet .row .btn{flex:1}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.float{animation:none}html{scroll-behavior:auto}.sheet .in{animation:none}}
+@media (max-width:960px){.menu{display:none}.hero,.calc,.prom,.visit{grid-template-columns:1fr}.svc,.gal{grid-template-columns:1fr 1fr}.res{position:static}.b1{left:10px}.b2{right:10px}}
+@media (max-width:600px){.wrap{width:calc(100% - 32px)}.hero{padding:24px 0 50px;gap:30px}.sec{padding:62px 0}.qs,.res,.card{padding:22px}.opts{grid-template-columns:repeat(2,1fr)}.opts.c3{grid-template-columns:repeat(3,1fr)}.svc{grid-template-columns:1fr}.gal{gap:10px}.gc .tx{padding:10px 12px 12px}.gc .chips{display:none}.lead{font-size:16.5px}.bubble{font-size:13px;padding:10px 12px}.bubble .ic{width:32px;height:32px}.b1{bottom:14px}.facts{gap:20px}}
+</style>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body>
+<div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(390,000원~)</span></b><span class="s-t">으로 만든 1페이지 펫살롱 샘플 사이트입니다 (가상 업체).</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<header id="hd">
+ <div class="wrap nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#f06a1d"/><circle cx="16" cy="19" r="6" fill="#fff"/><circle cx="9" cy="11.5" r="3" fill="#fff"/><circle cx="16" cy="8.5" r="3" fill="#fff"/><circle cx="23" cy="11.5" r="3" fill="#fff"/></svg>몽글 펫살롱</a>
+  <nav class="menu" aria-label="주 메뉴"><a href="#calc">미용 가격</a><a href="#svc">서비스</a><a href="#friends">오늘의 친구들</a><a href="#visit">오시는 길</a></nav>
+  <a class="btn" href="#calc">가격 알아보기</a>
+ </div>
+</header>
+<main id="top">
+<section class="wrap hero">
+ <div>
+  <span class="badge" id="badge">영업시간 확인 중</span>
+  <h1>우리 동네<br>털 친구들의 <em>단골 미용실</em></h1>
+  <p class="lead">무서워하는 아이는 쉬어 가면서, 한 번에 한 마리만. 몸무게와 털 종류만 고르면 미용 가격과 걸리는 시간을 바로 알려 드려요.</p>
+  <div class="hb"><a class="btn" href="#calc">우리 아이 미용 가격 보기</a><a class="btn sub" href="#friends">오늘 다녀간 친구들</a></div>
+  <div class="facts"><div><b>1:1</b>한 번에 한 마리</div><div><b>CCTV</b>미용 과정 공개</div><div><b>3분</b>망원시장 옆</div></div>
+ </div>
+ <div class="hpic">
+  <div class="main"><img src="img/hero.webp" alt="미용을 마치고 보호자 손길에 기분 좋게 웃는 골든 리트리버" width="1400" height="1100" fetchpriority="high"></div>
+  <div class="bubble b1 float" aria-hidden="true"><span class="ic">✂️</span><span><b>목욕 · 위생 미용</b>소형견 35,000원부터</span></div>
+  <div class="bubble b2 float" aria-hidden="true"><span class="ic">📷</span><span><b>끝나면 사진 보내 드려요</b>문자로 바로</span></div>
+ </div>
+</section>
+
+<section class="sec" id="calc" aria-labelledby="ct" style="background:#fff3e8">
+ <div class="wrap">
+  <div class="head"><span class="tag">미용 가격 계산기</span><h2 id="ct">세 가지만 고르면<br>가격이 바로 나와요</h2><p class="sd">털 상태나 엉킴에 따라 현장에서 조금 달라질 수 있어요. 달라지면 미용 전에 먼저 말씀드려요.</p></div>
+  <div class="calc">
+   <form class="qs" id="qs">
+    <fieldset class="q"><legend>어떤 친구인가요?</legend><div class="opts c2">
+     <label class="opt"><input type="radio" name="kind" value="dog" checked><span><i>🐶</i>강아지</span></label>
+     <label class="opt"><input type="radio" name="kind" value="cat"><span><i>🐱</i>고양이</span></label></div></fieldset>
+    <fieldset class="q" id="qw"><legend>몸무게 <small>대략이면 괜찮아요</small></legend><div class="opts">
+     <label class="opt"><input type="radio" name="w" value="0" checked><span>~3kg<small>말티즈, 요크셔</small></span></label>
+     <label class="opt"><input type="radio" name="w" value="1"><span>3~6kg<small>푸들, 시츄</small></span></label>
+     <label class="opt"><input type="radio" name="w" value="2"><span>6~10kg<small>비숑, 코커</small></span></label>
+     <label class="opt"><input type="radio" name="w" value="3"><span>10kg~<small>웰시코기 이상</small></span></label></div></fieldset>
+    <fieldset class="q"><legend>어떤 미용을 원하세요?</legend><div class="opts c3" id="svcOpts"></div></fieldset>
+    <fieldset class="q"><legend>추가하고 싶은 것 <small>여러 개 고를 수 있어요</small></legend><div class="adds" id="adds"></div></fieldset>
+   </form>
+   <aside class="res" aria-labelledby="rt">
+    <span class="lb" id="rt">예상 미용 가격</span>
+    <div class="price" aria-live="polite"><span id="price">0</span><small>원</small></div>
+    <div class="tm"><span aria-hidden="true">⏱</span><span>걸리는 시간 <b id="time">-</b></span></div>
+    <ul id="lines"></ul>
+    <button class="btn" type="button" id="ask">이 내용으로 예약 문자 보내기</button>
+    <p class="nt">문자 앱이 열리고 내용이 자동으로 채워져요. 결제는 미용이 끝난 뒤 매장에서 해요.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="svc" aria-labelledby="st">
+ <div class="wrap">
+  <div class="head"><span class="tag">서비스</span><h2 id="st">몽글에서 할 수 있는 것</h2></div>
+  <div class="svc">
+   <div class="sv rv"><span class="e" aria-hidden="true">🛁</span><b>목욕 · 위생</b><p>저자극 샴푸 목욕, 발바닥 · 항문 주변 · 배 위생 미용, 귀 청소, 발톱.</p><em>35,000원부터</em></div>
+   <div class="sv rv"><span class="e" aria-hidden="true">✂️</span><b>가위컷 스타일</b><p>얼굴은 동그랗게, 다리는 보송하게. 원하는 사진을 보여 주시면 비슷하게 맞춰요.</p><em>75,000원부터</em></div>
+   <div class="sv rv"><span class="e" aria-hidden="true">🐾</span><b>노견 · 예민견 케어</b><p>나눠서 미용하고, 중간에 보호자와 쉬는 시간을 가져요. 처음엔 15분 적응부터.</p><em>상담 후 안내</em></div>
+   <div class="sv rv"><span class="e" aria-hidden="true">🐈</span><b>고양이 미용</b><p>마취 없이, 고양이만 받는 수요일 오전에 조용히 진행해요.</p><em>60,000원부터</em></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="friends" aria-labelledby="ft" style="padding-top:20px">
+ <div class="wrap">
+  <div class="head"><span class="tag">오늘의 친구들</span><h2 id="ft">이번 주에 다녀간 친구들</h2><p class="sd">보호자께 사진을 올려도 된다고 허락받은 친구들만 보여 드려요.</p></div>
+  <div class="gtabs" role="tablist" aria-label="친구 종류" id="gtabs">
+   <button type="button" role="tab" aria-selected="true" data-k="all">전체</button><button type="button" role="tab" aria-selected="false" data-k="s">소형견</button><button type="button" role="tab" aria-selected="false" data-k="m">중형견 이상</button><button type="button" role="tab" aria-selected="false" data-k="c">고양이</button>
+  </div>
+  <div class="gal" id="gal"></div>
+  <p class="gnote">* 샘플 사이트의 사진과 이름은 예시예요. (사진: Unsplash)</p>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="pt" style="background:#fff3e8">
+ <div class="wrap prom">
+  <div class="pic rv"><img src="img/r1.webp" alt="푹신한 쿠션 위에서 쉬고 있는 강아지" loading="lazy" width="1200" height="800"></div>
+  <div>
+   <span class="tag">몽글의 약속</span><h2 id="pt">미용보다 먼저,<br>아이 마음을 살펴요</h2>
+   <ul class="pl">
+    <li class="rv"><span class="n">1</span><div><b>한 번에 한 마리만</b><p>다른 친구를 기다리며 케이지에 오래 있지 않도록 예약 시간을 넉넉히 비워요.</p></div></li>
+    <li class="rv"><span class="n">2</span><div><b>미용 과정 공개</b><p>미용실 안 CCTV를 보호자 대기석에서 그대로 볼 수 있어요.</p></div></li>
+    <li class="rv"><span class="n">3</span><div><b>힘들어하면 멈춰요</b><p>심하게 떨거나 숨이 가빠지면 바로 멈추고 보호자께 연락드려요.</p></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="visit" aria-labelledby="vt">
+ <div class="wrap">
+  <div class="head"><span class="tag">오시는 길</span><h2 id="vt">망원시장 옆, 1층이에요</h2></div>
+  <div class="visit">
+   <div class="card rv"><b style="font-size:18px">영업시간</b><ul class="hours" id="hours"></ul><p style="font-size:13.5px;color:var(--mut);margin-top:10px">수요일 오전 10~13시는 고양이만 받아요.</p></div>
+   <div class="card rv"><b style="font-size:18px">찾아오기</b>
+    <div class="near" style="margin-top:12px">
+     <div><i aria-hidden="true">🚇</i><span>망원역 2번 출구<small>걸어서 7분</small></span></div>
+     <div><i aria-hidden="true">🅿️</i><span>매장 앞 2대 주차 가능<small>미용 시간 동안 무료</small></span></div>
+     <div><i aria-hidden="true">📍</i><span>서울시 마포구 몽글로 3, 1층<small>가상 주소예요</small></span></div>
+    </div>
+    <div class="sms"><a class="btn" href="sms:010-0000-0000" data-demo>문자로 문의하기</a><a class="btn sub" href="#" data-demo>지도 보기</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap fr"><span><b>몽글 펫살롱</b> · 가상 업체 · 사업자 정보는 실제 제작 시 표시됩니다</span><span>사진: Unsplash · © 2026 오안나니</span></div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="in" id="shIn"></div></div>
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const hd=$('#hd');const onS=()=>hd.classList.toggle('on',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
+/* 영업 (화–일 10–19, 월 휴무) */
+const H={0:[10,18],1:null,2:[10,19],3:[10,19],4:[10,19],5:[10,19],6:[10,18]},DN='일월화수목금토';
+const now=new Date(),wd=now.getDay(),h=now.getHours()+now.getMinutes()/60,r=H[wd],op=r&&h>=r[0]&&h<r[1];
+const bd=$('#badge');bd.textContent=op?'● 지금 미용 중 · '+r[1]+'시까지':(r&&h<r[0]?'오늘 '+r[0]+'시에 문 열어요':'오늘은 문 닫았어요');bd.classList.toggle('off',!op);
+$('#hours').innerHTML=[2,3,4,5,6,0,1].map(d=>`<li class="${d===wd?'t':''}"><span>${DN[d]}요일${d===wd?' (오늘)':''}</span><span>${H[d]?H[d][0]+':00 – '+H[d][1]+':00':'쉬어요'}</span></li>`).join('');
+/* 계산기 */
+const SV={dog:[['bath','목욕 · 위생','🛁',[35000,42000,50000,62000],60],['clip','전체 클리핑','💈',[50000,58000,68000,85000],90],['scis','가위컷 스타일','✂️',[75000,88000,100000,125000],150]],
+          cat:[['bath','목욕','🛁',[60000,60000,70000,80000],60],['clip','전체 클리핑','💈',[70000,70000,80000,90000],70],['part','부분 미용','✂️',[40000,40000,45000,50000],40]]};
+const AD=[['spa','탄산 스파',10000,15],['tooth','양치 · 구강 케어',5000,10],['mat','엉킴 풀기',10000,20],['pack','보습 팩',8000,10],['nail','발톱 갈기',5000,5]];
+$('#adds').innerHTML=AD.map(a=>`<label class="chk"><input type="checkbox" name="add" value="${a[0]}"><span>${a[1]} · ${(a[2]/1000)}천원</span></label>`).join('');
+function renderSvc(){const k=$('[name=kind]:checked').value,cur=$('[name=svc]:checked');const v=cur?cur.value:'bath';
+ $('#svcOpts').innerHTML=SV[k].map(s=>`<label class="opt"><input type="radio" name="svc" value="${s[0]}" ${s[0]===v||(!SV[k].some(x=>x[0]===v)&&s[0]==='bath')?'checked':''}><span><i>${s[2]}</i>${s[1]}</span></label>`).join('');
+ $('#qw legend').firstChild.textContent=k==='cat'?'몸무게 ':'몸무게 ';
+ const lab=k==='cat'?['~3kg','3~5kg','5~7kg','7kg~']:['~3kg','3~6kg','6~10kg','10kg~'],sm=k==='cat'?['어린 고양이','보통 체격','큰 체격','메인쿤 등']:['말티즈, 요크셔','푸들, 시츄','비숑, 코커','웰시코기 이상'];
+ $$('#qw .opt span').forEach((s,i)=>s.innerHTML=`${lab[i]}<small>${sm[i]}</small>`)}
+const won=n=>n.toLocaleString('ko-KR');
+let last={};
+function calc(){const k=$('[name=kind]:checked').value,w=+$('[name=w]:checked').value,sv=SV[k].find(s=>s[0]===$('[name=svc]:checked').value);
+ const adds=$$('[name=add]:checked').map(i=>AD.find(a=>a[0]===i.value));
+ const base=sv[3][w],tot=base+adds.reduce((s,a)=>s+a[2],0),mins=sv[4]+w*15+adds.reduce((s,a)=>s+a[3],0);
+ $('#price').textContent=won(tot);$('#time').textContent=(mins>=60?Math.floor(mins/60)+'시간 ':'')+(mins%60?mins%60+'분':'')+' 정도';
+ const wl=$$('#qw .opt span')[w].firstChild.textContent;
+ $('#lines').innerHTML=`<li><span>${k==='dog'?'강아지':'고양이'} · ${wl} · ${sv[1]}</span><span>${won(base)}원</span></li>`+adds.map(a=>`<li><span>+ ${a[1]}</span><span>${won(a[2])}원</span></li>`).join('');
+ last={k,wl,sv:sv[1],adds:adds.map(a=>a[1]),tot,mins}}
+$('#qs').addEventListener('change',e=>{if(e.target.name==='kind')renderSvc();calc()});renderSvc();calc();
+/* 시트 */
+const sh=$('#sheet');let back;
+function open(html){back=document.activeElement;$('#shIn').innerHTML=html;sh.classList.add('open');setTimeout(()=>$('#shIn button, #shIn a').focus(),30)}
+function close(){sh.classList.remove('open');back&&back.focus()}
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-x]'))close()});
+addEventListener('keydown',e=>{if(!sh.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=$$('button,a',sh);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+$('#ask').addEventListener('click',()=>{const msg=`[몽글 펫살롱 예약 문의]\n${last.k==='dog'?'강아지':'고양이'} / ${last.wl} / ${last.sv}${last.adds.length?'\n추가: '+last.adds.join(', '):''}\n예상 ${won(last.tot)}원 · 약 ${last.mins}분\n희망 날짜:\n아이 이름 · 나이:`;
+ open(`<h3 id="shT">이런 문자가 채워져요</h3><p>실제 사이트에서는 이 버튼을 누르면 문자 앱이 열려요. 샘플이라 문자는 보내지지 않아요.</p><pre>${msg}</pre><div class="row"><button class="btn sub" type="button" data-x>닫기</button><button class="btn" type="button" data-x>확인</button></div>`)});
+$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(`<h3 id="shT">샘플 사이트 안내</h3><p>샘플이라 실제로 연결되지 않아요. 실제 제작 시에는 문자 앱 · 지도 앱으로 바로 연결됩니다.</p><div class="row" style="margin-top:18px"><button class="btn" type="button" data-x>확인</button></div>`)}));
+/* 친구들 */
+const G=[['g1','콩이','프렌치불독 · 4살','s','목욕 · 위생',['탄산 스파']],['g2','두부','퍼그 · 6살','s','목욕 · 위생',['보습 팩']],['g3','보리','잭 러셀 테리어 · 3살','s','목욕 · 위생',['발톱 갈기']],['g4','호떡','웰시코기 · 1살','m','목욕 · 위생',['첫 미용']],
+ ['g5','후추','슈나우저 · 5살','s','가위컷 스타일',['얼굴 동그랗게']],['g6','솜이','사모예드 · 2살','m','목욕 · 털 정리',['엉킴 풀기']],['g7','몽실','푸들 · 7살','s','가위컷 스타일',['노견 케어']],['g8','밤톨','카발리에 · 2살','s','목욕 · 위생',['양치']],
+ ['c1','망고','코리안 숏헤어 · 3살','c','부분 미용',['수요일 오전']],['c2','양말','턱시도 · 8살','c','목욕',['예민묘 케어']]];
+const gal=$('#gal');gal.innerHTML=G.map(g=>`<article class="gc rv" data-k="${g[3]}"><div class="im"><img src="img/${g[0]}.webp" alt="미용 후 ${g[1]}(${g[2].split(' · ')[0]}) 사진" loading="lazy" width="800" height="800"></div><div class="tx"><b>${g[1]}<small>${g[2]}</small></b><p>${g[4]}</p><div class="chips">${g[5].map(c=>`<span>${c}</span>`).join('')}</div></div></article>`).join('');
+$('#gtabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;$$('#gtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.gc',gal).forEach(c=>{c.hidden=!(b.dataset.k==='all'||c.dataset.k===b.dataset.k);c.classList.add('in')})});
+$('#gtabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=$$('#gtabs button'),i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click()});
+/* 나타나기 */
+const els=$$('.rv');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+})();
+</script>
+<script src="../vendor/mobile.js?v=20261217" defer></script>
+</body>
+</html>
