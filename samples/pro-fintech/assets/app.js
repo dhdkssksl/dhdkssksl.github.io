@@ -21,6 +21,7 @@ const ph=$('#phone');if(ph){let v='';const sh=$('.sheet',ph),amt=$('.amt',ph),dn
  $('#p-fill').addEventListener('click',()=>say('채우기 (샘플)','실제 앱에서는 연결된 계좌에서 잔액을 채울 수 있어요.'));
  $$('.pad button',ph).forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(k==='del')v=v.slice(0,-1);else if(v.length<7)v=(v+k).replace(/^0+/,'');upd()}));
  $('.send',ph).addEventListener('click',()=>{if(!v||+v<1000){amt.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240});$('#p-msg').textContent='1,000원 이상 입력해 주세요';return}
+  const bal=+$('#p-bal').dataset.v;if(+v>bal){amt.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:240});$('#p-msg').textContent=`잔액이 부족해요 (보낼 수 있는 금액 ${won(bal)}원)`;return}
   $('#p-msg').textContent='';$('#p-done-t').textContent=won(+v)+'원을 보냈어요';dn.classList.add('on');sh.classList.remove('on');
   const b=$('#p-bal');b.textContent=won(+b.dataset.v-+v)+'원';b.dataset.v=+b.dataset.v-+v;
   $('#p-list').insertAdjacentHTML('afterbegin',`<li><i style="background:#4338ca">김</i><span>김모아에게 송금</span><em class="m">-${won(+v)}</em></li>`);
@@ -39,7 +40,7 @@ const cl=$('#calc');if(cl){const m=$('#c-m'),y=$('#c-y'),r=$('#c-r');
 /* 정산 달력 */
 const st=$('#settle');if(st){const t=new Date();let h='';for(let i=0;i<7;i++){const d=new Date(t);d.setDate(t.getDate()+i);const w=d.getDay(),pay=w!==0&&w!==6;h+=`<div class="${pay&&i>0?'pay':''}"><b>${d.getDate()}</b>${'일월화수목금토'[w]}${pay&&i>0?'<br>정산':''}</div>`}st.innerHTML=h}
 /* 수수료 계산 */
-const fc=$('#feec');if(fc){const s=$('#fee-s'),t=$('#fee-t');const go=()=>{const v=+s.value.replace(/[^\d]/g,'')||0;s.value=v?won(v):'';const rate=+t.value;$('#fee-o').textContent=won(v*rate/100)+'원';$('#fee-n').textContent=won(v-v*rate/100)+'원'};s.addEventListener('input',go);t.addEventListener('change',go);go()}
+const fc=$('#feec');if(fc){const s=$('#fee-s'),t=$('#fee-t');const go=()=>{const v=+s.value.replace(/[^\d]/g,'')||0;s.value=v?won(v):'';const rate=+t.value;const fee=Math.round(v*rate/100);$('#fee-o').textContent=won(fee)+'원';$('#fee-n').textContent=won(v-fee)+'원'};s.addEventListener('input',go);t.addEventListener('change',go);go()}
 /* 뉴스룸 */
 const ng=$('#ng');if(ng){const N=D.news;const card=(n,f)=>f?`<button type="button" class="nfeat" data-id="${n.id}" data-c="${n.c}"><span class="im"><img src="img/${n.img}.webp" alt="" width="1400" height="900"></span><span><span class="tagm">${n.c}<time>${n.d}</time></span><b>${n.t}</b><span style="color:var(--mut)">${n.s}</span></span></button>`:`<button type="button" class="ni" data-id="${n.id}" data-c="${n.c}"><span class="im"><img src="img/${n.img}.webp" alt="" loading="lazy" width="1400" height="900"></span><span class="tagm">${n.c}<time>${n.d}</time></span><b>${n.t}</b></button>`;
  $('#nf').innerHTML=card(N[0],1);ng.innerHTML=N.slice(1).map(n=>card(n)).join('');

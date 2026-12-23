@@ -78,6 +78,9 @@ input,select,textarea{font:inherit;color:inherit}ul,ol{list-style:none}
 .b-ln{border:1px solid var(--ink)}.b-ln:hover{background:var(--ink);color:var(--bg)}
 .btn.full{width:100%}.btn[disabled]{opacity:.45;pointer-events:none}
 .tlink{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.cowarn{border:1.5px solid var(--sale);background:color-mix(in srgb,var(--sale) 6%,var(--bg));padding:16px 18px;margin-bottom:18px;border-radius:var(--br,0);font-size:14.5px}.cowarn b{color:var(--sale)}.cowarn ul{margin:8px 0 8px 18px;list-style:disc}
+.codemo{font-size:13.5px;color:var(--mut);margin-bottom:14px}.codemo .tlink{color:var(--ink);font-size:13.5px}
+small.nogo,.nogo{display:block;color:var(--sale)!important;font-weight:700}
 /* product card */
 .grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:var(--gy,40px) var(--gx,20px)}
 .pc{position:relative;display:flex;flex-direction:column;min-width:0}
