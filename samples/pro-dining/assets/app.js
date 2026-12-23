@@ -14,7 +14,7 @@ if(md){md.addEventListener('click',e=>{if(e.target===md||e.target.closest('.md-x
 function chips(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',()=>{$$('button',root).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});cb(b.dataset.v)}))}
 
 const ARR='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const badges=r=>`<span class="bdg"><b>${HOTEL[r.h].ko.replace('오안나니 ','')}</b><i>${CAT[r.cat]}</i></span>`;
+const badges=r=>`<span class="bdg"><b>${HOTEL[r.h].ko.replace('라비엘 ','')}</b><i>${CAT[r.cat]}</i></span>`;
 const card=r=>`<a class="rc" href="restaurant.html?id=${r.id}" data-cursor="VIEW"><figure><img src="img/${r.img[0]}.webp" alt="${r.n} 대표 이미지" loading="lazy" width="1400" height="933"></figure>${badges(r)}<b class="rc-n">${r.n}</b><dl><dt>타입</dt><dd>${r.type}</dd><dt>위치</dt><dd>${HOTEL[r.h].loc} · ${r.fl}</dd><dt>문의</dt><dd>${r.tel} (예시)</dd></dl></a>`;
 const offStatus=o=>o.s>0?'soon':o.e<=14?'end':'on';
 const offCard=o=>`<button type="button" class="oc" data-o="${o.id}"><figure><img src="img/${o.img}.webp" alt="" loading="lazy" width="1200" height="800"><span class="os os-${offStatus(o)}">${{on:'진행 중',soon:'오픈 예정',end:'마감 임박'}[offStatus(o)]}</span></figure><b>${o.t}</b><i>${R.find(r=>r.id===o.r).n} · ${fmtD(o.from)} – ${fmtD(o.to)}</i><span class="oc-p">${o.p}</span></button>`;
@@ -46,7 +46,7 @@ if($('#dTabs')){let c='',h='',pg=1;const per=6;$('#dTabs').innerHTML=tabHtml();$
  tabs($('#dTabs'),v=>{c=v;pg=1;draw()});$('#dH').onchange=e=>{h=e.target.value;pg=1;draw()};$('#dPager').onclick=e=>{const b=e.target.closest('[data-pg]');if(b){pg=+b.dataset.pg;draw()}};draw();}
 
 /* restaurant detail */
-if($('#rd')){const r=R.find(x=>x.id===+new URLSearchParams(location.search).get('id'))||R[0];document.title=r.n+' | 오안나니 호텔 다이닝 (PROFESSIONAL 샘플)';
+if($('#rd')){const r=R.find(x=>x.id===+new URLSearchParams(location.search).get('id'))||R[0];document.title=r.n+' | 라비엘 호텔 다이닝 (PROFESSIONAL 샘플)';
  const now=new Date(),open=r.hours.length>0;
  $('#rd').innerHTML=`<p class="crumb"><a href="index.html">홈</a><span>›</span><a href="dining.html">다이닝</a><span>›</span><span>${r.n}</span></p>
  <header class="rd-h">${badges(r)}<h1>${r.n}</h1><p class="rd-en">${r.en}</p></header>
@@ -71,7 +71,7 @@ else if($('#hOff')){document.addEventListener('click',e=>{const b=e.target.close
 /* reservation wizard */
 if($('#steps')){const qs=new URLSearchParams(location.search);let st=0,rid=+qs.get('r')||0,day=qs.get('d')||'',time='',a=+qs.get('g')||2,k=0,occ='';
  const cm=new Date(T0.getFullYear(),T0.getMonth(),1);if(day){const d=new Date(day+'T00:00:00');cm.setFullYear(d.getFullYear(),d.getMonth(),1)}
- $('#rvR').innerHTML=R.filter(r=>r.cat!=='banquet').map(r=>`<button type="button" data-r="${r.id}" aria-pressed="false"><img src="img/${r.img[0]}.webp" alt="" loading="lazy" width="400" height="267"><span><b>${r.n}</b><i>${r.type} · ${HOTEL[r.h].ko.replace('오안나니 ','')}</i></span></button>`).join('');
+ $('#rvR').innerHTML=R.filter(r=>r.cat!=='banquet').map(r=>`<button type="button" data-r="${r.id}" aria-pressed="false"><img src="img/${r.img[0]}.webp" alt="" loading="lazy" width="400" height="267"><span><b>${r.n}</b><i>${r.type} · ${HOTEL[r.h].ko.replace('라비엘 ','')}</i></span></button>`).join('');
  const R_=()=>R.find(r=>r.id===rid);
  const sum=()=>{const r=R_(),dd=$$('#sum dd');dd[0].textContent=r?r.n:'-';dd[1].textContent=day?`${day.replaceAll('-','.')} (${WK[new Date(day+'T00:00:00').getDay()]}) ${time}`:'-';dd[2].textContent=`성인 ${a}${k?` · 어린이 ${k}`:''}`;dd[3].textContent=$('input[name=seat]:checked').value+(occ?` · ${occ}`:'');
   $('#sumImg').innerHTML=r?`<img src="img/${r.img[0]}.webp" alt="" width="1400" height="933">`:''};

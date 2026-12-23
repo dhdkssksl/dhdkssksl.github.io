@@ -1,4 +1,4 @@
-/* 오안나니 스킨 — 쇼핑몰 기능 (리필 파우치 · 피부 타입 테스트 · 루틴 포함) (장바구니 · 찜 · 검색 · 주문 · 관리자 데모). 데이터는 브라우저 localStorage 에만 저장됩니다. */
+/* 소엘 스킨 — 쇼핑몰 기능 (리필 파우치 · 피부 타입 테스트 · 루틴 포함) (장바구니 · 찜 · 검색 · 주문 · 관리자 데모). 데이터는 브라우저 localStorage 에만 저장됩니다. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const G=window.gsap,PM=window.PM||{ready:[]},S=window.SHOP;
@@ -228,8 +228,8 @@ if(page==='shop'){
  $('#sort').value=st.sort;$('#fSale').checked=st.sale;
  if(params.get('refill')==='1'){st.sub=true;$('#fSub').checked=true}
  const ig=params.get('ing');if(ig&&colorsAll.includes(ig)){st.colors.add(ig);const b=$(`#fColor button[data-c="${CSS.escape(ig)}"]`);if(b){b.classList.add('on');b.setAttribute('aria-pressed','true')}}
- const head=()=>{const c=CAT[st.cat];$('#shopTitle').textContent=c?c.en:(st.q?'Search':'Shop All');$('#shopLead').textContent=c?`${c.ko} — 오안나니 스킨 ${c.ko} 라인업`:(st.q?`‘${st.q}’ 검색 결과`:'오안나니 스킨의 모든 제품');
-  $('#crumbCat').textContent=c?c.ko:(st.q?'검색':'전체 상품');document.title=(c?c.ko:(st.q?`‘${st.q}’ 검색`:'전체 상품'))+' — 오안나니 스킨 (E-COMMERCE 샘플)';
+ const head=()=>{const c=CAT[st.cat];$('#shopTitle').textContent=c?c.en:(st.q?'Search':'Shop All');$('#shopLead').textContent=c?`${c.ko} — 소엘 스킨 ${c.ko} 라인업`:(st.q?`‘${st.q}’ 검색 결과`:'소엘 스킨의 모든 제품');
+  $('#crumbCat').textContent=c?c.ko:(st.q?'검색':'전체 상품');document.title=(c?c.ko:(st.q?`‘${st.q}’ 검색`:'전체 상품'))+' — 소엘 스킨 (E-COMMERCE 샘플)';
   $$('#catChips a').forEach(a=>a.classList.toggle('on',a.dataset.c===st.cat))};
  head();
  const list=()=>{let l=PRODUCTS.filter(p=>(!st.cat||p.cat===st.cat)&&match(p,st.q)&&(!st.sale||p.orig>p.price)&&(!st.stock||p.stock>0)&&(!st.colors.size||(p.ing||[]).some(i=>st.colors.has(i)))&&(!st.sub||p.sub));
@@ -269,7 +269,7 @@ if(page==='product'){
  const c=CAT[p.cat]||{ko:'',en:''};
  const imgs=[p.img,p.img2,...(LIFE[p.cat]||[])];
  let sel={color:'',size:(p.sizes[0]||{}).n,sub:'',qty:1},gi=0;
- document.title=`${p.name} — 오안나니 스킨 (E-COMMERCE 샘플)`;
+ document.title=`${p.name} — 소엘 스킨 (E-COMMERCE 샘플)`;
  $('#pdCatLink').textContent=c.ko;$('#pdCatLink').href='shop.html?cat='+p.cat;$('#pdCrumb').textContent=p.name;
  $('#pdBrand').textContent=p.brand;$('#pdBrand').href='shop.html?q='+encodeURIComponent(p.brand);
  $('#pdName').textContent=p.name;$('#pdEn').textContent=p.en;
@@ -280,7 +280,7 @@ if(page==='product'){
  $('#pdCoupon').textContent=won(p.price-Math.min(p.price*.1,30000));
  $('#pdShip').textContent=p.price>=FREE?'무료배송':'3,000원 (3만원 이상 무료)';$('#pdArrive').textContent=p.stock>0?`지금 주문하면 ${arrive(p)} 도착 예정`:'재입고 예정';$('#pdOrigin').textContent=p.skin||'';$('#pdKeep').textContent=(p.ing||[]).join(' · ');
  $('#pdPoint').textContent=`최대 ${won(p.price*.05)} 적립 (회원 등급별)`;
- $('#pdNotice').innerHTML=[['내용물의 용량 또는 중량',p.sizes.map(x=>x.n).join(' / ')],['제품 주요 사양',`추천 피부: ${p.skin||'모든 피부'}`],['사용기한 또는 개봉 후 사용기간','제조일로부터 24개월 · 개봉 후 12개월 (예시)'],['사용방법','상세 정보 참고'],['화장품제조업자 및 책임판매업자','○○코스메틱 / (주)오안나니스킨 (가상)'],['제조국','대한민국 (예시)'],['주요 성분',`${(p.ing||[]).join(', ')} 등 · 전성분은 상세 이미지 참고`],['기능성 화장품 심사 여부',p.cat==='sun'?'자외선 차단 기능성 (예시)':'해당 없음 (예시)'],['사용할 때의 주의사항','이상이 있는 경우 사용을 중지하고 전문의 등과 상담하세요.'],['품질보증기준','관련 법 및 소비자분쟁해결기준에 따름'],['소비자 상담','오안나니 스킨 고객센터 1600-0000 (예시)']].map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('');
+ $('#pdNotice').innerHTML=[['내용물의 용량 또는 중량',p.sizes.map(x=>x.n).join(' / ')],['제품 주요 사양',`추천 피부: ${p.skin||'모든 피부'}`],['사용기한 또는 개봉 후 사용기간','제조일로부터 24개월 · 개봉 후 12개월 (예시)'],['사용방법','상세 정보 참고'],['화장품제조업자 및 책임판매업자','○○코스메틱 / (주)소엘스킨 (가상)'],['제조국','대한민국 (예시)'],['주요 성분',`${(p.ing||[]).join(', ')} 등 · 전성분은 상세 이미지 참고`],['기능성 화장품 심사 여부',p.cat==='sun'?'자외선 차단 기능성 (예시)':'해당 없음 (예시)'],['사용할 때의 주의사항','이상이 있는 경우 사용을 중지하고 전문의 등과 상담하세요.'],['품질보증기준','관련 법 및 소비자분쟁해결기준에 따름'],['소비자 상담','소엘 스킨 고객센터 1600-0000 (예시)']].map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('');
  // gallery
  const gImg=$('#gImg');
  $('#gThumbs').innerHTML=imgs.map((s,i)=>`<button type="button" role="tab" class="${i?'':'on'}" data-g="${i}" aria-label="이미지 ${i+1}" aria-selected="${!i}"><img src="${s}" alt=""></button>`).join('');
@@ -436,7 +436,7 @@ if(page==='order'){
  if(!o){$('#doneT').textContent='주문 정보를 찾을 수 없어요';$('#doneP').textContent='주문 내역은 마이페이지에서 확인할 수 있어요.';$('.ck').style.display='none';$('#doneCard').style.display='none';$('#done .kick').style.display='none'}
  else{$('#doneP').innerHTML=`${esc(o.name)}님, 주문해 주셔서 감사합니다.<br>${esc(o.arrive)} 도착 예정이에요.<br>미니 샘플 2종을 함께 넣어 드릴게요.`;
   $('#doneCard').innerHTML=`<dl><div><dt>주문 번호</dt><dd>${esc(o.no)}</dd></div><div><dt>주문 상품</dt><dd>${esc(o.items[0].name)}${o.items.length>1?` 외 ${o.items.length-1}건`:''}</dd></div><div><dt>결제 수단</dt><dd>${esc(o.payName)}</dd></div><div><dt>배송지</dt><dd>${esc(o.rname)} · ${esc(o.addr)}</dd></div><div><dt>결제 금액</dt><dd style="font-size:20px">${won(o.total)}</dd></div></dl>`+
-   (o.pay==='vbank'?`<div class="vb"><b>입금 계좌 안내 (예시)</b><br>○○은행 000-000000-00-000 · 예금주 (주)오안나니스킨<br>${dayStr(new Date(Date.parse(o.date)+864e5),true)}까지 입금해 주세요.</div>`:'')}
+   (o.pay==='vbank'?`<div class="vb"><b>입금 계좌 안내 (예시)</b><br>○○은행 000-000000-00-000 · 예금주 (주)소엘스킨<br>${dayStr(new Date(Date.parse(o.date)+864e5),true)}까지 입금해 주세요.</div>`:'')}
 }
 
 /* ================= ACCOUNT ================= */
@@ -473,7 +473,7 @@ if(page==='mypage'){
  let u=LS.get('user');
  if(!u){$('.my-s').hidden=true;$('#myGuest').hidden=false;
   const b=document.createElement('button');b.type='button';b.className='btn b-line';b.style.marginLeft='8px';b.innerHTML='<span>데모 계정으로 둘러보기</span>';
-  b.addEventListener('click',()=>{LS.set('user',{name:'오안나니',email:'demo@example.com',points:3000,since:new Date().toISOString()});location.reload()});$('#myGuest .empty').appendChild(b)}
+  b.addEventListener('click',()=>{LS.set('user',{name:'샘플회원',email:'demo@example.com',points:3000,since:new Date().toISOString()});location.reload()});$('#myGuest .empty').appendChild(b)}
  else{
   $('#myHi').textContent=`${u.name}님, 안녕하세요`;
   const orders=[...LS.get('orders',[]),...SAMPLE_ORD()];const spent=orders.reduce((a,o)=>a+o.total,0);

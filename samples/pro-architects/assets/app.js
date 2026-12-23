@@ -70,7 +70,7 @@ if(jl){let cat='전체',q='',n=6;
  $('#jmore').addEventListener('click',()=>{n+=3;render('more')});render();}
 const jt=$('#jv-title');
 if(jt){const id=new URLSearchParams(location.search).get('id'),i=Math.max(0,J.findIndex(j=>String(j.id)===id)),j=J[i];
- document.title=`${j.title} | 오안나니 아키텍츠 (PROFESSIONAL 샘플)`;jt.textContent=j.title;$('#jv-cat').textContent=`( ${j.cat} )`;$('#jv-meta').textContent=`${j.date} · OANNANI ARCHITECTS`;
+ document.title=`${j.title} | 오름 아키텍츠 (PROFESSIONAL 샘플)`;jt.textContent=j.title;$('#jv-cat').textContent=`( ${j.cat} )`;$('#jv-meta').textContent=`${j.date} · OREUM ARCHITECTS`;
  $('#jv-img').src='img/'+j.img;$('#jv-body').innerHTML=j.body.map(p=>`<p>${esc(p)}</p>`).join('')+'<p class="note">※ 샘플 사이트의 예시 게시글입니다.</p>';
  const pv=J[i+1],nx=J[i-1];const set=(el,x,lab)=>{el.hidden=!x;if(x){el.href=`journal-view.html?id=${x.id}`;el.innerHTML=`<small>${lab}</small>${esc(x.title)}`}};
  set($('#jv-prev'),pv,'Previous');set($('#jv-next'),nx,'Next');}
@@ -86,7 +86,7 @@ if(fl){const cards=$$('#pjgrid .pj');
 
 /* ---------- project detail ---------- */
 if($('.pd-hero')){const id=new URLSearchParams(location.search).get('id');let i=P.findIndex(p=>p.id===id);if(i<0)i=0;const p=P[i],n=P[(i+1)%P.length];
- document.title=`${p.ko} ${p.en} | 오안나니 아키텍츠 (PROFESSIONAL 샘플)`;
+ document.title=`${p.ko} ${p.en} | 오름 아키텍츠 (PROFESSIONAL 샘플)`;
  $('#pd-hero').src='img/'+p.img;$('#pd-hero').alt=p.ko+' 외관';$('#pd-title').textContent=p.en;$('#pd-ko').textContent=`${p.ko} · ${p.loc}`;
  $('#pd-type').textContent=p.type;$('#pd-loc').textContent=p.loc;$('#pd-year').textContent=p.year;$('#pd-area').textContent=p.area;
  $('#pd-sum').textContent=p.sum;$('#pd-story').innerHTML=p.story.map(s=>`<p>${esc(s)}</p>`).join('');

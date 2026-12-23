@@ -56,7 +56,7 @@ if($('#pGrid')){const qs=new URLSearchParams(location.search);let g=qs.get('g')|
  chips($('#gChips'),x=>{g=x;draw()});$('#vSel').onchange=e=>{v=e.target.value;draw()};$('#sSel').onchange=e=>{st=e.target.value;draw()};$('#pQ').oninput=e=>{q=e.target.value.trim();draw()};draw();}
 
 /* program detail + booking */
-if($('#pd')){const qs=new URLSearchParams(location.search);const p=P.find(x=>x.id===+qs.get('id'))||P[0];document.title=p.t+' | 오안나니 아트센터 (PROFESSIONAL 샘플)';
+if($('#pd')){const qs=new URLSearchParams(location.search);const p=P.find(x=>x.id===+qs.get('id'))||P[0];document.title=p.t+' | 아르코브 아트센터 (PROFESSIONAL 샘플)';
  const future=p.days.filter(d=>d>=T0);let day=qs.get('d')&&future.some(d=>ymd(d)===qs.get('d'))?qs.get('d'):(future[0]?ymd(future[0]):''),time='',qty=2,seats=[];
  const free=p.g==='exhibit';
  $('#pd').innerHTML=`<p class="crumb"><a href="index.html">홈</a><span>›</span><a href="performances.html">공연 · 전시</a><span>›</span><span>${GENRE[p.g].ko}</span></p>
@@ -72,7 +72,7 @@ if($('#pd')){const qs=new URLSearchParams(location.search);const p=P.find(x=>x.i
  <div class="pd-tabs" role="tablist"><button role="tab" class="on" aria-selected="true" data-t="0">작품 소개</button><button role="tab" aria-selected="false" data-t="1">출연 · 제작</button><button role="tab" aria-selected="false" data-t="2">관람 안내</button></div>
  <div class="pd-tp" id="pdTp"></div>`;
  const TP=[`<p class="pd-lead">${esc(p.d)}</p><p>이 공연 소개는 샘플 사이트를 위해 만든 가상의 내용입니다. 실제 사이트에서는 시놉시스, 프로그램, 영상과 사진을 함께 담을 수 있습니다.</p>`,
-  `<dl class="pd-dl"><dt>출연</dt><dd>${p.who}</dd><dt>주최</dt><dd>오안나니 아트센터 (가상)</dd><dt>문의</dt><dd>02-000-0000 (예시)</dd></dl>`,
+  `<dl class="pd-dl"><dt>출연</dt><dd>${p.who}</dd><dt>주최</dt><dd>아르코브 아트센터 (가상)</dd><dt>문의</dt><dd>02-000-0000 (예시)</dd></dl>`,
   `<ul class="svc"><li>공연 시작 20분 전부터 입장할 수 있어요.</li><li>공연 시작 후에는 지정된 시간에만 입장할 수 있어요.</li><li>${VENUE[p.v].ko} 휠체어석은 전화로 예매해 주세요. (예시)</li></ul>`];
  const tp=n=>{$$('.pd-tabs button').forEach(b=>{const on=+b.dataset.t===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('#pdTp').innerHTML=TP[n]};
  $$('.pd-tabs button').forEach(b=>b.onclick=()=>tp(+b.dataset.t));tp(0);
@@ -138,7 +138,7 @@ if($('[data-tier]')){document.addEventListener('click',e=>{const b=e.target.clos
 /* news board */
 if($('#nList')){const qs=new URLSearchParams(location.search);let c=qs.get('c')||'',q='',pg=1;const per=8;
  if(c)$$('#nChips button').forEach(b=>{const on=b.dataset.v===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- const view=n=>openMd(`<article class="nv-d"><p class="eyebrow">${n.c}</p><h2>${esc(n.t)}</h2><p class="nv-m">${n.date} · 오안나니 아트센터</p><p>${esc(n.b)}</p><p class="disc">※ 샘플 게시물입니다.</p></article>`);
+ const view=n=>openMd(`<article class="nv-d"><p class="eyebrow">${n.c}</p><h2>${esc(n.t)}</h2><p class="nv-m">${n.date} · 아르코브 아트센터</p><p>${esc(n.b)}</p><p class="disc">※ 샘플 게시물입니다.</p></article>`);
  const draw=()=>{const L=NEWS.filter(n=>(!c||n.c===c)&&(!q||(n.t+n.b).includes(q)));const pages=Math.max(1,Math.ceil(L.length/per));pg=Math.min(pg,pages);
   $('#nList').innerHTML=L.slice((pg-1)*per,pg*per).map((n,k)=>`<tr><td>${L.length-((pg-1)*per+k)}</td><td><span class="nc nc-${n.c}">${n.c}</span></td><td class="tt"><button type="button" data-n="${n.id}">${esc(n.t)}</button></td><td>${n.date}</td></tr>`).join('');
   $('#nEmpty').hidden=L.length>0;$('#nPager').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" class="${i+1===pg?'on':''}" data-pg="${i+1}" aria-label="${i+1}페이지">${i+1}</button>`).join(''):''};

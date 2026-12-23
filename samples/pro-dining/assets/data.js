@@ -1,11 +1,11 @@
-/* 오안나니 호텔 다이닝 (가상) 샘플 데이터 — 업장 · 메뉴 · 가격은 모두 예시입니다 */
+/* 라비엘 호텔 다이닝 (가상) 샘플 데이터 — 업장 · 메뉴 · 가격은 모두 예시입니다 */
 const T0=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
 const dOff=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d};
 const fmtD=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const WK=['일','월','화','수','목','금','토'];
 const won=n=>n.toLocaleString('ko-KR')+'원';
-const HOTEL={seoul:{ko:'오안나니 호텔 서울',loc:'서울 ○○구'},busan:{ko:'오안나니 호텔 부산',loc:'부산 ○○구'},jeju:{ko:'오안나니 리조트 제주',loc:'제주 ○○시'}};
+const HOTEL={seoul:{ko:'라비엘 호텔 서울',loc:'서울 ○○구'},busan:{ko:'라비엘 호텔 부산',loc:'부산 ○○구'},jeju:{ko:'라비엘 리조트 제주',loc:'제주 ○○시'}};
 const CAT={restaurant:'레스토랑',bar:'라운지 & 바',cafe:'베이커리 & 카페',banquet:'연회'};
 const R=[
  {id:1,n:'라 루미에르',en:'La Lumière',cat:'restaurant',type:'프렌치',h:'seoul',fl:'38층',img:['window','fine','shrimp'],tel:'02-000-0001',hours:[['런치','12:00 – 14:30'],['디너','18:00 – 21:30']],dress:'스마트 캐주얼',slots:['12:00','12:30','13:00','18:00','18:30','19:00','19:30','20:00'],

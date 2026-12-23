@@ -84,7 +84,7 @@ if($('#iList')){let area='',q='',pg=1;const per=6;
 
 /* insight view */
 if($('#art')){const id=+new URLSearchParams(location.search).get('id')||1;const x=POSTS.find(p=>p.id===id)||POSTS[0];const au=personOf(x.au);
- const i=POSTS.indexOf(x),prev=POSTS[i-1],next=POSTS[i+1];document.title=x.t+' | 오안나니 법무법인 (PROFESSIONAL 샘플)';
+ const i=POSTS.indexOf(x),prev=POSTS[i-1],next=POSTS[i+1];document.title=x.t+' | 법무법인 이로 (PROFESSIONAL 샘플)';
  $('#art').innerHTML=`<p class="crumb"><a href="index.html">홈</a><span>/</span><a href="insights.html">법률 칼럼</a><span>/</span><span>${areaOf(x.a).ko}</span></p>
  <header class="art-h"><span class="tag">${areaOf(x.a).ko}</span><h1>${esc(x.t)}</h1><p class="art-m">${x.d} · 읽는 데 ${x.m}분 · ${au.n} 변호사</p></header>
  <p class="art-lead">${esc(x.s)}</p>${x.b.map(p=>`<p>${esc(p)}</p>`).join('')}

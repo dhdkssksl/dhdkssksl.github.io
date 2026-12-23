@@ -92,7 +92,7 @@ if(bl){const per=6;let cat='전체',q='',pg=1;
  render();}
 const vt=$('#v-title');
 if(vt){const L=allPosts(),id=new URLSearchParams(location.search).get('id'),i=Math.max(0,L.findIndex(p=>String(p.id)===id)),p=L[i];
- if(p){document.title=`${p.title} | 오안나니 AI 랩스 (PROFESSIONAL 샘플)`;$('#v-cat').textContent=p.cat;vt.textContent=p.title;$('#v-meta').textContent=`${p.date} · 오안나니 AI 랩스`;
+ if(p){document.title=`${p.title} | 오르빗 AI 랩스 (PROFESSIONAL 샘플)`;$('#v-cat').textContent=p.cat;vt.textContent=p.title;$('#v-meta').textContent=`${p.date} · 오르빗 AI 랩스`;
   $('#v-img').src='img/'+p.img;$('#v-body').innerHTML=p.body.map(x=>`<p>${esc(x)}</p>`).join('')+'<p class="note">※ 샘플 사이트의 예시 게시글입니다.</p>';
   const pv=L[i+1],nx=L[i-1];
   $('#v-prev').innerHTML=pv?`<small>이전 글</small>${esc(pv.title)}`:'';$('#v-prev').href=pv?`news-view.html?id=${pv.id}`:'news.html';$('#v-prev').hidden=!pv;

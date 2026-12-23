@@ -80,7 +80,7 @@ if($('#rList')){const qs=new URLSearchParams(location.search);let q=qs.get('q')|
 
 /* newsroom */
 if($('#nList')){const qs=new URLSearchParams(location.search);let c='',q='',pg=1;const per=6;
- const view=n=>openMd(`<article class="nmd"><img src="img/${n.img}.webp" alt="" width="1200" height="800"><div><p class="eyebrow">${n.c}</p><h2>${esc(n.t)}</h2><p class="nmd-m">${n.date} · 오안나니 바이오 커뮤니케이션팀</p><p>${esc(n.b)}</p><p class="disc">※ 샘플 게시물입니다.</p></div></article>`);
+ const view=n=>openMd(`<article class="nmd"><img src="img/${n.img}.webp" alt="" width="1200" height="800"><div><p class="eyebrow">${n.c}</p><h2>${esc(n.t)}</h2><p class="nmd-m">${n.date} · 셀루나 바이오 커뮤니케이션팀</p><p>${esc(n.b)}</p><p class="disc">※ 샘플 게시물입니다.</p></div></article>`);
  const draw=()=>{const L=NEWS.filter(n=>(!c||n.c===c)&&(!q||(n.t+n.b).includes(q)));const pages=Math.max(1,Math.ceil(L.length/per));pg=Math.min(pg,pages);
   $('#nList').innerHTML=L.slice((pg-1)*per,pg*per).map(n=>`<button type="button" class="nc" data-n="${n.id}"><figure><img src="img/${n.img}.webp" alt="" loading="lazy" width="1200" height="800"></figure><span class="nc-c nc-${n.c}">${n.c}</span><b>${esc(n.t)}</b><time>${n.date}</time></button>`).join('');
   $('#nEmpty').hidden=L.length>0;$('#nPager').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" class="${i+1===pg?'on':''}" data-pg="${i+1}" aria-label="${i+1}페이지">${i+1}</button>`).join(''):''};

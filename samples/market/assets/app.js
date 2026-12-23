@@ -1,4 +1,4 @@
-/* 오안나니 마켓 — 쇼핑몰 기능 (정기배송 · 새벽배송 포함) (장바구니 · 찜 · 검색 · 주문 · 관리자 데모). 데이터는 브라우저 localStorage 에만 저장됩니다. */
+/* 오늘밭 마켓 — 쇼핑몰 기능 (정기배송 · 새벽배송 포함) (장바구니 · 찜 · 검색 · 주문 · 관리자 데모). 데이터는 브라우저 localStorage 에만 저장됩니다. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const G=window.gsap,PM=window.PM||{ready:[]},S=window.SHOP;
@@ -224,8 +224,8 @@ if(page==='shop'){
  const grid=$('#shopGrid'),colorsAll=[...new Set(PRODUCTS.map(reg))];
  $('#fColor').innerHTML=colorsAll.map(n=>`<button type="button" data-c="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('');
  $('#sort').value=st.sort;$('#fSale').checked=st.sale;
- const head=()=>{const c=CAT[st.cat];$('#shopTitle').textContent=c?c.en:(st.q?'Search':'Shop All');$('#shopLead').textContent=c?`${c.ko} — 산지에서 바로 온 ${c.ko}`:(st.q?`‘${st.q}’ 검색 결과`:'오안나니 마켓의 모든 식재료');
-  $('#crumbCat').textContent=c?c.ko:(st.q?'검색':'전체 상품');document.title=(c?c.ko:(st.q?`‘${st.q}’ 검색`:'전체 상품'))+' — 오안나니 마켓 (E-COMMERCE 샘플)';
+ const head=()=>{const c=CAT[st.cat];$('#shopTitle').textContent=c?c.en:(st.q?'Search':'Shop All');$('#shopLead').textContent=c?`${c.ko} — 산지에서 바로 온 ${c.ko}`:(st.q?`‘${st.q}’ 검색 결과`:'오늘밭 마켓의 모든 식재료');
+  $('#crumbCat').textContent=c?c.ko:(st.q?'검색':'전체 상품');document.title=(c?c.ko:(st.q?`‘${st.q}’ 검색`:'전체 상품'))+' — 오늘밭 마켓 (E-COMMERCE 샘플)';
   $$('#catChips a').forEach(a=>a.classList.toggle('on',a.dataset.c===st.cat))};
  head();
  const list=()=>{let l=PRODUCTS.filter(p=>(!st.cat||p.cat===st.cat)&&match(p,st.q)&&(!st.sale||p.orig>p.price)&&(!st.stock||p.stock>0)&&(!st.colors.size||st.colors.has(reg(p)))&&(!st.sub||p.sub));
@@ -265,7 +265,7 @@ if(page==='product'){
  const c=CAT[p.cat]||{ko:'',en:''};
  const imgs=[p.img,p.img2,...(LIFE[p.cat]||[])];
  let sel={color:'',size:(p.sizes[0]||{}).n,sub:'',qty:1},gi=0;
- document.title=`${p.name} — 오안나니 마켓 (E-COMMERCE 샘플)`;
+ document.title=`${p.name} — 오늘밭 마켓 (E-COMMERCE 샘플)`;
  $('#pdCatLink').textContent=c.ko;$('#pdCatLink').href='shop.html?cat='+p.cat;$('#pdCrumb').textContent=p.name;
  $('#pdBrand').textContent=p.brand;$('#pdBrand').href='shop.html?q='+encodeURIComponent(p.brand);
  $('#pdName').textContent=p.name;$('#pdEn').textContent=p.en;
@@ -276,7 +276,7 @@ if(page==='product'){
  $('#pdCoupon').textContent=won(p.price-Math.min(p.price*.1,30000));
  $('#pdShip').textContent=p.price>=FREE?'무료배송 · 새벽배송':'새벽배송 · 3,000원 (4만원 이상 무료)';$('#pdArrive').textContent=p.stock>0?`지금 주문하면 ${arrive(p)} 도착`:'제철이 돌아오면 다시 만나요';$('#pdOrigin').textContent=`${p.origin} · ${p.brand}`;$('#pdKeep').textContent=p.keep||'';
  $('#pdPoint').textContent=`최대 ${won(p.price*.05)} 적립 (회원 등급별)`;
- $('#pdNotice').innerHTML=[['품목 또는 명칭',p.name],['생산자 (판매자)',p.brand],['원산지 · 제조지',p.origin],['포장 단위 · 중량',p.sizes.map(x=>x.n).join(' / ')],['보관 방법',p.keep||'상품 라벨 참고'],['소비기한 · 산란일 등','상품 라벨 참고 (예시)'],['소비자 상담','오안나니 마켓 고객센터 1600-0000 (예시)']].map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('');
+ $('#pdNotice').innerHTML=[['품목 또는 명칭',p.name],['생산자 (판매자)',p.brand],['원산지 · 제조지',p.origin],['포장 단위 · 중량',p.sizes.map(x=>x.n).join(' / ')],['보관 방법',p.keep||'상품 라벨 참고'],['소비기한 · 산란일 등','상품 라벨 참고 (예시)'],['소비자 상담','오늘밭 마켓 고객센터 1600-0000 (예시)']].map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('');
  // gallery
  const gImg=$('#gImg');
  $('#gThumbs').innerHTML=imgs.map((s,i)=>`<button type="button" role="tab" class="${i?'':'on'}" data-g="${i}" aria-label="이미지 ${i+1}" aria-selected="${!i}"><img src="${s}" alt=""></button>`).join('');
@@ -433,7 +433,7 @@ if(page==='order'){
  if(!o){$('#doneT').textContent='주문 정보를 찾을 수 없어요';$('#doneP').textContent='주문 내역은 마이페이지에서 확인할 수 있어요.';$('.ck').style.display='none';$('#doneCard').style.display='none';$('#done .kick').style.display='none'}
  else{$('#doneP').innerHTML=`${esc(o.name)}님, 주문해 주셔서 감사합니다.<br>${esc(o.arrive)} 도착 예정이에요.${o.items.some(i=>i.sub)?'<br>정기배송은 마이페이지에서 건너뛰기 · 해지할 수 있어요.':''}`;
   $('#doneCard').innerHTML=`<dl><div><dt>주문 번호</dt><dd>${esc(o.no)}</dd></div><div><dt>주문 상품</dt><dd>${esc(o.items[0].name)}${o.items.length>1?` 외 ${o.items.length-1}건`:''}</dd></div><div><dt>결제 수단</dt><dd>${esc(o.payName)}</dd></div><div><dt>배송지</dt><dd>${esc(o.rname)} · ${esc(o.addr)}</dd></div><div><dt>결제 금액</dt><dd style="font-size:20px">${won(o.total)}</dd></div></dl>`+
-   (o.pay==='vbank'?`<div class="vb"><b>입금 계좌 안내 (예시)</b><br>○○은행 000-000000-00-000 · 예금주 (주)오안나니마켓<br>${dayStr(new Date(Date.parse(o.date)+864e5),true)}까지 입금해 주세요.</div>`:'')}
+   (o.pay==='vbank'?`<div class="vb"><b>입금 계좌 안내 (예시)</b><br>○○은행 000-000000-00-000 · 예금주 (주)오늘밭마켓<br>${dayStr(new Date(Date.parse(o.date)+864e5),true)}까지 입금해 주세요.</div>`:'')}
 }
 
 /* ================= ACCOUNT ================= */
@@ -470,7 +470,7 @@ if(page==='mypage'){
  let u=LS.get('user');
  if(!u){$('.my-s').hidden=true;$('#myGuest').hidden=false;
   const b=document.createElement('button');b.type='button';b.className='btn b-line';b.style.marginLeft='8px';b.innerHTML='<span>데모 계정으로 둘러보기</span>';
-  b.addEventListener('click',()=>{LS.set('user',{name:'오안나니',email:'demo@example.com',points:3000,since:new Date().toISOString()});location.reload()});$('#myGuest .empty').appendChild(b)}
+  b.addEventListener('click',()=>{LS.set('user',{name:'샘플회원',email:'demo@example.com',points:3000,since:new Date().toISOString()});location.reload()});$('#myGuest .empty').appendChild(b)}
  else{
   $('#myHi').textContent=`${u.name}님, 안녕하세요`;
   const orders=[...LS.get('orders',[]),...SAMPLE_ORD()];const spent=orders.reduce((a,o)=>a+o.total,0);
@@ -563,7 +563,7 @@ if(page==='admin'){
   if(!n||!pr||isNaN(stk)){pm.querySelector('.err').textContent='상품명, 판매가, 재고를 확인해 주세요.';return}
   if(og&&og<=pr){pm.querySelector('.err').textContent='정가는 판매가보다 커야 해요.';return}
   const img=$('#fImg').value,patch={name:n,cat:$('#fCat').value,badge:$('#fBadge').value,price:pr,orig:og,stock:stk,img,img2:img.replace('.webp','-2.webp')};
-  if(editing)setOv(editing,patch);else{const src=S.products.find(p=>p.img===img)||S.products[0];LS.set('padd',[...padd(),{...src,...patch,id:'n'+Date.now().toString(36),brand:'오안나니 셀렉트',rating:5,reviews:0,sold:0,order:99,en:'New Item',desc:'관리자 페이지에서 새로 등록한 상품입니다.'}])}
+  if(editing)setOv(editing,patch);else{const src=S.products.find(p=>p.img===img)||S.products[0];LS.set('padd',[...padd(),{...src,...patch,id:'n'+Date.now().toString(36),brand:'오늘밭 셀렉트',rating:5,reviews:0,sold:0,order:99,en:'New Item',desc:'관리자 페이지에서 새로 등록한 상품입니다.'}])}
   closeModal(pm);renderProd();toast(editing?'상품 정보를 저장했어요 · 쇼핑몰에 바로 반영돼요':'새 상품을 등록했어요 · 쇼핑몰에서 확인해 보세요',{icon:IC.check,link:['쇼핑몰 보기','shop.html']})});
  // members
  const u=LS.get('user');const mem=[...(u?[{n:u.name,m:u.email,d:dayStr(new Date(u.since||Date.now())),g:'FRIENDS',o:LS.get('orders',[]).length,mine:1}]:[]),...names.map((n,i)=>({n,m:`user${i+1}@example.com`,d:dayStr(new Date(Date.now()-(i*9+3)*864e5)),g:i%3?'FRIENDS':'FAMILY',o:1+Math.floor(r()*12)}))];
