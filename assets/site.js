@@ -85,6 +85,17 @@ const goal=$('#goal'), money=n=>n.toLocaleString('ko-KR')+'원', asNum=v=>Number
 let estimateNote='',attachedNote='';
 let pages=0;
 const selectedExtras=new Set();
+// Only public plan and option numbers travel with the quote. Recompute on arrival.
+function quoteText(i,count,options){
+ const [,name,fee]=plans[i],base=asNum(fee);
+ const labels=count?['추가 페이지 '+count+'개']:[];
+ let total=base+count*asNum(addons[0][2]),unknown=false;
+ for(const k of options){
+  const fee=optionFee(i,k);labels.push(addons[k][0]);total+=asNum(fee);
+  if(fee==='별도 견적')unknown=true;
+ }
+ return name+' · 로고·관리자 페이지 포함 · '+(labels.join(', ')||'기본 구성')+' · 예상 '+(base?money(total)+'~':'별도 견적')+(unknown?' (별도 견적 항목 제외)':'');
+}
 function calculate(){
  const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))]:[addons[el.value][0],addons[el.value][1],optionFee(i,Number(el.value))]);
  const extra=chosen.reduce((sum,item)=>sum+asNum(item[2]),0),total=base+extra,unknown=chosen.some(item=>item[2]==='별도 견적');
@@ -96,7 +107,9 @@ function calculate(){
  $('#miniBill').innerHTML=base?'<span>견적 내역 ↓</span><b>'+amount+(unknown?' + 별도 비용':'')+'</b>':'';
  $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적') + chosen.map(item=>line(item[0],item[2])).join('')+`<p>${unknown?'별도 견적 항목 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#summaryBill strong').animate?.([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240});
- estimateNote=`${name} · 로고·관리자 페이지 포함 · ${chosen.map(item=>item[0]).join(', ')||'기본 구성'} · 예상 ${amount}${unknown?' (별도 견적 항목 제외)':''}`;
+ const opt=[...selectedExtras].sort((a,b)=>a-b);
+ estimateNote=quoteText(i,pages,opt);
+ $('#useBill').href='contact.html?'+new URLSearchParams({quote:'1',plan:String(i+1),pages:String(pages),extras:opt.join(',')});
  const tip=$('#upgrade');
  tip.hidden=true;tip.replaceChildren();
  // 같은 총 페이지 수를 유지하며 상위 플랜 비용 비교
@@ -161,8 +174,7 @@ $('#extraList').onchange=e=>{
 goal.onchange=recommend;
 $('#clearQuote').onclick=()=>{pages=0;selectedExtras.clear();goal.selectedIndex=0;recommend()};
 document.querySelectorAll('[data-quote]').forEach(a=>a.onclick=()=>{goal.selectedIndex=Number(a.dataset.quote)-1;recommend()});
-{const qp=Number(new URLSearchParams(location.search).get('plan'));if(qp>=1&&qp<=plans.length)goal.selectedIndex=qp-1;}
-$('#useBill').addEventListener('click',()=>{try{sessionStorage.setItem('oa-quote',JSON.stringify({plan:$('#useBill').dataset.plan,note:estimateNote}))}catch(e){}});
+{const qp=Number(new URLSearchParams(location.search).get('plan'));if(Number.isInteger(qp)&&qp>=1&&qp<=plans.length)goal.selectedIndex=qp-1;}
 recommend();
 }
 if($('#form')){
@@ -198,7 +210,16 @@ if(requestedSample){
  attach('참고 샘플 · '+refs.map(([key,plan,name])=>name+' ('+plan+') '+new URL('samples/'+key+'/',document.baseURI).href).join(' / '));
  document.querySelectorAll('input[name=type]')[({STARTER:1,BUSINESS:0,PROFESSIONAL:0,'E-COMMERCE':2})[requestedSample[1]]].checked=true;
 }
-try{const q=new URLSearchParams(location.search).has('quote')&&JSON.parse(sessionStorage.getItem('oa-quote')||'null');
+try{
+ const params=new URLSearchParams(location.search);
+ let q=null;
+ if(!requestedSample&&params.get('quote')==='1'){
+  const i=Number(params.get('plan'))-1,count=Number(params.get('pages'));
+  const options=[...new Set((params.get('extras')||'').split(',').map(Number).filter(k=>Number.isInteger(k)&&k>0&&k<addons.length))];
+  if(Number.isInteger(i)&&plans[i]&&Number.isSafeInteger(count)&&count>=0&&Number.isSafeInteger(count*asNum(addons[0][2])+10000000))
+   q={plan:plans[i][1],note:quoteText(i,count,options)};
+  else if(!params.has('plan'))q=JSON.parse(sessionStorage.getItem('oa-quote')||'null');
+ }
  if(q&&q.note){formPlan.value=q.plan;document.querySelector('#moreFields').open=true;attach(q.note);const k=document.querySelectorAll('input[name=type]')[[1,0,0,2,3][plans.findIndex(p=>p[1]===q.plan)]];if(k)k.checked=true}}catch(e){}
 radios('#bud-opt','bud',['50만원 이하','50~100만원','100~200만원','200~300만원','300~500만원','500만원 이상','상담 후 결정']);
 }

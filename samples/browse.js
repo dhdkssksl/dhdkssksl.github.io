@@ -2,6 +2,13 @@
 new ResizeObserver(()=>document.documentElement.style.setProperty("--navH",document.getElementById("hd").offsetHeight+"px")).observe(document.getElementById("hd"));
 const categories={'전체':[],'기업·전문직':['business','business-advisory','business-realty','business-motors','business-tax','pro-bio','pro-ai','pro-law','pro-agency','pro-fintech','starter-tire','pro-construct','pro-franchise'],'외식·숙박':['starter-cafe','business-stay','pro-dining','pro-travel','pro-franchise'],'공간·문화':['pro-architects','starter-space','starter','pro-arts','starter-flower','starter-photo','business-cowork','pro-label','business-interior','business-wedding'],'뷰티·생활':['starter-hair','starter-pilates','skin','starter-pet','business-moving','starter-gym'],'교육·의료':['starter-academy','business-clinic','starter-vet','business-dental','business-language'],'쇼핑몰':['shop','market','skin','shop-street','shop-scent','shop-mono']};
 const $=id=>document.getElementById(id), groups=window.oaGroups;
+const menu=$('sampleMenu');
+document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{
+ if(menu.open&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
+});
+menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
+matchMedia('(min-width:981px)').addEventListener('change',()=>menu.open=false);
 const picks=['starter-cafe','business-stay','pro-dining','shop-mono','starter-photo','business-clinic'];
 const all=groups.flatMap(([plan,price,,items],i)=>items.map(([key,industry,name,desc])=>{
  const tags=['4개 국어',(/예약|날짜 · 시간/.test(desc)||['business-stay','business-clinic','pro-dining'].includes(key))&&'예약',i===3&&'쇼핑몰'].filter(Boolean);
@@ -23,7 +30,7 @@ $('tier').add(new Option('전체 가격',''));
 groups.forEach(([n,p])=>$('tier').add(new Option(n+' · '+p,n)));
 const dialog=$('galleryDialog');
 const planInfo=a=>['1페이지','최대 5페이지','최대 10페이지','페이지 협의'][a.i]+' · '+(window.OA_CONTENT?.days[a.plan]||'일정 협의');
-function remember(k){recent=[k,...recent.filter(x=>x!==k)].slice(0,33);write('recent',recent)}
+function remember(k){recent=[k,...recent.filter(x=>x!==k)].slice(0,all.length);write('recent',recent)}
 function storeState(){
  const data=Object.fromEntries(controls.map(k=>[k,$(k).value]));
  history.replaceState({...data,view,mobile},'',location.pathname+location.search);
@@ -38,15 +45,23 @@ function sync(){
  b.setAttribute('aria-pressed',String(on));b.textContent=save?(on?'♥':'♡'):(on?'✓ 비교 중':'+ 비교');
  });
 }
+const preview=a=>a.key+'/'+(mobile?'m':'thumb')+(a.key==='shop-scent'?'.svg':'.jpg');
 function render(){
- const q=$('search').value.toLowerCase().trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
+ const raw=$('search').value.toLowerCase().trim();
+ const limit=raw.match(/(\d+)\s*만(?:원)?\s*(이하|미만|이상|초과)/);
+ const budget=a=>{
+  if(!limit)return true;
+  const delta=parseInt(a.price.replaceAll(',',''))-Number(limit[1])*10000;
+  return ({이하:delta<=0,미만:delta<0,이상:delta>=0,초과:delta>0})[limit[2]]
+ };
+ const q=(limit?raw.replace(limit[0],''):raw).trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
  let list=(view==='최근 본'?recent.map(get):view==='저장'?saved.map(get):view==='추천'?picks.map(get):all);
- list=list.filter(a=>(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||a.tags.includes(f))&&q.every(x=>[a.name,a.industry,a.desc,a.plan,a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,parseInt(a.price.replaceAll(',',''))/10000+'만원'].join(' ').toLowerCase().includes(x)));
+ list=list.filter(a=>budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||a.tags.includes(f))&&q.every(x=>[a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,parseInt(a.price.replaceAll(',',''))/10000+'만원'].join(' ').toLowerCase().includes(x)));
  $('pc').setAttribute('aria-pressed',String(!mobile));$('phone').setAttribute('aria-pressed',String(mobile));
  for(const b of $('views').children)b.setAttribute('aria-pressed',String(b.textContent===view));
  $('found').textContent=list.length+'개'+(view==='추천'?' · 업종별 추천':'');
- $('cards').innerHTML=list.map(a=>`<article class="tile">
- <a class="shot ${mobile?'portrait':''}" data-visit="${a.key}" href="${a.key}/" aria-label="${a.name} 사이트 열기"><img src="${a.key}/${mobile?'m':'thumb'}.jpg" loading="lazy" alt="${a.name}"></a>
+ $('cards').innerHTML=list.map((a,index)=>`<article class="tile">
+ <a class="shot ${mobile?'portrait':''}" data-visit="${a.key}" href="${a.key}/" aria-label="${a.name} 사이트 열기"><img src="${preview(a)}" loading="${index<2?'eager':'lazy'}" decoding="async" width="${mobile?300:800}" height="${mobile?600:500}" alt="${a.name}"></a>
  <button class="fav" data-save="${a.key}" aria-label="${a.name} 저장"></button>
  <div class="copy"><div class="planline">${a.plan}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
  <div class="tags">${a.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
@@ -58,7 +73,7 @@ function render(){
 function popup(keys,compare){
  const rows=keys.map(get);
  $('gtitle').textContent=compare?'샘플 비교':rows[0].name;
- $('detail').innerHTML=rows.map(a=>`<section class="review"><img src="${a.key}/${mobile?'m':'thumb'}.jpg" alt="${a.name}"><div><b>${a.name} · ${a.price}</b><p>${a.plan} · ${planInfo(a)}</p>
+ $('detail').innerHTML=rows.map(a=>`<section class="review"><img src="${preview(a)}" alt="${a.name}"><div><b>${a.name} · ${a.price}</b><p>${a.plan} · ${planInfo(a)}</p>
  <p>${compare?a.industry:a.desc}</p><p>4개 국어 · 예약 ${a.i?'기본 포함':'각 3만원 · 5만원 추가'}</p>
  <a data-visit="${a.key}" href="${a.key}/">사이트 열기 ↗</a> <button data-share="${a.key}">링크 복사</button>
  ${compare?'<button data-remove="'+a.key+'">제외</button>':''}</div></section>`).join('')+

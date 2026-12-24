@@ -1272,3 +1272,15 @@ h2 em,.sh-copy h1 em{font-weight:500;letter-spacing:-.01em}
 .ft .lgm{height:52px}.ft .lgw{height:36px}
 .alogo .lgm{height:34px}
 @media (max-width:600px){.lgm{height:36px}.lgw{height:24px}.lgf{height:120px}}
+
+@media(max-width:520px){
+ .look-sum{flex-wrap:wrap}
+ .look-sum .btn{flex:1 0 100%;min-height:48px;height:auto;white-space:normal;padding-block:12px}
+ .look-sum .btn span{color:inherit}
+}
+@media(max-width:760px){
+ .acc-wrap{grid-template-columns:minmax(0,1fr)}
+ .acc-box,.acc-box input,.acc-box .af{min-width:0;max-width:100%}
+ .af-row{flex-wrap:wrap;gap:8px}
+ .acc-box .tabs.big button{margin-right:14px}
+}
