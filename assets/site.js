@@ -87,17 +87,19 @@ const steps=[
 if($('#steps'))$('#steps').innerHTML=steps.map(([t,l],i)=>`<article class="rv"><div class="dot">${i+1}</div><h3>${t}</h3>${ck(l)}</article>`).join('');
 
 const plans=OA.plans;
+const includedIn=(i,k)=>k>0 && i<4 && i>=(k<=3?1:2);
+const optionFee=(i,k)=>i===4 && k>0?'협의':includedIn(i,k)?'기본 포함':OA.addons[k][2];
 
 const days=OA.days;
 const inds=OA.inds;
 if($('#plans'))$('#plans').innerHTML=plans.map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">${no}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p><div class="quickFacts"><b>${["1페이지","최대 5페이지","최대 10페이지","페이지 수 협의","페이지 수 협의"][Number(no)-1]}</b> · ${days[n]}<br>${f[f.length-1]}</div>${ck(f.slice(Number(no)<4?1:0,-1))}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>오픈 후</b>30일 무상 지원</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="${document.getElementById('estimate')?'#quoteStart':'pricing.html?plan='+no+'#quoteStart'}" data-quote="${no}" aria-label="${n} 견적 계산하기">내 견적 계산하기</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
 /* comparison table */
-const cmpRows=[["시작 가격",plans.map(p=>/\d/.test(p[2])?Number(p[2].replace(/\D/g,""))/10000+"만원~":p[2])],["추천 대상",["간단한 홍보","기업 · 매장","전문 · 성장 기업","온라인 판매","대규모 · 맞춤 개발"]],["페이지 수",["1페이지","최대 5페이지","최대 10페이지","협의","협의"]],["모바일 반응형",[1,1,1,1,1]],["검색 등록 지원",[1,1,1,1,1]],["문의 양식",["문의 버튼","✓","✓","✓","✓"]],["지도 연동",[0,1,1,"선택",1]],["로고 · 컬러 가이드",[1,1,1,1,1]],["관리자 페이지",[1,1,1,1,1]],["게시판",[0,0,1,"협의",1]],["제작 시 무료 선택",Array(5).fill("5종")],["장바구니 · 결제",[0,0,0,"연동 협의","선택"]],["방문자 분석 연동",[0,0,1,"선택",1]],["예상 제작 기간",plans.map(p=>days[p[1]])],["기본 수정",["2회","3회","4회","협의","협의"]],["오픈 후 무상 지원",["30일","30일","30일","30일","30일"]],["도메인 · 호스팅",["별도","별도","별도","별도","별도"]]];
+const cmpRows=[["시작 가격",plans.map(p=>/\d/.test(p[2])?Number(p[2].replace(/\D/g,""))/10000+"만원~":p[2])],["추천 대상",["간단한 홍보","기업 · 매장","전문 · 성장 기업","온라인 판매","대규모 · 맞춤 개발"]],["페이지 수",["1페이지","최대 5페이지","최대 10페이지","협의","협의"]],["모바일 반응형",[1,1,1,1,1]],["검색 등록 지원",[1,1,1,1,1]],["문의 양식",["문의 버튼","✓","✓","✓","✓"]],["지도 연동",[0,1,1,"선택",1]],["로고 · 컬러 가이드",[1,1,1,1,1]],["관리자 페이지",[1,1,1,1,1]],["QR코드 제작",[1,1,1,1,1]],...OA.addons.slice(1).map(([label],k)=>[k===1?'다국어 지원 (4개 국어)':label,plans.map((_,i)=>optionFee(i,k+1))]),["게시판",["—","—",1,1,"협의"]],["방문자 분석",["—","—",1,1,"협의"]],["상품·재고 관리",["—","—","—",1,"협의"]],["장바구니·주문·결제",["—","—","—",1,"협의"]],["예상 제작 기간",plans.map(p=>days[p[1]])],["기본 수정",["2회","3회","4회","협의","협의"]],["오픈 후 무상 지원",["30일","30일","30일","30일","30일"]],["도메인 · 호스팅",["별도","별도","별도","별도","별도"]]];
 const cell=v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">추가 가능</td>':`<td>${v}</td>`;
 if($('#cmp'))$('#cmp').innerHTML=`<table><caption style="position:absolute;left:-9999px">플랜별 비교표</caption><thead><tr><th scope="col">항목</th>${plans.map(p=>`<th scope="col"${p[7]==='hot'?' class="hot"':''}>${p[1]}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([k,v])=>`<tr><th scope="row">${k}</th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
 const cb=$('#cmpbtn'),cm=$('#cmp');if(cb)cb.addEventListener('click',()=>{const o=cm.hidden;cm.hidden=!o;cb.setAttribute('aria-expanded',o);cb.textContent=o?'비교표 접기 ↑':'전체 플랜 비교표 보기 ↓';});
 const addons=OA.addons;
-if($('#opts'))$('#opts').innerHTML=addons.map(([a,s,b])=>`<div><span style="margin:0;color:var(--ink);font-size:14.5px">${a}<span>${s}</span></span><b>${b}</b></div>`).join('');
+if($('#opts'))$('#opts').innerHTML=addons.map(([a,s,b],k)=>`<div><span style="margin:0;color:var(--ink);font-size:14.5px">${a}<span>${s}${k===0?'':k<=3?' · BUSINESS부터 포함':' · PROFESSIONAL부터 포함'}</span></span><b>${b}</b></div>`).join('');
 if($('#care'))$('#care').innerHTML=OA.care.map(([t,p,l])=>`<div><p class="t">${t}<span>${p}</span></p>${ck(l)}</div>`).join('');
 if($('#policy'))$('#policy').innerHTML=OA.policy.map(x=>`<li>${x}</li>`).join('');
 
@@ -106,7 +108,7 @@ let estimateNote='',attachedNote='';
 let pages=0;
 const selectedExtras=new Set();
 function calculate(){
- const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))]:addons[Number(el.value)]);
+ const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))]:[addons[el.value][0],addons[el.value][1],optionFee(i,Number(el.value))]);
  const extra=chosen.reduce((sum,item)=>sum+asNum(item[2]),0),total=base+extra,unknown=chosen.some(item=>item[2]==='별도 견적');
  const line=(l,r)=>`<div class="billrow">${l}<b>${r}</b></div>`;
  const half=Math.round(total/2), mid=Math.round(total*.3);
@@ -117,6 +119,29 @@ function calculate(){
  $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적') + chosen.map(item=>line(item[0],item[2])).join('')+`<p>${unknown?'별도 견적 항목 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#summaryBill strong').animate?.([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240});
  estimateNote=`${name} · 로고·관리자 페이지 포함 · ${chosen.map(item=>item[0]).join(', ')||'기본 구성'} · 예상 ${amount}${unknown?' (별도 견적 항목 제외)':''}`;
+ const tip=$('#upgrade');
+ tip.hidden=true;tip.replaceChildren();
+ // 같은 총 페이지 수를 유지하며 상위 플랜 비용 비교
+ const limits=[1,5,10];
+ if(i<2 && base && !unknown){
+  let best=null;
+  for(let j=i+1;j<limits.length;j++){
+   const count=Math.max(0,limits[i]+pages-limits[j]);
+   const fees=[...selectedExtras].map(k=>optionFee(j,k));
+   const start=asNum(plans[j][2]);
+   if(!start||fees.includes('별도 견적'))continue;
+   const cost=start+count*asNum(addons[0][2])+fees.reduce((sum,f)=>sum+asNum(f),0);
+   if(cost<=total && (!best||cost<best.cost))best={j,cost,count};
+  }
+  if(best){
+   const {j,cost,count}=best;
+   const note=document.createElement('p'),change=document.createElement('button');
+   note.textContent=plans[j][1]+' 기본 '+limits[j]+'페이지까지 · '+(count?'추가 '+count+'개 포함 · ':'')+money(cost)+'~. '+(cost===total?'현재 견적과 같은 가격이에요.':money(total-cost)+' 절약할 수 있어요.');
+   change.type='button';change.className='btn b-ln';change.textContent=plans[j][1]+'로 변경';
+   change.onclick=()=>{pages=count;goal.selectedIndex=j;recommend();goal.focus()};
+   tip.append(note,change);tip.hidden=false;
+  }
+ }
  $('#useBill').dataset.plan=name;$('#useBill').dataset.note=estimateNote;
 }
 if(goal){
@@ -131,6 +156,7 @@ function recommend(){
  $('#suggest').innerHTML=`<b style="color:var(--or)">${name} 추천</b><p>${desc}</p>`;
  $('#extras').hidden=false;
  $('#extraList').innerHTML=addons.map(([title,,price],k)=>{
+ price=optionFee(i,k);
  const checked=(k===0?pages>0:selectedExtras.has(k));
  return `<label><input type="checkbox" value="${k}" ${checked?'checked':''}><span>${title}<em>${addons[k][1]}</em></span><small>${price}</small></label>`+(k===0?`<div class="qty"><button type="button" data-step="-1" aria-label="추가 페이지 줄이기">−</button><output></output><button type="button" data-step="1" aria-label="추가 페이지 늘리기">+</button></div>`:'');
  }).join('');

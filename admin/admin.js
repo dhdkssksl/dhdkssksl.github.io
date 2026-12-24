@@ -134,7 +134,7 @@ const panels = {
     (() => { const id = 'h' + p[1]; const c = el('input', { type: 'checkbox', id }); c.checked = p[7] === 'hot'; c.addEventListener('change', () => { p[7] = c.checked ? 'hot' : ''; dirty(); }); return el('label', { class: 'chk', for: id }, c, '"기업·매장 추천" 표시'); })()))];
  },
  extras() {
-  return [el('h2', { text: '추가 서비스' }), el('p', { class: 'note', text: '견적 계산기에서 순서로 쓰여서 항목 추가 · 삭제는 할 수 없어요. 페이지 추가는 개당 단가를 입력하세요. 나머지는 0원 또는 빈칸이면 선택 시 무료예요.' }),
+  return [el('h2', { text: '추가 서비스' }), el('p', { class: 'note', text: '견적 계산기에서 순서로 쓰여서 항목 추가 · 삭제는 할 수 없어요. 페이지 추가는 개당 단가를 입력하세요. 나머지는 플랜에 포함되지 않을 때만 적용하는 단가입니다. 0원은 무료예요.' }),
    ...data.addons.map((a,i) => el('div', { class: 'item' }, el('div', { class: 'grid' },
     field('이름', toEdit(a[0]), (v) => { a[0] = fromEdit(v); }), field('설명', toEdit(a[1]), (v) => { a[1] = fromEdit(v); })),
     field('가격 (원)', num(a[2]) ? fmt(num(a[2])) : '0', (v) => { a[2] = num(v) ? fmt(num(v)) + '원' : i===0 ? '10,000원' : '선택 시 무료'; }, { inputmode: 'numeric' }))),
