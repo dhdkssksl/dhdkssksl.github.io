@@ -1,3 +1,5 @@
+var oaForeign=(()=>{if(document.querySelector('link[hreflang="en"]'))return false;
+ let l=new URLSearchParams(location.search).get('lang');try{l=l||sessionStorage.getItem('oa.language.'+location.pathname.split('/')[2])}catch{}return ['en','ja','zh'].includes(l)})();
 /* 오안나니 PROFESSIONAL 샘플 공용 모션 (GSAP + ScrollTrigger + SplitText + Lenis) */
 /* 페이지 언어별 버튼 이름 (기본: 한국어) */
 var PM_T=({en:{open:'Open menu',close:'Close menu',prev:'Previous',next:'Next'},ja:{open:'メニューを開く',close:'メニューを閉じる',prev:'前へ',next:'次へ'},zh:{open:'打开菜单',close:'关闭菜单',prev:'上一个',next:'下一个'}})[(document.documentElement.lang||'').slice(0,2)]||{open:'메뉴 열기',close:'메뉴 닫기',prev:'이전',next:'다음'};
@@ -60,7 +62,7 @@ if(pt&&!RM){
 const start=()=>{
  // split headlines
  $$('[data-split]').forEach(el=>{
-  const mode=el.dataset.split||'lines';
+  if(oaForeign)return;const mode=el.dataset.split||'lines';
   if(RM)return;
   const st=SplitText.create(el,{type:mode==='chars'?'words,chars':'lines',mask:mode==='chars'?'words':'lines',linesClass:'sl',wordsClass:'sw',charsClass:'sc',aria:'auto'});
   const tg=mode==='chars'?st.chars:st.lines;
@@ -91,7 +93,7 @@ const start=()=>{
   const img=el.querySelector('img');if(img)G.fromTo(img,{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:el,start:'top 85%',end:'top 15%',scrub:true}})});
  // word fill text
  $$('[data-fill]').forEach(el=>{
-  const st=SplitText.create(el,{type:'words',wordsClass:'fw'});
+  if(oaForeign)return;const st=SplitText.create(el,{type:'words',wordsClass:'fw'});
   if(RM)return;
   G.fromTo(st.words,{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}})});
  // counters
@@ -163,4 +165,12 @@ if(dlg){let last;const close=()=>{dlg.classList.remove('open');lenis&&lenis.star
  $$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();last=a;dlg.classList.add('open');lenis&&lenis.stop();$('[data-x]',dlg).focus()}));
  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});}
+})();
+
+;(()=>{
+ const site=location.pathname.split('/')[2];
+ if(!["market","skin"].includes(site)||document.querySelector('link[hreflang="en"]')||window.oaLangLoading)return;
+ window.oaLangLoading=true;
+ const script=document.createElement('script');
+ script.src='../vendor/locale.js?v=1';document.head.append(script)
 })();

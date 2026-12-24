@@ -11,3 +11,11 @@
     });
   },{passive:true});
 })();
+
+;(()=>{
+ const site=location.pathname.split('/')[2];
+ if(!site||document.querySelector('link[hreflang="en"]')||window.oaLangLoading)return;
+ window.oaLangLoading=true;
+ const script=document.createElement('script');
+ script.src='../vendor/locale.js?v=1';document.head.append(script)
+})();
