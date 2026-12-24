@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Photo Studio | Portraits · Family · Wedding Snaps (STARTER Sample)</title>
+<meta name="description" content="Faces captured with a single light. A photo studio website sample for portraits, family, wedding snaps and brand shoots (fictional business).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumen Photo Studio (STARTER Sample)">
+<meta property="og:description" content="A one-page photo studio website sample with a portfolio, shoot packages and date-and-time booking.">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/starter-photo/img/hero.jpg">
+<meta name="theme-color" content="#f2f1ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f2f1ee;--ink:#111;--mut:#5c5b57;--line:#cfcdc7;--ac:#1d3cff;--en:"Inter Tight","Pretendard Variable",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard Variable",Pretendard,-apple-system,sans-serif;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.px{padding-left:clamp(16px,2.2vw,32px);padding-right:clamp(16px,2.2vw,32px)}
+.en{font-family:var(--en)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sample{background:var(--ink);color:#cfcdc7;font-size:13px;text-align:center;padding:9px 16px;line-height:1.5}
+.sample b{color:#fff}.sample a{color:#9fb0ff;margin-left:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+/* header: 4단 메타 그리드 */
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--ink)}
+.hgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:center;height:56px;font-size:13.5px}
+.hgrid .lg{grid-column:span 3;font-family:var(--en);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.hgrid nav{grid-column:span 6;display:flex;gap:22px}
+.hgrid nav a{position:relative}.hgrid nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}.hgrid nav a:hover::after{transform:none}
+.hgrid .st{grid-column:span 2;color:var(--mut);display:flex;align-items:center;gap:7px}.st i{width:7px;height:7px;border-radius:50%;background:#aaa}.st.on i{background:#13b35b}
+.hgrid .bk{grid-column:span 1;justify-self:end;font-weight:600;border-bottom:1px solid}
+/* hero */
+.word{font-family:var(--en);font-weight:800;font-size:clamp(68px,19.4vw,330px);line-height:.8;letter-spacing:-.065em;margin:26px 0 0;white-space:nowrap}
+.word sup{font-size:.16em;letter-spacing:0;vertical-align:top;position:relative;top:.5em;font-weight:500}
+.meta{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:26px;padding:16px 0 18px;border-top:1px solid var(--ink);font-size:14px}
+.meta>div{grid-column:span 3}.meta small{display:block;color:var(--mut);font-size:12px;font-family:var(--en);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.meta p.big{grid-column:span 6;font-size:clamp(20px,2vw,28px);line-height:1.35;letter-spacing:-.035em;font-weight:500}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-bottom:12px}
+.strip figure{overflow:hidden;background:#ddd}.strip img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.strip .w img{aspect-ratio:auto;height:100%}
+.strip figcaption{font-size:12px;color:var(--mut);padding-top:6px;font-family:var(--en)}
+.strip figure{display:flex;flex-direction:column;background:none}.strip figure>div{flex:1;overflow:hidden;background:#ddd}
+/* section title */
+.sec{padding-top:110px}
+.stit{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:36px}
+.stit .no{grid-column:span 3;font-family:var(--en);font-size:13px}
+.stit h2{grid-column:span 6;font-size:clamp(34px,4.6vw,72px);line-height:1;letter-spacing:-.055em;font-weight:700}
+.stit p{grid-column:span 3;color:var(--mut);font-size:14px}
+/* index list */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters sup{font-family:var(--en);font-size:10px;margin-left:3px}
+.list{list-style:none;border-top:1px solid var(--ink)}
+.list li[hidden]{display:none}
+.list button{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer;align-items:baseline;transition:padding .35s cubic-bezier(.2,.7,.2,1),color .2s}
+.list button:hover{padding-left:14px}
+.list .n{grid-column:span 1;font-family:var(--en);font-size:13px;color:var(--mut)}
+.list .t{grid-column:span 5;font-size:clamp(20px,2.3vw,34px);letter-spacing:-.045em;font-weight:600;line-height:1.15}
+.list .c{grid-column:span 3;font-size:14px}.list .y{grid-column:span 2;font-family:var(--en);font-size:13px;color:var(--mut)}
+.list .a{grid-column:span 1;justify-self:end;font-family:var(--en)}
+.list:hover button{color:#9a9893}.list button:hover,.list button:focus-visible{color:var(--ink)}
+.peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:3/4;pointer-events:none;z-index:25;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .25s;overflow:hidden;background:#ccc}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.peek img{width:100%;height:100%;object-fit:cover}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pk article{border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.pk .im{aspect-ratio:4/3;overflow:hidden;background:#ddd}.pk .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.pk article:hover .im img{transform:scale(1.04)}
+.pk h3{font-size:26px;letter-spacing:-.045em;display:flex;justify-content:space-between;align-items:baseline}.pk h3 span{font-family:var(--en);font-size:13px;color:var(--mut);font-weight:500}
+.pk dl{display:grid;gap:0;font-size:14px}.pk dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.pk dt{color:var(--mut)}
+.pk .pr{font-family:var(--en);font-size:30px;font-weight:600;letter-spacing:-.04em}.pk .pr small{font-size:14px;font-family:"Pretendard Variable";font-weight:500;color:var(--mut)}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-bottom:1px solid;padding-bottom:2px;align-self:flex-start;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
+.lnk::after{content:"→";font-family:var(--en);transition:transform .3s}.lnk:hover::after{transform:translateX(4px)}
+/* booking */
+.book{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.book .l{grid-column:span 7}.book .r{grid-column:span 5}
+.lab{font-family:var(--en);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 10px;display:block}
+.lab b{color:var(--ink);font-family:"Pretendard Variable";text-transform:none;font-size:14px;letter-spacing:-.01em;margin-left:6px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.days button{aspect-ratio:1/.82;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:9px 10px;font-family:var(--en);text-align:left}
+.days button small{font-size:11.5px;color:var(--mut);font-family:"Pretendard Variable"}.days button b{font-size:clamp(18px,2vw,28px);font-weight:500;letter-spacing:-.04em}
+.days button:disabled{color:#aaa8a2;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 6px,#e5e3de 6px 7px)}.days button:disabled small{color:#9a9893}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.days button[aria-pressed=true] small{color:#bbb}
+.days button:not(:disabled):hover{background:#e6e4df}.days button[aria-pressed=true]:hover{background:var(--ink)}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.times button{border:1px solid var(--ink);background:transparent;padding:11px 0;font-family:var(--en);font-size:15px;cursor:pointer}
+.times button:disabled{border-color:var(--line);color:#9a9893;text-decoration:line-through;cursor:not-allowed}
+.times button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sum{border-top:1px solid var(--ink);padding-top:14px;display:grid;gap:16px;position:sticky;top:80px}
+.sum select,.sum input{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:10px 0;font-size:16px;border-radius:0;outline:0}
+.sum select:focus,.sum input:focus{border-bottom-width:2px}
+.sum .row{display:flex;justify-content:space-between;font-size:14.5px;border-bottom:1px solid var(--line);padding:9px 0}.sum .row span{color:var(--mut)}
+.sum .tot{font-family:var(--en);font-size:34px;font-weight:600;letter-spacing:-.04em;display:flex;justify-content:space-between;align-items:baseline}.sum .tot small{font-family:"Pretendard Variable";font-size:13px;color:var(--mut);font-weight:500}
+.go{height:56px;border:0;background:var(--ink);color:var(--bg);font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+.go:hover{background:var(--ac)}
+.err{color:#c4231b;font-size:13px}
+.agree{display:flex;gap:10px;font-size:13px;color:var(--mut);align-items:flex-start}.agree input{width:18px;height:18px;accent-color:var(--ink);flex:none;margin-top:1px}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.faq>div{grid-column:4/span 9}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-size:clamp(17px,1.6vw,22px);letter-spacing:-.035em;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-family:var(--en);font-weight:400;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--mut);max-width:640px}
+footer{margin-top:120px;border-top:1px solid var(--ink);padding-top:18px;padding-bottom:22px}
+footer .fw{font-family:var(--en);font-weight:800;font-size:clamp(40px,10vw,170px);letter-spacing:-.06em;line-height:.85;margin:40px 0 24px}
+footer .fw a{display:inline-block;transition:color .3s}footer .fw a:hover{color:var(--ac)}
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;font-size:13px;color:var(--mut)}.fgrid>*{grid-column:span 3}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,.96);color:#eee;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .top{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:13.5px;border-bottom:1px solid #333}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;min-height:0}
+.lb .stage img{max-height:100%;max-width:100%;object-fit:contain}
+.lb .ctl{display:flex;justify-content:space-between;align-items:center;height:64px;border-top:1px solid #333}
+.lb button{background:none;border:0;color:inherit;cursor:pointer;font-family:var(--en);font-size:14px;padding:10px 4px}
+.lb .x{font-size:14px;border-bottom:1px solid}
+.modal{position:fixed;inset:0;z-index:85;background:rgba(17,17,17,.5);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}.modal .in{background:var(--bg);max-width:460px;width:100%;padding:28px;border-top:4px solid var(--ink)}
+.modal h3{font-size:24px;letter-spacing:-.04em;margin-bottom:12px}.modal dl{display:grid;font-size:14.5px;margin:14px 0}.modal dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}.modal dt{color:var(--mut)}
+.modal p{color:var(--mut);font-size:14px}.modal .x{margin-top:18px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.list button{transition:none}html{scroll-behavior:auto}}
+@media (max-width:1000px){.hgrid nav{display:none}.hgrid .lg{grid-column:span 6}.hgrid .st{grid-column:span 4}.hgrid .bk{grid-column:span 2}
+ .meta>div{grid-column:span 6}.meta p.big{grid-column:span 12;order:-1}
+ .stit .no{grid-column:span 12}.stit h2{grid-column:span 12}.stit p{grid-column:span 12}
+ .pk{grid-template-columns:1fr}.book .l,.book .r{grid-column:span 12}.faq>div{grid-column:span 12}.peek{display:none}
+ .list .t{grid-column:span 7}.list .c{grid-column:span 4}.list .y,.list .a{display:none}.list .n{grid-column:span 1}}
+@media (max-width:640px){.hgrid .st{display:none}.hgrid .lg{grid-column:span 8}.hgrid .bk{grid-column:span 4}
+ .strip{grid-template-columns:1fr 1fr}.strip .w{grid-column:span 2}.strip .w img{aspect-ratio:4/3}
+ .list button{grid-template-columns:28px 1fr;gap:4px 10px}.list .n{grid-column:1;grid-row:span 2}.list .t{grid-column:2;font-size:21px}.list .c{grid-column:2;font-size:13px;color:var(--mut)}
+ .times{grid-template-columns:repeat(3,1fr)}.days button{padding:6px}.fgrid>*{grid-column:span 12}.sec{padding-top:80px}.word{margin-top:18px}}
+</style>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-photo/">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/starter-photo/index.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/starter-photo/index.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/starter-photo/index.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;top:12px;right:12px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:760px){.oa-lang{top:auto;bottom:calc(92px + env(safe-area-inset-bottom));right:10px}.oa-lang ul{top:auto;bottom:calc(100% + 6px)}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>EN</span><span class="oa-sr"> Language</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul></details>
+<div class="sample"><span class="s-t">A 1-page photo studio sample site built with the O ANNANI </span><b>STARTER plan<span class="s-t"> (from ₩99,000)</span></b><span class="s-t"> (fictional business).</span><span class="s-m" style="display:none"> sample</span><a href="../">More<span class="s-t"> samples</span></a><a href="../../pricing.html">Back to<span class="s-t"> O ANNANI</span></a></div>
+<header>
+ <div class="hgrid px">
+  <a class="lg" href="#top">LUMEN®</a>
+  <nav aria-label="Main menu"><a href="#work">Work</a><a href="#pack">Packages</a><a href="#book">Book</a><a href="#faq">FAQ</a></nav>
+  <span class="st" id="st"><i></i><span>Checking</span></span>
+  <a class="bk" href="#book">Book now</a>
+ </div>
+</header>
+<main id="top">
+<section class="px">
+ <h1 class="word" aria-label="Lumen Photo Studio LUMEN">LUMEN<sup>studio</sup></h1>
+ <div class="meta">
+  <p class="big">Faces captured with a single light. Lumen is a small studio shooting portraits, family photos, wedding snaps and brand imagery.</p>
+  <div><small>Since</small>2019 · Seongsu-dong, Seoul (fictional)</div>
+  <div><small>Contact</small>Text 010-0000-0000 (sample)</div>
+ </div>
+ <div class="strip">
+  <figure class="w"><div><img src="img/hero.webp" alt="The Lumen studio space with lighting equipment" width="1800" height="1100" fetchpriority="high"></div><figcaption>(01) Studio A — natural light + strobes</figcaption></figure>
+  <figure><div><img src="img/p1.webp" alt="Portrait of a woman against a pink backdrop" width="900" height="1200"></div><figcaption>(02) Portrait</figcaption></figure>
+  <figure><div><img src="img/w2.webp" alt="Wedding snap under palm trees" width="900" height="1200"></div><figcaption>(03) Wedding snaps</figcaption></figure>
+ </div>
+</section>
+
+<section class="sec px" id="work" aria-labelledby="wt">
+ <div class="stit"><span class="no en">(01) Index</span><h2 id="wt">Portfolio</h2><p>Hover over a title to preview the photo; click to browse it full size.</p></div>
+ <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+ <ul class="list" id="list"></ul>
+ <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+</section>
+
+<section class="sec px" id="pack" aria-labelledby="pt">
+ <div class="stit"><span class="no en">(02) Packages</span><h2 id="pt">Packages</h2><p>Every package includes all original files plus retouched images. Hair and makeup can be booked separately at our partner salon.</p></div>
+ <div class="pk">
+  <article class="rv"><div class="im"><img src="img/p3.webp" alt="Portrait of a man against a grey wall" loading="lazy" width="900" height="1200"></div><h3>Portrait <span>PROFILE</span></h3><dl><div><dt>Shoot time</dt><dd>40 min</dd></div><div><dt>Outfits</dt><dd>Up to 2</dd></div><div><dt>Retouched</dt><dd>3 shots</dd></div><div><dt>Delivery</dt><dd>Within 5 days</dd></div></dl><p class="pr">120,000<small> KRW</small></p><button class="lnk" type="button" data-pack="profile">Book this package</button></article>
+  <article class="rv"><div class="im"><img src="img/s2.webp" alt="Portrait taken by a lake" loading="lazy" width="1400" height="933"></div><h3>Family · Friends <span>FAMILY</span></h3><dl><div><dt>Shoot time</dt><dd>60 min</dd></div><div><dt>People</dt><dd>Up to 4 (₩20,000 per extra person)</dd></div><div><dt>Retouched</dt><dd>5 shots + 1 frame</dd></div><div><dt>Delivery</dt><dd>Within 7 days</dd></div></dl><p class="pr">220,000<small> KRW</small></p><button class="lnk" type="button" data-pack="family">Book this package</button></article>
+  <article class="rv"><div class="im"><img src="img/w3.webp" alt="Two hands holding a bouquet, with rings" loading="lazy" width="1400" height="933"></div><h3>Wedding snaps <span>WEDDING</span></h3><dl><div><dt>Shoot time</dt><dd>3 hours (incl. 1 outdoor location)</dd></div><div><dt>Photographers</dt><dd>2</dd></div><div><dt>Retouched</dt><dd>40 shots + album</dd></div><div><dt>Delivery</dt><dd>Within 4 weeks</dd></div></dl><p class="pr">890,000<small> KRW</small></p><button class="lnk" type="button" data-pack="wedding">Book this package</button></article>
+ </div>
+</section>
+
+<section class="sec px" id="book" aria-labelledby="bt">
+ <div class="stit"><span class="no en">(03) Booking</span><h2 id="bt">Pick a date and time</h2><p>We show open slots for the next 3 weeks. We're closed on Mondays. After you receive a confirmation text, please send the deposit by bank transfer.</p></div>
+ <div class="book">
+  <div class="l">
+   <span class="lab" id="dayL">Date <b id="dayT">Please pick a date</b></span>
+   <div class="days" id="days" role="group" aria-labelledby="dayL"></div>
+   <span class="lab" id="timeL" style="margin-top:28px">Time <b id="timeT">Please pick a time</b></span>
+   <div class="times" id="times" role="group" aria-labelledby="timeL"></div>
+  </div>
+  <form class="r sum" id="form" novalidate>
+   <div><label class="lab" for="b-pack">Package</label><select id="b-pack"><option value="profile">Portrait · ₩120,000</option><option value="family">Family · Friends · ₩220,000</option><option value="wedding">Wedding snaps · ₩890,000</option></select></div>
+   <div><label class="lab" for="b-name">Name</label><input id="b-name" autocomplete="name" placeholder="Name of the person booking"></div>
+   <div><label class="lab" for="b-tel">Phone</label><input id="b-tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div>
+   <div><div class="row"><span>Date</span><b id="sDay">—</b></div><div class="row"><span>Time</span><b id="sTime">—</b></div><div class="row"><span>Deposit (30%)</span><b id="sDep">—</b></div></div>
+   <div class="tot"><small>Total</small><span id="sTot">₩120,000</span></div>
+   <label class="agree"><input type="checkbox" id="b-ok">I agree to provide my name and contact details so you can confirm my booking. (Deleted 3 months after the shoot)</label>
+   <p class="err" id="err" role="alert"></p>
+   <button class="go" type="submit"><span>Send booking request</span><span class="en">→</span></button>
+  </form>
+ </div>
+</section>
+
+<section class="sec px" id="faq" aria-labelledby="ft">
+ <div class="stit"><span class="no en">(04) FAQ</span><h2 id="ft">FAQ</h2><p>For anything else, just send us a text.</p></div>
+ <div class="faq"><div>
+  <details><summary>Can I get all the original photos?</summary><p>Yes. We send a download link for all original files the day after the shoot, and the shots you choose are retouched and delivered separately.</p></details>
+  <details><summary>Can I change or cancel my booking?</summary><p>Up to 3 days before the shoot, you can change the date or get a full deposit refund. After that, you can change the date once only.</p></details>
+  <details><summary>Can we bring our pet?</summary><p>Yes, with the Family · Friends package. Let us know when you book and we'll allow extra time for the shoot.</p></details>
+  <details><summary>Is there parking?</summary><p>Please use the public lot behind the building. Guests on a shoot get a 2-hour parking voucher.</p></details>
+ </div></div>
+</section>
+</main>
+<footer class="px">
+ <div class="fgrid"><span>Lumen Photo Studio · Fictional business</span><span>Seongdong-gu, Seoul (fictional address)</span><span>Tue–Sun 10:00–19:00 · Closed Mon</span><span>Photos: Unsplash · © 2026 O ANNANI</span></div>
+ <p class="fw"><a href="#book">Book a session →</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT">
+ <div class="top px"><span id="lbT"></span><button class="x" type="button" id="lbX">Close (Esc)</button></div>
+ <div class="stage"><img id="lbImg" alt=""></div>
+ <div class="ctl px"><button type="button" id="lbP">← Prev</button><span class="en" id="lbN"></span><button type="button" id="lbN2">Next →</button></div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="in" id="mIn"></div></div>
+
+<script>
+(()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 영업 상태 (화–일 10–19) */
+const now=new Date(),w=now.getDay(),h=now.getHours()+now.getMinutes()/60;const open=w!==1&&h>=10&&h<19;
+const st=$('#st');st.classList.toggle('on',open);$('span',st).textContent=open?'Shooting now · until 7 pm':(w===1?'Closed today':'Closed for the day');
+/* 작업 목록 [제목, 분류, 연도, 이미지들] */
+const W=[
+ ['Actor portrait — K.*.','Portrait','2026',['p1','p2','p5']],
+ ['Blue light experiment','Brand','2026',['s3','c2']],
+ ['Afternoon by the lake','Family · Friends','2026',['s2','p7']],
+ ['Garden wedding','Wedding','2025',['w1','w3','w4']],
+ ['New hire ID · Portrait','Portrait','2025',['p3','p8','s4']],
+ ['Yellow wall, summer','Brand','2025',['c3','c1']],
+ ['Snaps under the palms','Wedding','2025',['w2','w3']],
+ ['My father\'s face','Portrait','2024',['p6','p8']],
+ ['Alley lookbook','Brand','2024',['c4','s3']],
+ ['Turning twenty','Family · Friends','2024',['s1','p4']],
+];
+const C=['All','Portrait','Family · Friends','Wedding','Brand'];let cat='All';
+$('#filters').innerHTML=C.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}<sup>${c==='All'?W.length:W.filter(x=>x[1]===c).length}</sup></button>`).join('');
+$('#list').innerHTML=W.map((x,i)=>`<li data-c="${x[1]}"><button type="button" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${x[0]}</span><span class="c">${x[1]}</span><span class="y">${x[2]}</span><span class="a" aria-hidden="true">↗</span><span class="vh"> · view ${x[3].length} photos</span></button></li>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#list li').forEach(li=>li.hidden=!(cat==='All'||li.dataset.c===cat))});
+/* 마우스 따라오는 미리보기 (데스크톱) */
+const peek=$('#peek'),pim=$('img',peek);let tx=0,ty=0,cx=0,cy=0,raf;
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ $('#list').addEventListener('mousemove',e=>{tx=e.clientX+150;ty=e.clientY;if(!raf)loop()});
+ $('#list').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(!b)return;pim.src='img/'+W[b.dataset.i][3][0]+'.webp';peek.classList.add('on')});
+ $('#list').addEventListener('mouseleave',()=>peek.classList.remove('on'));
+ function loop(){cx+=(tx-cx)*(RM?1:.18);cy+=(ty-cy)*(RM?1:.18);peek.style.left=cx+'px';peek.style.top=cy+'px';raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.5?requestAnimationFrame(loop):0}
+}
+/* 라이트박스 */
+const lb=$('#lb');let cur=null,k=0,last;
+function show(){const x=W[cur];$('#lbImg').src='img/'+x[3][k]+'.webp';$('#lbImg').alt=x[0]+' photo'+(k+1);$('#lbT').textContent=x[0]+' — '+x[1];$('#lbN').textContent=(k+1)+' / '+x[3].length}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;last=b;cur=+b.dataset.i;k=0;show();lb.classList.add('open');document.body.style.overflow='hidden';peek.classList.remove('on');$('#lbX').focus()});
+const lbClose=()=>{lb.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
+$('#lbX').onclick=lbClose;$('#lbP').onclick=()=>{k=(k-1+W[cur][3].length)%W[cur][3].length;show()};$('#lbN2').onclick=()=>{k=(k+1)%W[cur][3].length;show()};
+let sx=null;$('.stage',lb).addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('.stage',lb).addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)(d<0?$('#lbN2'):$('#lbP')).click();sx=null});
+const trap=(box,e)=>{const f=$$('button,input,select,a[href]',box).filter(x=>x.offsetParent);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}};
+addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')$('#lbP').click();if(e.key==='ArrowRight')$('#lbN2').click();if(e.key==='Tab')trap(lb,e)}
+ if(md.classList.contains('open')){if(e.key==='Escape')mClose();if(e.key==='Tab')trap(md,e)}});
+/* 예약: 21일 · 월 휴무 · 빈 시간은 날짜로 정해지는 가짜 값 */
+const PR={profile:120000,family:220000,wedding:890000},PN={profile:'Portrait',family:'Family · Friends',wedding:'Wedding snaps'};
+const T=['10:00','11:00','12:00','13:30','14:30','15:30','16:30','17:30'],D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DF=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const days=[];for(let i=1;i<=21;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);days.push(d)}
+const seed=d=>(d.getFullYear()*372+d.getMonth()*31+d.getDate());
+const free=d=>{if(d.getDay()===1)return[];const s=seed(d);return T.filter((t,i)=>((s*7+i*13)%10)>3)};
+let sel=null,tm=null;
+const pad=new Date(days[0]).getDay();
+$('#days').innerHTML=Array.from({length:pad},()=>'<span aria-hidden="true" style="border-right:1px solid var(--line);border-bottom:1px solid var(--line)"></span>').join('')+days.map((d,i)=>{const f=free(d);return `<button type="button" data-d="${i}" aria-pressed="false" ${f.length?'':'disabled'}><small>${D[d.getDay()]}${d.getDate()===1||i===0?' · '+MO[d.getMonth()]:''}</small><span class="vh">${MO[d.getMonth()]} </span><b>${d.getDate()}<span class="vh">, ${DF[d.getDay()]}</span></b><small>${d.getDay()===1?'Closed':f.length?f.length+' open':'Full'}</small></button>`}).join('');
+function renderTimes(){const f=sel===null?[]:free(days[sel]);$('#times').innerHTML=T.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tm}" ${f.includes(t)?'':'disabled'}>${t}</button>`).join('')}
+renderTimes();
+const fmt=n=>'₩'+n.toLocaleString('en-US');
+function sum(){const p=PR[$('#b-pack').value];$('#sTot').textContent=fmt(p);$('#sDep').textContent=fmt(Math.round(p*.3/1000)*1000);
+ const d=sel===null?null:days[sel];const ds=d?`${D[d.getDay()]}, ${MO[d.getMonth()]} ${d.getDate()}`:'—';$('#sDay').textContent=ds;$('#dayT').textContent=d?ds:'Please pick a date';$('#sTime').textContent=tm||'—';$('#timeT').textContent=tm||(d?'Please pick a time':'Pick a date first');
+ if($('#b-pack').value==='wedding'&&tm&&T.indexOf(tm)>4){$('#err').textContent='Wedding snaps take 3 hours, so they must start by 14:30.'}else if($('#err').dataset.k==='w')$('#err').textContent='';$('#err').dataset.k=$('#b-pack').value==='wedding'?'w':''}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button:not(:disabled)');if(!b)return;sel=+b.dataset.d;tm=null;$$('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTimes();sum()});
+$('#times').addEventListener('click',e=>{const b=e.target.closest('button:not(:disabled)');if(!b)return;tm=b.dataset.t;$$('#times button').forEach(x=>x.setAttribute('aria-pressed',x===b));sum()});
+$('#b-pack').addEventListener('change',sum);sum();
+$$('[data-pack]').forEach(b=>b.addEventListener('click',()=>{$('#b-pack').value=b.dataset.pack;sum();$('#book').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>{const f=$('#days button:not(:disabled)');f&&f.focus({preventScroll:true})},RM?0:600)}));
+$('#b-tel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=v.length<4?v:v.length<8?v.slice(0,3)+'-'+v.slice(3):v.slice(0,3)+'-'+v.slice(3,v.length-4)+'-'+v.slice(-4)});
+const md=$('#modal');let mlast;const mClose=()=>{md.classList.remove('open');mlast&&mlast.focus()};
+md.addEventListener('click',e=>{if(e.target===md||e.target.closest('.x'))mClose()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const er=$('#err');
+ const fail=(m,el)=>{er.textContent=m;el&&el.focus();return};
+ if(sel===null)return fail('Please pick a date.',$('#days button:not(:disabled)'));
+ if(!tm)return fail('Please pick a time.',$('#times button:not(:disabled)'));
+ if($('#b-pack').value==='wedding'&&T.indexOf(tm)>4)return fail('Wedding snaps must start by 14:30.',$('#times button:not(:disabled)'));
+ if($('#b-name').value.trim().length<2)return fail('Please enter a name of at least 2 characters.',$('#b-name'));
+ if(!/^01\d-\d{3,4}-\d{4}$/.test($('#b-tel').value))return fail('Please enter your phone number as 010-0000-0000.',$('#b-tel'));
+ if(!$('#b-ok').checked)return fail('Please agree to the collection of personal information.',$('#b-ok'));
+ er.textContent='';mlast=document.activeElement;
+ $('#mIn').innerHTML=`<h3 id="mT">Booking request received (sample)</h3><dl><div><dt>Package</dt><dd>${PN[$('#b-pack').value]}</dd></div><div><dt>Date &amp; time</dt><dd>${$('#sDay').textContent} ${tm}</dd></div><div><dt>Deposit</dt><dd>${$('#sDep').textContent}</dd></div></dl><p>On a real site, we'd send a confirmation text with the deposit account details. This is a sample, so no booking was actually made.</p><button class="lnk x" type="button">Close</button>`;
+ md.classList.add('open');$('.x',md).focus()});
+/* 나타나기 */
+const els=$$('.rv');if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+})();
+</script>
+<script src="../vendor/mobile.js?v=20261217" defer></script>
+</body>
+</html>

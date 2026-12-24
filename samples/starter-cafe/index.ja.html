@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ソルビット・ロースタリー | 毎日焙煎する街のロースタリーカフェ(STARTERサンプル)</title>
+<meta name="description" content="毎朝自家焙煎するスペシャルティコーヒーと、その日に焼いたパン。メニュー、コーヒー豆、店内、営業時間とアクセスを1ページにまとめたカフェのホームページサンプルです(架空の店舗)。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ソルビット・ロースタリー(STARTERサンプル)">
+<meta property="og:description" content="毎朝焙煎するコーヒーと、その日に焼いたパン。カフェの1ページホームページサンプル。">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/starter-cafe/img/hero.jpg">
+<meta name="theme-color" content="#1e3a2f">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--g:#1e3a2f;--g2:#28493c;--cr:#f3ecdf;--cr2:#e9dfcc;--tm:#e4572e;--ink:#1a1a17;--mut:#6b6658;--line:#d9cdb6;--serif:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--cr);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.015em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tm);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.sample{background:var(--ink);color:#d8d2c4;font-size:13px;text-align:center;padding:9px 16px;line-height:1.5}
+.sample b{color:#fff}.sample a{color:#ffb39c;margin-left:12px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.b-tm{background:var(--tm);color:#fff}.b-tm:hover{background:#cc4520}
+.b-cr{background:var(--cr);color:var(--g)}.b-cr:hover{background:#fff}
+.b-ln{border:1.5px solid currentColor;background:transparent}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(243,236,223,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.on{border-color:var(--line)}
+.nav{height:72px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo img{width:42px;height:42px;flex:none;object-fit:contain}
+.logo b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:#4a2c25}
+.logo small{display:block;font-size:10px;letter-spacing:.24em;color:var(--mut);font-weight:600}
+.gnb{margin-left:auto;display:flex;gap:4px;font-weight:600;font-size:15px}
+.gnb a{padding:8px 14px;border-radius:999px}.gnb a:hover{background:var(--cr2)}
+.nav .btn{height:44px;padding:0 20px;font-size:14px}
+/* hero */
+.hero{padding:22px 0 0}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;min-height:min(78vh,720px)}
+.ht{background:var(--g);color:var(--cr);border-radius:30px;padding:clamp(30px,4.4vw,60px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ht::after{content:"";position:absolute;right:-90px;bottom:-90px;width:280px;height:280px;border-radius:50%;border:1.5px dashed rgba(243,236,223,.18)}
+.open{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:rgba(243,236,223,.1);border:1px solid rgba(243,236,223,.18);padding:7px 14px;border-radius:999px}
+.open i{width:8px;height:8px;border-radius:50%;background:#7ee08a;box-shadow:0 0 0 4px rgba(126,224,138,.2)}
+.open.off i{background:#e9a26b;box-shadow:0 0 0 4px rgba(233,162,107,.2)}
+.ht .en{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,32px);color:#c9d8b5;margin-top:auto;padding-top:40px}
+.ht h1{font-size:clamp(40px,5.4vw,78px);line-height:1.08;letter-spacing:-.055em;font-weight:800;margin-top:8px}
+.ht h1 em{font-style:normal;color:#ffb39c}
+.ht p{color:#cfd6c8;margin-top:20px;max-width:440px;font-size:16.5px}
+.ht .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.ht .b-ln{color:var(--cr)}.ht .b-ln:hover{background:var(--cr);color:var(--g)}
+.hp{position:relative;border-radius:30px;overflow:hidden;min-height:460px}
+.hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;right:22px;top:22px;width:132px;height:132px;border-radius:50%;background:var(--tm);color:#fff;display:grid;place-items:center}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.stamp b{font-family:var(--serif);font-size:30px;line-height:1;text-align:center}
+.stamp b small{display:block;font-family:Pretendard,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hp .note{position:absolute;left:22px;bottom:22px;background:var(--cr);border-radius:18px;padding:16px 20px;max-width:300px}
+.hp .note small{font-size:12px;font-weight:700;color:var(--tm);letter-spacing:.06em}
+.hp .note b{display:block;font-size:16px;letter-spacing:-.03em;margin-top:2px}
+/* marquee */
+.mq{margin-top:16px;background:var(--tm);color:#fff;overflow:hidden;padding:16px 0}
+.mq .tr{display:flex;gap:30px;width:max-content;animation:mq 34s linear infinite;align-items:center}
+.mq span{font-family:var(--serif);font-size:24px;font-style:italic;white-space:nowrap}
+.mq i{width:8px;height:8px;border-radius:50%;background:var(--cr);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{padding:clamp(90px,11vw,140px) 0}
+.eye{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--tm)}
+.h2{font-size:clamp(32px,4vw,54px);line-height:1.15;letter-spacing:-.05em;font-weight:800;margin-top:10px}
+.h2 .serif{color:var(--g);font-style:italic}
+.lead{color:var(--mut);margin-top:16px;max-width:460px}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.story .pics{position:relative;height:clamp(420px,46vw,560px)}
+.story .pics img{position:absolute;border-radius:24px;object-fit:cover}
+.story .pics .a{left:0;top:0;width:68%;height:78%}
+.story .pics .b{right:0;bottom:0;width:52%;height:56%;border:8px solid var(--cr)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1.5px solid var(--ink)}
+.facts div{padding:18px 12px 0 0}
+.facts b{display:block;font-family:var(--serif);font-size:30px;color:var(--g);line-height:1.1}
+.facts small{color:var(--mut);font-size:13.5px}
+/* menu */
+.menu-sec{background:var(--g);color:var(--cr)}
+.menu-sec .eye{color:#ffb39c}.menu-sec .h2 .serif{color:#c9d8b5}.menu-sec .lead{color:#b9c4b4}
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,236,223,.25);background:transparent;cursor:pointer;font-weight:700;font-size:14.5px;transition:.2s}
+.tabs button:hover{border-color:var(--cr)}
+.tabs button[aria-selected=true]{background:var(--cr);color:var(--g);border-color:var(--cr)}
+.mgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.board{list-style:none}
+.board li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px dashed rgba(243,236,223,.22)}
+.board li b{font-size:18px;letter-spacing:-.03em}
+.board li b span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:var(--tm);color:#fff;margin-left:8px;vertical-align:3px}
+.board li b span.n{background:#c9d8b5;color:var(--g)}
+.board li .dots{border-bottom:1.5px dotted rgba(243,236,223,.35);transform:translateY(-5px)}
+.board li em{font-style:normal;font-family:var(--serif);font-size:20px;color:#ffd2c3}
+.board li small{grid-column:1/-1;color:#aeb9a8;font-size:14px;margin-top:-8px}
+.mpic{position:sticky;top:100px;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--g2)}
+.mpic img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.mpic span{position:absolute;left:16px;bottom:16px;background:var(--cr);color:var(--g);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.mnote{margin-top:22px;font-size:13.5px;color:#aeb9a8}
+/* beans */
+.beans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.bean{background:#fff9ef;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.bean:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(30,58,47,.12)}
+.bean .org{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
+.bean h3{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--g);margin-top:6px;letter-spacing:-.02em}
+.bean .notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.bean .notes span{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--cr)}
+.roast{margin-top:22px;font-size:13px;color:var(--mut)}
+.roast .bar{display:flex;gap:5px;margin-top:8px}
+.roast .bar i{flex:1;height:8px;border-radius:4px;background:var(--cr2)}
+.roast .bar i.on{background:var(--g)}
+.bean .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px;font-weight:700}
+.bean .pr em{font-style:normal;font-family:var(--serif);font-size:22px;color:var(--tm)}
+/* space */
+.space{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px;margin-top:44px}
+.space figure{position:relative;border-radius:22px;overflow:hidden}
+.space figure:first-child{grid-row:span 2}
+.space img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.space figure:hover img{transform:scale(1.05)}
+.space figcaption{position:absolute;left:14px;bottom:14px;background:rgba(243,236,223,.94);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.vcard{background:var(--ink);color:var(--cr);border-radius:28px;padding:clamp(28px,4vw,50px)}
+.vcard .eye{color:#ffb39c}
+.vcard h2{color:var(--cr)}
+.hours{width:100%;border-collapse:collapse;margin-top:26px;font-size:15.5px}
+.hours th,.hours td{padding:14px 0;border-bottom:1px solid rgba(243,236,223,.12);text-align:left}
+.hours th{font-weight:600;color:#b8b2a4;width:40%}
+.hours tr.today th,.hours tr.today td{color:#ffb39c}
+.hours tr.today th::after{content:"今日";font-size:11px;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(255,179,156,.15)}
+.vcard dl{margin-top:24px;display:grid;gap:10px;font-size:15px}
+.vcard dl div{display:grid;grid-template-columns:70px 1fr;gap:10px}
+.vcard dt{color:#b8b2a4}
+.vcard .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.vcard .b-ln{color:var(--cr)}.vcard .b-ln:hover{background:var(--cr);color:var(--ink)}
+.map{border-radius:28px;overflow:hidden;min-height:420px;background:var(--cr2)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.25) saturate(.85)}
+/* order */
+.order{margin-top:16px;background:var(--tm);color:#fff;border-radius:28px;padding:clamp(28px,4vw,50px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.order h3{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.04em;line-height:1.25}
+.order p{opacity:.9;margin-top:8px}
+.order .b-cr{color:var(--tm)}
+footer{padding:60px 0 40px;color:var(--mut);font-size:14px}
+footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding-top:30px}
+footer .big{font-family:var(--serif);font-size:clamp(44px,8vw,110px);font-weight:700;color:var(--g);line-height:.95;letter-spacing:-.03em}
+footer .big i{color:var(--tm)}
+.mbar{display:none}
+.dlg{position:fixed;inset:0;z-index:100;background:rgba(26,26,23,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.dlg.open{opacity:1;pointer-events:auto}
+.dlg .in{background:var(--cr);border-radius:22px;padding:30px;max-width:420px;text-align:center}
+.dlg b{font-size:19px}.dlg p{color:var(--mut);margin:10px 0 20px;font-size:15px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.mq .tr,.stamp svg{animation:none}html{scroll-behavior:auto}}
+@media (max-width:960px){
+ .gnb{display:none}.nav .btn{margin-left:auto}
+ .hg,.story,.mgrid,.visit,.order{grid-template-columns:1fr}
+ .hp{min-height:380px}
+ .mpic{position:relative;top:0;aspect-ratio:16/10;order:-1}
+ .beans{grid-template-columns:1fr}
+ .space{grid-template-columns:1fr 1fr;grid-template-rows:260px 170px 170px}.space figure:first-child{grid-column:1/-1;grid-row:auto}
+}
+@media (max-width:600px){
+ .wrap{width:calc(100% - 32px)}
+ .nav{height:62px}.logo b{font-size:16px}.logo{gap:8px;min-width:0}.logo span{min-width:0}.logo small{font-size:8.5px;letter-spacing:.12em}.logo img{width:36px;height:36px}.nav .btn{height:40px;padding:0 15px}
+ .hero{padding-top:12px}
+ .ht,.hp{border-radius:22px}
+ .ht h1{font-size:clamp(36px,11vw,48px)}
+ .ht .cta .btn{flex:1}
+ .stamp{width:100px;height:100px;right:14px;top:14px}.stamp b{font-size:22px}
+ .hp .note{left:14px;right:14px;bottom:14px;max-width:none}
+ .mq span{font-size:19px}
+ .facts b{font-size:24px}
+ .story .pics{height:380px}
+ .board li b{font-size:16.5px}
+ .space{grid-template-rows:220px 140px 140px;gap:8px}
+ .map,.map iframe{min-height:300px}
+ .order .btn{width:100%}
+ footer{padding-bottom:100px}
+ .mbar{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;padding:8px;border-radius:999px;background:rgba(30,58,47,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ .mbar .btn{flex:1;height:46px;font-size:14.5px}
+ .mbar .b-ln{color:var(--cr)}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"ソルビット・ロースタリー(サンプル)","description":"O ANNANI STARTERプランのサンプルサイトに登場する架空のカフェです。","image":"https://dhdkssksl.github.io/samples/starter-cafe/img/hero.jpg"}</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-cafe/">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/starter-cafe/index.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/starter-cafe/index.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/starter-cafe/index.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;top:12px;right:12px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:760px){.oa-lang{top:auto;bottom:calc(92px + env(safe-area-inset-bottom));right:10px}.oa-lang ul{top:auto;bottom:calc(100% + 6px)}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>JA</span><span class="oa-sr"> 言語</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul></details>
+<div class="sample"><span class="s-t">O ANNANI </span><b>STARTERプラン<span class="s-t">(99,000ウォン~)</span></b><span class="s-t">で制作した1ページのサンプルサイトです。</span><span class="s-m" style="display:none"> サンプル</span><a href="../">他のサンプル<span class="s-t">を見る</span></a><a href="../../pricing.html">O ANNANIへ<span class="s-t">戻る</span></a></div>
+<header id="hd">
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="ソルビット・ロースタリー トップへ"><img src="img/logo.png" alt="" width="40" height="40"><span><b>ソルビット・ロースタリー</b><small>SOLBIT CAFE</small></span></a>
+  <nav class="gnb" aria-label="メインメニュー"><a href="#story">ストーリー</a><a href="#menu">メニュー</a><a href="#beans">コーヒー豆</a><a href="#space">店内</a><a href="#visit">アクセス</a></nav>
+  <a class="btn b-tm" href="#order">団体注文のご相談</a>
+ </div>
+</header>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div class="hg">
+  <div class="ht">
+   <span class="open" id="open"><i></i>営業時間を確認中</span>
+   <span class="en rv">slow brewed, every morning</span>
+   <h1 class="rv">毎朝<em>焙煎</em>する<br>コーヒーと、<br>焼きたてのパン。</h1>
+   <p class="rv">路地の奥にある小さなロースタリー。その週に焙煎した豆だけで淹れ、パンは午前中に焼いた分だけを販売しています。</p>
+   <div class="cta rv"><a class="btn b-cr" href="#menu">メニューを見る</a><a class="btn b-ln" href="#visit">アクセス</a></div>
+  </div>
+  <div class="hp rv"><img src="img/hero.webp" alt="ハンドドリップでコーヒーを淹れるバリスタ" width="1800" height="1200" fetchpriority="high">
+   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 132 132"><defs><path id="cp" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#fff"><textPath href="#cp">ROASTED DAILY · HAND DRIP · BAKERY ·</textPath></text></svg><b>daily<small>ROASTING</small></b></div>
+   <div class="note"><small>THIS WEEK</small><b>今週の豆 — エチオピア イルガチェフェ</b></div>
+  </div>
+ </div>
+</div>
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+</section>
+
+<section class="sec" id="story"><div class="wrap story">
+ <div class="pics rv"><img class="a" src="img/counter.webp" alt="木の棚とコーヒーマシンのあるカフェのカウンター" width="1200" height="675" loading="lazy"><img class="b" src="img/beans.webp" alt="焙煎したてのコーヒー豆" width="1200" height="915" loading="lazy"></div>
+ <div>
+  <span class="eye rv">Our story</span>
+  <h2 class="h2 rv">小さな焙煎機1台から<br><span class="serif">始まりました</span></h2>
+  <p class="lead rv">コーヒー豆は少量ずつこまめに焙煎するのが一番おいしいと信じています。だから毎朝その日に使う分だけを焙煎し、焙煎から2週間を過ぎた豆は使いません。</p>
+  <p class="lead rv">コーヒーに合うパンも同じ気持ちで焼いています。バターと小麦粉を惜しまず、午前中に焼いた分だけを並べます。</p>
+  <div class="facts rv"><div><b>2週間</b><small>焙煎から2週間以内の豆だけ</small></div><div><b>毎日</b><small>朝の少量焙煎</small></div><div><b>午前</b><small>その日に焼いたパンだけを陳列</small></div></div>
+ </div>
+</div></section>
+
+<section class="sec menu-sec" id="menu"><div class="wrap">
+ <div class="mh">
+  <div><span class="eye rv">Menu</span><h2 class="h2 rv">今日は<span class="serif">どの一杯に?</span></h2></div>
+  <div class="tabs rv" role="tablist" aria-label="メニューの種類" id="tabs"></div>
+ </div>
+ <div class="mgrid">
+  <ul class="board" id="board" role="tabpanel" aria-live="polite"></ul>
+  <div class="mpic rv"><img id="mimg" src="img/latte.webp" alt="" width="900" height="1350" loading="lazy"><span id="mcap">コーヒー</span></div>
+ </div>
+ <p class="mnote rv">※ メニューと価格はサンプル用の例です。豆の選択(+500ウォン)、デカフェへの変更(+500ウォン)、オーツミルクへの変更(+700ウォン)ができます。</p>
+</div></section>
+
+<section class="sec" id="beans"><div class="wrap">
+ <span class="eye rv">Beans</span>
+ <h2 class="h2 rv">おうちでも同じ味を。<br><span class="serif">コーヒー豆の販売</span></h2>
+ <p class="lead rv">店で使っている豆を200g単位で販売しています。ご希望があれば抽出器具に合わせて挽いてお渡しします。</p>
+ <div class="beans" data-stagger>
+  <article class="bean rv"><span class="org">ETHIOPIA · YIRGACHEFFE</span><h3>Morning Bloom</h3><div class="notes"><span>ジャスミン</span><span>レモン</span><span>紅茶</span></div><div class="roast">焙煎 · ライト<div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></div></div><div class="pr"><span>200g</span><em>17,000ウォン</em></div></article>
+  <article class="bean rv"><span class="org">COLOMBIA · HUILA</span><h3>Golden Hour</h3><div class="notes"><span>キャラメル</span><span>オレンジ</span><span>ミルクチョコレート</span></div><div class="roast">焙煎 · ミディアム<div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div><div class="pr"><span>200g</span><em>16,000ウォン</em></div></article>
+  <article class="bean rv"><span class="org">HOUSE BLEND</span><h3>Alley Blend</h3><div class="notes"><span>ダークチョコレート</span><span>ナッツ</span><span>重厚なボディ</span></div><div class="roast">焙煎 · ミディアムダーク<div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><div class="pr"><span>200g</span><em>14,000ウォン</em></div></article>
+ </div>
+</div></section>
+
+<section class="sec" id="space" style="padding-top:0"><div class="wrap">
+ <span class="eye rv">Space</span>
+ <h2 class="h2 rv">ずっといたくなる<br><span class="serif">席</span></h2>
+ <div class="space rv">
+  <figure><img src="img/room2.webp" alt="植物と木のテーブルがあるカフェの店内" width="1200" height="823" loading="lazy"><figcaption>1階 · カウンター席</figcaption></figure>
+  <figure><img src="img/room1.webp" alt="窓際の席" width="1200" height="800" loading="lazy"><figcaption>2階 · 窓際の席</figcaption></figure>
+  <figure><img src="img/bread.webp" alt="陳列棚のパン" width="1200" height="893" loading="lazy"><figcaption>ベーカリー</figcaption></figure>
+  <figure><img src="img/terrace.webp" alt="屋外テラス" width="1200" height="800" loading="lazy"><figcaption>テラス</figcaption></figure>
+  <figure><img src="img/cheers.webp" alt="ラテのカップで乾杯する手" width="1200" height="800" loading="lazy"><figcaption>一緒に過ごす時間</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sec" id="visit" style="padding-top:0"><div class="wrap">
+ <div class="visit">
+  <div class="vcard rv">
+   <span class="eye">Visit us</span>
+   <h2 class="h2">営業時間と<br>アクセス</h2>
+   <table class="hours"><caption style="position:absolute;left:-9999px">営業時間</caption><tbody>
+    <tr data-d="1,2,3,4,5"><th>平日</th><td>08:00 – 20:00</td></tr>
+    <tr data-d="6,0"><th>土日 · 祝日</th><td>10:00 – 21:00</td></tr>
+    <tr><th>ラストオーダー</th><td>閉店30分前</td></tr>
+    <tr><th>定休日</th><td>毎月第1月曜日</td></tr>
+   </tbody></table>
+   <dl><div><dt>住所</dt><dd>ソウル特別市 ○○区 ○○路 00キル 00、1~2階</dd></div><div><dt>電話</dt><dd>02-000-0000</dd></div><div><dt>駐車場</dt><dd>店舗駐車場なし · 近くの公営駐車場をご利用ください</dd></div></dl>
+   <div class="cta"><a class="btn b-tm" href="tel:020000000">電話する</a><a class="btn b-ln" href="#" data-demo>道順を見る</a></div>
+  </div>
+  <div class="map rv"><iframe title="カフェ周辺の地図(例示の位置)" src="https://maps.google.com/maps?q=%EC%84%B1%EC%88%98%EC%97%AD&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+ </div>
+ <div class="order rv" id="order"><div><h3>団体注文 · ケータリングも承ります</h3><p>会議やイベント、贈り物用のコーヒーとパンを事前にご注文いただけます。前日までにご連絡ください。</p></div><a class="btn b-cr" href="tel:020000000">電話で注文を相談</a></div>
+ <p class="rv" style="color:var(--mut);font-size:13.5px;margin-top:14px">※ 店名、住所、電話番号、営業時間、地図の位置はすべてサンプル用の例です。</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div class="row"><div class="big">Starter<i>.</i><br>Cafe</div><div>ソルビット・ロースタリー(架空の店舗) · 代表 ○○○ · 事業者登録番号 000-00-00000<br>© 2026 O ANNANI STARTERサンプル · 写真: Unsplash</div></div>
+</div></footer>
+<div class="mbar"><a class="btn b-ln" href="tel:020000000">電話</a><a class="btn b-tm" href="#visit">アクセス</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="in"><b id="dlg-t">サンプルサイトのご案内</b><p>実際の制作では、NAVER地図・カカオマップの道案内に直接つながります。</p><button class="btn b-tm" type="button" data-x>OK</button></div></div>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const hd=$('#hd');const onS=()=>hd.classList.toggle('on',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
+const mq=['Hand Drip','Signature Latte','Fresh Bakery','Roasted Daily','Beans To Go'];
+$('#mq').innerHTML=[...mq,...mq,...mq,...mq].map(t=>`<span>${t}</span><i></i>`).join('');
+// open now (example hours)
+const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;const t=(d===0||d===6)?[10,21]:[8,20];
+const firstMon=d===1&&now.getDate()<=7;const open=!firstMon&&h>=t[0]&&h<t[1];
+const op=$('#open');op.classList.toggle('off',!open);op.innerHTML=`<i></i>${open?`営業中 · ${t[1]}:00まで`:firstMon?'本日は定休日です':`準備中 · ${String(t[0]).padStart(2,'0')}:00オープン`}`;
+$$('tr[data-d]').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(d)))tr.classList.add('today')});
+// menu tabs
+const M={
+ 'コーヒー':{img:'latte.webp',cap:'コーヒー',items:[['アメリカーノ','','今週の豆で濃いめに','4,500'],['カフェラテ','best','コクのあるミルクでまろやかに','5,000'],['フラットホワイト','','エスプレッソをより濃く','5,300'],['ハンドドリップ','','豆を選んで一杯ずつ淹れます','6,500~'],['エスプレッソ','','シングル · ドッピオ','4,000']]},
+ 'シグネチャー':{img:'cheers.webp',cap:'シグネチャー',items:[['路地裏クリームラテ','best','甘いクリームをのせた看板メニュー','6,000'],['黒ごまラテ','new','香ばしい黒ごまとエスプレッソ','6,300'],['オレンジコールドブリュー','','爽やかなオレンジとコールドブリュー','6,500'],['バニラビーンズラテ','','自家製バニラビーンズシロップ','5,800']]},
+ 'ノンコーヒー':{img:'room1.webp',cap:'ノンコーヒー',items:[['抹茶ラテ','','濃い抹茶とミルク','5,800'],['ミルクティー','','自家抽出の紅茶ミルクティー','5,800'],['レモネード','','生レモンを搾って','5,500'],['ハーブティー','','カモミール · ペパーミント','5,000']]},
+ 'ベーカリー':{img:'croissant.webp',cap:'ベーカリー',items:[['バタークロワッサン','best','毎朝焼き上げる層がきれいなクロワッサン','4,200'],['塩パン','','外はサクッと、中はしっとり','3,500'],['カンパーニュ','new','じっくり発酵させた田舎パン','7,500'],['チョコスコーン','','濃厚なチョコレートチャンク','4,000']]}
+};
+const tabs=$('#tabs'),board=$('#board'),mimg=$('#mimg'),mcap=$('#mcap');
+tabs.innerHTML=Object.keys(M).map((k,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-k="${k}">${k}</button>`).join('');
+const show=k=>{const m=M[k];$$('button',tabs).forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+ board.innerHTML=m.items.map(([n,b,s,p])=>`<li><b>${n}${b?`<span class="${b==='new'?'n':''}">${b.toUpperCase()}</span>`:''}</b><span class="dots"></span><em>${p}</em><small>${s}</small></li>`).join('');
+ mimg.style.opacity=0;setTimeout(()=>{mimg.src='img/'+m.img;mimg.alt=k+' メニューの写真';mcap.textContent=k;mimg.style.opacity=1},200)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show('コーヒー');
+// dialog
+const dlg=$('#dlg');let last;$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();last=a;dlg.classList.add('open');$('[data-x]',dlg).focus()}));
+const close=()=>{dlg.classList.remove('open');last&&last.focus()};dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))close()});
+// reveal
+const els=$$('.rv');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+ els.forEach(el=>{const p=el.parentElement;if(p&&p.dataset.stagger!==undefined)el.style.transitionDelay=([...p.children].indexOf(el)%3)*.08+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'));
+})();
+</script>
+<script src="../vendor/mobile.js?v=20261217" defer></script>
+</body>
+</html>
