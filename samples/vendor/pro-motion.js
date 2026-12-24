@@ -1,4 +1,6 @@
 /* 오안나니 PROFESSIONAL 샘플 공용 모션 (GSAP + ScrollTrigger + SplitText + Lenis) */
+/* 페이지 언어별 버튼 이름 (기본: 한국어) */
+var PM_T=({en:{open:'Open menu',close:'Close menu',prev:'Previous',next:'Next'},ja:{open:'メニューを開く',close:'メニューを閉じる',prev:'前へ',next:'次へ'},zh:{open:'打开菜单',close:'关闭菜单',prev:'上一个',next:'下一个'}})[(document.documentElement.lang||'').slice(0,2)]||{open:'메뉴 열기',close:'메뉴 닫기',prev:'이전',next:'다음'};
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,7 +35,7 @@ if(tt){tt.addEventListener('click',()=>PM.scrollTo(0));ScrollTrigger.create({sta
 /* ---------- mobile menu ---------- */
 const mb=$('.burger'),mn=$('.mmenu');
 if(mb&&mn){
- const set=o=>{mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.classList.toggle('menu-open',o);
+ const set=o=>{mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?PM_T.close:PM_T.open);document.body.classList.toggle('menu-open',o);
   if(lenis)o?lenis.stop():lenis.start();
   if(o&&!RM)G.fromTo($$('.mmenu .mi',mn),{yPercent:110},{yPercent:0,duration:.7,stagger:.05,ease:'expo.out',delay:.15})};
  mb.addEventListener('click',()=>set(mb.getAttribute('aria-expanded')!=='true'));
@@ -107,7 +109,7 @@ const start=()=>{
   vw.classList.add('h-free');
   const bar=sec.querySelector('.h-bar i'),num=sec.querySelector('.h-num b'),n=parseInt((sec.querySelector('.h-num')||{textContent:''}).textContent.split('/')[1])||tr.children.length;
   const host=(sec.querySelector('.h-bar')||{}).parentElement;let prev,next;
-  if(host){host.insertAdjacentHTML('beforeend','<div class="h-nav"><button type="button" class="h-prev" aria-label="이전">←</button><button type="button" class="h-next" aria-label="다음">→</button></div>');prev=host.querySelector('.h-prev');next=host.querySelector('.h-next');}
+  if(host){host.insertAdjacentHTML('beforeend','<div class="h-nav"><button type="button" class="h-prev" aria-label="'+PM_T.prev+'">←</button><button type="button" class="h-next" aria-label="'+PM_T.next+'">→</button></div>');prev=host.querySelector('.h-prev');next=host.querySelector('.h-next');}
   const max=()=>Math.max(0,vw.scrollWidth-vw.clientWidth);
   const step=()=>{const c=tr.children[0];const g=parseFloat(getComputedStyle(tr).columnGap)||0;return c?c.getBoundingClientRect().width+g:vw.clientWidth*.8};
   const upd=()=>{const m=max(),p=m?vw.scrollLeft/m:0,i=Math.min(n,1+Math.round(p*(n-1)));
