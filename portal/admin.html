@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>관리자 | 오안나니 (데모)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="portal.css?v=1">
+</head>
+<body>
+<div class="demo"><b>데모 화면</b> 관리자 화면 시제품 · 가상 데이터만 있고 로그인 없이 열려요. 실제 운영 전에는 로그인과 권한 확인이 필요해요. <a href="index.html">고객 화면 보기</a><button type="button" data-reset>처음 상태로</button></div>
+<div class="adm">
+<aside class="side" aria-label="관리 메뉴">
+ <a class="brand" href="admin.html"><i aria-hidden="true"></i>O ANNANI</a>
+ <nav>
+  <a href="admin.html#dash" data-sec="dash">대시보드</a><a href="admin.html#projects" data-sec="projects">고객별 제작 현황<em id="nP"></em></a>
+  <a href="admin.html#money" data-sec="money">매출 · 미수금</a><a href="admin.html#cal" data-sec="cal">제작 일정</a>
+  <a href="admin.html#reqs" data-sec="reqs">수정 요청<em id="nR"></em></a><a href="admin.html#docs" data-sec="docs">계약서 · 견적서</a>
+  <a href="admin.html#domains" data-sec="domains">도메인 만료</a><a href="admin.html#maint" data-sec="maint">유지보수 고객</a><a href="admin.html#outage" data-sec="outage">장애 현황<em id="nO"></em></a>
+ </nav>
+ <p class="out">기존 관리자 페이지(콘텐츠 수정 · 암호화 상담 기록)와는 별개의 시제품이에요.</p>
+</aside>
+<main class="main" id="main">
+<header><div><p class="sub" id="today"></p><h1>오늘의 제작 현황</h1></div><a class="btn sm" href="project.html?id=p1">프로젝트 상세 예시</a></header>
+<section id="dash" aria-label="요약"><div class="grid g4 kpi" id="kpi"></div></section>
+<section class="pane" id="projects" aria-labelledby="h-pj"><h2 id="h-pj">고객별 제작 현황</h2>
+ <div class="row u1"><label for="fSt" class="sub">단계</label><select id="fSt" class="st"><option value="">전체</option><option value="run">제작 중</option><option value="live">공개 완료</option></select><label for="fQ" class="sr">고객 검색</label><input id="fQ" class="st u12" placeholder="고객 이름 검색"></div>
+ <div tabindex="0" role="region" aria-label="표 (좁은 화면에서는 옆으로 밀어 보기)" class="tbl"><table><caption class="sr">프로젝트 목록</caption><thead><tr><th scope="col">고객</th><th scope="col">플랜</th><th scope="col">진행률 · 단계</th><th scope="col">납품 예정</th><th scope="col">수정</th><th scope="col">상세</th></tr></thead><tbody id="pjRows"></tbody></table></div>
+ <p class="empty" id="pjEmpty" hidden>조건에 맞는 프로젝트가 없어요.</p></section>
+<section class="pane" id="money" aria-labelledby="h-m"><h2 id="h-m">매출 · 미수금</h2>
+ <div class="grid g3 kpi" id="mKpi"></div>
+ <div tabindex="0" role="region" aria-label="표 (좁은 화면에서는 옆으로 밀어 보기)" class="tbl u3"><table><caption class="sr">미수금 목록</caption><thead><tr><th scope="col">고객</th><th scope="col">계약 금액</th><th scope="col">결제 완료</th><th scope="col">미수금</th><th scope="col">다음 청구</th></tr></thead><tbody id="mRows"></tbody></table></div></section>
+<section class="pane" id="cal" aria-labelledby="h-c"><h2 id="h-c">제작 일정</h2>
+ <div class="cal"><div class="cal-h"><button type="button" id="cPrev" aria-label="이전 달">‹</button><b id="cTitle" aria-live="polite"></b><button type="button" id="cNext" aria-label="다음 달">›</button></div><div class="cal-g" id="cGrid"></div></div></section>
+<section class="pane" id="reqs" aria-labelledby="h-r"><h2 id="h-r">수정 요청</h2>
+ <div tabindex="0" role="region" aria-label="표 (좁은 화면에서는 옆으로 밀어 보기)" class="tbl"><table><caption class="sr">수정 요청 목록</caption><thead><tr><th scope="col">접수일</th><th scope="col">고객 · 페이지</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead><tbody id="rRows"></tbody></table></div></section>
+<section class="pane" id="docs" aria-labelledby="h-d"><h2 id="h-d">계약서 · 견적서</h2>
+ <div tabindex="0" role="region" aria-label="표 (좁은 화면에서는 옆으로 밀어 보기)" class="tbl"><table><caption class="sr">문서 목록</caption><thead><tr><th scope="col">고객</th><th scope="col">견적서</th><th scope="col">계약서</th><th scope="col">금액</th></tr></thead><tbody id="dRows"></tbody></table></div>
+ <p class="note">계약서는 아직 서명 기능이 없는 상태 표시만 있어요. 실제 계약서 파일은 비공개 저장소에서 관리해 주세요.</p></section>
+<section class="pane" id="domains" aria-labelledby="h-dm"><h2 id="h-dm">도메인 만료</h2>
+ <div tabindex="0" role="region" aria-label="표 (좁은 화면에서는 옆으로 밀어 보기)" class="tbl"><table><caption class="sr">도메인 목록</caption><thead><tr><th scope="col">도메인 (예시 주소)</th><th scope="col">고객</th><th scope="col">만료일</th><th scope="col">남은 기간</th></tr></thead><tbody id="dmRows"></tbody></table></div></section>
+<section class="pane" id="maint" aria-labelledby="h-mt"><h2 id="h-mt">유지보수 고객</h2><div class="grid g3" id="mtCards"></div></section>
+<section class="pane" id="outage" aria-labelledby="h-o"><h2 id="h-o">홈페이지 장애 현황</h2>
+ <div tabindex="0" role="region" aria-label="표 (좁은 화면에서는 옆으로 밀어 보기)" class="tbl"><table><caption class="sr">장애 목록</caption><thead><tr><th scope="col">발생일</th><th scope="col">고객</th><th scope="col">내용</th><th scope="col">상태</th></tr></thead><tbody id="oRows"></tbody></table></div>
+ <p class="note">실제 서비스에서는 사이트 접속 확인을 주기적으로 돌려 자동으로 기록하는 방식을 권장해요. 지금은 수동 기록 예시예요.</p></section>
+</main></div>
+<script src="data.js?v=3"></script><script src="common.js?v=1"></script><script src="admin.js?v=1"></script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>견적서 | 오안나니 (데모)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="portal.css?v=1">
+</head>
+<body>
+<div class="demo" id="demo"><b>데모 화면</b> 가상 고객 · 가상 데이터예요. 실제 고객 정보는 없고, 바꾼 내용은 이 브라우저에만 저장돼요.
+ <label for="pickP" class="sr">데모 고객 선택</label><select id="pickP"></select><a href="admin.html">관리자 화면 보기</a><button type="button" data-reset>처음 상태로</button></div>
+<div class="wrap">
+<header class="top"><a class="brand" href="../index.html"><i aria-hidden="true"></i>O ANNANI</a>
+<nav aria-label="고객 메뉴"><a href="index.html" data-nav="index">내 프로젝트</a><a href="proof.html" data-nav="proof">시안 확인 · 수정 요청</a><a href="quote.html" data-nav="quote">견적서</a></nav></header>
+<main id="main">
+<p class="empty" id="noP" hidden>프로젝트를 찾을 수 없어요.</p>
+<div class="tools" id="tools"><p class="sub">프로젝트 정보로 자동으로 만든 견적서예요. 오른쪽 버튼을 누른 뒤 인쇄 창에서 "PDF로 저장"을 고르면 PDF 파일이 돼요.</p><button type="button" class="btn pri" id="print">PDF로 저장 · 인쇄</button></div>
+<article class="doc" id="doc" aria-labelledby="qT">
+ <h1 id="qT">견 적 서</h1>
+ <div class="meta">
+  <dl><dt>견적 번호</dt><dd id="qNo"></dd><dt>작성일</dt><dd id="qDate"></dd><dt>유효 기간</dt><dd id="qValid"></dd><dt>받는 분</dt><dd id="qTo"></dd></dl>
+  <dl><dt>공급자</dt><dd>오안나니 (O ANNANI)</dd><dt>대표</dt><dd>김강현</dd><dt>문의</dt><dd>010-5308-4833 (문자)</dd><dt>홈페이지</dt><dd>dhdkssksl.github.io</dd></dl>
+ </div>
+ <table><caption class="sr">견적 항목</caption><thead><tr><th scope="col">항목</th><th class="n" scope="col">수량</th><th class="n" scope="col">단가</th><th class="n" scope="col">금액</th></tr></thead><tbody id="qItems"></tbody></table>
+ <div class="sum"><span>합계 금액</span><b id="qTotal"></b></div>
+ <h2 class="u7">결제 일정 (계좌이체)</h2>
+ <table class="u8"><caption class="sr">결제 일정</caption><thead><tr><th scope="col">구분</th><th scope="col">시기</th><th class="n" scope="col">금액</th><th scope="col">상태</th></tr></thead><tbody id="qPay"></tbody></table>
+ <ul class="terms">
+  <li>포함 사항: 반응형(PC · 모바일) 제작, 기본 검색 등록 설정, 계약 수정 횟수 <span id="qRev"></span>회</li>
+  <li>도메인 · 호스팅 등 외부 유료 서비스 비용은 포함되지 않으며, 필요 시 고객 명의로 따로 결제해요.</li>
+  <li>이 견적서는 데모 화면에서 가상 데이터로 만든 예시예요.</li>
+ </ul>
+</article>
+</main>
+</div>
+<footer class="ft">오안나니 고객 화면 시제품 · 실제 운영 시에는 로그인과 서버 권한 확인을 거쳐 본인 프로젝트만 보여요.</footer>
+<script src="data.js?v=3"></script><script src="common.js?v=1"></script><script src="cust.js?v=1"></script><script src="quote.js?v=1"></script>
+</body></html>
