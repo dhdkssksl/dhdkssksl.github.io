@@ -50,7 +50,7 @@ if(pt&&!RM){
  $$('a[href]').forEach(a=>{const h=a.getAttribute('href');
   if(!h||h.startsWith('#')||h.startsWith('mailto:')||h.startsWith('tel:')||h.startsWith('sms:')||a.target==='_blank'||a.hasAttribute('download')||a.hasAttribute('data-demo'))return;
   if(/^https?:/.test(h)&&!h.includes(location.host))return;
-  a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const url=new URL(h,location.href);
+  a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const url=new URL(a.getAttribute('href')||h,location.href);
    if(url.pathname===location.pathname&&url.hash)return;e.preventDefault();pt.classList.remove('done');
    G.fromTo(pt,{yPercent:100},{yPercent:0,duration:.6,ease:'expo.in',onComplete:()=>location.href=url.href})})});
  addEventListener('pageshow',e=>{if(e.persisted){G.set(pt,{yPercent:-100});pt.classList.add('done')}});

@@ -69,7 +69,7 @@ if($('#md')){document.addEventListener('click',e=>{const b=e.target.closest('[da
 else if($('#hOff')){document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)location.href='offers.html'})}
 
 /* reservation wizard */
-if($('#steps')){const qs=new URLSearchParams(location.search);let st=0,rid=+qs.get('r')||0,day=qs.get('d')||'',time='',a=+qs.get('g')||2,k=0,occ='';
+if($('#steps')){const qs=new URLSearchParams(location.search);let st=0,rid=+qs.get('r')||0,day=/^\d{4}-\d\d-\d\d$/.test(qs.get('d')||'')?qs.get('d'):'',time=day&&/^\d\d:\d\d$/.test(qs.get('t')||'')?qs.get('t'):'',a=Math.min(10,Math.max(1,+qs.get('g')||2)),k=Math.min(6,Math.max(0,+qs.get('k')||0)),occ='';
  const cm=new Date(T0.getFullYear(),T0.getMonth(),1);if(day){const d=new Date(day+'T00:00:00');cm.setFullYear(d.getFullYear(),d.getMonth(),1)}
  $('#rvR').innerHTML=R.filter(r=>r.cat!=='banquet').map(r=>`<button type="button" data-r="${r.id}" aria-pressed="false"><img src="img/${r.img[0]}.webp" alt="" loading="lazy" width="400" height="267"><span><b>${r.n}</b><i>${r.type} · ${HOTEL[r.h].ko.replace('라비엘 ','')}</i></span></button>`).join('');
  const R_=()=>R.find(r=>r.id===rid);
@@ -96,14 +96,18 @@ if($('#steps')){const qs=new URLSearchParams(location.search);let st=0,rid=+qs.g
   if(st===3){let ok=vField($('#rvN'),$('#rvN').value.trim().length>=2,'이름을 입력해 주세요.');ok=vField($('#rvP'),/^01\d-\d{3,4}-\d{4}$/.test($('#rvP').value),'연락처를 확인해 주세요.')&&ok;const g=$('#rvA').checked;$('#rvF .agree').classList.toggle('bad',!g);if(!ok||!g)return err('입력 내용을 확인해 주세요.');
    const dd=$$('#sum dd').map(x=>x.textContent);say('예약이 확정되었어요 (샘플)',`<b>${dd[0]}</b><br>${dd[1]} · ${dd[2]} · ${dd[3]}<br>${esc($('#rvN').value)}님, 샘플 사이트라 실제로 예약되지 않아요.`);return}
   st++;show()};
- if(rid&&R_()){st=1}show();}
+ /* 주소로 받은 선택 복원 (언어 전환) */
+ $('#cA').textContent=a;$('#cK').textContent=k;{const sx=$$('input[name=seat]')[+qs.get('s')];if(sx)sx.checked=true;const ob=$$('#occ button')[qs.get('o')===null?-1:+qs.get('o')];if(ob){occ=ob.dataset.v;ob.classList.add('on');ob.setAttribute('aria-pressed','true')}}
+ if(time&&R_()&&!R_().slots.includes(time))time='';
+ window.oaLangState=()=>({r:rid||'',d:day,t:time,g:a,k:k||'',s:Math.max(0,$$('input[name=seat]').findIndex(x=>x.checked))||'',o:occ?$$('#occ button').findIndex(x=>x.dataset.v===occ):'',st:st||''});
+ if(rid&&R_()){st=1;const w=+qs.get('st')||0;if(w>=2&&day&&time)st=Math.min(w,3)}show();}
 
 /* private dining */
-if($('#prList')){let g=10,h='';$('#prH').innerHTML+=Object.entries(HOTEL).map(([k,v])=>`<option value="${k}">${v.ko}</option>`).join('');
+if($('#prList')){const pq=new URLSearchParams(location.search);let g=Math.min(600,Math.max(1,+pq.get('g')||10)),h=HOTEL[pq.get('h')]?pq.get('h'):'';window.oaLangState=()=>({g:g===10?'':g,h});$('#prH').innerHTML+=Object.entries(HOTEL).map(([k,v])=>`<option value="${k}">${v.ko}</option>`).join('');
  $('#iqR').innerHTML+=ROOMS.map(x=>`<option value="${x.id}">${x.n} (${R.find(r=>r.id===x.r).n})</option>`).join('');$('#iqD').min=ymd(dOff(3));
  const draw=()=>{$('#prO').textContent=g+'명';const L=ROOMS.filter(x=>g>=x.cap[0]&&g<=x.cap[1]&&(!h||R.find(r=>r.id===x.r).h===h));
   $('#prList').innerHTML=L.map(x=>{const r=R.find(y=>y.id===x.r);return `<article class="prc"><figure><img src="img/${x.img}.webp" alt="" loading="lazy" width="1400" height="933"></figure><div>${badges(r)}<b>${x.n}</b><p class="mut">${r.n} · ${HOTEL[r.h].ko}</p><p class="cap">수용 인원 <em>${x.cap[0]} – ${x.cap[1]}명</em></p><ul>${x.f.map(f=>`<li>${f}</li>`).join('')}</ul><button type="button" class="btn b-ln" data-room="${x.id}">이 공간으로 상담 ${ARR}</button></div></article>`}).join('');$('#prEmpty').hidden=L.length>0};
- $('#prG').oninput=e=>{g=+e.target.value;draw()};$('#prH').onchange=e=>{h=e.target.value;draw()};draw();
+ $('#prG').value=g;$('#prH').value=h;g=+$('#prG').value||g;$('#prG').oninput=e=>{g=+e.target.value;draw()};$('#prH').onchange=e=>{h=e.target.value;draw()};draw();
  document.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b)return;$('#iqR').value=b.dataset.room;$('#inqF').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>$('#iqD').focus(),500)});
  $('#inqF').onsubmit=e=>{e.preventDefault();let ok=vField($('#iqR'),!!$('#iqR').value,'희망 공간을 선택해 주세요.');ok=vField($('#iqD'),!!$('#iqD').value,'희망 날짜를 선택해 주세요.')&&ok;ok=vField($('#iqN'),$('#iqN').value.trim().length>=2,'이름을 입력해 주세요.')&&ok;ok=vField($('#iqP'),/^01\d-\d{3,4}-\d{4}$/.test($('#iqP').value),'연락처를 확인해 주세요.')&&ok;const a=$('#iqA').checked;$('#inqF .agree').classList.toggle('bad',!a);if(!ok||!a)return;
   say('상담 신청 완료 (샘플)',`${esc($('#iqN').value)}님, <b>${$('#iqR').selectedOptions[0].text}</b> · ${$('#iqD').value} · ${$('#iqT').value} 상담 신청이 접수되었어요.<br>샘플 사이트라 실제로 접수되지 않아요.`);e.target.reset()}}

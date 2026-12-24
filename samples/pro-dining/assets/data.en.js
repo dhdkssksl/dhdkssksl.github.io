@@ -32,7 +32,7 @@ const R=[
  {id:8,n:'Grand Ballroom',en:'Grand Ballroom',cat:'banquet',type:'Banquet hall',h:'seoul',fl:'B1',img:['banquet','event','fine'],tel:'02-000-0008',hours:[['Consultation','10:00 – 19:00']],dress:'-',slots:['10:00','11:00','14:00','15:00','16:00'],
   sum:'A banquet hall for up to 600 guests. We\'ll design custom menus for corporate events and family banquets.',
   menu:{'Courses':[['Banquet Western course','Per person',120000],['Banquet Korean course','Per person',110000]],'À la carte':[['Cocktail reception','Per person',65000]],'Wine':[['Beverage package','Per person',30000]]}},
- {id:9,n:'Lounge Blue',en:'Lounge Bleu',cat:'bar',type:'Lobby lounge',h:'busan',fl:'1F',img:['pool','pour','cafe'],tel:'051-000-0009',hours:[['Hours','09:00 – 23:00']],dress:'Casual',slots:['10:00','12:00','14:00','16:00','19:00','21:00'],
+ {id:9,n:'Lounge Bleu',en:'Lounge Bleu',cat:'bar',type:'Lobby lounge',h:'busan',fl:'1F',img:['pool','pour','cafe'],tel:'051-000-0009',hours:[['Hours','09:00 – 23:00']],dress:'Casual',slots:['10:00','12:00','14:00','16:00','19:00','21:00'],
   sum:'A lobby lounge facing the sea. Tea and desserts by day, wine and light bites in the evening.',
   menu:{'Courses':[['Ocean-view tea set (for 2)','',72000]],'À la carte':[['Lounge club sandwich','',29000],['Fruit bingsu','',36000]],'Wine':[['House wine (glass)','',19000]]}}];
 const OFF=[

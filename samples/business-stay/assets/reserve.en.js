@@ -5,7 +5,7 @@ const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
 const today=new Date();today.setHours(12,0,0,0);
 let room=R.find(r=>r.id===q.get('room'))||R[0];let ci=null,co=null;let view=new Date(today.getFullYear(),today.getMonth(),1,12);
 if(q.get('in')&&q.get('out')){const a=P(q.get('in')),b=P(q.get('out'));if(a>=today&&b>a){ci=a;co=b;view=new Date(a.getFullYear(),a.getMonth(),1,12)}}
-const g=+q.get('g');let ad=g>=2&&g<=6?Math.min(g,room.max):2,ch=0;
+const g=+q.get('g');let ad=g>=1&&g<=6?Math.min(g,room.max):2,ch=Math.max(0,Math.min(+q.get('ch')||0,room.max-ad));
 $$('input[name=room]').forEach(i=>{i.checked=i.value===room.id;i.addEventListener('change',()=>{room=R.find(r=>r.id===i.value);if(ad+ch>room.max){ad=Math.min(ad,room.max);ch=Math.max(0,room.max-ad)}if(ci&&co&&rangeBlocked(ci,co)){co=null;ci=null;hint('This room is booked on the dates you chose — please pick again')}draw();calc()})});
 const h=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
 const full=d=>{const k=iso(d);if(d<today)return false;return h(room.id+k)%5===0};
@@ -26,7 +26,7 @@ $('#cal-d').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  draw();calc()});
 $$('.stp button').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.d;if(b.dataset.c==='ad'){ad=Math.max(1,Math.min(room.max-ch,ad+d))}else{ch=Math.max(0,Math.min(room.max-ad,ch+d))}calc()}));
 $$('input[name=opt]').forEach(i=>i.addEventListener('change',calc));
-function calc(){$('#ad').textContent=ad;$('#ch').textContent=ch;$('#s-room').innerHTML=`${room.ko} <em>${room.en}</em>`;
+function calc(){$('#ad').textContent=ad;$('#ch').textContent=ch;$('#s-room').innerHTML=`${room.ko} <em>House</em>`;
  const extra=Math.max(0,ad+ch-room.base);$('#cnt-m').textContent=`Up to ${room.max} guests · ${room.base} standard`+(extra?` · includes ${extra} extra guest(s)`:'');
  const L=[];let tot=0;
  if(ci&&co){const nights=(co-ci)/864e5;const W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const f=d=>`${W[d.getDay()]} ${d.getMonth()+1}/${d.getDate()}`;
@@ -41,4 +41,6 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!(ci&&co)){say('Please cho
  if(!ok){n.closest('fieldset').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!$('#r-ag').checked){say('Consent required','Please agree to the collection and use of personal information and the refund policy.');return}
  say('Booking request received (example)',`${room.ko} house · ${$('#s-date').textContent}<br>Estimated total <b>${$('#s-tot').textContent}</b><br><small>On a real site, we'd text you payment details. This is a sample, so no booking was made.</small>`)});
+/* 언어 전환 때 넘길 선택 상태 (개인정보 제외) */
+window.oaLangState=()=>({room:room.id,in:ci&&co?iso(ci):'',out:ci&&co?iso(co):'',g:ad,ch:ch||''});
 draw();calc();if(ci&&co)hint(`${(co-ci)/864e5} night${(co-ci)/864e5>1?'s':''} selected · tap again to start over`)})();

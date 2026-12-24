@@ -5,7 +5,7 @@ const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
 const today=new Date();today.setHours(12,0,0,0);
 let room=R.find(r=>r.id===q.get('room'))||R[0];let ci=null,co=null;let view=new Date(today.getFullYear(),today.getMonth(),1,12);
 if(q.get('in')&&q.get('out')){const a=P(q.get('in')),b=P(q.get('out'));if(a>=today&&b>a){ci=a;co=b;view=new Date(a.getFullYear(),a.getMonth(),1,12)}}
-const g=+q.get('g');let ad=g>=2&&g<=6?Math.min(g,room.max):2,ch=0;
+const g=+q.get('g');let ad=g>=1&&g<=6?Math.min(g,room.max):2,ch=Math.max(0,Math.min(+q.get('ch')||0,room.max-ad));
 $$('input[name=room]').forEach(i=>{i.checked=i.value===room.id;i.addEventListener('change',()=>{room=R.find(r=>r.id===i.value);if(ad+ch>room.max){ad=Math.min(ad,room.max);ch=Math.max(0,room.max-ad)}if(ci&&co&&rangeBlocked(ci,co)){co=null;ci=null;hint('선택한 날짜에 이 객실은 마감이라 다시 골라 주세요')}draw();calc()})});
 const h=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
 const full=d=>{const k=iso(d);if(d<today)return false;return h(room.id+k)%5===0};
@@ -41,4 +41,6 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!(ci&&co)){say('날짜를 
  if(!ok){n.closest('fieldset').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!$('#r-ag').checked){say('동의가 필요해요','개인정보 수집 · 이용과 환불 규정에 동의해 주세요.');return}
  say('예약 신청이 접수되었어요 (예시)',`${room.ko} 객실 · ${$('#s-date').textContent}<br>예상 합계 <b>${$('#s-tot').textContent}</b><br><small>실제 사이트에서는 입금 안내 문자가 발송돼요. 샘플이라 예약되지 않아요.</small>`)});
+/* 언어 전환 때 넘길 선택 상태 (개인정보 제외) */
+window.oaLangState=()=>({room:room.id,in:ci&&co?iso(ci):'',out:ci&&co?iso(co):'',g:ad,ch:ch||''});
 draw();calc();if(ci&&co)hint(`${(co-ci)/864e5}박 선택됨 · 다시 누르면 새로 골라요`)})();
