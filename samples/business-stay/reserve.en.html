@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Online | Goyosup Stay (BUSINESS Sample)</title>
+<meta name="description" content="A lodging booking page sample with room selection, a date-picker calendar, guests and add-ons, and an estimated price.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goyosup Stay (BUSINESS Sample)">
+<meta property="og:title" content="Book Online | Goyosup Stay (BUSINESS Sample)">
+<meta property="og:description" content="A lodging booking page sample with room selection, a date-picker calendar, guests and add-ons, and an estimated price.">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/business-stay/img/hero.jpg">
+<meta name="theme-color" content="#21302a">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/business-stay/reserve.html">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/business-stay/reserve.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/business-stay/reserve.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/business-stay/reserve.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;top:12px;right:12px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:760px){.oa-lang{top:auto;bottom:calc(92px + env(safe-area-inset-bottom));right:10px}.oa-lang ul{top:auto;bottom:calc(100% + 6px)}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body class="pg-reserve"><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>EN</span><span class="oa-sr"> Language</span></summary><ul><li><a href="reserve.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="reserve.en.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="reserve.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="reserve.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul></details>
+<div class="sample"><span class="s-t">A 5-page lodging sample site built with the O ANNANI </span><b>BUSINESS plan<span class="s-t"> (from ₩190,000)</span></b><span class="s-t">.</span><span class="s-m" style="display:none"> sample</span><a href="../">More<span class="s-t"> samples</span></a><a href="../../pricing.html">Back to<span class="s-t"> O ANNANI</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.en.html" aria-label="Goyosup Stay home"><img class="mk lg-dk" src="img/logo-dk.png" alt="" width="178" height="160"><img class="mk lg-lt" src="img/logo.png" alt="" width="178" height="160"><span><b>Goyosup Stay</b><small>LAKESIDE STAY</small></span></a>
+  <nav class="gnb" aria-label="Main menu"><a href="rooms.en.html">Rooms</a><a href="experience.en.html">Things to do</a><a href="reserve.en.html" aria-current="page">Book online</a><a href="location.en.html">Location · Info</a></nav>
+  <div class="hact"><a class="btn b-ac" href="reserve.en.html">Book now</a></div>
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="Mobile menu"><a href="index.en.html">Home</a><a href="rooms.en.html">Rooms</a><a href="experience.en.html">Things to do</a><a href="reserve.en.html" aria-current="page">Book online</a><a href="location.en.html">Location · Info</a><a class="btn b-ac" href="reserve.en.html">Book now</a></nav>
+</header>
+<main id="top">
+<section class="sub"><img src="img/r2b.webp" alt="" width="1800" height="1000" fetchpriority="high"><div class="wrap sub-in"><p class="eyebrow">RESERVATION</p><h1>Book online</h1><p>Pick a room and dates and we'll estimate the price right away. (Sample: no real booking is made)</p></div></section>
+<section class="sec rsv">
+ <div class="wrap rsv-g">
+  <form class="rsv-f" id="rsv" novalidate>
+   <fieldset class="step"><legend><span>01</span>Choose a room</legend><div class="rlist"><label class="ropt"><input type="radio" name="room" value="lake" checked><img src="img/r1.webp" alt="" width="1200" height="800" loading="lazy"><span><b>Lake <em>House</em></b><small>2 standard · max 4 · 52㎡</small><small>Weekdays from ₩290,000</small></span></label><label class="ropt"><input type="radio" name="room" value="forest"><img src="img/r2.webp" alt="" width="1200" height="800" loading="lazy"><span><b>Forest <em>House</em></b><small>4 standard · max 6 · 66㎡</small><small>Weekdays from ₩350,000</small></span></label><label class="ropt"><input type="radio" name="room" value="star"><img src="img/r3.webp" alt="" width="1200" height="800" loading="lazy"><span><b>Star <em>House</em></b><small>2 standard · max 2 · 40㎡</small><small>Weekdays from ₩260,000</small></span></label></div></fieldset>
+   <fieldset class="step"><legend><span>02</span>Choose dates <small id="cal-hint">Tap your check-in date</small></legend>
+    <div class="cal" id="cal">
+     <div class="cal-h"><button type="button" id="cal-p" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="cal-m"></b><button type="button" id="cal-n" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+     <div class="cal-w" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+     <div class="cal-d" id="cal-d" role="grid"></div>
+     <div class="cal-l"><span><i class="lg sel"></i>Selected</span><span><i class="lg full"></i>Fully booked</span><span><i class="lg wk"></i>Weekend rate</span></div>
+    </div>
+   </fieldset>
+   <fieldset class="step"><legend><span>03</span>Guests · Add-ons</legend>
+    <div class="cnt"><div><b>Adults</b><small>Age 13+</small></div><div class="stp"><button type="button" data-c="ad" data-d="-1" aria-label="Fewer adults"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="ad">2</output><button type="button" data-c="ad" data-d="1" aria-label="More adults"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+    <div class="cnt"><div><b>Children</b><small>Age 12 and under · free under 24 months</small></div><div class="stp"><button type="button" data-c="ch" data-d="-1" aria-label="Fewer children"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="ch">0</output><button type="button" data-c="ch" data-d="1" aria-label="More children"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+    <p class="cnt-m" id="cnt-m" aria-live="polite"></p>
+    <div class="opts"><label class="opt"><input type="checkbox" name="opt" value="bbq" data-p="30000" data-u="Once"><span><b>Barbecue charcoal · grill setup</b><small>₩30,000 / once</small></span></label><label class="opt"><input type="checkbox" name="opt" value="bf" data-p="20000" data-u="Per person · once"><span><b>Breakfast basket</b><small>₩20,000 / per person · once</small></span></label><label class="opt"><input type="checkbox" name="opt" value="fire" data-p="15000" data-u="Once"><span><b>Campfire firewood kit</b><small>₩15,000 / once</small></span></label><label class="opt"><input type="checkbox" name="opt" value="late" data-p="40000" data-u="Once"><span><b>Late check-out (1 p.m.)</b><small>₩40,000 / once</small></span></label></div>
+   </fieldset>
+   <fieldset class="step"><legend><span>04</span>Guest details</legend>
+    <div class="fg2"><div class="f"><label for="r-name">Name of the person booking</label><input id="r-name" autocomplete="name" placeholder="Jane Doe"></div><div class="f"><label for="r-tel">Phone</label><input id="r-tel" data-tel inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div></div>
+    <div class="f"><label for="r-msg">Requests <small>(optional)</small></label><textarea id="r-msg" placeholder="Estimated arrival time, anniversaries, etc."></textarea></div>
+    <label class="agree"><input type="checkbox" id="r-ag"><span>[Required] I agree to the collection and use of my personal information (name, phone) to confirm the booking, and to the refund policy below. (sample)</span></label>
+   </fieldset>
+  </form>
+  <aside class="sum" aria-label="Booking summary">
+   <div class="sum-in">
+    <p class="eyebrow">SUMMARY</p>
+    <h3 id="s-room">Lake House</h3>
+    <p class="s-date" id="s-date">Please choose your dates</p>
+    <ul class="s-l" id="s-l"></ul>
+    <div class="s-tot"><span>Estimated total</span><b id="s-tot">₩0</b></div>
+    <p class="note">Prices are sample examples; no actual payment is made.</p>
+    <button class="btn b-ac" type="submit" form="rsv">Request booking</button>
+   </div>
+  </aside>
+ </div>
+</section>
+<section class="sec policy">
+ <div class="wrap pol-g">
+  <div class="rv"><p class="eyebrow">POLICY</p><h2>Please <em>check before you book</em></h2><p class="note">The policies below are sample examples. A real lodging sets them in line with applicable laws and consumer dispute resolution standards.</p></div>
+  <div class="acc rv d1">
+   <div class="acc-i on"><button type="button" aria-expanded="true">Refund policy <i></i></button><div class="a"><div><p>100% up to 7 days before · 70% at 5 days · 50% at 3 days · no refund from 1 day before. If a natural disaster prevents your stay, we'll change your dates or refund in full.</p></div></div></div>
+   <div class="acc-i"><button type="button" aria-expanded="false">Check-in · Check-out <i></i></button><div class="a"><div><p>Check-in after 15:00, check-out before 11:00. Self check-in; we text your door code at 2 p.m. on the day.</p></div></div></div>
+   <div class="acc-i"><button type="button" aria-expanded="false">House rules <i></i></button><div class="a"><div><p>No smoking indoors · no pets · please keep outdoor music down after 10 p.m. Open flames (burners etc.) are not allowed in the rooms; barbecue only on the terrace grill.</p></div></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="ft-big" aria-hidden="true"><em>slow days</em> by the lake</div>
+  <div class="ft-cols">
+   <div><a class="logo" href="index.en.html"><img class="mk" src="img/logo-dk.png" alt="" width="178" height="160"><span><b>Goyosup Stay</b><small>LAKESIDE STAY</small></span></a><p>Three private houses facing the lake. We prepare a day that's good even if you do nothing at all.</p></div>
+   <nav aria-label="Quick links"><h4>STAY</h4><a href="rooms.en.html">Rooms</a><a href="experience.en.html">Things to do</a><a href="reserve.en.html">Book online</a><a href="location.en.html">Directions</a></nav>
+   <div><h4>CONTACT</h4><p>Reservations <a href="tel:0330000000">033-000-0000</a><br>10:00–21:00 · Open every day<br>Check-in 15:00 · Check-out 11:00</p></div>
+  </div>
+  <div class="cp"><span>Goyosup Stay (fictional lodging) · Owner ○○○ · Business Reg. No. 000-00-00000 · Rural guesthouse reg. No. 0000-0 (example) · 000 Hosugatgil, ○○-myeon, ○○-gun, Gangwon State</span><span>© 2026 O ANNANI BUSINESS sample · Photos: Unsplash</span></div>
+ </div>
+</footer>
+<button class="totop" type="button" aria-label="Back to top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="tel:0330000000">Call us</a><a class="btn b-ac" href="reserve.en.html">See available dates</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">About this sample site</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>OK</button></div></div>
+
+<script src="assets/app.en.js?v=1"></script>
+<script>window.ROOMS=[{"id": "lake", "ko": "Lake", "en": "Lake", "base": 2, "max": 4, "price": [290000, 330000, 370000]}, {"id": "forest", "ko": "Forest", "en": "Forest", "base": 4, "max": 6, "price": [350000, 400000, 450000]}, {"id": "star", "ko": "Star", "en": "Star", "base": 2, "max": 2, "price": [260000, 300000, 340000]}];</script>
+<script src="assets/reserve.en.js?v=1"></script>
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
