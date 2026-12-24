@@ -1,6 +1,6 @@
 (()=>{
 new ResizeObserver(()=>document.documentElement.style.setProperty("--navH",document.getElementById("hd").offsetHeight+"px")).observe(document.getElementById("hd"));
-const categories={'전체':[],'기업·전문직':['business','business-advisory','business-realty','business-motors','business-tax','pro-bio','pro-ai','pro-law','pro-agency','pro-fintech'],'외식·숙박':['starter-cafe','business-stay','pro-dining'],'공간·문화':['pro-architects','starter-space','starter','pro-arts','starter-flower','starter-photo','business-cowork','pro-label'],'뷰티·생활':['starter-hair','starter-pilates','skin','starter-pet','business-moving'],'교육·의료':['starter-academy','business-clinic'],'쇼핑몰':['shop','market','skin','shop-street','shop-scent','shop-mono']};
+const categories={'전체':[],'기업·전문직':['business','business-advisory','business-realty','business-motors','business-tax','pro-bio','pro-ai','pro-law','pro-agency','pro-fintech'],'외식·숙박':['starter-cafe','business-stay','pro-dining'],'공간·문화':['pro-architects','starter-space','starter','pro-arts','starter-flower','starter-photo','business-cowork','pro-label'],'뷰티·생활':['starter-hair','starter-pilates','business-gym','skin','starter-pet','business-moving'],'교육·의료':['starter-academy','business-clinic'],'쇼핑몰':['shop','market','skin','shop-street','shop-scent','shop-mono']};
 const $=id=>document.getElementById(id), groups=window.oaGroups;
 const multilingual=['starter-photo','starter-hair','starter-cafe','business-stay','pro-dining'];
 const picks=['starter-cafe','business-stay','pro-dining','shop-mono','starter-photo','business-clinic'];
