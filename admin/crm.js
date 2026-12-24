@@ -301,16 +301,76 @@ function consultForm(c) {
    btn('이 상담 삭제', () => { if (confirm('이 상담 기록을 삭제할까요? 저장하기를 눌러야 반영돼요.')) { remove('consults', c.id); back(); } }, 'ghost danger'))];
 }
 
+const stageStatus=[0,1,1,2,2,2,3,3,4];
+function position(p){
+ const i=PS.indexOf(p.status);
+ return stageStatus[p.step]===i?p.step:[0,2,3,6,8,8,null][i];
+}
+function meter(p){
+ const n=position(p);
+ if(n==null)return el('span',{class:'l2',text:'진행 중단'});
+ return el('span',{class:'track'},el('span',{text:(oaSteps[n]||'납품 완료')+' · '+Math.round(n*100/8)+'%'}),
+ el('progress',{max:8,value:n,'aria-label':'완료 단계'}),p.found?el('small',{text:'오류 '+fmt(num(p.found))+'건 · 수정 확인 '+fmt(num(p.resolved))+'건'}):null);
+}
+function tracking(p){
+ const box=el('section',{class:'item'});
+ const draw=()=>{
+  const n=position(p), pick=el('select',{id:'workStep'},...[...oaSteps,'납품 완료'].map((s,i)=>el('option',{value:i,text:i===3?'Claude · 자체 검수':i===4?'ChatGPT · 교차 검수':s})));
+  box.replaceChildren(el('h3',{text:'제작 진행률'}),meter(p));
+  if(n==null)return;
+  if(p.step==null)box.append(el('p',{class:'hint',text:'진행 상태를 기준으로 추정했어요. 공유 전에 현재 단계를 확인하세요.'}));
+  pick.value=n;
+  pick.onchange=()=>{p.step=Number(pick.value);p.status=PS[stageStatus[p.step]];touch(p);render();$('#workStep').focus()};
+  if(p.status==='유지보수')pick.disabled=true;
+  const preview=el('input',{type:'checkbox'}),result=el('div',{role:'status'});
+  const link=()=>{
+   const q=new URLSearchParams({step:position(p),at:Date.now()});
+   if(p.due)q.set('due',p.due);
+   if(preview.checked){
+    const url=oaPreview(p.preview);
+    if(!url){result.textContent='같은 사이트의 /preview/ 또는 /samples/ 아래 공개 주소만 가능해요. 검색 조건과 #은 빼 주세요.';return ''}
+    q.set('view',url);
+   }
+   return location.origin+'/progress/#'+q;
+  };
+  box.append(el('label',{for:'workStep',text:'현재 단계 · 직접 업데이트'}),pick,
+   el('p',{class:'hint',text:'8단계 중 완료한 단계 비율입니다. AI 실행률은 자동 수집하지 않아요. 단계 변경 후 저장하세요.'}),
+   el('div',{class:'grid'},field(p,'found','발견한 오류 수',{inputmode:'numeric'}),field(p,'resolved','수정 확인 수',{inputmode:'numeric'})),
+   el('h3',{text:'고객에게 공유'}),el('p',{class:'hint',text:'현재 화면의 단계와 예정일을 링크에 담아요. 링크를 가진 누구나 볼 수 있고, 변경하면 새 링크를 보내야 해요.'}),
+   el('label',{class:'chk'},preview,'공개 시안 주소도 포함'),el('div',{class:'shareTools'},
+    btn('고객 화면 보기',()=>{const url=link();if(url)window.open(url,'_blank','noopener,noreferrer')}),
+    btn('진행 링크 복사',async()=>{const url=link();if(!url)return;
+     try{await navigator.clipboard.writeText(url);result.textContent='링크를 복사했어요.'}
+     catch{const input=el('input',{type:'text',readonly:true,value:url,'aria-label':'공유 링크'});result.replaceChildren(input);input.select()}
+    },'')),result);
+ };
+ draw();return box;
+}
+function recent(){
+ const list=el('ol');
+ const box=el('details',{class:'item'},el('summary',{text:'공식 사이트 · 최근 GitHub 변경'}),list);
+ box.ontoggle=async()=>{
+  if(!box.open || list.children.length)return;
+  list.textContent='확인 중…';
+  try{
+   const r=await fetch('https://api.github.com/repos/dhdkssksl/dhdkssksl.github.io/commits?sha=main&per_page=5',{credentials:'omit'});
+   if(!r.ok)throw Error();
+   list.replaceChildren(...(await r.json()).map(c=>el('li',{},el('a',{href:'https://github.com/dhdkssksl/dhdkssksl.github.io/commit/'+c.sha,target:'_blank',rel:'noopener',text:c.sha.slice(0,7)+' · '+c.commit.message.split('\n')[0]}))));
+  }catch{list.replaceChildren(el('a',{href:'https://github.com/dhdkssksl/dhdkssksl.github.io/commits/main/',target:'_blank',rel:'noopener',text:'변경 내역을 GitHub에서 확인하세요'}))}
+ };
+ return box;
+}
+
 function projects() {
  const T = ymd();
  const rows = db.projects.filter((p) => (pFilter === '전체' || (pFilter === '진행 중' ? PS_ACTIVE.includes(p.status) : p.status === pFilter)) && matchQ(p))
   .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
- return [el('button', { type: 'button', class: 'wide', onclick: () => { const p = newProject(null); open('projects', p.id); }, text: '+ 새 프로젝트' }), listTools('projects'),
+ return [recent(),el('button', { type: 'button', class: 'wide', onclick: () => { const p = newProject(null); open('projects', p.id); }, text: '+ 새 프로젝트' }), listTools('projects'),
   rows.length ? el('ul', { class: 'cards' }, ...rows.map((p) => el('li', {}, el('button', { type: 'button', class: 'cardbtn', onclick: () => open('projects', p.id) },
    el('span', { class: 'l1' }, el('b', { text: p.name || p.client || '(이름 없음)' }), badge(p.status)),
    el('span', { class: 'l2', text: [p.client, p.plan, p.amount ? fmt(p.amount) + '원' : ''].filter(Boolean).join(' · ') }),
    el('span', { class: 'l2', text: '입금 ' + fmt(paidSum(p)) + ' / ' + fmt(p.amount) + '원' }),
-   p.due && PS_ACTIVE.includes(p.status) ? el('span', { class: 'l2' + (p.due < T ? ' late' : ''), text: '납품 예정 ' + p.due + ' (' + dday(p.due) + ')' }) : null))))
+   meter(p),p.due && PS_ACTIVE.includes(p.status) ? el('span', { class: 'l2' + (p.due < T ? ' late' : ''), text: '납품 예정 ' + p.due + ' (' + dday(p.due) + ')' }) : null))))
    : el('p', { class: 'hint', text: db.projects.length ? '조건에 맞는 프로젝트가 없어요.' : '아직 프로젝트가 없어요. 상담에서 "프로젝트로 만들기"를 누르거나 새로 추가하세요.' })];
 }
 function projectForm(p) {
@@ -327,14 +387,14 @@ function projectForm(p) {
  drawPays();
  return [el('div', { class: 'head2' }, btn('← 목록', back), el('h2', { tabindex: '-1', text: p.name || '새 프로젝트' })),
   el('div', { class: 'item' },
-   el('div', { class: 'grid' }, field(p, 'name', '프로젝트 이름', { after: () => { $('#crm h2').textContent = p.name || '새 프로젝트'; } }), field(p, 'status', '진행 상태', { options: PS })),
+   el('div', { class: 'grid' }, field(p, 'name', '프로젝트 이름', { after: () => { $('#crm h2').textContent = p.name || '새 프로젝트'; } }), field(p, 'status', '진행 상태', { options: PS, after:()=>{delete p.step;render()} })),
    el('div', { class: 'grid' }, field(p, 'client', '고객 이름 · 상호'), field(p, 'phone', '연락처', { type: 'tel', inputmode: 'tel', after: qupd })),
    qbox,
    el('div', { class: 'grid' }, field(p, 'start', '시작일', { type: 'date' }), field(p, 'due', '납품 예정일', { type: 'date' })),
    el('div', { class: 'grid' }, field(p, 'plan', '플랜', { options: PLANS }), field(p, 'care', '월 유지보수 (원)', { money: true, hint: '없으면 비워 두세요' })),
    field(p, 'preview', '검수용 미리보기 주소', { type: 'url', inputmode: 'url', ph: 'https://' }),
    field(p, 'memo', '메모', { multi: true, rows: 5, hint: '요구 사항, 수정 요청, 납품물 등' })),
-  el('div', { class: 'item' }, el('h3', { text: '금액 · 입금 (계좌이체)' }),
+  tracking(p),el('div', { class: 'item' }, el('h3', { text: '금액 · 입금 (계좌이체)' }),
    field(p, 'amount', '총 계약 금액 (원)', { money: true, after: updSum }),
    btn('플랜 기준 분납액 계산', () => {
     if (!p.amount) return alert('총 계약 금액을 먼저 넣어 주세요.');

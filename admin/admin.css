@@ -164,3 +164,7 @@ button:enabled:hover{filter:brightness(.94)}
  .item .tools{width:100%}
  .item .tools button{flex:auto}
 }
+.track{display:grid;gap:7px;color:var(--accent);margin:12px 0;font-size:15px;font-weight:700}
+.track progress{width:100%;height:12px;accent-color:var(--accent)}
+.shareTools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#crm .grid+h3{margin-top:24px}

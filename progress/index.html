@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>홈페이지 제작 현황 | 오안나니</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#162339;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:760px;margin:auto;padding:28px 16px 60px}
+header,li,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:24px;font-size:14px;color:#51627a}header b{letter-spacing:3px;color:#142741}
+section,article{border-radius:22px;padding:clamp(18px,4vw,32px);background:white;margin-bottom:18px;border:1px solid #e2e7f1}
+section{background:linear-gradient(115deg,#11284b,#234ba3);color:white;border:0}section small{color:#d9e5ff}h1,h2,p{margin:0}h1{font-size:clamp(21px,5vw,30px);line-height:1.3}strong{font-size:clamp(30px,7vw,48px);letter-spacing:-2px}
+progress{width:100%;appearance:none;height:10px;border:none;border-radius:8px;overflow:hidden;background:#ffffff30;margin:12px 0 18px}progress::-webkit-progress-bar{background:#ffffff30}progress::-webkit-progress-value{background:#70edcb;border-radius:8px}progress::-moz-progress-bar{background:#70edcb}
+h2{font-size:19px}ol{padding:0;margin:12px 0 0}li{padding:13px 0;border-top:1px solid #edf0f5;font-weight:600;font-size:15px}li span{flex:1}li i{display:grid;place-items:center;background:#eef1f7;width:26px;height:26px;border-radius:50%;font:600 13px system-ui}li small,p{color:#53637b;font-size:14px}.done i{background:#dcf8ee;color:#00644d}.current{color:#154dbb}.current i{background:#154dbb;color:white}.current small{color:inherit}
+nav{flex-wrap:wrap;margin:18px 0}a{color:white;background:#174eb6;padding:13px 10px;text-decoration:none;border-radius:12px;text-align:center;flex:auto;font-weight:600}#view{background:white;color:#174eb6;border:1px solid #b4c8e9}#date{font-size:15px}#stamp{display:block;margin-top:6px}#tag{font-weight:700}
+</style></head><body><main><header><b>OANNANI</b><span id="tag">제작 현황</span></header>
+<noscript>진행 상황을 보려면 자바스크립트를 켜 주세요.</noscript>
+<div id="report" hidden><section><small id="count"></small><div class="row"><h1 id="phase"></h1><strong id="percent"></strong></div><progress max="8" id="bar" aria-label="제작 진행률"></progress><div id="date"></div><small id="stamp"></small></section>
+<article><h2>단계별 진행 상황</h2><ol id="steps"></ol></article>
+<p id="info"></p><nav><a id="view" hidden target="_blank" rel="noopener noreferrer">시안 확인 ↗</a><a id="request" href="../contact.html">수정 요청 · 문의</a></nav>
+<p>진행률은 완료한 단계 수를 기준으로 계산해요. 변경된 내용은 새로 받은 링크에서 확인해 주세요.</p></div>
+<p id="error" hidden>진행 정보를 읽을 수 없어요. 담당자에게 새 링크를 요청해 주세요.</p>
+</main><script src="stages.js?v=1"></script><script src="report.js"></script></body></html>
