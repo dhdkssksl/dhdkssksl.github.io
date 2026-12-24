@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진료 예약 | 모아결 치과 (BUSINESS 샘플)</title>
+<meta name="description" content="진료 과목 · 날짜 · 시간을 골라 예약 요청 (샘플).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모아결 치과 (BUSINESS 샘플)">
+<meta property="og:title" content="진료 예약 | 모아결 치과 (BUSINESS 샘플)">
+<meta property="og:description" content="진료 과목 · 날짜 · 시간을 골라 예약 요청 (샘플).">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/business-dental/img/hero.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232b6cb0'/%3E%3Cpath d='M14 10.5c-3 0-4.2 2.6-4.2 5.3 0 3.6 1.7 5.2 2.4 8.3.6 2.6.9 6.4 2.7 6.4 2 0 1.8-5.8 5.1-5.8s3.1 5.8 5.1 5.8c1.8 0 2.1-3.8 2.7-6.4.7-3.1 2.4-4.7 2.4-8.3 0-2.7-1.2-5.3-4.2-5.3-2.4 0-3.6 1.2-6 1.2s-3.6-1.2-6-1.2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261224">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body class="pg-reserve ">
+<a class="skip" href="#top">본문 바로가기</a>
+<div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(190,000원~)</span></b><span class="s-t">으로 만든 5페이지 치과 샘플 사이트입니다 (가상 업체).</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.html" aria-label="모아결 치과 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2b6cb0"/><path d="M14 10.5c-3 0-4.2 2.6-4.2 5.3 0 3.6 1.7 5.2 2.4 8.3.6 2.6.9 6.4 2.7 6.4 2 0 1.8-5.8 5.1-5.8s3.1 5.8 5.1 5.8c1.8 0 2.1-3.8 2.7-6.4.7-3.1 2.4-4.7 2.4-8.3 0-2.7-1.2-5.3-4.2-5.3-2.4 0-3.6 1.2-6 1.2s-3.6-1.2-6-1.2z" fill="#fff"/></svg><span><b>모아결 치과</b><small>MOAGYEOL DENTAL</small></span></a>
+  <nav class="gnb" aria-label="주 메뉴"><a href="treat.html">진료 안내</a><a href="doctors.html">의료진 · 시설</a><a href="guide.html">첫 방문 · 비용</a><a href="reserve.html" aria-current="page">진료 예약</a></nav>
+  <div class="hact"><span class="hst" data-open><i></i><b>진료 시간 확인 중</b></span><a class="btn b-ac" href="reserve.html">진료 예약</a></div>
+  <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="index.html">홈</a><a href="treat.html">진료 안내</a><a href="doctors.html">의료진 · 시설</a><a href="guide.html">첫 방문 · 비용</a><a href="reserve.html" aria-current="page">진료 예약</a><a class="btn b-ac" href="reserve.html">진료 예약</a></nav>
+</header>
+<main id="top">
+
+<section class="ph"><div class="wrap"><p class="eye">진료 예약</p><h1 class="h1">원하는 시간에<br>기다림 없이</h1></div></section>
+<section class="sec t0"><div class="wrap rv2">
+ <form class="rs" id="rF" novalidate>
+  <fieldset><legend><b>1</b> 진료 과목</legend><div class="chips" id="rT" role="group" aria-label="진료 과목"></div></fieldset>
+  <fieldset><legend><b>2</b> 날짜</legend><div class="cal" id="rC"></div><p class="note">일요일 · 공휴일 휴진 · 오늘부터 60일까지 예약할 수 있어요.</p></fieldset>
+  <fieldset><legend><b>3</b> 시간</legend><div class="slots" id="rS"><p class="note">날짜를 먼저 골라 주세요.</p></div></fieldset>
+  <fieldset><legend><b>4</b> 예약자 정보</legend>
+   <div class="row2"><div class="f"><label for="rN">이름</label><input id="rN" autocomplete="name"></div><div class="f"><label for="rP">연락처</label><input id="rP" data-tel inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></div></div>
+   <div class="f"><label for="rM">불편한 곳 (선택)</label><textarea id="rM" placeholder="예: 왼쪽 아래 어금니가 찬물에 시려요"></textarea></div>
+   <label class="agree"><input type="checkbox" id="rA"> 예약 안내를 위한 이름 · 연락처 수집에 동의해요. (샘플 · 저장되지 않음)</label>
+  </fieldset>
+ </form>
+ <aside class="rsum" aria-live="polite"><h2>예약 내용</h2><dl><dt>진료</dt><dd id="sT">-</dd><dt>날짜</dt><dd id="sD">-</dd><dt>시간</dt><dd id="sS">-</dd></dl>
+  <button class="btn b-ac" type="submit" form="rF">예약 요청 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="note">예약 확정 문자를 받으면 완료돼요. (샘플)</p><table class="tbl hrs"><tbody><tr data-day="1"><th>월</th><td>09:30 – 18:30</td></tr><tr data-day="2"><th>화</th><td>09:30 – 18:30</td></tr><tr data-day="3"><th>수</th><td>09:30 – 18:30</td></tr><tr data-day="4"><th>목</th><td>09:30 – 20:30 <small>야간</small></td></tr><tr data-day="5"><th>금</th><td>09:30 – 18:30</td></tr><tr data-day="6"><th>토</th><td>09:30 – 14:00 <small>점심 없음</small></td></tr><tr data-day="0"><th>일 · 공휴일</th><td>휴진</td></tr></tbody></table></aside>
+</div></section>
+
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2b6cb0"/><path d="M14 10.5c-3 0-4.2 2.6-4.2 5.3 0 3.6 1.7 5.2 2.4 8.3.6 2.6.9 6.4 2.7 6.4 2 0 1.8-5.8 5.1-5.8s3.1 5.8 5.1 5.8c1.8 0 2.1-3.8 2.7-6.4.7-3.1 2.4-4.7 2.4-8.3 0-2.7-1.2-5.3-4.2-5.3-2.4 0-3.6 1.2-6 1.2s-3.6-1.2-6-1.2z" fill="#fff"/></svg><span><b>모아결 치과</b><small>MOAGYEOL DENTAL</small></span></a><p>필요한 치료만, 이해할 수 있게 설명합니다.</p></div>
+ <div><b>바로가기</b><a href="treat.html">진료 안내</a><a href="doctors.html">의료진 · 시설</a><a href="guide.html">첫 방문 · 비용</a><a href="reserve.html">진료 예약</a></div>
+ <div><b>진료 시간</b><span>평일 09:30 – 18:30 · 목 야간 20:30</span><span>토 09:30 – 14:00 · 일 · 공휴일 휴진</span><span>점심 13:00 – 14:00</span></div>
+ <div><b>병원</b><span>02-000-0000 (샘플)</span><span>서울시 ○○구 ○○로 00, 3층 (가상 주소)</span></div></div>
+ <p class="fb">가상의 치과이며 진료 내용 · 비용 · 일정은 예시입니다. 치료 결과와 회복 기간은 개인의 구강 상태에 따라 다르며, 모든 치료에는 부작용이 있을 수 있으므로 의료진과 충분히 상담하세요. 사진: Unsplash · © 2026 오안나니</p>
+</div></footer>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="guide.html">비용 안내</a><a class="btn b-ac" href="reserve.html">진료 예약</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
+
+<script src="assets/app.js?v=20261224"></script>
+
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
