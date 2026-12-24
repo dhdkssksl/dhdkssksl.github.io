@@ -55,7 +55,9 @@ const cleanList=l=>(Array.isArray(l)?l:[]).map(cleanItem).filter(Boolean);
 let cart=cleanList(st.get('cart',[]));
 const key=i=>i.id+'|'+(i.c||'')+'|'+(i.s||'');
 /* 주문 가능 여부: 품절 · 품절 사이즈 · 재고보다 많은 수량 */
-const why=(i,stock)=>{const p=byId(i.id);if(!p)return '판매하지 않는 상품';const n=stock==null?p.stock:stock;if(n<=0)return '품절';if((p.soldSizes||[]).includes(i.s))return '품절된 '+(S.sizeLabel||'사이즈');if(i.q>n)return `재고 ${n}개 남음`;return ''};
+const totalFor=(rows,id)=>rows.reduce((n,i)=>n+(i.id===id?i.q:0),0);
+const remaining=(id,row)=>Math.min(99,stockOf(id)-totalFor(cart,id)+(row?.q||0));
+const why=(i,stock,rows=cart)=>{const p=byId(i.id);if(!p)return '판매하지 않는 상품';const n=stock==null?p.stock:stock;if(n<=0)return '품절';if((p.soldSizes||[]).includes(i.s))return '품절된 '+(S.sizeLabel||'사이즈');if(Math.max(i.q,totalFor(rows,i.id))>n)return `재고 ${n}개 남음`;return ''};
 const optTxt=i=>[i.c,i.s].filter(Boolean).join(' / ')||'단일 옵션';
 const subtotal=(l=cart)=>l.reduce((a,i)=>{const p=byId(i.id);return a+(p?p.price*i.q:0)},0);
 const shipFee=s=>s===0||s>=S.free?0:S.fee;
@@ -67,8 +69,8 @@ const syncCart=()=>{const n=cart.reduce((a,i)=>a+i.q,0);$$('[data-cart-count]').
  const dl=$('#drlist');if(dl){dl.innerHTML=cart.length?cart.map(i=>{const p=byId(i.id);if(!p)return'';return `<div class="ci" data-k="${esc(key(i))}"><img src="${p.img[0]}" alt=""><div><b>${esc(p.name)}</b><small>${esc(optTxt(i))}</small><span class="pr">${won(p.price*i.q)}</span><br><span class="qtyc"><button type="button" data-q="-1" aria-label="수량 줄이기">${IC.minus}</button><output>${i.q}</output><button type="button" data-q="1" aria-label="수량 늘리기">${IC.plus}</button></span></div><button class="rm" type="button" data-rm aria-label="${esc(p.name)} 삭제">${IC.x}</button></div>`}).join(''):'<p class="empty">장바구니가 비어 있어요.</p>';
   $('#drsum').textContent=won(s);$('#drgo').toggleAttribute('disabled',!cart.length)}
  document.dispatchEvent(new CustomEvent('cart'))};
-const addCart=(id,c,s,q=1,silent)=>{const p=byId(id);if(!p)return;if(p.stock<=0){say('품절된 상품이에요','지금은 담을 수 없어요.');return}const k=key({id,c,s});const f=cart.find(i=>key(i)===k);const want=(f?f.q:0)+q,max=Math.min(99,p.stock);if(f)f.q=Math.min(want,max);else cart.push({id,c,s,q:Math.min(q,max)});saveCart();if(want>max)toast(`재고가 ${max}개라 ${max}개까지만 담았어요`);else if(!silent)toast(`${esc(p.name)}을(를) 담았어요`,['장바구니 보기','cart.html'])};
-const chgCart=(k,d)=>{const f=cart.find(i=>key(i)===k);if(!f)return;const p=byId(f.id);const max=Math.max(1,Math.min(99,p?p.stock:99));if(d>0&&f.q>=max){toast(`재고가 ${max}개 남아 있어요`);return}f.q=Math.max(1,Math.min(max,f.q+d));saveCart()};
+const addCart=(id,c,s,q=1,silent)=>{const p=byId(id);if(!p)return;if(stockOf(id)<=0){say('품절된 상품이에요','지금은 담을 수 없어요.');return}const k=key({id,c,s});const f=cart.find(i=>key(i)===k);const want=(f?f.q:0)+q,max=remaining(id,f);if(max<=(f?.q||0)){toast("다른 옵션을 포함해 더 담을 수 없어요");return}if(f)f.q=Math.min(want,max);else cart.push({id,c,s,q:Math.min(q,max)});saveCart();if(want>max)toast(`재고가 ${max}개라 ${max}개까지만 담았어요`);else if(!silent)toast(`${esc(p.name)}을(를) 담았어요`,['장바구니 보기','cart.html'])};
+const chgCart=(k,d)=>{const f=cart.find(i=>key(i)===k);if(!f)return;const max=remaining(f.id,f);if(d>0&&f.q>=max){toast("다른 옵션을 포함해 재고 한도에 도달했어요");return}f.q=Math.max(1,Math.min(max,f.q+d));saveCart()};
 const rmCart=k=>{cart=cart.filter(i=>key(i)!==k);saveCart()};
 window.SH.cart=()=>cart;window.SH.why=why;window.SH.addCart=addCart;window.SH.setCart=c=>{cart=c;saveCart()};window.SH.subtotal=subtotal;window.SH.shipFee=shipFee;window.SH.optTxt=optTxt;window.SH.key=key;
 document.addEventListener('click',e=>{const box=e.target.closest('[data-k]');if(!box)return;const k=box.dataset.k;const q=e.target.closest('[data-q]');if(q){chgCart(k,+q.dataset.q);return}if(e.target.closest('[data-rm]'))rmCart(k)});
@@ -97,7 +99,12 @@ const getOrders=()=>arr('orders').filter(o=>isO(o)&&typeof o.no==='string'&&Arra
 const PTS0=3000;const ptsOf=u=>{if(!u)return 0;const m=obj('pts');return Number.isFinite(+m[u.email])?Math.max(0,+m[u.email]):PTS0};
 const addPts=(email,d)=>{if(!email)return;const m=obj('pts');const cur=Number.isFinite(+m[email])?+m[email]:PTS0;m[email]=Math.max(0,cur+d);st.set('pts',m)};
 const moveStock=(items,sign)=>{const o=obj('adminP');items.forEach(i=>{const n=stockOf(i.id,o)+sign*i.q;o[i.id]=Object.assign(isO(o[i.id])?o[i.id]:{},{stock:Math.max(0,n)})});st.set('adminP',o)};
-const cancelOrder=no=>{const L=getOrders();const o=L.find(x=>x.no===no);if(!o||o.status==='취소')return false;o.status='취소';st.set('orders',L);moveStock(o.items,1);if(o.pts)addPts(o.uid,o.pts);return true};
+// 같은 브라우저의 탭끼리 주문과 재고 변경을 순서대로 처리한다.
+const exclusive=fn=>navigator.locks?navigator.locks.request(K+':orders',fn):fn();
+const epoch=()=>st.get('stockEpoch',0);
+const cancelOrder=(no,admin=false)=>{const L=getOrders();const o=L.find(x=>x.no===no);if(!o||o.status==='취소')return false;
+ if(!admin&&(!o.uid||o.uid!==user()?.email||o.status!=='결제완료'))return false;
+ o.status='취소';st.set('orders',L);if((o.stockEpoch??0)===epoch())moveStock(o.items,1);if(o.pts)addPts(o.uid,o.pts);return true};
 Object.assign(window.SH,{getOrders,ptsOf,cancelOrder});
 $$('[data-acc]').forEach(a=>{if(user())a.setAttribute('aria-label','마이페이지 ('+user().name+'님)')});
 const page=document.body.dataset.page,qs=new URLSearchParams(location.search);
@@ -184,7 +191,7 @@ if(page==='cart'){
 if(page==='checkout'){
  const BUY=qs.get('buy')==='1';const buyI=BUY?cleanItem(st.get('coBuy',null)):null;
  const selK=st.get('coSel',null);let items=BUY?(buyI?[buyI]:[]):cart.filter(i=>!Array.isArray(selK)||selK.includes(key(i)));if(!BUY&&!items.length)items=cart;
- const warn=()=>{const bad=items.map(i=>[i,why(i,stockOf(i.id))]).filter(x=>x[1]);const w=$('#coWarn');w.hidden=!bad.length;w.innerHTML=bad.length?`<b>주문할 수 없는 상품이 있어요</b><ul>${bad.map(([i,r])=>`<li>${esc(byId(i.id).name)} (${esc(optTxt(i))}) — ${esc(r)}</li>`).join('')}</ul><a class="tlink" href="cart.html">장바구니에서 확인하기</a>`:'';return bad};
+ const warn=()=>{const bad=items.map(i=>[i,why(i,stockOf(i.id),items)]).filter(x=>x[1]);const w=$('#coWarn');w.hidden=!bad.length;w.innerHTML=bad.length?`<b>주문할 수 없는 상품이 있어요</b><ul>${bad.map(([i,r])=>`<li>${esc(byId(i.id).name)} (${esc(optTxt(i))}) — ${esc(r)}</li>`).join('')}</ul><a class="tlink" href="cart.html">장바구니에서 확인하기</a>`:'';return bad};
  if(!items.length){$('#coEmpty').hidden=false;$('#coForm').hidden=true}
  const u=user();if(u){$('#oN').value=u.name;$('#oE').value=u.email;const lk=$('.cos h2 a[href^="account.html"]');if(lk)lk.hidden=true}
  const coupons=S.coupons;$('#cpn').innerHTML='<option value="">쿠폰 선택 안 함</option>'+coupons.map((c,i)=>`<option value="${i}">${c.n} (${c.min?won(c.min)+' 이상':'조건 없음'})</option>`).join('');
@@ -199,15 +206,24 @@ if(page==='checkout'){
  $('#coFill').addEventListener('click',()=>{$('#oN').value=u?u.name:'홍길동';$('#oP2').value='010-0000-0000';$('#oE').value=u?u.email:'sample@example.com';$('#sameB').checked=true;$('#rN').value=$('#oN').value;$('#rP').value='010-0000-0000';$('#zip').value='04000';$('#ad1').value='서울특별시 ○○구 ○○로 00 (가상 주소)';$('#ad2').value='101동 1001호 (가상)';toast('샘플 정보를 넣었어요')});
  $('#addrB').addEventListener('click',()=>{$('#zip').value='04000';$('#ad1').value='서울특별시 ○○구 ○○로 00 (가상 주소)';$('#ad2').focus();toast('샘플 주소를 넣었어요. 실제 사이트에서는 주소 검색 창이 열려요')});
  $('#coForm').addEventListener('submit',e=>{e.preventDefault();const ok=[vF($('#oN'),$('#oN').value.trim().length>=2,'이름을 적어 주세요.'),vF($('#oP2'),/^010-\d{4}-\d{4}$/.test($('#oP2').value),'010-0000-0000 형식으로 적어 주세요.'),vF($('#oE'),/^\S+@\S+\.\S+$/.test($('#oE').value),'이메일 형식을 확인해 주세요.'),vF($('#rN'),$('#rN').value.trim().length>=2,'받는 분 이름을 적어 주세요.'),vF($('#rP'),/^010-\d{4}-\d{4}$/.test($('#rP').value),'010-0000-0000 형식으로 적어 주세요.'),vF($('#ad1'),!!$('#ad1').value,'주소 검색 버튼을 눌러 주소를 넣어 주세요.'),vF($('#ad2'),$('#ad2').value.trim().length>=1,'상세 주소를 적어 주세요.')].every(Boolean);
-  if(!ok){$('.f.bad input')?.focus();return}const bad=warn();if(bad.length){say('주문할 수 없는 상품이 있어요','방금 확인한 최신 재고 기준으로 '+bad.map(([i,r])=>esc(byId(i.id).name)+' ('+esc(r)+')').join(', ')+' 상품을 주문할 수 없어요. 장바구니에서 빼거나 수량을 줄여 주세요.','<a class="btn b-ln" href="cart.html">장바구니로</a>');return}if(!$('#agAll').checked){say('약관 동의가 필요해요','주문 내용 확인 및 결제 진행에 동의해 주세요.');return}
+  if(!ok){$('.f.bad input')?.focus();return}
+  exclusive(()=>{
+  if($('#payBtn').disabled)return;
+  const current=user();
+  if(current?.email!==u?.email){say('로그인 상태가 바뀌었어요','새로고침 후 다시 주문해 주세요.');return}
+  const bad=warn();if(bad.length){say('주문할 수 없는 상품이 있어요','방금 확인한 최신 재고 기준으로 '+bad.map(([i,r])=>esc(byId(i.id).name)+' ('+esc(r)+')').join(', ')+' 상품을 주문할 수 없어요. 장바구니에서 빼거나 수량을 줄여 주세요.','<a class="btn b-ln" href="cart.html">장바구니로</a>');return}if(!$('#agAll').checked){say('약관 동의가 필요해요','주문 내용 확인 및 결제 진행에 동의해 주세요.');return}
   const r=calc(),pay=$('[name=pay]:checked').value;const d=new Date();const no=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(Math.floor(Math.random()*900000)+100000)}`;
-  const O={no,date:d.toISOString(),items,s:r.s,sh:r.sh,disc:r.disc,pts:r.pts,t:r.t,pay,name:$('#oN').value.trim(),rname:$('#rN').value.trim(),addr:$('#ad1').value+' '+$('#ad2').value.trim(),memo:$('#memo').value,status:'결제완료',uid:u?u.email:null};
+  if(r.pts>ptsOf(current)){say('적립금이 부족해요','잔액이 변경됐어요. 새로고침 후 다시 주문해 주세요.');return}
+  const O={no,stockEpoch:epoch(),date:d.toISOString(),items,s:r.s,sh:r.sh,disc:r.disc,pts:r.pts,t:r.t,pay,name:$('#oN').value.trim(),rname:$('#rN').value.trim(),addr:$('#ad1').value+' '+$('#ad2').value.trim(),memo:$('#memo').value,status:'결제완료',uid:u?u.email:null};
   const L=getOrders();L.unshift(O);st.set('orders',L);moveStock(items,-1);if(u&&r.pts)addPts(u.email,-r.pts);if(BUY)st.set('coBuy',null);else SH.setCart(cart.filter(i=>!items.some(x=>key(x)===key(i))));st.set('coSel',null);
-  const b=$('#payBtn');b.setAttribute('disabled','');b.textContent='결제 진행 중 (데모)…';setTimeout(()=>location.href='order.html?no='+no,900)});
+  const b=$('#payBtn');b.setAttribute('disabled','');b.textContent='결제 진행 중 (데모)…';setTimeout(()=>location.href='order.html?no='+no,900)});});
  calc();warn()}
 
 /* ===== ORDER DONE ===== */
-if(page==='order'){const L=getOrders();const O=L.find(o=>o.no===qs.get('no'));
+if(page==='order'){const L=getOrders();const owner=user()?.email??null;
+ const O=L.find(o=>o.no===qs.get('no')&&o.uid===owner);
+ const checkOwner=()=>{if((user()?.email??null)!==owner)$('#odBox').textContent='로그인 상태가 바뀌었어요. 주문 내역을 다시 확인해 주세요.'};
+ addEventListener('storage',checkOwner);addEventListener('pageshow',checkOwner);
  if(!O){$('#odBox').innerHTML='<h1>주문을 찾을 수 없어요</h1><p class="note" style="margin:14px 0 26px">주문번호를 다시 확인하거나 마이페이지에서 주문 내역을 확인해 주세요.</p><div class="acts"><a class="btn b-ink" href="mypage.html#orders">주문 내역 보기</a><a class="btn b-ln" href="shop.html">쇼핑하러 가기</a></div>';}
  else{$('#odNo').textContent=O.no;$('#odT').textContent=won(O.t);$('#odPay').textContent=O.pay;$('#odR').textContent=O.rname;$('#odA').textContent=O.addr;$('#odI').textContent=O.items.map(i=>(byId(i.id)||{}).name+' × '+i.q).join(', ');$('#odArr').textContent=S.arrive()}}
 
@@ -233,7 +249,7 @@ if(page==='mypage'){
   const R=arr('recent').map(byId).filter(Boolean);$('#mRec').innerHTML=R.length?R.slice(0,8).map(x=>card(x)).join(''):'<p class="empty" style="grid-column:1/-1">최근 본 상품이 없어요.</p>';
   $('#mCps').innerHTML=S.coupons.map(c=>`<div class="cp"><b>${c.rate?c.rate+'%':won(c.amt)}</b><p>${c.n}</p><small>${c.min?won(c.min)+' 이상 구매 시':'조건 없음'} · 2027.01.31까지 (예시)</small></div>`).join('');
   $('#pfN').value=u.name;$('#pfE').value=u.email;syncWish()};
- document.addEventListener('click',e=>{const c=e.target.closest('[data-cancel]');if(!c)return;say('주문을 취소할까요?','결제 완료 상태라 바로 취소할 수 있어요. (데모)',`<button class="btn b-ln" type="button" id="cfCancel">주문 취소</button>`);$('#cfCancel').onclick=()=>{const done=cancelOrder(c.dataset.cancel);closeDlg();draw();toast(done?'주문을 취소했어요 (재고 · 적립금도 되돌렸어요)':'이미 취소된 주문이에요')}});
+ document.addEventListener('click',e=>{const c=e.target.closest('[data-cancel]');if(!c)return;say('주문을 취소할까요?','결제 완료 상태라 바로 취소할 수 있어요. (데모)',`<button class="btn b-ln" type="button" id="cfCancel">주문 취소</button>`);$('#cfCancel').onclick=()=>exclusive(()=>{const done=cancelOrder(c.dataset.cancel);closeDlg();draw();toast(done?'주문을 취소했어요':'취소할 수 없어요. 계정과 주문 상태를 확인해 주세요.')})});
  document.addEventListener('wish',draw);
  $('#demoIn').addEventListener('click',()=>{st.set('user',{name:'샘플고객',email:'sample@example.com'});draw()});
  $('#logout').addEventListener('click',()=>{st.set('user',null);['#mOrders','#mWish','#mRec','#mCps'].forEach(s=>$(s).innerHTML='');$('#pfN').value=$('#pfE').value='';toast('로그아웃했어요');draw()});
@@ -259,12 +275,12 @@ if(page==='admin'){
   $('#lowL').innerHTML=P.filter(p=>p.stock<=5).map(p=>`<li><span>${esc(p.name)}</span><span class="st low">${p.stock<=0?'품절':'재고 '+p.stock}</span></li>`).join('')||'<li>재고가 부족한 상품이 없어요.</li>'};
  const drawO=()=>{const f=$('#oF').value;const L=orders().filter(o=>!f||o.status===f);$('#oRows').innerHTML=L.map(o=>`<tr><td class="en">${esc(o.no)}${o.seed?'':' <span class="st ok">내 주문</span>'}</td><td>${new Date(o.date).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(o.name)}</td><td>${o.items.map(i=>esc((byId(i.id)||{}).name||'')).join(', ')}</td><td class="en">${won(o.t)}</td><td><label class="sr" for="os-${esc(o.no)}">${esc(o.no)} 상태</label><select id="os-${esc(o.no)}" data-os="${esc(o.no)}" ${!o.seed&&o.status==='취소'?'disabled':''}>${[...STS,'취소'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')};
  $('#oF').addEventListener('change',drawO);
- $('#oRows').addEventListener('change',e=>{const s=e.target.closest('[data-os]');if(!s)return;const no=s.dataset.os,v=s.value;const my=getOrders();const m=my.find(o=>o.no===no);
-  if(m){if(v==='취소'){cancelOrder(no);toast(`${no} 주문을 취소했어요 (재고 · 적립금 복원)`)}else{m.status=v;st.set('orders',my);toast(`${no} → ${v}`)}}else{ostat[no]=v;st.set('adminO',ostat);toast(`${no} → ${v}`)}drawK();drawO();drawP()});
+ $('#oRows').addEventListener('change',e=>{const s=e.target.closest('[data-os]');if(!s)return;const no=s.dataset.os,v=s.value;exclusive(()=>{const my=getOrders();const m=my.find(o=>o.no===no);
+  if(m){if(m.status==='취소'){drawO();return}if(v==='취소'){cancelOrder(no,true);toast(`${no} 주문을 취소했어요`)}else{m.status=v;st.set('orders',my);toast(`${no} → ${v}`)}}else{ostat[no]=v;st.set('adminO',ostat);toast(`${no} → ${v}`)}drawK();drawO();drawP()})});
  const drawP=()=>{const q=$('#pQ').value.trim();const so=obj('adminP');P.forEach(p=>p.stock=stockOf(p.id,so));$('#pRows').innerHTML=P.filter(p=>match(p,q)).map(p=>`<tr><td><img src="${p.img[0]}" alt=""></td><td><b>${esc(p.name)}</b><br><small style="color:#5d6470">${esc(CAT[p.cat].ko)} · ${esc(p.brand)}</small></td><td class="en">${won(p.price)}</td><td><label class="sr" for="ps-${p.id}">${esc(p.name)} 재고</label><input id="ps-${p.id}" type="number" min="0" value="${p.stock}" data-ps="${p.id}"></td><td><span class="st ${p.stock<=0?'low':p.stock<=5?'low':'ok'}">${p.stock<=0?'품절':p.stock<=5?'재고 부족':'판매중'}</span></td><td class="en">${p.sold.toLocaleString('ko-KR')}</td></tr>`).join('')};
  $('#pQ').addEventListener('input',drawP);
  $('#pRows').addEventListener('change',e=>{const i=e.target.closest('[data-ps]');if(!i)return;const p=byId(i.dataset.ps);p.stock=Math.max(0,+i.value||0);const o=st.get('adminP',{});o[p.id]=Object.assign(o[p.id]||{},{stock:p.stock});st.set('adminP',o);drawP();drawK();toast(`${p.name} 재고를 ${p.stock}개로 바꿨어요 (쇼핑몰 화면에도 반영)`)});
- $('#pReset').addEventListener('click',()=>{st.set('adminP',{});st.set('adminO',{});location.reload()});
+ $('#pReset').addEventListener('click',()=>exclusive(()=>{st.set('stockEpoch',epoch()+1);st.set('adminP',{});st.set('adminO',{});location.reload()}));
  $('#allReset')?.addEventListener('click',()=>{say('샘플 데이터를 모두 지울까요?','이 브라우저에 저장된 장바구니 · 주문 · 찜 · 로그인 · 재고 변경 내용을 모두 지우고 처음 상태로 돌려요.','<button class="btn b-ln" type="button" id="allResetGo">모두 지우기</button>');$('#allResetGo').onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith(K+':')).forEach(k=>localStorage.removeItem(k));location.reload()}});
  const M=[['VIP','12명'],['신규 (이번 주)','38명'],['휴면 예정','7명']];$('#mem').innerHTML=M.map(m=>`<div class="kpi"><small>${m[0]}</small><b>${m[1]}</b><em>예시 수치</em></div>`).join('');
  drawK();drawO();drawP()}
