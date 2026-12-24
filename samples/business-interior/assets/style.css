@@ -169,3 +169,7 @@ header{background:#fbf8f4ec;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 .fc{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.2fr;gap:30px}.fc>div{display:flex;flex-direction:column;gap:6px}.fc b{color:#fff}.fb{margin-top:40px;font-size:12.5px;color:#8f847a}
 @media (max-width:960px){.ba,.pr2,.es,.ct2{grid-template-columns:1fr;gap:32px}.pg{columns:2}.why{grid-template-columns:1fr;gap:26px}.fc{grid-template-columns:1fr 1fr}.pp,.esr{position:static}.sec{padding:80px 0}.t0{padding-top:30px}}
 @media (max-width:600px){.pg{columns:1}.pg.home .pc:nth-child(n+5){display:none}.scp{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.fc{grid-template-columns:1fr}.frm{padding:22px 18px}.esf fieldset{padding:16px 14px}.hc{padding-bottom:50px}.tl li{grid-template-columns:50px 1fr}}
+
+/* 로고 마크 (대표님 제공 이미지) */
+.logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+footer .logo .oa-mark{background:#fff;border-radius:10px;padding:4px}

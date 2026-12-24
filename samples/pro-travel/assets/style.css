@@ -188,3 +188,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 @media (max-width:1080px){.pl{grid-template-columns:repeat(3,1fr)}.pdg{grid-template-columns:1fr}.bk{position:static}}
 @media (max-width:960px){.srch{grid-template-columns:1fr 1fr}.srch .f:nth-child(3){grid-column:1/-1}.srch .btn{grid-column:1/-1}.qkl{grid-template-columns:repeat(3,1fr);row-gap:20px}.pl{grid-template-columns:1fr 1fr}.ls,.nw,.pdh,.bkg,.lk,.sp,.ab{grid-template-columns:1fr}.flt{position:static;display:grid;grid-template-columns:1fr 1fr}.ls{gap:16px}.ftg{display:flex;height:48px}.flt:not(.open){display:none}.bsum{position:static}.fc{grid-template-columns:1fr 1fr}.sec{padding:60px 0}.pl.row figure{width:200px}}
 @media (max-width:600px){.pl{grid-template-columns:1fr}.pl.row .pc{flex-direction:column}.pl.row figure{width:auto}.flt{grid-template-columns:1fr}.row2,.io{grid-template-columns:1fr}.fc{grid-template-columns:1fr}.frm{padding:20px 16px}.qkl img,.qkl .tx .ic{width:60px;height:60px}.qkl .tx .ic{padding:16px}.cf{grid-template-columns:90px 1fr}.hero{padding:60px 0 40px}.bk{padding:16px}.pcal{padding:0}.pcal .cal-g button{height:48px}}
+
+/* 로고 마크 (대표님 제공 이미지) */
+.logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+footer .logo .oa-mark{background:#fff;border-radius:10px;padding:4px}

@@ -177,3 +177,7 @@ header{background:#ffffffeb;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 .fc{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.2fr;gap:30px}.fc>div{display:flex;flex-direction:column;gap:6px}.fc b{color:#fff}.fb{margin-top:40px;font-size:12.5px;color:#858dae}
 @media (max-width:960px){.hg,.way,.lt,.camp,.ap{grid-template-columns:1fr;gap:32px}.cl{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.tc{grid-template-columns:1fr 1fr}.pic3{grid-template-columns:1fr 1fr}.pic3 figure:last-child{display:none}.pic3 img{height:260px}.fc{grid-template-columns:1fr 1fr}.apx{position:static}.sec{padding:80px 0}.t0{padding-top:30px}}
 @media (max-width:600px){.cl,.flow,.tc{grid-template-columns:1fr}.kp{gap:20px}.kp b{font-size:26px}.qz,.res,.frm{padding:22px 18px}.row2{grid-template-columns:1fr}.fc{grid-template-columns:1fr}.pic3{grid-template-columns:1fr}.pic3 figure:nth-child(2){display:none}.gal{grid-template-rows:140px 140px}.rl{font-size:44px}.hv figcaption{left:10px;right:10px;bottom:10px}}
+
+/* 로고 마크 (대표님 제공 이미지) */
+.logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+footer .logo .oa-mark{background:#fff;border-radius:10px;padding:4px}

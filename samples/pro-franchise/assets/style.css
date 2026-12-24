@@ -169,3 +169,7 @@ body:has(.cbar) .ft{padding-bottom:160px}body:has(.cbar) .totop{bottom:96px}
 @media (max-width:1100px){.cbar .qa{display:none}.ml{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:960px){.cbar{display:none}body:has(.cbar) .ft{padding-bottom:120px}.ql{grid-template-columns:repeat(3,1fr)}.ql a{border-bottom:1px solid #ffffff33}.mg,.nwc,.pr3,.st3,.ps{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}.two,.sfg,.cg,.ig{grid-template-columns:1fr;gap:30px}.ml{grid-template-columns:1fr 1fr}.smap,.cr{position:static}.fc{grid-template-columns:1fr 1fr}.sec{padding:70px 0}.sl{max-height:none}}
 @media (max-width:600px){.ql{grid-template-columns:1fr 1fr}.ql a{flex-direction:column;gap:4px;font-size:14px;padding:16px 4px}.mg,.nwc,.pr3,.st3,.ps,.ml{grid-template-columns:1fr}.nums b{font-size:46px}.nums li{padding:20px}.sff,.row2{grid-template-columns:1fr}.fc{grid-template-columns:1fr}.frm{padding:20px 16px}.cf fieldset{padding:16px 14px}.hero{padding:90px 0 80px}}
+
+/* 로고 마크 (대표님 제공 이미지) */
+.logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+footer .logo .oa-mark{background:#fff;border-radius:10px;padding:4px}
