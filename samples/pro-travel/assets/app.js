@@ -39,7 +39,7 @@ function mkCal(el,o){const t=new Date();t.setHours(12,0,0,0);const min=new Date(
  let view=new Date(min.getFullYear(),min.getMonth(),1,12),pick=null;
  const draw=()=>{const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate(),f=new Date(y,m,1).getDay();let h=`<div class="cal-h"><button type="button" class="cal-p" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" class="cal-n" aria-label="다음 달">›</button></div><div class="cal-g">`+DN.map((d,i)=>`<span class="cal-w ${i===0?'su':''}">${d}</span>`).join('');
   for(let i=0;i<f;i++)h+='<span></span>';
-  for(let d=1;d<=n;d++){const x=new Date(y,m,d,12),k=iso(x),dis=x<min||x>max||(o.closed||[]).includes(x.getDay());h+=`<button type="button" data-d="${k}" ${dis?'disabled':''} aria-pressed="${k===pick}" aria-label="${m+1}월 ${d}일 ${DN[x.getDay()]}요일${dis?' 예약 불가':''}">${d}</button>`}
+  for(let d=1;d<=n;d++){const x=new Date(y,m,d,12),k=iso(x),dis=x<min||x>max||(o.closed||[]).includes(x.getDay());h+=`<button type="button" data-d="${k}" ${dis?'disabled':''} aria-pressed="${k===pick}">${d}<span class="sr">일, ${m+1}월 ${DN[x.getDay()]}요일${dis?', 예약 불가':''}</span></button>`}
   el.innerHTML=h+'</div>';$('.cal-p',el).disabled=view<=new Date(min.getFullYear(),min.getMonth(),1,12);$('.cal-n',el).disabled=new Date(y,m+1,1,12)>max};
  el.addEventListener('click',e=>{if(e.target.closest('.cal-p')){view.setMonth(view.getMonth()-1);draw();return}if(e.target.closest('.cal-n')){view.setMonth(view.getMonth()+1);draw();return}
   const b=e.target.closest('[data-d]');if(!b||b.disabled)return;pick=b.dataset.d;draw();o.onPick&&o.onPick(pick)});draw();return{reset(){pick=null;draw()},get:()=>pick}}
@@ -88,8 +88,8 @@ if($('#pdCal')){const p=byId(Q.get('id'))||P[0];document.title=p.t+document.titl
   if(!day){$('#pdSum').textContent='-';$('#pdGo').disabled=true;return}const u=priceOn(p,day),t=u*px.a+Math.round(u*.8/1000)*1000*px.c+Math.round(u*.1/1000)*1000*px.i;
   $('#pdSel').textContent=`${fmtD(day)} 출발 · 성인 ${px.a}${px.c?' · 아동 '+px.c:''}${px.i?' · 유아 '+px.i:''}`;$('#pdSum').textContent=won(t)+'원';$('#pdGo').disabled=false};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-px]');if(!b||b.disabled)return;px[b.dataset.px]+=+b.dataset.d;S()});
- const decor=()=>{const B=$$('#pdCal [data-d]').filter(b=>!b.disabled);let min=Infinity;B.forEach(b=>{if(fullOn(b.dataset.d)){b.disabled=true;b.setAttribute('aria-label',b.getAttribute('aria-label')+' 마감');b.insertAdjacentHTML('beforeend','<small>마감</small>');return}const v=priceOn(p,b.dataset.d);b.dataset.v=v;min=Math.min(min,v)});
-  B.filter(b=>!b.disabled).forEach(b=>{const v=+b.dataset.v;if(v===min)b.classList.add('lo');b.insertAdjacentHTML('beforeend',`<small>${Math.round(v/10000)}만</small>`);b.setAttribute('aria-label',b.getAttribute('aria-label')+` ${won(v)}원`)})};
+ const decor=()=>{const B=$$('#pdCal [data-d]').filter(b=>!b.disabled);let min=Infinity;B.forEach(b=>{if(fullOn(b.dataset.d)){b.disabled=true;b.insertAdjacentHTML('beforeend','<small>마감</small>');return}const v=priceOn(p,b.dataset.d);b.dataset.v=v;min=Math.min(min,v)});
+  B.filter(b=>!b.disabled).forEach(b=>{const v=+b.dataset.v;if(v===min)b.classList.add('lo');b.insertAdjacentHTML('beforeend',`<small>${Math.round(v/10000)}만<span class="sr">원 (${won(v)}원)</span></small>`)})};
  const cal=mkCal($('#pdCal'),{from:14,days:120,onPick:d=>{day=d;S();decor()}});decor();
  $('#pdCal').addEventListener('click',e=>{if(e.target.closest('.cal-p,.cal-n'))decor()});
  $('#pdGo').onclick=()=>{if(!day)return;location.href=`booking.html?id=${p.id}&d=${day}&a=${px.a}&c=${px.c}&i=${px.i}`};S()}

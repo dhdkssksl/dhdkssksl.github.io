@@ -113,7 +113,7 @@ header{position:sticky;top:0;z-index:60;transition:background .3s,box-shadow .3s
 .lb button{color:#fff;font-size:34px;width:52px;height:52px;border-radius:50%;flex:none}.lb button:hover{background:#ffffff1a}.lb-x{position:absolute;top:14px;right:14px}
 @media (max-width:600px){.lb-p,.lb-n{position:absolute;bottom:18px}.lb-p{left:20px}.lb-n{right:20px}}
 
-:root{--bg:#fff;--paper:#fff;--ink:#111827;--mut:#4b5563;--sub:#6b7280;--line:#e5e7eb;--soft:#f4f7fb;--ac:#0a5bd8;--acink:#fff;--yl:#ffc531;--rd:#e5383b;--r:14px}
+:root{--bg:#fff;--paper:#fff;--ink:#111827;--mut:#4b5563;--sub:#5b6472;--line:#e5e7eb;--soft:#f4f7fb;--ac:#0a5bd8;--acink:#fff;--yl:#ffc531;--rd:#c8232a;--r:14px}
 header{background:#fff;border-bottom:1px solid var(--line)}
 .btn{border-radius:10px}.b-ln{border-color:var(--line)}.b-ln:hover{border-color:var(--ac);color:var(--ac)}
 .eye{display:flex;align-items:center;gap:6px;color:var(--rd);font-weight:800;font-size:15px;margin-bottom:6px}.eye .ic{width:18px;height:18px}

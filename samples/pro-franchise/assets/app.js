@@ -39,7 +39,7 @@ function mkCal(el,o){const t=new Date();t.setHours(12,0,0,0);const min=new Date(
  let view=new Date(min.getFullYear(),min.getMonth(),1,12),pick=null;
  const draw=()=>{const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate(),f=new Date(y,m,1).getDay();let h=`<div class="cal-h"><button type="button" class="cal-p" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" class="cal-n" aria-label="다음 달">›</button></div><div class="cal-g">`+DN.map((d,i)=>`<span class="cal-w ${i===0?'su':''}">${d}</span>`).join('');
   for(let i=0;i<f;i++)h+='<span></span>';
-  for(let d=1;d<=n;d++){const x=new Date(y,m,d,12),k=iso(x),dis=x<min||x>max||(o.closed||[]).includes(x.getDay());h+=`<button type="button" data-d="${k}" ${dis?'disabled':''} aria-pressed="${k===pick}" aria-label="${m+1}월 ${d}일 ${DN[x.getDay()]}요일${dis?' 예약 불가':''}">${d}</button>`}
+  for(let d=1;d<=n;d++){const x=new Date(y,m,d,12),k=iso(x),dis=x<min||x>max||(o.closed||[]).includes(x.getDay());h+=`<button type="button" data-d="${k}" ${dis?'disabled':''} aria-pressed="${k===pick}">${d}<span class="sr">일, ${m+1}월 ${DN[x.getDay()]}요일${dis?', 예약 불가':''}</span></button>`}
   el.innerHTML=h+'</div>';$('.cal-p',el).disabled=view<=new Date(min.getFullYear(),min.getMonth(),1,12);$('.cal-n',el).disabled=new Date(y,m+1,1,12)>max};
  el.addEventListener('click',e=>{if(e.target.closest('.cal-p')){view.setMonth(view.getMonth()-1);draw();return}if(e.target.closest('.cal-n')){view.setMonth(view.getMonth()+1);draw();return}
   const b=e.target.closest('[data-d]');if(!b||b.disabled)return;pick=b.dataset.d;draw();o.onPick&&o.onPick(pick)});draw();return{reset(){pick=null;draw()},get:()=>pick}}
@@ -62,7 +62,7 @@ const nItem=n=>`<li><a href="news.html#${n.id}" id="${n.id}"><span class="tg">${
 $$('[data-news]').forEach(u=>u.innerHTML=NEWS.slice(0,+u.dataset.news).map(nItem).join(''));
 if($('#nL')){let c='',pg=1;const per=4;const run=()=>{const L=NEWS.filter(n=>!c||n.c===c),pages=Math.max(1,Math.ceil(L.length/per));pg=Math.min(pg,pages);
   $('#nL').innerHTML=L.slice((pg-1)*per,pg*per).map(n=>nItem(n).replace(`href="news.html#${n.id}"`,'href="#'+n.id+'" data-demo="샘플 사이트라 본문이 없어요."')).join('');
-  $('#nP').innerHTML=Array.from({length:pages},(_,i)=>`<button type="button" data-pg="${i+1}" ${i+1===pg?'aria-current="page"':''} aria-label="${i+1}페이지">${i+1}</button>`).join('');
+  $('#nP').innerHTML=Array.from({length:pages},(_,i)=>`<button type="button" data-pg="${i+1}" ${i+1===pg?'aria-current="page"':''}>${i+1}<span class="sr">페이지</span></button>`).join('');
   $$('#nC .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))};
  $('#nC').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){c=b.dataset.c;pg=1;run()}});$('#nP').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b){pg=+b.dataset.pg;run();$('#nL').scrollIntoView({block:'start'})}});
  const h=location.hash.slice(1),k=NEWS.findIndex(n=>n.id===h);if(k>=0)pg=Math.floor(k/per)+1;run()}

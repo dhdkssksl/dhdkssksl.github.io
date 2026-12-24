@@ -97,7 +97,7 @@ header{position:sticky;top:0;z-index:60;transition:background .3s,box-shadow .3s
 .stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px}.stepper button{width:42px;height:42px;display:grid;place-items:center}.stepper output{min-width:42px;text-align:center;font-weight:800}
 .mapbox{background:repeating-linear-gradient(45deg,var(--soft,#f2f2f2) 0 12px,transparent 12px 24px);border:1px solid var(--line);border-radius:var(--r);min-height:240px;display:grid;place-items:center;text-align:center;color:var(--mut);padding:20px}
 
-:root{--bg:#f3f3f1;--paper:#fff;--ink:#111;--mut:#4d4d4a;--sub:#6b6b67;--line:#d9d9d4;--soft:#e8e8e4;--ac:#ffd400;--acink:#111;--r:8px}
+:root{--bg:#f3f3f1;--paper:#fff;--ink:#111;--mut:#4d4d4a;--sub:#5a5a56;--line:#d9d9d4;--soft:#e8e8e4;--ac:#ffd400;--acink:#111;--r:8px}
 header{background:#f3f3f1e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}header.on{box-shadow:0 1px 0 var(--line)}
 .n,.h2,h1,.logo b{font-family:"Barlow Condensed","Pretendard Variable",sans-serif}
 .btn{border-radius:6px;text-transform:none}.b-ln{border-color:#111}
@@ -143,11 +143,11 @@ header{background:#f3f3f1e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 .bg2{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
 .sum{margin-top:30px;border-top:1px solid #333}.sum li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #333}.sum span{color:#999}.sum b{text-align:right}
 .frm{background:#fff;color:#111;border-radius:10px;padding:32px;display:flex;flex-direction:column;gap:14px;--paper:#fff;--line:#d9d9d4;--ink:#111;--mut:#4d4d4a}
-.frm .l{font-weight:700;font-size:14px}.frm .l small{color:#777;font-weight:500}
+.frm .l{font-weight:700;font-size:14px}.frm .l small{color:#666;font-weight:500}
 .jobs .chip{height:40px}.jobs .chip[aria-pressed="true"]{background:var(--ac);color:#111;border-color:#111}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .days button,.times button{border:1.5px solid var(--line);border-radius:6px;padding:8px 0;font-weight:700;font-size:14px;line-height:1.3;background:#fff}
-.days button small{display:block;font-size:11px;color:#777;font-weight:600}
+.days button small{display:block;font-size:11px;color:#666;font-weight:600}
 .days button[aria-pressed="true"],.times button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}.days button[aria-pressed="true"] small{color:#ccc}
 .days button:disabled,.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.times .note{grid-column:1/-1}

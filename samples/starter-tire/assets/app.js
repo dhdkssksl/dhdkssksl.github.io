@@ -48,10 +48,10 @@ $('#bJ').innerHTML=JOBS.map(j=>`<button class="chip" type="button" aria-pressed=
 $('#bJ').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const j=c.dataset.j;jobs.has(j)?jobs.delete(j):jobs.add(j);c.setAttribute('aria-pressed',jobs.has(j));sum()});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D14=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1+i);return d});
-$('#bD').innerHTML=D14.map(d=>`<button type="button" data-d="${iso(d)}" aria-pressed="false" ${d.getDay()===0?'disabled':''} aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${DN[d.getDay()]}요일${d.getDay()===0?' 휴무':''}"><small>${DN[d.getDay()]}</small>${d.getDate()}</button>`).join('');
+$('#bD').innerHTML=D14.map(d=>`<button type="button" data-d="${iso(d)}" aria-pressed="false" ${d.getDay()===0?'disabled':''}><small>${DN[d.getDay()]}</small>${d.getDate()}<span class="sr">일, ${d.getMonth()+1}월${d.getDay()===0?', 휴무':''}</span></button>`).join('');
 const slots=d=>{const sat=new Date(d+'T12:00:00').getDay()===6,L=sat?['09:00','10:00','11:00','13:00','14:00']:['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))%997;return L.map((t,i)=>[t,(h>>i)%4===0])};
 $('#bD').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=b.dataset.d;time=null;$$('#bD button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- $('#bT').innerHTML=slots(day).map(([t,full])=>`<button type="button" data-t="${t}" aria-pressed="false" ${full?'disabled':''} aria-label="${t}${full?' 마감':''}">${t}</button>`).join('');sum()});
+ $('#bT').innerHTML=slots(day).map(([t,full])=>`<button type="button" data-t="${t}" aria-pressed="false" ${full?'disabled':''}>${t}${full?'<span class="sr"> 마감</span>':''}</button>`).join('');sum()});
 $('#bT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;time=b.dataset.t;$$('#bT button').forEach(x=>x.setAttribute('aria-pressed',x===b));sum()});
 function fmt(d){const x=new Date(d+'T12:00:00');return `${x.getMonth()+1}월 ${x.getDate()}일 (${DN[x.getDay()]})`}
 function sum(){const v=[jobs.size?[...jobs].join(', '):'-',day?fmt(day):'-',time||'-'];$$('#bSum b').forEach((b,i)=>b.textContent=v[i])}
