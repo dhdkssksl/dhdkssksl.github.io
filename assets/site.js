@@ -13,29 +13,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
 const ck=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 
-const samples=[
- ['starter','STARTER','오안나니 세라믹 스튜디오','공방 · 리빙 브랜드'],
- ['starter-space','STARTER','오안나니 스페이스','인테리어 · 공간 브랜딩'],
- ['starter-pilates','STARTER','오안나니 필라테스','필라테스 · 운동 스튜디오'],
- ['starter-hair','STARTER','오안나니 헤어','헤어 · 뷰티 살롱'],
- ['starter-cafe','STARTER','오안나니 스타터 카페','카페 · 베이커리'],
- ['starter-academy','STARTER','오안나니 스타터 아카데미','학원 · 교육'],
- ['business-clinic','BUSINESS','오안나니 메디컬','병원 · 의원'],
- ['business-advisory','BUSINESS','오안나니 어드바이저리','컨설팅 · 전문 서비스'],
- ['business','BUSINESS','오안나니 테크','제조 · B2B 기업'],
- ['business-stay','BUSINESS','오안나니 비즈니스 스테이','숙박 · 스테이'],
- ['business-motors','BUSINESS','오안나니 비즈니스 모터스','자동차 정비'],
- ['business-realty','BUSINESS','오안나니 비즈니스 리얼티','부동산 중개'],
- ['pro-ai','PROFESSIONAL','오안나니 AI 랩스','IT · AI 기업'],
- ['pro-architects','PROFESSIONAL','오안나니 아키텍츠','건축 · 인테리어'],
- ['pro-law','PROFESSIONAL','오안나니 법무법인','법무법인 · 전문직'],
- ['pro-arts','PROFESSIONAL','오안나니 아트센터','공연장 · 아트센터'],
- ['pro-bio','PROFESSIONAL','오안나니 바이오','바이오 · 제약'],
- ['pro-dining','PROFESSIONAL','오안나니 호텔 다이닝','호텔 · 다이닝'],
- ['shop','E-COMMERCE','오안나니 홈','리빙 쇼핑몰 · 9페이지'],
- ['market','E-COMMERCE','오안나니 마켓','신선식품 · 새벽배송 · 정기배송'],
- ['skin','E-COMMERCE','오안나니 스킨','스킨케어 · 피부 타입 테스트']
-];
+const samples=(window.oaGroups||[]).flatMap(([plan,,,items])=>items.map(([key,industry,name])=>[key,plan,name,industry]));
 const tk=[OA.plans[0][2]+'원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
 if($('#tick'))$('#tick').innerHTML=[...tk,...tk,...tk,...tk].map(x=>`<span>${x}</span><i></i>`).join('');
 
@@ -213,10 +191,11 @@ if($('#qa'))$('#qa').innerHTML=qa.map(([q,a],i)=>`<details${i?'':' open'}><summa
 if($('#form')){
 const radios=(id,name,l)=>{$(id).innerHTML=l.map((k,i)=>`<label><input type="radio" name="${name}" value="${k}"${i===l.length-1?' checked':''}><span>${k}</span></label>`).join('');};
 radios('#type-opt','type',['기업 홈페이지','랜딩페이지','쇼핑몰','기타 · 상담 후 결정']);
-const requestedSample=samples.find(s=>s[0]===new URLSearchParams(location.search).get('sample'));
+const refs=[...new Set(new URLSearchParams(location.search).getAll('sample'))].map(key=>samples.find(s=>s[0]===key)).filter(Boolean).slice(0,3);
+const requestedSample=refs[0];
 if(requestedSample){
  formPlan.value=requestedSample[1];document.querySelector('#moreFields').open=true;
- attach('참고 샘플 · '+new URL('samples/'+requestedSample[0]+'/',document.baseURI).href);
+ attach('참고 샘플 · '+refs.map(([key,plan,name])=>name+' ('+plan+') '+new URL('samples/'+key+'/',document.baseURI).href).join(' / '));
  document.querySelectorAll('input[name=type]')[({STARTER:1,BUSINESS:0,PROFESSIONAL:0,'E-COMMERCE':2})[requestedSample[1]]].checked=true;
 }
 try{const q=new URLSearchParams(location.search).has('quote')&&JSON.parse(sessionStorage.getItem('oa-quote')||'null');
