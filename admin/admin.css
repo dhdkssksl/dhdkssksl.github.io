@@ -97,3 +97,70 @@ table.trend th:first-child,table.trend thead th:first-child{text-align:left}
 table.trend thead th{border-top:0;color:var(--sub);font-weight:600}
 @media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.head2 .tabs{flex-basis:100%;order:2}}
 @media (max-width:640px){.grid{grid-template-columns:1fr}main{padding:12px}.card,.item{padding:14px}}
+
+/* 운영 화면 */
+:root{--ink:#202c3b;--sub:#526176;--line:#dce3eb;--bg:#f5f7fa;--or:#af430d;--accent:#1959bc}
+html{scroll-padding:84px 0 126px}
+body{padding-bottom:calc(114px + env(safe-area-inset-bottom));word-break:keep-all;overflow-wrap:anywhere}
+.top{background:white;color:var(--ink);border-bottom:1px solid var(--line);padding:10px max(16px,calc(50% - 518px));min-height:64px}
+.top b{display:flex;align-items:center;gap:10px;letter-spacing:.13em}
+.top b:before{content:"";width:18px;height:18px;border:5px solid var(--accent);border-radius:50%;box-sizing:border-box}
+.top .ghost{color:var(--sub);border-color:var(--line);font-size:14px}
+main{max-width:1080px;padding:24px 22px}
+.card,.item,.kpi,.cardbtn,dialog{border-radius:15px;box-shadow:0 3px 10px #19395806}
+.card,.item{padding:22px;margin-bottom:16px}
+#login{max-width:470px;margin:clamp(12px,7vh,80px) auto;padding:clamp(20px,4vw,36px);box-shadow:0 12px 44px #20395809}
+#login h1{font-size:25px;letter-spacing:-.04em}
+#login>p,.hint,.note{color:var(--sub);font-size:14px}
+#loginForm{margin:24px 0}
+#login summary{color:var(--accent);font-size:14px}
+#login details{border-top:1px solid var(--line);padding-top:18px}
+#login ol{padding-left:20px}
+button,input,textarea,select{min-width:0;accent-color:var(--accent)}
+body :is(input,textarea,select):not([type=checkbox],[type=radio]){border-color:#bcc9d8;border-radius:9px;max-width:100%}
+body :is(input,textarea,select,button,summary,a):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{border-radius:10px}
+button:enabled:hover{filter:brightness(.94)}
+#loginBtn,#saveBtn,#crmSave,#cfOk{background:var(--accent);border-color:transparent;color:white}
+#loginBtn{min-height:48px}
+.modes{background:#e6ebf2;padding:4px;gap:4px;border:0;border-radius:13px;margin-bottom:18px}
+.modes button{background:transparent;color:var(--sub);border-radius:10px;font-size:15px}
+.modes button[aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 5px #20385818}
+#statusBox{padding:12px 16px;font-size:14px}
+#statusBox a{color:var(--accent)}
+.tabs{padding:4px;gap:5px;flex-wrap:wrap}
+.tabs button{font-size:14px;padding:8px 12px;color:var(--sub)}
+#siteMode>.tabs [aria-selected=true],.tabs button.on{color:#124ea8;background:#e6efff;border-color:#bad2fc}
+.item .head{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.item .head h3{font-size:17px}
+.item .tools{flex-wrap:wrap}
+.savebar{padding-inline:max(16px,calc(50% - 518px));box-shadow:0 -6px 20px #152f5008}
+.savebar button{flex:none}
+.savebar span{min-width:0}
+@media(min-width:860px){
+ #siteMode{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:24px;align-items:start}
+ #statusBox{grid-column:1/-1}
+ #siteMode>.tabs{display:grid;position:sticky;top:84px;padding:9px;border-radius:15px;border:1px solid var(--line);background:white}
+ #siteMode>.tabs button{text-align:left;border-color:transparent;padding:12px 14px;font-size:15px}
+ #siteMode>.tabs button:hover{background:#eef4fb}
+}
+@media(max-width:859px){
+ #siteMode>.tabs{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;padding:0}
+ #siteMode>.tabs button{grid-column:span 2;padding:6px 2px;white-space:normal}
+ #siteMode>.tabs button:nth-child(-n+2){grid-column:span 3}
+}
+@media(max-width:640px){
+ main{padding:14px 12px}
+ .card,.item{padding:15px;margin-bottom:12px}
+ .top{padding:8px 12px;min-height:58px}
+ .top b{font-size:13px;gap:6px}
+ .modes{margin-bottom:12px}
+ .modes button,.top .ghost,.savebar button{padding:7px 9px;font-size:14px}
+ .savebar{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:6px}
+ .savebar span{font-size:13px;max-height:72px;overflow:auto}
+ .head2 .tabs{overflow:visible}
+ .head2 .tabs button{flex:auto;padding:6px}
+ .item .head h3{flex-basis:100%}
+ .item .tools{width:100%}
+ .item .tools button{flex:auto}
+}
