@@ -173,3 +173,10 @@ body:has(.cbar) .ft{padding-bottom:160px}body:has(.cbar) .totop{bottom:96px}
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
 footer .logo .oa-mark{background:#fff;border-radius:10px;padding:4px}
+
+/* 그릴웍스 버거 로고 (대표님 제공 엠블럼, 바깥 여백만 투명 처리) */
+.logo .oa-mark{width:52px;height:52px}
+footer .logo .oa-mark{width:76px;height:76px;background:none;border-radius:0;padding:0}
+.bph{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.blogo{width:min(260px,34vw);height:auto;flex:none}
+@media (max-width:600px){.logo .oa-mark{width:44px;height:44px}.bph{flex-direction:column-reverse;align-items:flex-start}.blogo{width:180px}}
