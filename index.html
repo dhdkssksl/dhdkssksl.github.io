@@ -52,7 +52,21 @@
 @media(max-width:400px){.heroShow .leadActions .btn{padding-inline:5px;font-size:13px}.answers summary{font-size:14px}.answers details{padding:0 14px}}
 </style><link rel="stylesheet" media="screen and (max-width: 767px)" href="assets/mobile.css?v=1">
 <link rel="preload" as="image" media="(min-width:768px)" href="samples/pro-dining/thumb.jpg">
-</head>
+<style>
+.handoff{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:clamp(24px,4vw,56px);background:#211f1d;color:#faf9f6;border:1px solid #423d39;border-radius:20px;margin-bottom:68px;align-items:center;word-break:keep-all;text-align:left}
+.handoff small,.handlinks span{color:#ff9566;font-size:14px;font-weight:600}
+.handoff h3{font-size:clamp(24px,2.4vw,36px);line-height:1.28;letter-spacing:-.05em;margin:12px 0}
+.handoff p{font-size:16px;color:#d2cbc4;line-height:1.65}
+.handlinks a{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:17px;letter-spacing:-.03em;padding:17px 0;border-bottom:1px solid #49433e}
+.handlinks a:hover{color:#ff996e}
+.handMini summary{cursor:pointer;padding:14px 0;color:#ff996e;font-weight:650}
+.handMini .handoff{display:block;padding:16px;margin:0 0 16px}
+.handMini .handoff h3{display:none}
+.handMini .handoff p{font-size:14px;margin-top:8px}
+.handMini a{font-size:14px}
+.stats [data-start]{font-size:.76em}
+@media(max-width:960px){.handoff{grid-template-columns:1fr;gap:16px}}
+</style></head>
 <body>
 <header id="hd">
  <div class="wrap nav">
@@ -68,11 +82,11 @@
 <div class="phoneHome" hidden>
   <div class="phoneIntro">
     <h2 aria-level="1">홈페이지 제작<br><strong>9만원</strong>부터</h2>
-    <p>한 페이지 소개부터 쇼핑몰까지</p>
+    <p>모바일 반응형 · 로고 · 관리자 페이지 포함</p>
     <a class="phoneQuote" href="pricing.html#quoteStart">무료 견적 계산하기 <span aria-hidden="true">↗</span></a>
   </div>
   <section id="phoneWork">
-    <div class="phoneHeading"><h2>샘플 사이트</h2><a href="samples/">전체 보기 →</a></div>
+    <div class="phoneHeading"><h2>샘플 <span data-samples>43</span>개</h2><a href="samples/">전체 보기 →</a></div>
     <div class="phoneRail">
       <a href="samples/business-stay/"><img loading="lazy" src="samples/business-stay/thumb.jpg" width="800" height="500" alt="">숙박</a>
       <a href="samples/starter-cafe/"><img loading="lazy" src="samples/starter-cafe/thumb.jpg" width="800" height="500" alt="">카페</a>
@@ -83,18 +97,23 @@
   <section class="phoneFees">
     <div class="phoneHeading"><h2>제작비</h2><a href="pricing.html">상세 가격 →</a></div>
     <div id="phonePlans"></div>
-    <p>로고·관리자 페이지 포함 · 도메인·호스팅 별도</p>
+    <p>검색 등록 지원 · 도메인과 호스팅 비용 별도</p>
   </section>
   <nav aria-label="제작 안내"><a href="about.html">제작 과정</a><a href="pricing.html#contract">계약·결제</a><a href="faq.html">자주 묻는 질문</a></nav>
+  <details class="handMini"><summary>제작 과정과 납품 예시 보기</summary><div class="handoff">
+<div><small>ONYU PILATES · 가상 프로젝트</small>
+<h3>제작부터 인수까지 미리 보기</h3>
+<p>필라테스 스튜디오의 체험 신청 페이지를 예로 들었어요. 시안 확인부터 오픈 후 문의 관리까지 체험해 보세요.</p></div>
+<div class="handlinks"><a href="portal/index.html?p=p1">01　진행률과 시안 확인 <span>데모 ↗</span></a><a href="preview/onyu/">02　완성된 홈페이지 <span>샘플 ↗</span></a><a href="preview/onyu/guide.html">03　운영 안내서 <span>예시 ↗</span></a></div></div></details>
   <p class="phoneHours">문자 상담 매일 07–24시 · 답변까지 1~2시간 소요 가능</p>
 </div>
 
 <section class="hero">
  <div class="wrap">
   <div class="top"><span>WEB DESIGN STUDIO — O ANNANI</span><span id="hours"><i></i><b>문자 상담</b> · 매일 07–24시</span></div>
-  <div class="heroShow"><div class="leadCopy"><h1 class="rv">홈페이지 제작,<br><em>가격부터</em> 결과물까지 <br><span class="l2"><span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><i></i></span>미리 확인하세요.</span></h1>
-<p class="leadPrice"><a href="pricing.html">1페이지 <b>9만원부터</b> · 기업 홈페이지 <b>19만원부터</b></a></p>
-<div class="leadActions"><a class="btn b-or" href="pricing.html#quoteStart">무료 견적 계산하기 →</a><a class="btn b-ln" href="samples/">샘플 43개 보기</a></div>
+  <div class="heroShow"><div class="leadCopy"><h1 class="rv">내 사업을 위한<br>홈페이지 제작,<br><em data-start="STARTER" data-from>9만원부터</em></h1>
+<p class="leadPrice"><a href="pricing.html">모바일 반응형 · 로고 · 관리자 페이지 기본 포함</a></p>
+<div class="leadActions"><a class="btn b-or" href="pricing.html#quoteStart">무료 견적 계산하기 →</a><a class="btn b-ln" href="samples/"><span>샘플 <span data-samples>43</span>개 보기</span></a></div>
 <p class="leadNote">연락처 입력 없이 예상 제작비를 확인하세요.</p></div>
 <div class="showcase"><a id="showLink" href="samples/pro-dining/"><img class="deskShot" loading="lazy" src="samples/pro-dining/thumb.jpg" alt="" fetchpriority="high"><img class="phoneShot" loading="lazy" src="samples/pro-dining/m.jpg" alt=""><span id="showName" aria-live="off">다이닝 샘플 ↗</span></a><div class="showControls"><button type="button" id="playShow" aria-label="자동 전환 정지">Ⅱ</button><button type="button" aria-label="이전 샘플">←</button><span id="showCount">1 / 6</span><button type="button" aria-label="다음 샘플">→</button></div></div></div>
   <section class="answers" aria-labelledby="beforeTitle"><h2 id="beforeTitle">제작 전 자주 묻는 질문</h2><div><details><summary>추가 비용은 언제 알 수 있나요?</summary><p>추가 페이지는 1개당 10,000원이고, 다른 옵션은 플랜별로 포함 여부와 비용이 달라요. 도메인·호스팅과 외부 서비스 이용료는 별도예요.</p><a href="pricing.html#quoteStart">예상 비용 계산하기 →</a></details>
@@ -109,7 +128,7 @@
  <div class="wrap">
   <div class="sh rv"><span class="n">01 — PORTFOLIO</span><h2>업종별로 직접 만든<br><em>샘플 사이트</em></h2><p>PC와 휴대폰 화면을 함께 확인해 보세요.</p></div>
   <div class="work" id="workl"></div><p style="margin-top:18px;color:var(--mut)">샘플 가격은 해당 플랜의 시작 금액이에요. 예약·결제는 데모이며 연동 범위는 플랜에 따라 달라요. 외부 서비스 이용료는 별도예요.</p>
-  <div class="wnote rv"><span>※ 아래 사례는 실제 고객 납품작이 아닌 <b style="color:var(--ink)">자체 제작 샘플</b>이며, 업체명·연락처·수치는 모두 예시입니다.</span><a class="btn b-ink" href="samples/">샘플 43개 전체 보기 →</a></div>
+  <div class="wnote rv"><span>※ 아래 사례는 실제 고객 납품작이 아닌 <b style="color:var(--ink)">자체 제작 샘플</b>이며, 업체명·연락처·수치는 모두 예시입니다.</span><a class="btn b-ink" href="samples/"><span>샘플 <span data-samples>43</span>개 전체 보기 →</span></a></div>
  </div>
 </section>
 
@@ -120,23 +139,28 @@
 <section class="examples" aria-labelledby="exampleTitle">
 <h3 id="exampleTitle">업종별 예상 견적</h3>
 <p>가상 업체를 기준으로 계산한 예시예요. 샘플의 모든 기능이 기본가에 포함되지는 않아요.</p>
-<article><div><h4>카페 메뉴와 매장 안내</h4><p>STARTER · 한 페이지에 메뉴, 영업시간, 위치 소개</p></div><strong>9만원~</strong><a href="samples/starter-cafe/" aria-label="카페 메뉴와 매장 안내 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=1#quoteStart" aria-label="카페 메뉴와 매장 안내 견적 조정하기">견적 조정 →</a></article>
-<article><div><h4>제조 기업 소개와 문의 접수</h4><p>BUSINESS · 최대 5페이지, 문의 양식과 지도</p></div><strong>19만원~</strong><a href="samples/business/" aria-label="제조 기업 소개와 문의 접수 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=2#quoteStart" aria-label="제조 기업 소개와 문의 접수 견적 조정하기">견적 조정 →</a></article>
-<article><div><h4>병원 소개와 진료 예약</h4><p>BUSINESS · 날짜·시간 예약 시스템 기본 포함</p></div><strong>19만원~</strong><a href="samples/business-clinic/" aria-label="병원 소개와 진료 예약 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=2&amp;option=booking#quoteStart" aria-label="병원 소개와 진료 예약 견적 조정하기">견적 조정 →</a></article>
-<article><div><h4>IT 기업 소식과 콘텐츠 관리</h4><p>PROFESSIONAL · 최대 10페이지, 게시판과 관리자 기능</p></div><strong>39만원~</strong><a href="samples/pro-ai/" aria-label="IT 기업 소식과 콘텐츠 관리 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=3#quoteStart" aria-label="IT 기업 소식과 콘텐츠 관리 견적 조정하기">견적 조정 →</a></article>
-<article><div><h4>리빙 상품 온라인 판매</h4><p>E-COMMERCE · 상품·재고 관리와 주문, 결제 연동 포함</p></div><strong>79만원~</strong><a href="samples/shop/" aria-label="리빙 상품 온라인 판매 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=4#quoteStart" aria-label="리빙 상품 온라인 판매 견적 조정하기">견적 조정 →</a></article>
+<article><div><h4>카페 메뉴와 매장 안내</h4><p>STARTER · 한 페이지에 메뉴, 영업시간, 위치 소개</p></div><strong data-start="STARTER">9만원~</strong><a href="samples/starter-cafe/" aria-label="카페 메뉴와 매장 안내 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=1#quoteStart" aria-label="카페 메뉴와 매장 안내 견적 조정하기">견적 조정 →</a></article>
+<article><div><h4>제조 기업 소개와 문의 접수</h4><p>BUSINESS · 최대 5페이지, 문의 양식과 지도</p></div><strong data-start="BUSINESS">19만원~</strong><a href="samples/business/" aria-label="제조 기업 소개와 문의 접수 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=2#quoteStart" aria-label="제조 기업 소개와 문의 접수 견적 조정하기">견적 조정 →</a></article>
+<article><div><h4>병원 소개와 진료 예약</h4><p>BUSINESS · 날짜·시간 예약 시스템 기본 포함</p></div><strong data-start="BUSINESS">19만원~</strong><a href="samples/business-clinic/" aria-label="병원 소개와 진료 예약 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=2&amp;option=booking#quoteStart" aria-label="병원 소개와 진료 예약 견적 조정하기">견적 조정 →</a></article>
+<article><div><h4>IT 기업 소식과 콘텐츠 관리</h4><p>PROFESSIONAL · 최대 10페이지, 게시판과 관리자 기능</p></div><strong data-start="PROFESSIONAL">39만원~</strong><a href="samples/pro-ai/" aria-label="IT 기업 소식과 콘텐츠 관리 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=3#quoteStart" aria-label="IT 기업 소식과 콘텐츠 관리 견적 조정하기">견적 조정 →</a></article>
+<article><div><h4>리빙 상품 온라인 판매</h4><p>E-COMMERCE · 상품·재고 관리와 주문, 결제 연동 포함</p></div><strong data-start="E-COMMERCE">79만원~</strong><a href="samples/shop/" aria-label="리빙 상품 온라인 판매 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=4#quoteStart" aria-label="리빙 상품 온라인 판매 견적 조정하기">견적 조정 →</a></article>
 <p>도메인·호스팅과 외부 서비스 이용료는 별도예요. 실제 금액은 기능과 작업 범위를 확인한 뒤 계약 전에 안내해요.</p></section>
   <div class="cmpbar rv"><p>추가 서비스를 고르면 예상 제작비와 분할 금액을 바로 계산해 드려요. 플랜 비교표와 결제 · 수정 · 환불 기준도 함께 확인하세요.</p><a class="btn b-or" href="pricing.html#quoteStart">견적 계산기 열기 →</a></div>
  </div>
 </section>
 
 <section class="sec stats">
+ <div class="wrap"><div class="handoff">
+<div><small>ONYU PILATES · 가상 프로젝트</small>
+<h3>제작부터 인수까지 미리 보기</h3>
+<p>필라테스 스튜디오의 체험 신청 페이지를 예로 들었어요. 시안 확인부터 오픈 후 문의 관리까지 체험해 보세요.</p></div>
+<div class="handlinks"><a href="portal/index.html?p=p1">01　진행률과 시안 확인 <span>데모 ↗</span></a><a href="preview/onyu/">02　완성된 홈페이지 <span>샘플 ↗</span></a><a href="preview/onyu/guide.html">03　운영 안내서 <span>예시 ↗</span></a></div></div></div>
  <div class="wrap">
   <h2 class="rv">작은 가게부터 쇼핑몰까지,<br>필요한 만큼만.</h2>
   <div class="nums">
-   <div class="rv"><b><span>9.9</span><small>만원~</small></b><span>STARTER 시작 가격</span></div>
+   <div class="rv"><b><span data-start="STARTER">9만원~</span></b><span>STARTER 시작 가격</span></div>
    <div class="rv"><b><span data-count="5">0</span><small>가지</small></b><span>규모별 맞춤 플랜</span></div>
-   <div class="rv"><b><span data-count="21">0</span><small>개</small></b><span>직접 보는 자체 제작 샘플</span></div>
+   <div class="rv"><b><span id="catalogCount" data-count="43">0</span><small>개</small></b><span>직접 보는 자체 제작 샘플</span></div>
    <div class="rv"><b>2~<span data-count="4">0</span><small>회</small></b><span>기본 수정 · 쇼핑몰과 맞춤 개발은 협의</span></div>
   </div>
  </div>
@@ -174,7 +198,7 @@
 
 <script src="assets/content.js?v=20261224t"></script>
 <script src="assets/catalog.js?v=20261225qa"></script>
-<script src="assets/site.js?v=20261225qa"></script>
+<script src="assets/site.js?v=26home2"></script>
 <script defer src="sms-qr.js"></script>
 <dialog id="smsDraft" aria-labelledby="smsTitle">
 <button type="button" aria-label="닫기" id="smsClose">×</button>

@@ -19,7 +19,14 @@ function read(k){try{return JSON.parse(localStorage.getItem('oa-'+k)||'[]').filt
 function write(k,v){try{localStorage.setItem('oa-'+k,JSON.stringify(v))}catch{$('found').textContent='이 브라우저에서는 목록이 임시로만 저장돼요.'}}
 let saved=read('saved'), recent=read('recent'), chosen=read('compare').slice(0,3), mobile=false, view='전체';
 const ask=keys=>'../contact.html?'+keys.map(k=>'sample='+encodeURIComponent(k)).join('&');
-const controls=['search','sector','tier','feature'];
+const controls=['search','sector','tier','feature','budget'];
+const base=a=>parseInt(a.price.replaceAll(',',''),10);
+for(const fee of [...new Set(all.map(base))].sort((a,b)=>a-b)){
+ $('budget').add(new Option(fee/10000+'만원 이하',fee));
+}
+let shown=history.state?.shown||8;
+let filterKey=history.state?.filterKey;
+
 $('total').textContent=all.length;
 $('sector').add(new Option('전체 업종',''));
 for(const key of Object.keys(categories).slice(1))$('sector').add(new Option(key,key));
@@ -33,7 +40,7 @@ const planInfo=a=>['1페이지','최대 5페이지','최대 10페이지','페이
 function remember(k){recent=[k,...recent.filter(x=>x!==k)].slice(0,all.length);write('recent',recent)}
 function storeState(){
  const data=Object.fromEntries(controls.map(k=>[k,$(k).value]));
- history.replaceState({...data,view,mobile},'',location.pathname+location.search);
+ history.replaceState({...data,view,mobile,shown,filterKey},'',location.pathname+location.search);
 }
 function reset(plan=''){
  controls.forEach(k=>$(k).value='');$('tier').value=plan;view='전체';render()
@@ -50,20 +57,45 @@ function render(){
  const raw=$('search').value.toLowerCase().trim();
  const limit=raw.match(/(\d+)\s*만(?:원)?\s*(이하|미만|이상|초과)/);
  const budget=a=>{
+  if($('budget').value && base(a)>Number($('budget').value))return false;
   if(!limit)return true;
   const delta=parseInt(a.price.replaceAll(',',''))-Number(limit[1])*10000;
   return ({이하:delta<=0,미만:delta<0,이상:delta>=0,초과:delta>0})[limit[2]]
  };
  const q=(limit?raw.replace(limit[0],''):raw).trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
- let list=(view==='최근 본'?recent.map(get):view==='저장'?saved.map(get):view==='추천'?picks.map(get):all);
+ let list=(view==='최근 본'?recent.map(get):view==='저장'?saved.map(get):view==='추천'?picks.map(get).filter(Boolean):all);
  list=list.filter(a=>budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||a.tags.includes(f))&&q.every(x=>[a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,parseInt(a.price.replaceAll(',',''))/10000+'만원'].join(' ').toLowerCase().includes(x)));
  $('pc').setAttribute('aria-pressed',String(!mobile));$('phone').setAttribute('aria-pressed',String(mobile));
  for(const b of $('views').children)b.setAttribute('aria-pressed',String(b.textContent===view));
- $('found').textContent=list.length+'개'+(view==='추천'?' · 업종별 추천':'');
+ const key=JSON.stringify([view,...controls.map(k=>$(k).value)]);
+ if(filterKey!==key){shown=8;filterKey=key}
+ const match=view==='전체' && !!(s||raw||t||f||$('budget').value);
+ const rec=match||view==='추천';
+ if(view==='전체'){
+  const priority=a=>picks.includes(a.key)?picks.indexOf(a.key):picks.length;
+  list.sort((a,b)=>priority(a)-priority(b));
+  if(!match){
+   const first=[...picks,'business-tax','pro-architects'];
+   list=[...first.map(get).filter(Boolean),...list.filter(a=>!first.includes(a.key))];
+  }
+ }
+ const count=list.length;
+ const size=view==='전체'?(match&&shown===8?3:shown):count;
+ list=list.slice(0,size);
+ $('found').textContent=count+'개 중 '+list.length+'개'+(rec&&count?' · 추천순':'');
+ const more=$('nextBatch');
+ more.hidden=list.length>=count;
+ more.textContent='샘플 '+Math.min(8,count-list.length)+'개 더 보기 ('+list.length+'/'+count+')';
+ more.onclick=()=>{
+   const old=list.length;
+   shown=old+8;render();storeState();
+   $('cards').children[old]?.querySelector('.shot')?.focus({preventScroll:true});
+   $('cards').children[old]?.scrollIntoView({block:'nearest'});
+ };
  $('cards').innerHTML=list.map((a,index)=>`<article class="tile">
  <a class="shot ${mobile?'portrait':''}" data-visit="${a.key}" href="${a.key}/" aria-label="${a.name} 사이트 열기"><img src="${preview(a)}" loading="${index<2?'eager':'lazy'}" decoding="async" width="${mobile?300:800}" height="${mobile?600:500}" alt="${a.name}"></a>
  <button class="fav" data-save="${a.key}" aria-label="${a.name} 저장"></button>
- <div class="copy"><div class="planline">${a.plan}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
+ <div class="copy"><div class="planline">${rec&&index<3?'<strong>추천</strong> · ':''}${a.plan}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
  <div class="tags">${a.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
  <div class="sub timing">${planInfo(a)}</div>
  <div class="priceLine"><b>${a.price}</b><button data-add="${a.key}" aria-label="${a.name} 비교"></button></div></div>
@@ -101,7 +133,11 @@ $('gallery').addEventListener('click',async e=>{
  else return;
  storeState()
 });
-controls.forEach(k=>$(k).addEventListener(k==='search'?'input':'change',()=>{render();storeState()}));
+controls.forEach(k=>$(k).addEventListener(k==='search'?'input':'change',()=>{
+ const top=$('gallery').querySelector('.gintro').getBoundingClientRect().bottom;
+ if(top<$('hd').offsetHeight)window.scrollBy({top:top-$('hd').offsetHeight,behavior:'instant'});
+ render();storeState()
+}));
 function hashPlan(){
  const plan=groups.find(g=>g[0].toLowerCase()===location.hash.slice(1));
  if(plan){reset(plan[0]);window.scrollTo(0,0)}

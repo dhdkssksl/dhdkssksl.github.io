@@ -26,6 +26,20 @@ function refreshHours(now=new Date()){
 }
 refreshHours();setInterval(refreshHours,30000);document.addEventListener('visibilitychange',()=>refreshHours());
 const works=OA.works;
+function planLabel(name){
+ const item=OA.plans.find(row=>row[1]===name);
+ if(!item)return '별도 견적';
+ const amount=Number(item[2].replaceAll(',',''));
+ return amount ? amount/10000+'만원~' : '별도 견적';
+}
+if($('#workl')){
+ document.querySelectorAll('[data-start]').forEach(el=>{
+  const fee=planLabel(el.dataset.start);
+  el.textContent=el.hasAttribute('data-from') ? fee.replace('~','부터') : fee;
+ });
+ document.querySelectorAll('[data-samples]').forEach(el=>el.textContent=samples.length);
+ $('#catalogCount').dataset.count=samples.length;
+}
 (()=>{
  if(!document.getElementById('showLink'))return;
  const slides=[['pro-dining','다이닝'],['pro-architects','건축'],['business-stay','숙박'],['starter-cafe','카페'],['pro-bio','바이오'],['shop','쇼핑몰']];
@@ -52,7 +66,7 @@ const works=OA.works;
  link.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>Math.max(50,Math.abs(t.clientY-start.clientY)))step(dx<0?1:-1);else schedule();start=null};
  link.ontouchcancel=schedule;schedule();
 })();
-if($('#workl')){$('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<article class="wk rv"><a href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p} · ${({STARTER:39,BUSINESS:99,PROFESSIONAL:199,'E-COMMERCE':299})[p]}만원~</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a><a class="btn b-ln similar" href="contact.html?sample=${d}" data-plan="${p}" data-example="${d}">이런 사이트 의뢰하기</a></article>`).join('');
+if($('#workl')){$('#workl').innerHTML=works.map(([d,ind,p,n,f])=>`<article class="wk rv"><a href="samples/${d}/"><div class="stage"><span class="own">자체 제작 샘플</span><div class="pc"><img src="samples/${d}/thumb.jpg" alt="${n} PC 화면" width="800" height="500" loading="lazy"></div><div class="ph"><img src="samples/${d}/m.jpg" alt="${n} 모바일 화면" width="300" height="600" loading="lazy"></div></div><div class="bd"><span class="ind">${ind}<b>${p} · ${planLabel(p)}</b></span><h3>${n}</h3><p>반응형 · ${f}</p><span class="go">사이트 직접 보기<i aria-hidden="true">→</i></span></div></a><a class="btn b-ln similar" href="contact.html?sample=${d}" data-plan="${p}" data-example="${d}">이런 사이트 의뢰하기</a></article>`).join('');
 {const cnt={};samples.forEach(s=>cnt[s[1]]=(cnt[s[1]]||0)+1);
 $('#workl').insertAdjacentHTML('beforeend',`<article class="wk wk-all rv"><a href="samples/"><span class="own">전체 샘플</span><div class="all-n"><b>${samples.length}</b><span>개의 자체 제작 샘플</span></div><p>업종과 플랜별로 더 많은 샘플을 직접 둘러보세요. PC와 모바일 화면 모두 확인할 수 있어요.</p><ul>${Object.entries(cnt).map(([k,v])=>`<li><span>${k}</span><b>${v}개</b></li>`).join('')}</ul><span class="go">샘플 전체 보기<i aria-hidden="true">→</i></span></a></article>`);}}
 

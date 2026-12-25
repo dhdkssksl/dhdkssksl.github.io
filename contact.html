@@ -22,7 +22,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/site.css?v=20261220a">
 <link rel="stylesheet" media="screen and (max-width: 767px)" href="assets/mobile.css?v=2">
-</head>
+<style>
+#form .quickHelp{margin:0 0 18px;padding:0 14px;border:1px solid #7776;border-radius:12px;color:inherit;font-size:15px;line-height:1.6;word-break:keep-all}
+.quickHelp summary{cursor:pointer;padding:12px 0;font-weight:650}
+.quickHelp details{border-top:1px solid #7775}
+.quickHelp a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.quickHelp>a{display:inline-block;padding:12px 0}
+.quickHelp p{margin-bottom:10px}
+</style></head>
 <body>
 <header id="hd">
  <div class="wrap nav">
@@ -49,6 +56,12 @@
     </div>
    </div>
    <form class="fm" id="form" novalidate>
+    <details class="quickHelp"><summary>문의 전 궁금한 점이 있나요?</summary>
+     <details><summary>가격만 먼저 볼 수 있나요?</summary><p>연락처 없이 플랜과 옵션을 골라 예상 금액을 확인하세요. <a href="pricing.html#quoteStart">견적 계산하기 →</a></p></details>
+     <details><summary>어떤 자료가 필요한가요?</summary><p>업종, 필요한 기능, 원하는 오픈 시기만 알려주세요. 마음에 드는 <a href="samples/">샘플</a>을 골라 문의하면 함께 전달돼요.</p></details>
+     <details><summary>진행 상황과 납품물은 어떻게 확인하나요?</summary><p>시안과 수정 요청은 <a href="portal/index.html?p=p1">가상 고객 데모</a>에서 체험하세요. 실제 전달 범위는 <a href="pricing.html#contract">계약 전에 합의</a>합니다.</p></details>
+     <a href="faq.html">전체 질문 보기 →</a>
+    </details>
     <div class="row">
      <div class="f"><label class="l" for="f-name">이름 / 상호 *</label><input id="f-name" placeholder="홍길동 / 오안나니 카페" autocomplete="name"></div>
      <div class="f"><label class="l" for="f-tel">연락처 *</label><input id="f-tel" type="tel" placeholder="010-0000-0000" autocomplete="tel"></div>
