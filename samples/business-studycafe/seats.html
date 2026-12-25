@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실시간 좌석 | 몰입 스터디카페 (BUSINESS 샘플)</title>
+<meta name="description" content="구역별 빈자리를 보고 좌석을 고르는 배치도 (예시 현황 · 가상 업체).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="몰입 스터디카페 (BUSINESS 샘플)">
+<meta property="og:title" content="실시간 좌석 | 몰입 스터디카페 (BUSINESS 샘플)">
+<meta property="og:description" content="구역별 빈자리를 보고 좌석을 고르는 배치도 (예시 현황 · 가상 업체).">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/business-studycafe/img/hero.jpg">
+<meta name="theme-color" content="#f2f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='8' fill='%23111111'/%3E%3Cg fill='none' stroke='%23c8f03c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='20' cy='20' r='10'/%3E%3Cpath d='M20 14v6l4 3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261225">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body class="pg-seats ">
+<a class="skip" href="#top">본문 바로가기</a>
+<div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(190,000원~)</span></b><span class="s-t">으로 만든 5페이지 스터디카페 샘플 사이트입니다 (가상 업체).</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#111111"/><g fill="none" stroke="#c8f03c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="10"/><path d="M20 14v6l4 3"/></g></svg><span><b>몰입 스터디카페</b><small>MOLIP STUDY CAFE</small></span></a>
+  <nav class="gnb" aria-label="주 메뉴"><a href="seats.html" aria-current="page">실시간 좌석</a><a href="pass.html">이용권</a><a href="space.html">공간</a><a href="contact.html">문의 · 오시는 길</a></nav>
+  <div class="hact"><a class="btn b-ac" href="seats.html">좌석 고르기</a></div>
+  <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="index.html">홈</a><a href="seats.html" aria-current="page">실시간 좌석</a><a href="pass.html">이용권</a><a href="space.html">공간</a><a href="contact.html">문의 · 오시는 길</a><a class="btn b-ac" href="seats.html">좌석 고르기</a></nav>
+</header>
+<main id="top">
+<section class="ph"><div class="wrap"><p class="eye">LIVE SEATS</p><h1 class="h1">빈자리를 고르고<br>바로 앉으세요.</h1><p class="lead">회색은 사용 중, 초록은 빈자리예요 (예시 현황 · 새로고침하면 조금씩 바뀌어요).</p></div></section>
+<section class="sec sp"><div class="wrap sg">
+ <div><div class="zt chips" role="group" aria-label="구역"><button class="chip" type="button" data-z="all" aria-pressed="true">전체</button><button class="chip" type="button" data-z="open" aria-pressed="false">오픈석</button><button class="chip" type="button" data-z="solo" aria-pressed="false">1인실</button><button class="chip" type="button" data-z="lap" aria-pressed="false">노트북석</button><button class="chip" type="button" data-z="w" aria-pressed="false">여성 전용</button></div>
+  <div class="floor" id="floor" role="group" aria-label="좌석 배치도"></div>
+  <div class="lgd"><span><i class="e"></i>빈자리</span><span><i class="u"></i>사용 중</span><span><i class="p"></i>고른 자리</span></div></div>
+ <aside class="pk" id="pk" aria-live="polite"><p class="note">좌석을 눌러 보세요.</p></aside>
+</div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#111111"/><g fill="none" stroke="#c8f03c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="10"/><path d="M20 14v6l4 3"/></g></svg><span><b>몰입 스터디카페</b><small>MOLIP STUDY CAFE</small></span></a><p class="fd">24시간 무인 운영 · 소음 30dB 이하를 지키는 스터디카페 (가상 업체)</p></div><div><b>바로가기</b><a href="seats.html">실시간 좌석</a><a href="pass.html">이용권</a><a href="space.html">공간</a><a href="contact.html">문의 · 오시는 길</a></div><div><b>운영</b><span>24시간 · 연중무휴 (무인)</span><span>관리자 상주 10:00 – 22:00 (예시)</span></div><div><b>문의</b><span>02-000-0000 (샘플)</span><span>서울시 ○○구 ○○로 00, 5층 (가상 주소)</span></div></div>
+ <p class="fb">가상의 스터디카페이며 좌석 현황 · 요금 · 이용 인원은 화면을 위한 예시입니다. 실제 결제 · 입장은 되지 않아요. 사진: Unsplash · © 2026 오안나니</p>
+</div></footer>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="pass.html">이용권</a><a class="btn b-ac" href="seats.html">좌석 고르기</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
+
+<script src="assets/app.js?v=20261225"></script>
+<script>const Z={open:['오픈석','A',30],solo:['1인실','B',16],lap:['노트북석','C',14],w:['여성 전용','D',12]};let seats=[];
+let seed=Math.floor(Date.now()/6e4);const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+Object.entries(Z).forEach(([k,[n,p,c]])=>{for(let i=1;i<=c;i++)seats.push({id:p+String(i).padStart(2,'0'),z:k,used:rnd()<.62})});
+let zone='all',sel=null;
+function draw(){$('#floor').innerHTML=Object.entries(Z).map(([k,[n,p]])=>`<div class="zn z-${k}" ${zone!=='all'&&zone!==k?'hidden':''}><b>${n} <small>${seats.filter(s=>s.z===k&&!s.used).length}석 남음</small></b><div class="gr">`+seats.filter(s=>s.z===k).map(s=>`<button type="button" class="${s.used?'u':'e'}" ${s.used?'disabled':''} aria-pressed="${sel===s.id}">${s.id}<span class="sr">${s.used?' 사용 중':' 빈자리'}</span></button>`).join('')+'</div></div>').join('')}
+draw();$('.zt').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;zone=b.dataset.z;$$('.zt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#floor').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sel=b.firstChild.textContent;draw();const s=seats.find(x=>x.id===sel);
+ $('#pk').innerHTML=`<span class="badge">${Z[s.z][0]}</span><h3>${s.id}</h3><p>${{open:'칸막이 책상 · 개인 조명',solo:'문이 있는 1인실 · 수험생 인기',lap:'키보드 소리 허용 구역 · 콘센트 3구',w:'여성 전용 구역 · 별도 출입'}[s.z]}</p><a class="btn b-ac" href="pass.html?seat=${s.id}">이 자리로 이용권 고르기 →</a><p class="note">실제 서비스에서는 키오스크 · 앱과 연결돼요.</p>`;$('#pk').scrollIntoView({block:'nearest',behavior:'smooth'})});</script>
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>

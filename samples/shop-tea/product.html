@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상품 상세 | 차담 티하우스 (E-COMMERCE 샘플)</title>
+<meta name="description" content="맛 그래프, 물 온도와 시간, 수량 선택과 우리기 타이머가 있는 상품 상세 (가상 브랜드).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="차담 티하우스 (E-COMMERCE 샘플)">
+<meta property="og:title" content="상품 상세 | 차담 티하우스 (E-COMMERCE 샘플)">
+<meta property="og:description" content="맛 그래프, 물 온도와 시간, 수량 선택과 우리기 타이머가 있는 상품 상세 (가상 브랜드).">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/shop-tea/img/hero.jpg">
+<meta name="theme-color" content="#f2ede1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='20' fill='%233f4a2c'/%3E%3Cg fill='none' stroke='%23efe6cf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261225">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+</head>
+<body class="pg-product ">
+<a class="skip" href="#top">본문 바로가기</a>
+<div class="sample"><span class="s-t">오안나니 </span><b>E-COMMERCE 플랜<span class="s-t">(790,000원~)</span></b><span class="s-t">으로 만든 5페이지 차 브랜드 쇼핑몰 샘플 사이트입니다 (가상 업체).</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>차담 티하우스</b><small>CHADAM TEA HOUSE</small></span></a>
+  <nav class="gnb" aria-label="주 메뉴"><a href="shop.html">차 고르기</a><a href="product.html" aria-current="page">이달의 차</a><a href="story.html">차밭 이야기</a><a href="cart.html">장바구니</a></nav>
+  <div class="hact"><a class="btn b-ac" href="cart.html">장바구니 <span class="cc" data-cc>0</span></a></div>
+  <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="index.html">홈</a><a href="shop.html">차 고르기</a><a href="product.html" aria-current="page">이달의 차</a><a href="story.html">차밭 이야기</a><a href="cart.html">장바구니</a><a class="btn b-ac" href="cart.html">장바구니 <span class="cc" data-cc>0</span></a></nav>
+</header>
+<main id="top">
+<section class="sec pd"><div class="wrap two top">
+ <div class="pv" id="pv"><span class="vt" id="pN"></span></div>
+ <div><p class="eye" id="pK"></p><h1 class="h1" id="pT"></h1><p class="lead" id="pD"></p><b class="price" id="pP"></b>
+  <dl class="spec"><div><dt>용량</dt><dd id="pW"></dd></div><div><dt>물 온도</dt><dd id="pC"></dd></div><div><dt>우리는 시간</dt><dd id="pS"></dd></div></dl>
+  <div class="radar"><svg viewBox="0 0 220 200" id="rd" role="img"></svg></div>
+  <div class="buy"><div class="stepper" role="group" aria-label="수량"><button type="button" id="qm" aria-label="하나 빼기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="qv">1</output><button type="button" id="qp" aria-label="하나 더하기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><button type="button" class="btn b-ac" id="pA" data-add="">장바구니 담기</button></div>
+  <p class="note">맛과 향 설명은 주관적인 표현이에요. 건강 효능을 말하지 않아요.</p></div></div></section>
+<section class="sec brs"><div class="wrap"><div class="brew"><div class="pot" aria-hidden="true"><div class="liq" id="liq"></div><div class="steam"><i></i><i></i><i></i></div></div>
+ <div class="bi"><p class="eye">BREWING TIMER</p><div class="f"><label for="bt">차 고르기</label><select id="bt"><option value="0">첫물 우전 · 70℃</option><option value="1">하동 세작 · 75℃</option><option value="2">잭살 발효차 · 95℃</option><option value="3">유자 블렌딩 · 90℃</option><option value="4">구수한 현미녹차 · 85℃</option><option value="5">목련꽃차 · 85℃</option><option value="6">보이 숙차 2019 · 100℃</option><option value="7">국화 감잎차 · 90℃</option></select></div>
+ <div class="bnum"><b id="bT" role="timer">1:00</b><span id="bTmp">70℃</span></div><p class="note" id="bH"></p>
+ <div class="bb"><button type="button" class="btn b-ac" id="bGo">우리기 시작</button><button type="button" class="btn b-ln" id="bRs">다시</button></div></div></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>차담 티하우스</b><small>CHADAM TEA HOUSE</small></span></a><p class="fd">하동 차밭의 잎차와 블렌딩 티 (가상 브랜드)</p></div><div><b>바로가기</b><a href="shop.html">차 고르기</a><a href="product.html">이달의 차</a><a href="story.html">차밭 이야기</a><a href="cart.html">장바구니</a></div><div><b>고객센터</b><span>055-000-0000 (샘플)</span><span>평일 10:00 – 17:00</span></div><div><b>배송</b><span>3만원 이상 무료배송</span><span>오후 2시 주문까지 당일 출고 (예시)</span></div></div>
+ <p class="fb">가상의 차 브랜드이며 상품 · 가격 · 효능 표현 없이 맛과 향만 설명합니다. 실제 결제 · 주문은 되지 않아요. 사진: Unsplash · © 2026 오안나니</p>
+</div></footer>
+<button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="shop.html">차 고르기</a><a class="btn b-ac" href="cart.html">장바구니 <span class="cc" data-cc>0</span></a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
+
+<script src="assets/app.js?v=20261225"></script>
+<script>const TEAS=[["t1", "첫물 우전", "녹차", 32000, "50g", 70, 60, [2, 5, 2, 1, 3], "#9db35a", "곡우 전에 딴 어린 잎. 풀 향이 맑고 끝맛이 달아요."], ["t2", "하동 세작", "녹차", 24000, "80g", 75, 90, [1, 4, 3, 1, 2], "#7f9a43", "매일 마시기 좋은 녹차. 고소함과 풀 향이 균형 있어요."], ["t3", "잭살 발효차", "홍차", 26000, "60g", 95, 180, [2, 1, 4, 3, 4], "#a5522c", "하동식 발효차. 꿀 같은 단맛과 구운 고구마 향."], ["t4", "유자 블렌딩", "블렌딩", 19000, "티백 15개", 90, 180, [2, 1, 1, 5, 4], "#d8a63a", "세작에 남해 유자 껍질을 더했어요."], ["t5", "구수한 현미녹차", "블렌딩", 14000, "티백 20개", 85, 120, [0, 2, 5, 0, 2], "#b8975a", "볶은 현미의 구수함. 식사 뒤에 좋아요."], ["t6", "목련꽃차", "꽃차", 28000, "20g", 85, 150, [5, 1, 1, 2, 3], "#c99aa8", "봄 목련을 덖었어요. 꽃 향이 진해요."], ["t7", "보이 숙차 2019", "홍차", 38000, "100g", 100, 30, [0, 1, 5, 1, 2], "#5b3324", "깊고 부드러운 숙차. 여러 번 우려도 맛이 남아요."], ["t8", "국화 감잎차", "꽃차", 17000, "티백 15개", 90, 180, [4, 3, 2, 1, 2], "#cfb04a", "카페인 없는 블렌딩. 은은한 국화 향."]];const CK='chadam-cart-sample';
+const getC=()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return{}}};const setC=c=>{try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}cnt()};
+const cnt=()=>{const n=Object.values(getC()).reduce((a,b)=>a+b,0);$$('[data-cc]').forEach(x=>x.textContent=n)};cnt();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const c=getC(),id=b.dataset.add,q=+(b.dataset.q||1);c[id]=Math.min(20,(c[id]||0)+q);setC(c);const t=TEAS.find(x=>x[0]===id);
+ const toast=$('#toast')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'toast',className:'toast',role:'status'}));toast.innerHTML=`${esc(t[1])} 담았어요 · <a href="cart.html">장바구니 보기</a>`;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),2600)});const id=new URLSearchParams(location.search).get('id');const t=TEAS.find(x=>x[0]===id)||TEAS[0];document.title=t[1]+' · 차담 티하우스 (E-COMMERCE 샘플)';
+$('#pv').style.setProperty('--tc',t[8]);$('#pN').textContent=t[1];$('#pK').textContent=t[2];$('#pT').textContent=t[1];$('#pD').textContent=t[9];$('#pP').textContent=won(t[3])+'원';$('#pW').textContent=t[4];$('#pC').textContent=t[5]+'℃';$('#pS').textContent=t[6]+'초';$('#pA').dataset.add=t[0];
+const F=['꽃','풀','구수','과일','달콤'],cx=110,cy=105,R=72;const P=(i,r)=>{const a=(i*72-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+$('#rd').setAttribute('aria-label','맛 그래프: '+F.map((f,i)=>`${f} ${t[7][i]}`).join(', ')+' (5점 만점)');
+$('#rd').innerHTML=[1,2,3,4,5].map(l=>`<polygon class="rg" points="${F.map((f,i)=>P(i,R*l/5).join(',')).join(' ')}"/>`).join('')+`<polygon class="rvl" style="--tc:${t[8]}" points="${t[7].map((v,i)=>P(i,R*v/5).join(',')).join(' ')}"/>`+F.map((f,i)=>{const[x,y]=P(i,R+16);return`<text x="${x}" y="${y+4}">${f}</text>`}).join('');
+let q=1;const qs=()=>{$('#qv').textContent=q;$('#pA').dataset.q=q};$('#qm').onclick=()=>{q=Math.max(1,q-1);qs()};$('#qp').onclick=()=>{q=Math.min(20,q+1);qs()};qs();
+$('#bt').value=TEAS.indexOf(t);let bs=0,bl=0,brun=null;const bt=$('#bt');function bset(){const t=TEAS[+bt.value];bs=t[6];bl=bs;$('#bTmp').textContent=t[5]+'℃';$('#bH').textContent=t[5]<=75?'끓인 물을 한 김 식혀 주세요. 다른 잔에 한 번 옮기면 10℃쯤 내려가요.':t[5]>=95?'팔팔 끓는 물을 바로 부어 주세요.':'끓인 물을 1분쯤 두었다가 부어 주세요.';$('#liq').style.setProperty('--tc',t[8]);bdraw()}
+function bdraw(){$('#bT').textContent=Math.floor(bl/60)+':'+String(bl%60).padStart(2,'0');$('#liq').style.setProperty('--p',(1-bl/bs));}
+function bstop(){clearInterval(brun);brun=null;$('#bGo').textContent='우리기 시작';$('.pot').classList.remove('on')}
+$('#bGo').onclick=()=>{if(brun){bstop();return}if(bl<=0)bl=bs;$('#bGo').textContent='잠깐 멈춤';$('.pot').classList.add('on');brun=setInterval(()=>{bl--;bdraw();if(bl<=0){bstop();say('차가 다 우러났어요','잎을 건져 내고 따뜻할 때 드세요. 두 번째 잔은 30초 더 우려요.')}},1000)};
+$('#bRs').onclick=()=>{bstop();bl=bs;bdraw()};bt.addEventListener('change',()=>{bstop();bset()});bset();</script>
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
