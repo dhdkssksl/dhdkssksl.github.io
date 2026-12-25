@@ -12,7 +12,7 @@
 <meta property="og:description" content="可修改数量、提示免运费门槛并选择礼品包装的购物车（虚构品牌）。">
 <meta property="og:image" content="https://dhdkssksl.github.io/samples/shop-tea/img/hero.jpg">
 <meta name="theme-color" content="#f2ede1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='20' fill='%233f4a2c'/%3E%3Cg fill='none' stroke='%23efe6cf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="img/brand.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -37,13 +37,13 @@
 :lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
 @media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media print{.oa-lang{display:none}}</style>
-</head>
+<style>.ft .logo img{filter:brightness(0) invert(1)}</style></head>
 <body class="pg-cart "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>中文</span><span class="oa-sr"> 语言</span></summary><ul><li><a href="cart.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="cart.en.html" hreflang="en" lang="en">English</a></li><li><a href="cart.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="cart.zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
 <a class="skip" href="#top">跳到正文</a>
 <div class="sample"><span class="s-t">这是用 O ANNANI </span><b>E-COMMERCE 方案<span class="s-t">（790,000韩元起）</span></b><span class="s-t">制作的5页茶叶商城示例网站（虚构品牌）。</span><span class="s-m" style="display:none"> 示例</span><a href="../">更多<span class="s-t">示例</span></a><a href="../../pricing.html">返回<span class="s-t"> O ANNANI</span></a></div>
 <header>
  <div class="wrap nav">
-  <a class="logo" href="index.zh.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>茶谈茶屋</b><small>CHADAM TEA HOUSE</small></span></a>
+  <a class="logo" href="index.zh.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>茶谈茶屋</b><small>CHADAM TEA HOUSE</small></span></a>
   <nav class="gnb" aria-label="主菜单"><a href="shop.zh.html">选茶</a><a href="product.zh.html">本月好茶</a><a href="story.zh.html">茶园故事</a><a href="cart.zh.html" aria-current="page">购物车</a></nav>
   <div class="hact"><a class="btn b-ac" href="cart.zh.html">购物车 <span class="cc" data-cc>0</span></a></div>
   <button class="menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mnav"><span></span></button>
@@ -59,7 +59,7 @@
 <button class="btn b-ac" type="submit">下单（示例） <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div></div></section>
 </main>
 <footer class="ft"><div class="wrap">
- <div class="fc"><div><a class="logo" href="index.zh.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>茶谈茶屋</b><small>CHADAM TEA HOUSE</small></span></a><p class="fd">来自河东茶园的散茶与拼配茶（虚构品牌）</p></div><div><b>快速链接</b><a href="shop.zh.html">选茶</a><a href="product.zh.html">本月好茶</a><a href="story.zh.html">茶园故事</a><a href="cart.zh.html">购物车</a></div><div><b>客服中心</b><span>055-000-0000（示例）</span><span>工作日 10:00 – 17:00</span></div><div><b>配送</b><span>满3万韩元免运费</span><span>下午2点前下单当天发货（示例）</span></div></div>
+ <div class="fc"><div><a class="logo" href="index.zh.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>茶谈茶屋</b><small>CHADAM TEA HOUSE</small></span></a><p class="fd">来自河东茶园的散茶与拼配茶（虚构品牌）</p></div><div><b>快速链接</b><a href="shop.zh.html">选茶</a><a href="product.zh.html">本月好茶</a><a href="story.zh.html">茶园故事</a><a href="cart.zh.html">购物车</a></div><div><b>客服中心</b><span>055-000-0000（示例）</span><span>工作日 10:00 – 17:00</span></div><div><b>配送</b><span>满3万韩元免运费</span><span>下午2点前下单当天发货（示例）</span></div></div>
  <p class="fb">这是虚构的茶品牌，只描述味道和香气，不涉及功效。不会实际付款或下单。照片：Unsplash · © 2026 O ANNANI</p>
 </div></footer>
 <button class="totop" type="button" aria-label="回到顶部"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

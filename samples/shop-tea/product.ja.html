@@ -12,7 +12,7 @@
 <meta property="og:description" content="味のグラフ、お湯の温度と時間、数量選択と抽出タイマーがある商品詳細(架空のブランド)。">
 <meta property="og:image" content="https://dhdkssksl.github.io/samples/shop-tea/img/hero.jpg">
 <meta name="theme-color" content="#f2ede1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='20' fill='%233f4a2c'/%3E%3Cg fill='none' stroke='%23efe6cf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="img/brand.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -37,13 +37,13 @@
 :lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
 @media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media print{.oa-lang{display:none}}</style>
-</head>
+<style>.ft .logo img{filter:brightness(0) invert(1)}</style></head>
 <body class="pg-product "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>JA</span><span class="oa-sr"> 言語</span></summary><ul><li><a href="product.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="product.en.html" hreflang="en" lang="en">English</a></li><li><a href="product.ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="product.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
 <a class="skip" href="#top">本文へスキップ</a>
 <div class="sample"><span class="s-t">オアンナニの</span><b>E-COMMERCE プラン<span class="s-t">(790,000ウォン〜)</span></b><span class="s-t">で制作した5ページのお茶の通販のサンプルサイトです(架空のブランド)。</span><span class="s-m" style="display:none"> サンプル</span><a href="../">ほかの<span class="s-t">サンプル</span></a><a href="../../pricing.html">オアンナニ<span class="s-t">へ戻る</span></a></div>
 <header>
  <div class="wrap nav">
-  <a class="logo" href="index.ja.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>チャダム ティーハウス</b><small>CHADAM TEA HOUSE</small></span></a>
+  <a class="logo" href="index.ja.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>チャダム ティーハウス</b><small>CHADAM TEA HOUSE</small></span></a>
   <nav class="gnb" aria-label="メインメニュー"><a href="shop.ja.html">お茶を選ぶ</a><a href="product.ja.html" aria-current="page">今月のお茶</a><a href="story.ja.html">茶畑の話</a><a href="cart.ja.html">カート</a></nav>
   <div class="hact"><a class="btn b-ac" href="cart.ja.html">カート <span class="cc" data-cc>0</span></a></div>
   <button class="menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span></button>
@@ -64,7 +64,7 @@
  <div class="bb"><button type="button" class="btn b-ac" id="bGo">抽出スタート</button><button type="button" class="btn b-ln" id="bRs">もう一度</button></div></div></div></div></section>
 </main>
 <footer class="ft"><div class="wrap">
- <div class="fc"><div><a class="logo" href="index.ja.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>チャダム ティーハウス</b><small>CHADAM TEA HOUSE</small></span></a><p class="fd">河東の茶畑の茶葉とブレンドティー(架空のブランド)</p></div><div><b>リンク</b><a href="shop.ja.html">お茶を選ぶ</a><a href="product.ja.html">今月のお茶</a><a href="story.ja.html">茶畑の話</a><a href="cart.ja.html">カート</a></div><div><b>カスタマーセンター</b><span>055-000-0000(サンプル)</span><span>平日 10:00 – 17:00</span></div><div><b>配送</b><span>3万ウォン以上で送料無料</span><span>午後2時までのご注文は当日発送(例示)</span></div></div>
+ <div class="fc"><div><a class="logo" href="index.ja.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>チャダム ティーハウス</b><small>CHADAM TEA HOUSE</small></span></a><p class="fd">河東の茶畑の茶葉とブレンドティー(架空のブランド)</p></div><div><b>リンク</b><a href="shop.ja.html">お茶を選ぶ</a><a href="product.ja.html">今月のお茶</a><a href="story.ja.html">茶畑の話</a><a href="cart.ja.html">カート</a></div><div><b>カスタマーセンター</b><span>055-000-0000(サンプル)</span><span>平日 10:00 – 17:00</span></div><div><b>配送</b><span>3万ウォン以上で送料無料</span><span>午後2時までのご注文は当日発送(例示)</span></div></div>
  <p class="fb">架空のお茶ブランドで、効能の表現はせず味と香りだけを説明しています。実際の決済・注文はできません。写真: Unsplash · © 2026 オアンナニ</p>
 </div></footer>
 <button class="totop" type="button" aria-label="ページの先頭へ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
