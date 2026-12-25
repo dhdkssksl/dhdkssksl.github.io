@@ -37,6 +37,7 @@
  }
  #oaLocale:focus-within{outline:3px solid #409aff}
  #oaLocale select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;margin:0}
+ #oaLocale select,#oaLocale option{color:#15181d;background-color:#fff}
  html.oaIntl body :is(p,li,h1,h2,h3,h4,button,a,td,th,label,dd,dt,span){overflow-wrap:anywhere;word-break:normal}
  html.oaIntl .qna summary{flex-wrap:wrap;word-break:normal;overflow-wrap:anywhere}
  html.oaIntl .qz-in>*,html.oaIntl .qz-opts>*,html.oaIntl .qz-opts small{min-width:0;white-space:normal;overflow-wrap:anywhere}
