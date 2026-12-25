@@ -118,7 +118,7 @@ $$('[data-acc]').forEach(a=>{if(!LS.get('user'))a.href='account.html'});
 
 /* drawer */
 const drawer=$('#drawer'),dim=$('#dim');
-function openDrawer(on){if(!drawer)return;drawer.classList.toggle('open',on);dim.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);lock(on);
+function openDrawer(on){if(!drawer)return;drawer.classList.toggle('open',on);dim.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);drawer.inert=!on;lock(on);
  if(on){renderDrawer();setTimeout(()=>$('[data-close-cart]').focus(),100)}}
 function renderDrawer(){const el=$('#drlist');if(!el)return;const c=cart();
  el.innerHTML=c.length?c.map(it=>{const p=byId(it.id);return `<div class="dr-item" data-key="${esc(it.key)}"><a href="product.html?id=${p.id}"><img src="${p.img}" alt=""></a><div><h3>${esc(p.name)}</h3><p>${esc(optText(it))}</p>

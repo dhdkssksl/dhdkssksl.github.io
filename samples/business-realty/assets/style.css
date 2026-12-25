@@ -167,7 +167,7 @@ header .btn{height:44px;padding:0 20px}
 .lc h3 button{text-align:left}
 .sp{font-size:14px;color:var(--ink)}
 .ad{font-size:13.5px;color:var(--mut)}
-.dt{font-size:12px;color:#9aa0ab;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.dt{font-size:12px;color:#70757d;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 /* why */
 .why{background:var(--paper)}
 .wg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}

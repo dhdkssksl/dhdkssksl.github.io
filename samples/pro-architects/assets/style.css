@@ -1,4 +1,4 @@
-:root{--bg:#eeebe5;--bg2:#e5e1d9;--ink:#141413;--sub:#4b4944;--mut:#8b877e;--line:rgba(20,20,19,.14);--acc:#b4532a;--dark:#141413;--cream:#eeebe5;
+:root{--bg:#eeebe5;--bg2:#e5e1d9;--ink:#141413;--sub:#4b4944;--mut:#6b6861;--line:rgba(20,20,19,.14);--acc:#b4532a;--dark:#141413;--cream:#eeebe5;
 --en:'Manrope','Pretendard Variable',Pretendard,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}

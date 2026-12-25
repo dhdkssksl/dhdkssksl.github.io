@@ -1,5 +1,5 @@
 /* 오안나니 메디컬 (BUSINESS 샘플) */
-:root{--bg:#f5f6f3;--white:#fff;--ink:#0e2a2d;--ink2:#28474a;--mut:#5d6c6b;--line:#e1e5e1;--tl:#1d7a70;--tl2:#14615a;--mint:#dbeae5;--mint2:#eef5f2;--sand:#efe9df;--r:20px;--serif:"Instrument Serif",Georgia,serif}
+:root{--bg:#f5f6f3;--white:#fff;--ink:#0e2a2d;--ink2:#28474a;--mut:#5d6c6b;--line:#e1e5e1;--tl:#19685f;--tl2:#14615a;--mint:#dbeae5;--mint2:#eef5f2;--sand:#efe9df;--r:20px;--serif:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.015em;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -330,7 +330,7 @@ footer h4{color:#fff;font-size:14px;margin-bottom:14px}
 footer nav{display:grid;gap:8px;align-content:start}
 footer a:hover{color:#fff}
 footer .tel{font-size:28px;font-weight:800;color:#fff;letter-spacing:-.03em}
-footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:13px;color:#748886}
+footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:13px;color:#7f9290}
 /* floating */
 .totop{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 10px 24px rgba(14,42,45,.1)}
 .totop.show{opacity:1;pointer-events:auto}

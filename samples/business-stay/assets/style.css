@@ -86,7 +86,7 @@ header{position:sticky;top:0;z-index:60;transition:background .3s,box-shadow .3s
 @media (max-width:600px){.wrap{width:calc(100% - 36px)}.logo svg{width:36px;height:36px}.logo img.mk{height:28px}.logo b{font-size:16px}.logo small{font-size:9px;letter-spacing:.14em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
 
-:root{--bg:#ece6dc;--paper:#f7f3ed;--ink:#21302a;--mut:#666b62;--line:#d5ccbe;--ac:#b65b33;--acink:#fff;--r:999px;--serif:"Cormorant Garamond","Nanum Myeongjo",serif}
+:root{--bg:#ece6dc;--paper:#f7f3ed;--ink:#21302a;--mut:#63685f;--line:#d5ccbe;--ac:#9e4f2c;--acink:#fff;--r:999px;--serif:"Cormorant Garamond","Nanum Myeongjo",serif}
 body{background:var(--bg)}
 .f input,.f select{border-radius:14px}.f textarea{border-radius:18px}.din{border-radius:28px}
 em{font-family:var(--serif);font-style:italic;font-weight:500}

@@ -56,7 +56,7 @@ header{position:sticky;top:0;z-index:60;transition:background .3s,box-shadow .3s
 .f textarea{height:auto;min-height:120px;padding:14px 16px;resize:vertical}
 .f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--ac)}
 .f.bad input,.f.bad select,.f.bad textarea{border-color:#d6453d}
-.em{color:#d6453d;font-size:13px;font-weight:600}
+.em{color:#d0433b;font-size:13px;font-weight:600}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}
 .agree input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac);flex:none}
 .dlg{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.55);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.25s}
