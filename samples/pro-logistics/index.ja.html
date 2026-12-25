@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-logistics/">
@@ -61,7 +61,44 @@
 </div></section>
 <section class="tick" aria-hidden="true"><div class="tk mono">ICN→BSN 幹線出発 23:10 · PYT 仕分け処理 84,200件/時 · DGU 到着定時率 98.6% · GWJ→BSN 幹線待機 2台 · 本日出荷 1,204,330件(例示) · ICN→BSN 幹線出発 23:10 · PYT 仕分け処理 84,200件/時 · DGU 到着定時率 98.6% · GWJ→BSN 幹線待機 2台 · 本日出荷 1,204,330件(例示)</div></section>
 <section class="sec"><div class="wrap"><div class="shd c"><p class="eye">SERVICE</p><h2 class="h2">4つの送り方</h2></div><ul class="cards c4"><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7z"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg></span><h3>企業宅配</h3><p>1日100件から · 翌日到着</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><h3>パレット貨物</h3><p>1 – 20パレット · 専用車両</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span><h3>フルフィルメント</h3><p>保管・梱包・出荷代行</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></span><h3>輸出入連携</h3><p>釜山港・仁川空港と接続</p></li></ul></div></section>
+<section class="sec day" id="day"><div class="wrap">
+ <div class="shd c"><p class="eye">ONE DAY</p><h2 class="h2">箱ひとつの一日</h2><p class="lead2">午後6時に預けた箱が、翌日受取人の手に届くまでの流れです(例示)。</p></div>
+ <div class="dy" id="dy">
+  <div class="dy-bar" aria-hidden="true"><i id="dyFill"></i></div>
+  <ol class="dy-s">
+   <li><button type="button" data-t="18:00" data-m="1080"><span class="mono">18:00</span><b>集荷締切</b></button><p>販売者の倉庫やコンビニから箱を集めます。この時間までに届けば翌日配達の対象です。</p></li>
+   <li><button type="button" data-t="21:00" data-m="1260"><span class="mono">21:00</span><b>ハブ入庫</b></button><p>各地のターミナルから平沢メガハブへ集まります。箱ごとにバーコードで重さとサイズを再計測します。</p></li>
+   <li><button type="button" data-t="23:10" data-m="1390"><span class="mono">23:10</span><b>幹線出発</b></button><p>自動仕分け機を通った箱が地域別の大型トラックに積まれ、全国へ出発します。</p></li>
+   <li><button type="button" data-t="04:00" data-m="240"><span class="mono">04:00</span><b>地域仕分け</b></button><p>到着した地域ハブで、町単位にもう一度仕分けます。</p></li>
+   <li><button type="button" data-t="08:30" data-m="510"><span class="mono">08:30</span><b>配達出発</b></button><p>配達ドライバーの車両で出発し、受取人に到着予定時刻をお知らせします。</p></li>
+   <li><button type="button" data-t="14:00" data-m="840"><span class="mono">14:00</span><b>配達完了</b></button><p>平均到着時刻です。写真付きで配達完了をお知らせします。</p></li>
+  </ol>
+  <p class="dy-now"><span class="mono" id="dyClock">--:--</span> <span id="dyNow">いまはこの段階が進行中です</span></p>
+ </div>
+</div></section>
 <section class="sec dark"><div class="wrap two"><div><div class="shd "><p class="eye">NUMBERS</p><h2 class="h2">数字で見る1日(例示)</h2></div><ul class="stats"><li class="rv"><b data-n="120">120</b><span>万件</span><p>1日の処理量</p></li><li class="rv"><b data-n="98.6">98.6</b><span>%</span><p>翌日到着率</p></li><li class="rv"><b data-n="5">5</b><span>か所</span><p>全国のハブ</p></li><li class="rv"><b data-n="340">340</b><span>台</span><p>幹線車両</p></li></ul></div><figure class="pic"><img src="img/wh.webp" alt="棚が並ぶ物流倉庫" loading="lazy" width="1200" height="900"></figure></div></section>
+<section class="sec ind" id="industry"><div class="wrap">
+ <div class="shd"><p class="eye">INDUSTRY</p><h2 class="h2">業種に合わせて設計します</h2></div>
+ <div class="in-t" role="tablist" aria-label="業種を選択">
+  <button type="button" role="tab" aria-selected="true" aria-controls="in0" id="it0">EC</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in1" id="it1" tabindex="-1">流通・B2B</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in2" id="it2" tabindex="-1">輸出入</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in3" id="it3" tabindex="-1">少量・個人</button>
+ </div>
+ <div class="in-p" role="tabpanel" id="in0" aria-labelledby="it0"><figure><img src="img/pack.webp" alt="積み上がった宅配の箱" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>注文が集中しても当日出荷</h3><p>ショッピングモールとの注文連携、同梱、返品までまとめて任せられます。</p><ul><li>注文連携後、平均2時間以内に出荷</li><li>セール期間は物量3倍まで対応</li><li>返品回収・検品・再入庫</li></ul><dl><div><dt>出荷精度</dt><dd class="mono">99.9%</dd></div><div><dt>当日出荷締切</dt><dd class="mono">15:00</dd></div></dl><a class="more" href="fulfill.ja.html">フルフィルメントの詳細 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in1" aria-labelledby="it1" hidden><figure><img src="img/box.webp" alt="棚が長く続く物流倉庫" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>パレット単位の定期配送</h3><p>店舗や代理店へ、決まった曜日・時間に合わせて納品します。</p><ul><li>パレット・カゴ台車単位の輸送</li><li>店舗ごとの納品時間指定</li><li>在庫状況を毎日共有</li></ul><dl><div><dt>定時納品率</dt><dd class="mono">98.2%</dd></div><div><dt>保管面積</dt><dd class="mono">42,000㎡</dd></div></dl><a class="more" href="service.ja.html">企業物流の詳細 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in2" aria-labelledby="it2" hidden><figure><img src="img/port.webp" alt="コンテナが並ぶ港湾ターミナル" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>港から倉庫までひと続きで</h3><p>釜山港湾ハブで、通関書類の準備から内陸輸送まで続けて対応します。</p><ul><li>輸出入書類の準備サポート</li><li>コンテナの内陸輸送</li><li>保税エリアでの保管連携</li></ul><dl><div><dt>港湾連携ハブ</dt><dd class="mono">BSN</dd></div><div><dt>コンテナ取扱量</dt><dd class="mono">1,800 TEU/月</dd></div></dl><a class="more" href="network.ja.html">拠点ネットワークを見る →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in3" aria-labelledby="it3" hidden><figure><img src="img/road.webp" alt="山あいの高速道路を走るトラック" width="1600" height="900" loading="lazy"></figure><div class="in-c"><h3>箱ひとつでも同じように丁寧に</h3><p>個人発送や小規模事業者も同じネットワークで届けます。</p><ul><li>集荷予約</li><li>壊れやすい品物は別梱包</li><li>リアルタイム位置照会</li></ul><dl><div><dt>最小発送</dt><dd class="mono">1箱</dd></div><div><dt>集荷</dt><dd class="mono">当日予約</dd></div></dl><a class="more" href="quote.ja.html">運賃を計算する →</a></div></div>
+</div></section>
+<section class="hub" aria-labelledby="hub-t"><img src="img/hero.webp" alt="黄色いコンテナが並ぶ仕分けセンターの内部" width="1600" height="1000" loading="lazy">
+ <div class="wrap hub-in"><div class="hub-c rv"><p class="eye mono">PYT MEGA HUB</p><h2 class="h2" id="hub-t">1日120万箱が<br>通り過ぎる場所</h2><p>平沢メガハブは全国の幹線がすべて集まる中心です。6台の自動仕分け機が夜通し箱を仕分けます(架空の施設)。</p>
+  <ul class="hub-s"><li><b class="mono">84,200</b><span>時間あたり仕分け(件)</span></li><li><b class="mono">66,000</b><span>延床面積(㎡)</span></li><li><b class="mono">132</b><span>荷役ドック</span></li><li><b class="mono">24/7</b><span>無停止運営</span></li></ul></div></div>
+</section>
+<section class="sec dark brd"><div class="wrap">
+ <div class="shd"><p class="eye">LINE HAUL</p><h2 class="h2" id="dbT">今夜の幹線出発状況(例示)</h2><p class="lead2">平沢メガハブ基準の出発案内板です。数秒ごとに状態が変わります。</p></div>
+ <div class="tblw" tabindex="0" role="region" aria-labelledby="dbT"><table class="db"><caption class="sr">幹線出発状況の例</caption><thead><tr><th scope="col">出発</th><th scope="col">到着</th><th scope="col">出発時刻</th><th scope="col">車両</th><th scope="col">状態</th></tr></thead><tbody id="dbB"><tr data-i="0"><td class="mono">ICN</td><td class="mono">→ BSN</td><td class="mono">23:10</td><td class="mono">T-201</td><td><span class="st" data-s="0">積込中</span></td></tr><tr data-i="1"><td class="mono">PYT</td><td class="mono">→ DGU</td><td class="mono">23:25</td><td class="mono">T-214</td><td><span class="st" data-s="0">積込中</span></td></tr><tr data-i="2"><td class="mono">PYT</td><td class="mono">→ GWJ</td><td class="mono">23:40</td><td class="mono">T-230</td><td><span class="st" data-s="0">積込中</span></td></tr><tr data-i="3"><td class="mono">DJN</td><td class="mono">→ BSN</td><td class="mono">00:05</td><td class="mono">T-305</td><td><span class="st" data-s="0">積込中</span></td></tr><tr data-i="4"><td class="mono">PYT</td><td class="mono">→ ICN</td><td class="mono">00:20</td><td class="mono">T-118</td><td><span class="st" data-s="0">積込中</span></td></tr><tr data-i="5"><td class="mono">GWJ</td><td class="mono">→ DJN</td><td class="mono">00:45</td><td class="mono">T-412</td><td><span class="st" data-s="0">積込中</span></td></tr></tbody></table></div>
+ <p class="db-l" aria-hidden="true"><span class="st" data-s="0">積込中</span><span class="st" data-s="1">出発</span><span class="st" data-s="2">運行中</span><span class="st" data-s="3">到着</span></p>
+</div></section>
 <section class="sec"><div class="wrap two"><figure class="pic"><img src="img/truck.webp" alt="高速道路を走るトラック" loading="lazy" width="1200" height="900"></figure><div><div class="shd "><p class="eye">QUOTE</p><h2 class="h2">運賃をすぐ計算してみましょう</h2><p class="lead2">出発地・到着地・重さ・体積を入れるだけで予想運賃が出ます。</p></div><a class="btn b-ac" href="quote.ja.html">運賃計算機 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 </main>
 <footer class="ft"><div class="wrap">
@@ -78,6 +115,21 @@ const info={ICN:'航空貨物連携・首都圏北部',PYT:'国内最大の仕�
 const pick=g=>{$$('.hb').forEach(x=>x.classList.toggle('on',x===g));const h=HB.find(x=>x[0]===g.dataset.h);$('#hi').innerHTML=`<span class="mono">${h[0]}</span><b>${h[1]}</b><small>${info[h[0]]}</small>`};
 $$('.hb').forEach(g=>{g.addEventListener('click',()=>pick(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
 $('#tq').addEventListener('submit',e=>{const v=$('#tn').value.trim();if(!v){e.preventDefault();say('送り状番号を入力してください','例: 2026-1225-0042')}});</script>
+<script>/* 하루 흐름 · 업종 탭 · 전광판 */
+(()=>{const L=[...document.querySelectorAll('#dy .dy-s li')];if(!L.length)return;
+const sel=k=>{L.forEach((li,j)=>{li.classList.toggle('on',j===k);li.classList.toggle('done',j<k);li.querySelector('button').setAttribute('aria-pressed',String(j===k))});document.getElementById('dyFill').style.width=(k/(L.length-1)*100)+'%'};
+const order=[1080,1260,1390,1680,1950,2280];
+const cur=()=>{const d=new Date();let m=d.getHours()*60+d.getMinutes();if(m<1080)m+=1440;let k=0;order.forEach((v,j)=>{if(m>=v)k=j});if(m>=2280+120)k=0;return k};
+const tick=()=>{const d=new Date();document.getElementById('dyClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let auto=true;L.forEach((li,j)=>li.querySelector('button').addEventListener('click',()=>{auto=false;sel(j)}));
+sel(cur());tick();setInterval(()=>{tick();if(auto)sel(cur())},30000);
+const tabs=[...document.querySelectorAll('.in-t [role=tab]')];
+const go=k=>{tabs.forEach((t,j)=>{const on=j===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[k].focus({preventScroll:true})};
+tabs.forEach((t,j)=>{t.addEventListener('click',()=>go(j));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go((j+1)%tabs.length)}if(e.key==='ArrowLeft'){e.preventDefault();go((j+tabs.length-1)%tabs.length)}})});
+const lab=[...document.querySelectorAll('.db-l .st')].map(x=>x.textContent);const R=[...document.querySelectorAll('#dbB tr')];const st=[2,1,0,0,0,0];
+const paint=()=>R.forEach((r,j)=>{const b=r.querySelector('.st');b.dataset.s=st[j];b.textContent=lab[st[j]]});paint();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const j=Math.floor(Math.random()*R.length);st[j]=(st[j]+1)%4;paint()},2600)})();
+</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 </body>
 </html>

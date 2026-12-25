@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-logistics/track.html">
@@ -54,7 +54,14 @@
 <section class="ph"><div class="wrap"><p class="eye">TRACKING</p><h1 class="h1">物流查询</h1><p class="lead">输入运单号，即可查看箱子现在的位置。所有结果均为示例。</p></div></section>
 <section class="sec"><div class="wrap">
  <form class="tq big" id="tq2"><label for="tn2" class="sr">运单号</label><input id="tn2" class="mono" placeholder="运单号" autocomplete="off"><button class="btn b-ac" type="submit">查询</button></form>
+ <div class="tex"><span>用示例单号试试</span><button type="button" class="chip" data-no="2026-1225-0042">2026-1225-0042</button><button type="button" class="chip" data-no="2026-1224-1180">2026-1224-1180</button><button type="button" class="chip" data-no="2026-1226-7731">2026-1226-7731</button></div>
  <div class="trk" id="trk" aria-live="polite" hidden></div></div></section>
+<section class="sec tfaq"><div class="wrap two"><div class="shd"><p class="eye">FAQ</p><h2 class="h2">物流查询常见问题</h2><p class="lead2">其他问题请联系客服中心（示例）。</p></div>
+ <div class="fq"><details><summary>查不到物流信息。</summary><p>揽收后运单号登记可能需要1～2小时。也可以去掉连字符（-）后再试。</p></details>
+ <details><summary>预计送达时间准确吗？</summary><p>派送出发后，会根据快递员路线给出前后1小时以内的预估。</p></details>
+ <details><summary>可以更改收件地点吗？</summary><p>派送出发前，可通过短信链接改为门卫室、门口或快递柜。</p></details>
+ <details><summary>箱子送到时已破损。</summary><p>请在签收后14天内附照片申报，核实后我们会说明赔付流程。</p></details></div>
+</div></section>
 </main>
 <footer class="ft"><div class="wrap">
  <div class="fc"><div><a class="logo" href="index.zh.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>连接物流</b><small>IEUM LOGISTICS</small></span></a><p class="fd">连接全国5个枢纽的B2B货运 · 仓配物流（虚构企业）</p></div><div><b>快速链接</b><a href="track.zh.html">物流查询</a><a href="network.zh.html">物流网络</a><a href="service.zh.html">服务</a><a href="quote.zh.html">运费计算</a><a href="fulfill.zh.html">仓配一体</a><a href="company.zh.html">公司介绍</a><a href="contact.zh.html">合作咨询</a></div><div><b>总部</b><span>京畿 ○○市 ○○路 00号（虚构地址）</span><span>1588-0000（示例）</span></div><div><b>营业</b><span>客服中心 工作日 08:00 – 20:00</span><span>枢纽24小时运营（示例）</span></div></div>
@@ -75,7 +82,8 @@ function show(no){const clean=no.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);if(!cl
  <ol class="ev">${S.map((s,i)=>{const t=new Date(t0);t.setHours(t.getHours()+i*3);return`<li class="${i<=stage?'on':''}"><time class="mono">${i<=stage?String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0')+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'— 预计'}</time><b>${s[0]}</b><span>${s[1]} · ${s[2]}</span></li>`}).reverse().join('')}</ol>
  <p class="note">这是示例画面。实际服务会与配送系统对接。运单号不会留在地址栏中。</p>`}
 $('#tq2').addEventListener('submit',e=>{e.preventDefault();show($('#tn2').value)});
-const q=new URLSearchParams(location.search).get('no');if(q){$('#tn2').value=q.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);history.replaceState(null,'',location.pathname);show(q)}</script>
+const q=new URLSearchParams(location.search).get('no');if(q){$('#tn2').value=q.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);history.replaceState(null,'',location.pathname);show(q)}else{$('#tn2').value='2026-1225-0042';show('2026-1225-0042')}
+document.querySelectorAll('.tex .chip').forEach(b=>b.addEventListener('click',()=>{$('#tn2').value=b.dataset.no;show(b.dataset.no)}))</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 </body>
 </html>

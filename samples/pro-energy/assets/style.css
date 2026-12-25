@@ -167,3 +167,4 @@ h1,.h1,.h2,.logo b,.qo b,.rg b,.eco b,.price,.stats b{font-family:"Outfit","Pret
 .ci2{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:10px;align-content:start}.ci2 p{display:flex;gap:8px;align-items:center}.ci2 svg{width:20px;height:20px}
 @media (max-width:960px){.hg{grid-template-columns:1fr}.sol,.pk3,.cs{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.sol,.pk3,.cs,.dash{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}.rg b{font-size:22px}.mo12 em{display:none}}
+.dark{--mut:#a9b8c8;--sub:#b6c3d1}

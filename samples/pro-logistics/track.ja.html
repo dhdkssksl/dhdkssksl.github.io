@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-logistics/track.html">
@@ -54,7 +54,14 @@
 <section class="ph"><div class="wrap"><p class="eye">TRACKING</p><h1 class="h1">配送照会</h1><p class="lead">送り状番号を入れると、箱がいまどこにあるかをお見せします。結果はすべて例示です。</p></div></section>
 <section class="sec"><div class="wrap">
  <form class="tq big" id="tq2"><label for="tn2" class="sr">送り状番号</label><input id="tn2" class="mono" placeholder="送り状番号" autocomplete="off"><button class="btn b-ac" type="submit">照会</button></form>
+ <div class="tex"><span>例の番号ですぐ確認</span><button type="button" class="chip" data-no="2026-1225-0042">2026-1225-0042</button><button type="button" class="chip" data-no="2026-1224-1180">2026-1224-1180</button><button type="button" class="chip" data-no="2026-1226-7731">2026-1226-7731</button></div>
  <div class="trk" id="trk" aria-live="polite" hidden></div></div></section>
+<section class="sec tfaq"><div class="wrap two"><div class="shd"><p class="eye">FAQ</p><h2 class="h2">配送照会のよくある質問</h2><p class="lead2">その他のご質問はカスタマーセンターへ(例示)。</p></div>
+ <div class="fq"><details><summary>照会できません。</summary><p>受付後、送り状番号が登録されるまで1〜2時間かかることがあります。ハイフン(-)を除いて入力しても大丈夫です。</p></details>
+ <details><summary>到着予定時刻はどのくらい正確ですか?</summary><p>配達出発後は、ドライバーのルートをもとに前後1時間以内でご案内します。</p></details>
+ <details><summary>受け取り場所は変更できますか?</summary><p>配達出発前までは、SMSで届いたリンクから管理室・玄関前・宅配ボックスに変更できます。</p></details>
+ <details><summary>箱が破損して届きました。</summary><p>受け取りから14日以内に写真を添えてご連絡いただければ、確認後に補償手続きをご案内します。</p></details></div>
+</div></section>
 </main>
 <footer class="ft"><div class="wrap">
  <div class="fc"><div><a class="logo" href="index.ja.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>イウム ロジス</b><small>IEUM LOGISTICS</small></span></a><p class="fd">全国5つのハブを結ぶB2B貨物・フルフィルメント物流(架空の企業)</p></div><div><b>リンク</b><a href="track.ja.html">配送照会</a><a href="network.ja.html">物流ネットワーク</a><a href="service.ja.html">サービス</a><a href="quote.ja.html">運賃計算</a><a href="fulfill.ja.html">フルフィルメント</a><a href="company.ja.html">会社紹介</a><a href="contact.ja.html">導入相談</a></div><div><b>本社</b><span>京畿 ○○市 ○○路 00(架空の住所)</span><span>1588-0000(サンプル)</span></div><div><b>営業</b><span>カスタマーセンター 平日 08:00 – 20:00</span><span>ハブは24時間稼働(例示)</span></div></div>
@@ -75,7 +82,8 @@ function show(no){const clean=no.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);if(!cl
  <ol class="ev">${S.map((s,i)=>{const t=new Date(t0);t.setHours(t.getHours()+i*3);return`<li class="${i<=stage?'on':''}"><time class="mono">${i<=stage?String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0')+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'— 予定'}</time><b>${s[0]}</b><span>${s[1]} · ${s[2]}</span></li>`}).reverse().join('')}</ol>
  <p class="note">例示の画面です。実際のサービスでは配送システムと連携します。送り状番号はアドレスバーに残りません。</p>`}
 $('#tq2').addEventListener('submit',e=>{e.preventDefault();show($('#tn2').value)});
-const q=new URLSearchParams(location.search).get('no');if(q){$('#tn2').value=q.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);history.replaceState(null,'',location.pathname);show(q)}</script>
+const q=new URLSearchParams(location.search).get('no');if(q){$('#tn2').value=q.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);history.replaceState(null,'',location.pathname);show(q)}else{$('#tn2').value='2026-1225-0042';show('2026-1225-0042')}
+document.querySelectorAll('.tex .chip').forEach(b=>b.addEventListener('click',()=>{$('#tn2').value=b.dataset.no;show(b.dataset.no)}))</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 </body>
 </html>

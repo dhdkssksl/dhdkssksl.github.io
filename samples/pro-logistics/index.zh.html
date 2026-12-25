@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-logistics/">
@@ -61,7 +61,44 @@
 </div></section>
 <section class="tick" aria-hidden="true"><div class="tk mono">ICN→BSN 干线出发 23:10 · PYT 分拣 84,200件/小时 · DGU 到达准点率 98.6% · GWJ→BSN 干线待发 2辆 · 今日出库 1,204,330件（示例） · ICN→BSN 干线出发 23:10 · PYT 分拣 84,200件/小时 · DGU 到达准点率 98.6% · GWJ→BSN 干线待发 2辆 · 今日出库 1,204,330件（示例）</div></section>
 <section class="sec"><div class="wrap"><div class="shd c"><p class="eye">SERVICE</p><h2 class="h2">四种寄送方式</h2></div><ul class="cards c4"><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7z"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg></span><h3>企业快递</h3><p>每天100件起 · 次日达</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><h3>托盘货运</h3><p>1 – 20托盘 · 专用车辆</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span><h3>仓配一体</h3><p>代理仓储 · 打包 · 出库</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></span><h3>进出口衔接</h3><p>连接釜山港 · 仁川机场</p></li></ul></div></section>
+<section class="sec day" id="day"><div class="wrap">
+ <div class="shd c"><p class="eye">ONE DAY</p><h2 class="h2">一个箱子的一天</h2><p class="lead2">下午6点交寄的箱子，次日送到收件人手中的全过程（示例）。</p></div>
+ <div class="dy" id="dy">
+  <div class="dy-bar" aria-hidden="true"><i id="dyFill"></i></div>
+  <ol class="dy-s">
+   <li><button type="button" data-t="18:00" data-m="1080"><span class="mono">18:00</span><b>揽收截止</b></button><p>从卖家仓库和便利店集中揽收。在此之前到达即可次日送达。</p></li>
+   <li><button type="button" data-t="21:00" data-m="1260"><span class="mono">21:00</span><b>枢纽入库</b></button><p>各地网点的箱子汇集到平泽超级枢纽，逐件扫码复核重量和体积。</p></li>
+   <li><button type="button" data-t="23:10" data-m="1390"><span class="mono">23:10</span><b>干线发车</b></button><p>经自动分拣后，箱子装上分区域的大型卡车发往全国。</p></li>
+   <li><button type="button" data-t="04:00" data-m="240"><span class="mono">04:00</span><b>区域分拣</b></button><p>到达区域枢纽后，再按社区细分一次。</p></li>
+   <li><button type="button" data-t="08:30" data-m="510"><span class="mono">08:30</span><b>派送出发</b></button><p>装上快递员的车辆出发，并向收件人发送预计送达时间。</p></li>
+   <li><button type="button" data-t="14:00" data-m="840"><span class="mono">14:00</span><b>送达完成</b></button><p>平均送达时间。送达后附照片发送通知。</p></li>
+  </ol>
+  <p class="dy-now"><span class="mono" id="dyClock">--:--</span> <span id="dyNow">当前正在进行此环节</span></p>
+ </div>
+</div></section>
 <section class="sec dark"><div class="wrap two"><div><div class="shd "><p class="eye">NUMBERS</p><h2 class="h2">数字看一天（示例）</h2></div><ul class="stats"><li class="rv"><b data-n="120">120</b><span>万件</span><p>日处理量</p></li><li class="rv"><b data-n="98.6">98.6</b><span>%</span><p>次日达率</p></li><li class="rv"><b data-n="5">5</b><span>个</span><p>全国枢纽</p></li><li class="rv"><b data-n="340">340</b><span>辆</span><p>干线车辆</p></li></ul></div><figure class="pic"><img src="img/wh.webp" alt="货架林立的物流仓库" loading="lazy" width="1200" height="900"></figure></div></section>
+<section class="sec ind" id="industry"><div class="wrap">
+ <div class="shd"><p class="eye">INDUSTRY</p><h2 class="h2">按行业量身设计</h2></div>
+ <div class="in-t" role="tablist" aria-label="选择行业">
+  <button type="button" role="tab" aria-selected="true" aria-controls="in0" id="it0">电商</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in1" id="it1" tabindex="-1">流通 · B2B</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in2" id="it2" tabindex="-1">进出口</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in3" id="it3" tabindex="-1">小件 · 个人</button>
+ </div>
+ <div class="in-p" role="tabpanel" id="in0" aria-labelledby="it0"><figure><img src="img/pack.webp" alt="堆放的快递箱" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>订单再多也当天发货</h3><p>店铺订单对接、合并包装到退货，一站式托管。</p><ul><li>订单对接后平均2小时内出库</li><li>大促期间可承接3倍单量</li><li>退货回收 · 质检 · 重新入库</li></ul><dl><div><dt>出库准确率</dt><dd class="mono">99.9%</dd></div><div><dt>当日出库截止</dt><dd class="mono">15:00</dd></div></dl><a class="more" href="fulfill.zh.html">了解仓配一体 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in1" aria-labelledby="it1" hidden><figure><img src="img/box.webp" alt="货架成排延伸的物流仓库" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>整托定期配送</h3><p>按约定的日期和时间向门店和经销商送货。</p><ul><li>整托 · 笼车运输</li><li>按门店指定送货时段</li><li>每日共享库存情况</li></ul><dl><div><dt>准时交付率</dt><dd class="mono">98.2%</dd></div><div><dt>仓储面积</dt><dd class="mono">42,000㎡</dd></div></dl><a class="more" href="service.zh.html">了解企业物流 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in2" aria-labelledby="it2" hidden><figure><img src="img/port.webp" alt="堆满集装箱的港口码头" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>从港口到仓库一气呵成</h3><p>在釜山港口枢纽，从报关资料准备到内陆运输一并处理。</p><ul><li>协助准备进出口单证</li><li>集装箱内陆运输</li><li>对接保税区仓储</li></ul><dl><div><dt>港口联动枢纽</dt><dd class="mono">BSN</dd></div><div><dt>集装箱处理量</dt><dd class="mono">1,800 TEU/月</dd></div></dl><a class="more" href="network.zh.html">查看网点网络 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in3" aria-labelledby="it3" hidden><figure><img src="img/road.webp" alt="行驶在山间公路上的货车" width="1600" height="900" loading="lazy"></figure><div class="in-c"><h3>一个箱子也同样用心</h3><p>个人寄件和小商户也走同一张网络。</p><ul><li>预约上门揽收</li><li>易碎品单独包装</li><li>实时位置查询</li></ul><dl><div><dt>最少寄件</dt><dd class="mono">1 箱</dd></div><div><dt>上门揽收</dt><dd class="mono">当日预约</dd></div></dl><a class="more" href="quote.zh.html">计算运费 →</a></div></div>
+</div></section>
+<section class="hub" aria-labelledby="hub-t"><img src="img/hero.webp" alt="摆满黄色周转箱的分拣中心内部" width="1600" height="1000" loading="lazy">
+ <div class="wrap hub-in"><div class="hub-c rv"><p class="eye mono">PYT MEGA HUB</p><h2 class="h2" id="hub-t">每天120万个箱子<br>经过这里</h2><p>平泽超级枢纽是全国干线的汇聚中心，6台自动分拣机彻夜分拣（虚构设施）。</p>
+  <ul class="hub-s"><li><b class="mono">84,200</b><span>每小时分拣（件）</span></li><li><b class="mono">66,000</b><span>建筑面积（㎡）</span></li><li><b class="mono">132</b><span>装卸月台</span></li><li><b class="mono">24/7</b><span>不间断运营</span></li></ul></div></div>
+</section>
+<section class="sec dark brd"><div class="wrap">
+ <div class="shd"><p class="eye">LINE HAUL</p><h2 class="h2" id="dbT">今晚干线发车情况（示例）</h2><p class="lead2">平泽超级枢纽的发车看板，状态每隔几秒更新。</p></div>
+ <div class="tblw" tabindex="0" role="region" aria-labelledby="dbT"><table class="db"><caption class="sr">干线发车情况示例</caption><thead><tr><th scope="col">出发</th><th scope="col">到达</th><th scope="col">发车时间</th><th scope="col">车辆</th><th scope="col">状态</th></tr></thead><tbody id="dbB"><tr data-i="0"><td class="mono">ICN</td><td class="mono">→ BSN</td><td class="mono">23:10</td><td class="mono">T-201</td><td><span class="st" data-s="0">装车中</span></td></tr><tr data-i="1"><td class="mono">PYT</td><td class="mono">→ DGU</td><td class="mono">23:25</td><td class="mono">T-214</td><td><span class="st" data-s="0">装车中</span></td></tr><tr data-i="2"><td class="mono">PYT</td><td class="mono">→ GWJ</td><td class="mono">23:40</td><td class="mono">T-230</td><td><span class="st" data-s="0">装车中</span></td></tr><tr data-i="3"><td class="mono">DJN</td><td class="mono">→ BSN</td><td class="mono">00:05</td><td class="mono">T-305</td><td><span class="st" data-s="0">装车中</span></td></tr><tr data-i="4"><td class="mono">PYT</td><td class="mono">→ ICN</td><td class="mono">00:20</td><td class="mono">T-118</td><td><span class="st" data-s="0">装车中</span></td></tr><tr data-i="5"><td class="mono">GWJ</td><td class="mono">→ DJN</td><td class="mono">00:45</td><td class="mono">T-412</td><td><span class="st" data-s="0">装车中</span></td></tr></tbody></table></div>
+ <p class="db-l" aria-hidden="true"><span class="st" data-s="0">装车中</span><span class="st" data-s="1">已发车</span><span class="st" data-s="2">运输中</span><span class="st" data-s="3">已到达</span></p>
+</div></section>
 <section class="sec"><div class="wrap two"><figure class="pic"><img src="img/truck.webp" alt="行驶在高速公路上的货车" loading="lazy" width="1200" height="900"></figure><div><div class="shd "><p class="eye">QUOTE</p><h2 class="h2">马上算算运费</h2><p class="lead2">只需输入出发地、目的地、重量和体积，即可得到预估运费。</p></div><a class="btn b-ac" href="quote.zh.html">运费计算器 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 </main>
 <footer class="ft"><div class="wrap">
@@ -78,6 +115,21 @@ const info={ICN:'衔接航空货运 · 首都圈北部',PYT:'国内最大分拣�
 const pick=g=>{$$('.hb').forEach(x=>x.classList.toggle('on',x===g));const h=HB.find(x=>x[0]===g.dataset.h);$('#hi').innerHTML=`<span class="mono">${h[0]}</span><b>${h[1]}</b><small>${info[h[0]]}</small>`};
 $$('.hb').forEach(g=>{g.addEventListener('click',()=>pick(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
 $('#tq').addEventListener('submit',e=>{const v=$('#tn').value.trim();if(!v){e.preventDefault();say('请输入运单号','例：2026-1225-0042')}});</script>
+<script>/* 하루 흐름 · 업종 탭 · 전광판 */
+(()=>{const L=[...document.querySelectorAll('#dy .dy-s li')];if(!L.length)return;
+const sel=k=>{L.forEach((li,j)=>{li.classList.toggle('on',j===k);li.classList.toggle('done',j<k);li.querySelector('button').setAttribute('aria-pressed',String(j===k))});document.getElementById('dyFill').style.width=(k/(L.length-1)*100)+'%'};
+const order=[1080,1260,1390,1680,1950,2280];
+const cur=()=>{const d=new Date();let m=d.getHours()*60+d.getMinutes();if(m<1080)m+=1440;let k=0;order.forEach((v,j)=>{if(m>=v)k=j});if(m>=2280+120)k=0;return k};
+const tick=()=>{const d=new Date();document.getElementById('dyClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let auto=true;L.forEach((li,j)=>li.querySelector('button').addEventListener('click',()=>{auto=false;sel(j)}));
+sel(cur());tick();setInterval(()=>{tick();if(auto)sel(cur())},30000);
+const tabs=[...document.querySelectorAll('.in-t [role=tab]')];
+const go=k=>{tabs.forEach((t,j)=>{const on=j===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[k].focus({preventScroll:true})};
+tabs.forEach((t,j)=>{t.addEventListener('click',()=>go(j));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go((j+1)%tabs.length)}if(e.key==='ArrowLeft'){e.preventDefault();go((j+tabs.length-1)%tabs.length)}})});
+const lab=[...document.querySelectorAll('.db-l .st')].map(x=>x.textContent);const R=[...document.querySelectorAll('#dbB tr')];const st=[2,1,0,0,0,0];
+const paint=()=>R.forEach((r,j)=>{const b=r.querySelector('.st');b.dataset.s=st[j];b.textContent=lab[st[j]]});paint();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const j=Math.floor(Math.random()*R.length);st[j]=(st[j]+1)%4;paint()},2600)})();
+</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 </body>
 </html>

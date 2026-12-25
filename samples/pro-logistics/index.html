@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-logistics/">
@@ -61,7 +61,44 @@
 </div></section>
 <section class="tick" aria-hidden="true"><div class="tk mono">ICN→BSN 간선 출발 23:10 · PYT 분류 처리 84,200건/시간 · DGU 도착 정시율 98.6% · GWJ→BSN 간선 대기 2대 · 오늘 출고 1,204,330건 (예시) · ICN→BSN 간선 출발 23:10 · PYT 분류 처리 84,200건/시간 · DGU 도착 정시율 98.6% · GWJ→BSN 간선 대기 2대 · 오늘 출고 1,204,330건 (예시)</div></section>
 <section class="sec"><div class="wrap"><div class="shd c"><p class="eye">SERVICE</p><h2 class="h2">보내는 방식 네 가지</h2></div><ul class="cards c4"><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7z"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg></span><h3>기업 택배</h3><p>하루 100건부터 · 다음 날 도착</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><h3>팔레트 화물</h3><p>1 – 20팔레트 · 전용 차량</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span><h3>풀필먼트</h3><p>보관 · 포장 · 출고 대행</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></span><h3>수출입 연계</h3><p>부산항 · 인천공항 연결</p></li></ul></div></section>
+<section class="sec day" id="day"><div class="wrap">
+ <div class="shd c"><p class="eye">ONE DAY</p><h2 class="h2">상자 하나의 하루</h2><p class="lead2">오후 6시에 맡긴 상자가 다음 날 받는 분 손에 닿기까지의 흐름이에요 (예시 기준).</p></div>
+ <div class="dy" id="dy">
+  <div class="dy-bar" aria-hidden="true"><i id="dyFill"></i></div>
+  <ol class="dy-s">
+   <li><button type="button" data-t="18:00" data-m="1080"><span class="mono">18:00</span><b>집하 마감</b></button><p>판매자 창고와 편의점에서 상자를 모아요. 이 시간까지 들어오면 다음 날 도착 대상이에요.</p></li>
+   <li><button type="button" data-t="21:00" data-m="1260"><span class="mono">21:00</span><b>허브 입고</b></button><p>지역 터미널에서 평택 메가허브로 모여요. 상자마다 바코드로 무게와 부피를 다시 재요.</p></li>
+   <li><button type="button" data-t="23:10" data-m="1390"><span class="mono">23:10</span><b>간선 출발</b></button><p>자동 분류기를 거친 상자가 지역별 대형 트럭에 실려 전국으로 출발해요.</p></li>
+   <li><button type="button" data-t="04:00" data-m="240"><span class="mono">04:00</span><b>지역 분류</b></button><p>도착한 지역 허브에서 동네 단위로 한 번 더 나눠요.</p></li>
+   <li><button type="button" data-t="08:30" data-m="510"><span class="mono">08:30</span><b>배송 출발</b></button><p>배송 기사님 차량에 실려 출발하고, 받는 분께 도착 예정 시간을 알려 드려요.</p></li>
+   <li><button type="button" data-t="14:00" data-m="840"><span class="mono">14:00</span><b>도착 완료</b></button><p>평균 도착 시각이에요. 사진과 함께 배송 완료 알림을 보내 드려요.</p></li>
+  </ol>
+  <p class="dy-now"><span class="mono" id="dyClock">--:--</span> <span id="dyNow">지금은 이 단계가 진행 중이에요</span></p>
+ </div>
+</div></section>
 <section class="sec dark"><div class="wrap two"><div><div class="shd "><p class="eye">NUMBERS</p><h2 class="h2">숫자로 보는 하루 (예시)</h2></div><ul class="stats"><li class="rv"><b data-n="120">120</b><span>만 건</span><p>하루 처리량</p></li><li class="rv"><b data-n="98.6">98.6</b><span>%</span><p>익일 도착률</p></li><li class="rv"><b data-n="5">5</b><span>개</span><p>전국 허브</p></li><li class="rv"><b data-n="340">340</b><span>대</span><p>간선 차량</p></li></ul></div><figure class="pic"><img src="img/wh.webp" alt="선반이 늘어선 물류 창고" loading="lazy" width="1200" height="900"></figure></div></section>
+<section class="sec ind" id="industry"><div class="wrap">
+ <div class="shd"><p class="eye">INDUSTRY</p><h2 class="h2">업종에 맞춰 설계해요</h2></div>
+ <div class="in-t" role="tablist" aria-label="업종 선택">
+  <button type="button" role="tab" aria-selected="true" aria-controls="in0" id="it0">이커머스</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in1" id="it1" tabindex="-1">유통 · B2B</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in2" id="it2" tabindex="-1">수출입</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in3" id="it3" tabindex="-1">소량 · 개인</button>
+ </div>
+ <div class="in-p" role="tabpanel" id="in0" aria-labelledby="it0"><figure><img src="img/pack.webp" alt="쌓여 있는 택배 상자" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>주문이 몰려도 오늘 출고</h3><p>쇼핑몰과 주문 연동, 합포장, 반품까지 한 번에 맡길 수 있어요.</p><ul><li>주문 연동 후 평균 2시간 안에 출고</li><li>행사 기간 물량 3배까지 대응</li><li>반품 회수 · 검수 · 재입고</li></ul><dl><div><dt>출고 정확도</dt><dd class="mono">99.9%</dd></div><div><dt>당일 출고 마감</dt><dd class="mono">15:00</dd></div></dl><a class="more" href="fulfill.html">풀필먼트 자세히 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in1" aria-labelledby="it1" hidden><figure><img src="img/box.webp" alt="선반이 길게 이어진 물류 창고" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>팔레트 단위 정기 배송</h3><p>매장과 대리점에 정해진 요일, 정해진 시간에 맞춰 납품해요.</p><ul><li>팔레트 · 롤테이너 단위 운송</li><li>매장별 납품 시간 지정</li><li>재고 현황 매일 공유</li></ul><dl><div><dt>정시 납품률</dt><dd class="mono">98.2%</dd></div><div><dt>보관 면적</dt><dd class="mono">42,000㎡</dd></div></dl><a class="more" href="service.html">기업 물류 자세히 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in2" aria-labelledby="it2" hidden><figure><img src="img/port.webp" alt="컨테이너가 가득한 항만 터미널" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>항만에서 창고까지 한 번에</h3><p>부산 항만 허브에서 통관 서류 준비부터 내륙 운송까지 이어서 처리해요.</p><ul><li>수출입 서류 준비 지원</li><li>컨테이너 내륙 운송</li><li>보세 구역 보관 연계</li></ul><dl><div><dt>항만 연계 허브</dt><dd class="mono">BSN</dd></div><div><dt>컨테이너 처리</dt><dd class="mono">1,800 TEU/월</dd></div></dl><a class="more" href="network.html">거점 네트워크 보기 →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in3" aria-labelledby="it3" hidden><figure><img src="img/road.webp" alt="산길 고속도로를 달리는 화물차" width="1600" height="900" loading="lazy"></figure><div class="in-c"><h3>한 상자도 똑같이 꼼꼼하게</h3><p>개인 발송과 소규모 사업자도 같은 네트워크로 보내요.</p><ul><li>방문 접수 예약</li><li>깨지기 쉬운 물건 별도 포장</li><li>실시간 위치 조회</li></ul><dl><div><dt>최소 발송</dt><dd class="mono">1 박스</dd></div><div><dt>방문 접수</dt><dd class="mono">당일 예약</dd></div></dl><a class="more" href="quote.html">운임 계산하기 →</a></div></div>
+</div></section>
+<section class="hub" aria-labelledby="hub-t"><img src="img/hero.webp" alt="노란 상자가 가득한 분류 센터 내부" width="1600" height="1000" loading="lazy">
+ <div class="wrap hub-in"><div class="hub-c rv"><p class="eye mono">PYT MEGA HUB</p><h2 class="h2" id="hub-t">하루 120만 상자가<br>지나가는 곳</h2><p>평택 메가허브는 전국 간선이 모두 모이는 중심이에요. 자동 분류기 6대가 밤새 상자를 나눠요 (가상 시설).</p>
+  <ul class="hub-s"><li><b class="mono">84,200</b><span>시간당 분류 (건)</span></li><li><b class="mono">66,000</b><span>연면적 (㎡)</span></li><li><b class="mono">132</b><span>상하차 도크</span></li><li><b class="mono">24/7</b><span>무중단 운영</span></li></ul></div></div>
+</section>
+<section class="sec dark brd"><div class="wrap">
+ <div class="shd"><p class="eye">LINE HAUL</p><h2 class="h2" id="dbT">오늘 밤 간선 출발 현황 (예시)</h2><p class="lead2">평택 메가허브 기준 출발 전광판이에요. 몇 초마다 상태가 바뀌어요.</p></div>
+ <div class="tblw" tabindex="0" role="region" aria-labelledby="dbT"><table class="db"><caption class="sr">간선 출발 현황 예시</caption><thead><tr><th scope="col">출발</th><th scope="col">도착</th><th scope="col">출발 시각</th><th scope="col">차량</th><th scope="col">상태</th></tr></thead><tbody id="dbB"><tr data-i="0"><td class="mono">ICN</td><td class="mono">→ BSN</td><td class="mono">23:10</td><td class="mono">T-201</td><td><span class="st" data-s="0">적재 중</span></td></tr><tr data-i="1"><td class="mono">PYT</td><td class="mono">→ DGU</td><td class="mono">23:25</td><td class="mono">T-214</td><td><span class="st" data-s="0">적재 중</span></td></tr><tr data-i="2"><td class="mono">PYT</td><td class="mono">→ GWJ</td><td class="mono">23:40</td><td class="mono">T-230</td><td><span class="st" data-s="0">적재 중</span></td></tr><tr data-i="3"><td class="mono">DJN</td><td class="mono">→ BSN</td><td class="mono">00:05</td><td class="mono">T-305</td><td><span class="st" data-s="0">적재 중</span></td></tr><tr data-i="4"><td class="mono">PYT</td><td class="mono">→ ICN</td><td class="mono">00:20</td><td class="mono">T-118</td><td><span class="st" data-s="0">적재 중</span></td></tr><tr data-i="5"><td class="mono">GWJ</td><td class="mono">→ DJN</td><td class="mono">00:45</td><td class="mono">T-412</td><td><span class="st" data-s="0">적재 중</span></td></tr></tbody></table></div>
+ <p class="db-l" aria-hidden="true"><span class="st" data-s="0">적재 중</span><span class="st" data-s="1">출발</span><span class="st" data-s="2">운행 중</span><span class="st" data-s="3">도착</span></p>
+</div></section>
 <section class="sec"><div class="wrap two"><figure class="pic"><img src="img/truck.webp" alt="고속도로를 달리는 화물차" loading="lazy" width="1200" height="900"></figure><div><div class="shd "><p class="eye">QUOTE</p><h2 class="h2">운임, 바로 계산해 보세요</h2><p class="lead2">출발지 · 도착지 · 무게 · 부피만 넣으면 예상 운임이 나와요.</p></div><a class="btn b-ac" href="quote.html">운임 계산기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 </main>
 <footer class="ft"><div class="wrap">
@@ -78,6 +115,21 @@ const info={ICN:'항공 화물 연계 · 수도권 북부',PYT:'국내 최대 �
 const pick=g=>{$$('.hb').forEach(x=>x.classList.toggle('on',x===g));const h=HB.find(x=>x[0]===g.dataset.h);$('#hi').innerHTML=`<span class="mono">${h[0]}</span><b>${h[1]}</b><small>${info[h[0]]}</small>`};
 $$('.hb').forEach(g=>{g.addEventListener('click',()=>pick(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
 $('#tq').addEventListener('submit',e=>{const v=$('#tn').value.trim();if(!v){e.preventDefault();say('운송장 번호를 넣어 주세요','예: 2026-1225-0042')}});</script>
+<script>/* 하루 흐름 · 업종 탭 · 전광판 */
+(()=>{const L=[...document.querySelectorAll('#dy .dy-s li')];if(!L.length)return;
+const sel=k=>{L.forEach((li,j)=>{li.classList.toggle('on',j===k);li.classList.toggle('done',j<k);li.querySelector('button').setAttribute('aria-pressed',String(j===k))});document.getElementById('dyFill').style.width=(k/(L.length-1)*100)+'%'};
+const order=[1080,1260,1390,1680,1950,2280];
+const cur=()=>{const d=new Date();let m=d.getHours()*60+d.getMinutes();if(m<1080)m+=1440;let k=0;order.forEach((v,j)=>{if(m>=v)k=j});if(m>=2280+120)k=0;return k};
+const tick=()=>{const d=new Date();document.getElementById('dyClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let auto=true;L.forEach((li,j)=>li.querySelector('button').addEventListener('click',()=>{auto=false;sel(j)}));
+sel(cur());tick();setInterval(()=>{tick();if(auto)sel(cur())},30000);
+const tabs=[...document.querySelectorAll('.in-t [role=tab]')];
+const go=k=>{tabs.forEach((t,j)=>{const on=j===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[k].focus({preventScroll:true})};
+tabs.forEach((t,j)=>{t.addEventListener('click',()=>go(j));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go((j+1)%tabs.length)}if(e.key==='ArrowLeft'){e.preventDefault();go((j+tabs.length-1)%tabs.length)}})});
+const lab=[...document.querySelectorAll('.db-l .st')].map(x=>x.textContent);const R=[...document.querySelectorAll('#dbB tr')];const st=[2,1,0,0,0,0];
+const paint=()=>R.forEach((r,j)=>{const b=r.querySelector('.st');b.dataset.s=st[j];b.textContent=lab[st[j]]});paint();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const j=Math.floor(Math.random()*R.length);st[j]=(st[j]+1)%4;paint()},2600)})();
+</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226f">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-logistics/">
@@ -61,7 +61,44 @@
 </div></section>
 <section class="tick" aria-hidden="true"><div class="tk mono">ICN→BSN trunk departs 23:10 · PYT sorting 84,200/hr · DGU on-time arrival 98.6% · GWJ→BSN trunk 2 trucks waiting · Shipped today 1,204,330 (sample) · ICN→BSN trunk departs 23:10 · PYT sorting 84,200/hr · DGU on-time arrival 98.6% · GWJ→BSN trunk 2 trucks waiting · Shipped today 1,204,330 (sample)</div></section>
 <section class="sec"><div class="wrap"><div class="shd c"><p class="eye">SERVICE</p><h2 class="h2">Four ways to ship</h2></div><ul class="cards c4"><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7z"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg></span><h3>Business parcels</h3><p>From 100 a day · next-day delivery</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></span><h3>Pallet freight</h3><p>1 – 20 pallets · dedicated trucks</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span><h3>Fulfillment</h3><p>Storage, packing and shipping for you</p></li><li class="rv"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg></span><h3>Import/export links</h3><p>Connected to Busan Port and Incheon Airport</p></li></ul></div></section>
+<section class="sec day" id="day"><div class="wrap">
+ <div class="shd c"><p class="eye">ONE DAY</p><h2 class="h2">A day in the life of one box</h2><p class="lead2">How a box handed over at 6 p.m. reaches the recipient the next day (sample timeline).</p></div>
+ <div class="dy" id="dy">
+  <div class="dy-bar" aria-hidden="true"><i id="dyFill"></i></div>
+  <ol class="dy-s">
+   <li><button type="button" data-t="18:00" data-m="1080"><span class="mono">18:00</span><b>Pickup cutoff</b></button><p>We collect boxes from seller warehouses and convenience stores. Anything in by this time is set for next-day delivery.</p></li>
+   <li><button type="button" data-t="21:00" data-m="1260"><span class="mono">21:00</span><b>Hub arrival</b></button><p>Boxes gather at the Pyeongtaek Mega Hub from regional terminals. Each one is re-weighed and measured by barcode.</p></li>
+   <li><button type="button" data-t="23:10" data-m="1390"><span class="mono">23:10</span><b>Line-haul departs</b></button><p>After the automated sorters, boxes are loaded onto large regional trucks and head out nationwide.</p></li>
+   <li><button type="button" data-t="04:00" data-m="240"><span class="mono">04:00</span><b>Regional sort</b></button><p>At the destination hub, boxes are sorted again down to the neighborhood level.</p></li>
+   <li><button type="button" data-t="08:30" data-m="510"><span class="mono">08:30</span><b>Out for delivery</b></button><p>Boxes leave on the driver's van, and recipients get an estimated arrival time.</p></li>
+   <li><button type="button" data-t="14:00" data-m="840"><span class="mono">14:00</span><b>Delivered</b></button><p>Average arrival time. We send a delivery notice with a photo.</p></li>
+  </ol>
+  <p class="dy-now"><span class="mono" id="dyClock">--:--</span> <span id="dyNow">This step is in progress right now</span></p>
+ </div>
+</div></section>
 <section class="sec dark"><div class="wrap two"><div><div class="shd "><p class="eye">NUMBERS</p><h2 class="h2">A day in numbers (sample)</h2></div><ul class="stats"><li class="rv"><b data-n="1.2">1.2</b><span>M</span><p>Parcels per day</p></li><li class="rv"><b data-n="98.6">98.6</b><span>%</span><p>Next-day delivery rate</p></li><li class="rv"><b data-n="5">5</b><span></span><p>Hubs nationwide</p></li><li class="rv"><b data-n="340">340</b><span></span><p>Line-haul trucks</p></li></ul></div><figure class="pic"><img src="img/wh.webp" alt="A warehouse lined with shelves" loading="lazy" width="1200" height="900"></figure></div></section>
+<section class="sec ind" id="industry"><div class="wrap">
+ <div class="shd"><p class="eye">INDUSTRY</p><h2 class="h2">Designed around your industry</h2></div>
+ <div class="in-t" role="tablist" aria-label="Choose an industry">
+  <button type="button" role="tab" aria-selected="true" aria-controls="in0" id="it0">E-commerce</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in1" id="it1" tabindex="-1">Retail · B2B</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in2" id="it2" tabindex="-1">Import & export</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="in3" id="it3" tabindex="-1">Small parcels · personal</button>
+ </div>
+ <div class="in-p" role="tabpanel" id="in0" aria-labelledby="it0"><figure><img src="img/pack.webp" alt="Stacked parcel boxes" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>Shipped today, even at peak</h3><p>Connect your store and hand over order sync, combined packing and returns in one place.</p><ul><li>Average 2-hour dispatch after order sync</li><li>Handles up to 3× volume during sales</li><li>Return pickup · inspection · restocking</li></ul><dl><div><dt>Shipping accuracy</dt><dd class="mono">99.9%</dd></div><div><dt>Same-day cutoff</dt><dd class="mono">15:00</dd></div></dl><a class="more" href="fulfill.en.html">More on fulfillment →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in1" aria-labelledby="it1" hidden><figure><img src="img/box.webp" alt="A warehouse with long rows of shelving" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>Scheduled pallet deliveries</h3><p>We deliver to stores and dealers on set days and at set times.</p><ul><li>Pallet and roll-cage transport</li><li>Delivery windows per store</li><li>Daily inventory reports</li></ul><dl><div><dt>On-time delivery</dt><dd class="mono">98.2%</dd></div><div><dt>Storage area</dt><dd class="mono">42,000㎡</dd></div></dl><a class="more" href="service.en.html">More on business logistics →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in2" aria-labelledby="it2" hidden><figure><img src="img/port.webp" alt="A port terminal packed with containers" width="1200" height="900" loading="lazy"></figure><div class="in-c"><h3>From port to warehouse in one flow</h3><p>At the Busan port hub we handle everything from customs paperwork to inland transport.</p><ul><li>Help preparing trade documents</li><li>Inland container haulage</li><li>Linked bonded storage</li></ul><dl><div><dt>Port-linked hub</dt><dd class="mono">BSN</dd></div><div><dt>Containers handled</dt><dd class="mono">1,800 TEU/mo</dd></div></dl><a class="more" href="network.en.html">See our network →</a></div></div>
+ <div class="in-p" role="tabpanel" id="in3" aria-labelledby="it3" hidden><figure><img src="img/road.webp" alt="A truck on a mountain highway" width="1600" height="900" loading="lazy"></figure><div class="in-c"><h3>Just as careful with a single box</h3><p>Individuals and small businesses ship on the same network.</p><ul><li>Book a pickup</li><li>Extra packing for fragile items</li><li>Live location tracking</li></ul><dl><div><dt>Minimum</dt><dd class="mono">1 box</dd></div><div><dt>Pickup</dt><dd class="mono">Same-day booking</dd></div></dl><a class="more" href="quote.en.html">Calculate a rate →</a></div></div>
+</div></section>
+<section class="hub" aria-labelledby="hub-t"><img src="img/hero.webp" alt="Inside a sorting center full of yellow crates" width="1600" height="1000" loading="lazy">
+ <div class="wrap hub-in"><div class="hub-c rv"><p class="eye mono">PYT MEGA HUB</p><h2 class="h2" id="hub-t">Where 1.2 million boxes<br>pass through each day</h2><p>The Pyeongtaek Mega Hub is where every line-haul route meets. Six automated sorters work through the night (fictional facility).</p>
+  <ul class="hub-s"><li><b class="mono">84,200</b><span>Sorted per hour</span></li><li><b class="mono">66,000</b><span>Floor area (㎡)</span></li><li><b class="mono">132</b><span>Loading docks</span></li><li><b class="mono">24/7</b><span>Non-stop operation</span></li></ul></div></div>
+</section>
+<section class="sec dark brd"><div class="wrap">
+ <div class="shd"><p class="eye">LINE HAUL</p><h2 class="h2" id="dbT">Tonight's line-haul departures (sample)</h2><p class="lead2">A departure board for the Pyeongtaek Mega Hub. Statuses change every few seconds.</p></div>
+ <div class="tblw" tabindex="0" role="region" aria-labelledby="dbT"><table class="db"><caption class="sr">Sample line-haul departures</caption><thead><tr><th scope="col">Origin</th><th scope="col">Arrival</th><th scope="col">Departs</th><th scope="col">Truck</th><th scope="col">Status</th></tr></thead><tbody id="dbB"><tr data-i="0"><td class="mono">ICN</td><td class="mono">→ BSN</td><td class="mono">23:10</td><td class="mono">T-201</td><td><span class="st" data-s="0">Loading</span></td></tr><tr data-i="1"><td class="mono">PYT</td><td class="mono">→ DGU</td><td class="mono">23:25</td><td class="mono">T-214</td><td><span class="st" data-s="0">Loading</span></td></tr><tr data-i="2"><td class="mono">PYT</td><td class="mono">→ GWJ</td><td class="mono">23:40</td><td class="mono">T-230</td><td><span class="st" data-s="0">Loading</span></td></tr><tr data-i="3"><td class="mono">DJN</td><td class="mono">→ BSN</td><td class="mono">00:05</td><td class="mono">T-305</td><td><span class="st" data-s="0">Loading</span></td></tr><tr data-i="4"><td class="mono">PYT</td><td class="mono">→ ICN</td><td class="mono">00:20</td><td class="mono">T-118</td><td><span class="st" data-s="0">Loading</span></td></tr><tr data-i="5"><td class="mono">GWJ</td><td class="mono">→ DJN</td><td class="mono">00:45</td><td class="mono">T-412</td><td><span class="st" data-s="0">Loading</span></td></tr></tbody></table></div>
+ <p class="db-l" aria-hidden="true"><span class="st" data-s="0">Loading</span><span class="st" data-s="1">Departed</span><span class="st" data-s="2">En route</span><span class="st" data-s="3">Arrived</span></p>
+</div></section>
 <section class="sec"><div class="wrap two"><figure class="pic"><img src="img/truck.webp" alt="A truck on the highway" loading="lazy" width="1200" height="900"></figure><div><div class="shd "><p class="eye">QUOTE</p><h2 class="h2">Calculate your rate now</h2><p class="lead2">Enter origin, destination, weight and size to see an estimated rate.</p></div><a class="btn b-ac" href="quote.en.html">Rate calculator <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
 </main>
 <footer class="ft"><div class="wrap">
@@ -78,6 +115,21 @@ const info={ICN:'Air cargo links · northern capital area',PYT:'Largest sorting 
 const pick=g=>{$$('.hb').forEach(x=>x.classList.toggle('on',x===g));const h=HB.find(x=>x[0]===g.dataset.h);$('#hi').innerHTML=`<span class="mono">${h[0]}</span><b>${h[1]}</b><small>${info[h[0]]}</small>`};
 $$('.hb').forEach(g=>{g.addEventListener('click',()=>pick(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
 $('#tq').addEventListener('submit',e=>{const v=$('#tn').value.trim();if(!v){e.preventDefault();say('Please enter a waybill number','e.g. 2026-1225-0042')}});</script>
+<script>/* 하루 흐름 · 업종 탭 · 전광판 */
+(()=>{const L=[...document.querySelectorAll('#dy .dy-s li')];if(!L.length)return;
+const sel=k=>{L.forEach((li,j)=>{li.classList.toggle('on',j===k);li.classList.toggle('done',j<k);li.querySelector('button').setAttribute('aria-pressed',String(j===k))});document.getElementById('dyFill').style.width=(k/(L.length-1)*100)+'%'};
+const order=[1080,1260,1390,1680,1950,2280];
+const cur=()=>{const d=new Date();let m=d.getHours()*60+d.getMinutes();if(m<1080)m+=1440;let k=0;order.forEach((v,j)=>{if(m>=v)k=j});if(m>=2280+120)k=0;return k};
+const tick=()=>{const d=new Date();document.getElementById('dyClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let auto=true;L.forEach((li,j)=>li.querySelector('button').addEventListener('click',()=>{auto=false;sel(j)}));
+sel(cur());tick();setInterval(()=>{tick();if(auto)sel(cur())},30000);
+const tabs=[...document.querySelectorAll('.in-t [role=tab]')];
+const go=k=>{tabs.forEach((t,j)=>{const on=j===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});tabs[k].focus({preventScroll:true})};
+tabs.forEach((t,j)=>{t.addEventListener('click',()=>go(j));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go((j+1)%tabs.length)}if(e.key==='ArrowLeft'){e.preventDefault();go((j+tabs.length-1)%tabs.length)}})});
+const lab=[...document.querySelectorAll('.db-l .st')].map(x=>x.textContent);const R=[...document.querySelectorAll('#dbB tr')];const st=[2,1,0,0,0,0];
+const paint=()=>R.forEach((r,j)=>{const b=r.querySelector('.st');b.dataset.s=st[j];b.textContent=lab[st[j]]});paint();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const j=Math.floor(Math.random()*R.length);st[j]=(st[j]+1)%4;paint()},2600)})();
+</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 </body>
 </html>
