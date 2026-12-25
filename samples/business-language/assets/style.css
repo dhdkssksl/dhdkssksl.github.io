@@ -180,4 +180,3 @@ header{background:#ffffffeb;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
-footer .logo .oa-mark{background:#fff;border-radius:10px;padding:4px}
