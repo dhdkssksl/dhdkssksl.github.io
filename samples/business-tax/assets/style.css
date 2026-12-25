@@ -224,7 +224,7 @@ header{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdr
 .tc-l{margin-top:8px;display:grid;gap:6px}
 .tc-l li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;font-size:15px}
 .tc-l li b{font-family:var(--num);min-width:52px;color:var(--ac);font-weight:800}
-.tc-l li.past{opacity:.55}
+.tc-l li.past{opacity:.9}
 .tc-note{margin-top:14px;font-size:13px;color:var(--sub);line-height:1.6}
 @media (max-width:960px){.hx-g{grid-template-columns:1fr;gap:36px}.hero.hx{padding:44px 0 30px}}
 @media (max-width:480px){.tcal{padding:18px;border-radius:22px}.tc-m{gap:6px}.tc-m button{height:46px;font-size:14px}.tc-d{font-size:38px}}

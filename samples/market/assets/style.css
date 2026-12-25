@@ -1,6 +1,6 @@
 /* 오안나니 마켓 — E-COMMERCE 샘플 (samples/shop 스타일 + 마켓 테마) */
 :root{--bg:#f6f3ea;--bg2:#ece6d6;--card:#fff;--ink:#1d2a1f;--sub:#4f5a4f;--mut:#61675f;--line:rgba(29,42,31,.13);--line2:rgba(29,42,31,.07);
---acc:#2e6b3f;--lime:#f2c94c;--sale:#e04a2b;--en:'Bricolage Grotesque','Pretendard Variable',Pretendard,sans-serif;--se:'Fraunces',Georgia,serif;
+--acc:#2e6b3f;--lime:#f2c94c;--sale:#c34025;--en:'Bricolage Grotesque','Pretendard Variable',Pretendard,sans-serif;--se:'Fraunces',Georgia,serif;
 --r:18px;--ease:cubic-bezier(.2,.7,.2,1);--hd:104px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -337,7 +337,7 @@ section{position:relative}
 /* newsletter + footer */
 .nl{padding:90px 0;background:var(--acc);color:#fff}
 .nl-in{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.nl .kick{color:rgba(255,255,255,.75)}.nl .kick::before{background:var(--lime)}
+.nl .kick{color:rgba(255,255,255,.9)}.nl .kick::before{background:var(--lime)}
 .nl h2{font-size:clamp(28px,3.4vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1.18;margin-top:14px}
 .nl h2 em{color:var(--lime)}
 .nl-in > *,.nl-f > *{min-width:0}
@@ -345,7 +345,7 @@ section{position:relative}
 .nl-f input{height:56px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:0 24px;font-size:15px;outline:none}
 .nl-f input::placeholder{color:rgba(255,255,255,.55)}.nl-f input:focus{border-color:var(--lime)}
 .nl-f .btn{--h:56px;background:var(--lime);color:var(--ink)}.nl-f .btn::before{background:#fff}
-.nl-f p{grid-column:1/-1;font-size:13px;opacity:.7;padding-left:6px}
+.nl-f p{grid-column:1/-1;font-size:13px;opacity:.92;padding-left:6px}
 .nl-f.bad input{border-color:#ffb3a3}
 .ft{background:var(--ink);color:#d8d4cc;padding:80px 0 40px;font-size:14px}
 .ft .mk{color:#fff;--mkf:#1d2a1f}.ft .wm b{color:#fff}.ft .wm i{color:var(--lime)}

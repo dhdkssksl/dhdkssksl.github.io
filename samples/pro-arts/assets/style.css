@@ -36,7 +36,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .gnb a{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:6px 0;position:relative}
 .gnb .gt{display:block;overflow:hidden;height:1.25em}
 .gnb .gt i{display:block;font-style:normal;font:500 14.5px/1.25 var(--en);letter-spacing:.02em;transition:transform .45s var(--ease)}
-.gnb small{font-size:11px;opacity:.55;margin-top:2px}
+.gnb small{font-size:11px;opacity:.75;margin-top:2px}
 .gnb a:hover .gt i{transform:translateY(-6%)}
 .gnb a[aria-current]::after{content:"";position:absolute;left:50%;bottom:-6px;width:5px;height:5px;border-radius:50%;background:var(--ac);transform:translateX(-50%)}
 .hcta{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;flex:none}
@@ -235,7 +235,7 @@ html:not(.has-cursor) .cursor{display:none}
 /* news + quick */
 .nv-g{display:grid;grid-template-columns:1.1fr 1fr;gap:60px}
 .nv-tabs{display:flex;align-items:center;gap:24px;margin-bottom:20px}
-.nv-tabs button{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.05em;color:#bbb}.nv-tabs button.on{color:#111}
+.nv-tabs button{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.05em;color:#757575}.nv-tabs button.on{color:#111}
 .nv-plus{margin-left:auto;width:40px;height:40px;border:1px solid #111;display:grid;place-items:center}
 .nv-list{border-top:2px solid #111}.nv-list a{display:flex;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .nv-list a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nv-list time{flex:none;color:var(--mut);font:500 14px var(--en)}.nv-list a:hover span{text-decoration:underline}

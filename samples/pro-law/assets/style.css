@@ -36,7 +36,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .gnb a{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:6px 0;position:relative}
 .gnb .gt{display:block;overflow:hidden;height:1.25em}
 .gnb .gt i{display:block;font-style:normal;font:500 14.5px/1.25 var(--en);letter-spacing:.02em;transition:transform .45s var(--ease)}
-.gnb small{font-size:11px;opacity:.55;margin-top:2px}
+.gnb small{font-size:11px;opacity:.75;margin-top:2px}
 .gnb a:hover .gt i{transform:translateY(-6%)}
 .gnb a[aria-current]::after{content:"";position:absolute;left:50%;bottom:-6px;width:5px;height:5px;border-radius:50%;background:var(--ac);transform:translateX(-50%)}
 .hcta{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;flex:none}

@@ -14,7 +14,7 @@
 <link rel="icon" href="img/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#fbf7f5;--blush:#f4e9e4;--rose:#b5705f;--rose2:#9a5a4b;--ink:#26211f;--mut:#736662;--line:#e8dcd6;--w:#fff}
+:root{--bg:#fbf7f5;--blush:#f4e9e4;--rose:#b5705f;--rose-t:#8b5649;--rose2:#9a5a4b;--ink:#26211f;--mut:#736662;--line:#e8dcd6;--w:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4.5vw,20px)}
 .band{padding:clamp(72px,9vw,128px) 0}
-.kick{display:block;font-size:12px;letter-spacing:.3em;font-weight:600;color:var(--rose);margin-bottom:16px}
+.kick{display:block;font-size:12px;letter-spacing:.3em;font-weight:600;color:var(--rose-t);margin-bottom:16px}
 .lead{color:var(--mut);margin-top:16px;max-width:520px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .b-ink{background:var(--ink);color:#fff}.b-ink:hover{background:var(--rose)}
@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,247,245,.9);backdrop
 .nav{display:flex;align-items:center;gap:28px;height:70px}
 .logo{font-size:19px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;line-height:1.15}
 .logo img{width:46px;height:46px;flex:none}
-.logo i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.2em;color:var(--rose);font-weight:600;margin-top:3px}
+.logo i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.2em;color:var(--rose-t);font-weight:600;margin-top:3px}
 .nav nav{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--mut);font-weight:500}
 .nav nav a:hover{color:var(--ink)}
 .nav .btn{min-height:42px;padding:0 20px;font-size:14px}
@@ -51,7 +51,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,247,245,.9);backdrop
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:end}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero h1{font-size:clamp(44px,7.6vw,104px);line-height:1.02;letter-spacing:-.055em;font-weight:600}
-.hero h1 em{font-style:normal;color:var(--rose);font-weight:300}
+.hero h1 em{font-style:normal;color:var(--rose-t);font-weight:300}
 .hero .lead{font-size:clamp(15px,1.4vw,18px)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 clamp(24px,4vw,56px)}
 .hero figure{margin:0;position:relative}
@@ -64,7 +64,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,247,245,.9);backdrop
 
 .marq{background:var(--ink);color:#f4e9e4;overflow:hidden;white-space:nowrap;padding:18px 0;font-size:clamp(18px,2.2vw,26px);font-weight:300;letter-spacing:.02em}
 .marq div{display:inline-flex;gap:40px;padding-right:40px}
-.marq span::after{content:"✦";margin-left:40px;color:var(--rose);font-size:.7em;vertical-align:middle}
+.marq span::after{content:"✦";margin-left:40px;color:var(--rose-t);font-size:.7em;vertical-align:middle}
 @media(prefers-reduced-motion:no-preference){.marq div{animation:mq 28s linear infinite}}
 @keyframes mq{to{transform:translateX(-100%)}}
 
@@ -73,7 +73,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,247,245,.9);backdrop
 .about img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
 .points{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
 .points li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
-.points b{color:var(--rose);font-weight:600}
+.points b{color:var(--rose-t);font-weight:600}
 .points strong{display:block;font-weight:600}
 .points span{color:var(--mut);font-size:15px}
 
@@ -88,7 +88,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,247,245,.9);backdrop
 .mcard:hover img{transform:scale(1.05)}
 .mcard .in{padding:20px 22px 22px}
 .mcard h3{font-size:19px;letter-spacing:-.02em}
-.mcard small{color:var(--rose);font-size:12px;letter-spacing:.2em;font-weight:600}
+.mcard small{color:var(--rose-t);font-size:12px;letter-spacing:.2em;font-weight:600}
 .mcard dl{margin:12px 0 0;display:grid;gap:8px}
 .mcard dl div{display:flex;align-items:baseline;gap:8px;font-size:15px}
 .mcard dt{color:var(--mut)}
@@ -110,7 +110,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(251,247,245,.9);backdrop
 .team img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
 .steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;counter-reset:s}
 .steps li{background:var(--w);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
-.steps li::before{counter-increment:s;content:"0" counter(s);font-weight:700;color:var(--rose)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-weight:700;color:var(--rose-t)}
 .steps strong{display:block}
 .steps span{font-size:14.5px;color:var(--mut)}
 
