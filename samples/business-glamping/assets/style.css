@@ -177,3 +177,27 @@ h1,.h1,.h2,.logo b{font-family:"Fraunces","Pretendard Variable",serif}.h1 em,.h2
 .cal-g button.in{background:#e3ebd9;border-radius:0}
 @media (max-width:960px){.mg{grid-template-columns:1fr}.sinfo{position:static}.dn{position:static;margin-top:24px}}
 @media (max-width:600px){.kinds{grid-template-columns:1fr 1fr;gap:10px}.moonw{grid-template-columns:1fr}.mo{grid-column:1;grid-row:auto;width:72px;height:72px}.map text{font-size:20px}}
+/* 2026-12 고도화: 1박 2일 */
+.tlr{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;position:relative}
+.tlr::before{content:"";position:absolute;left:0;right:0;top:calc((100% - 0px) * 0);height:0}
+.tlr li{display:flex;flex-direction:column;gap:6px}
+.tlr figure{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;margin-bottom:8px}
+.tlr img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tlr li:hover img{transform:scale(1.06)}
+.tlr time{position:absolute;left:12px;top:12px;background:rgba(15,26,21,.78);color:#fff;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.tlr li:nth-child(n+5) time{background:#f3c46b;color:#17261f}
+.tlr b{font-size:18px}.tlr p{font-size:14px;color:var(--mut);line-height:1.6}
+.tl-n{text-align:center;margin-top:28px;font-size:14px;color:var(--mut)}
+.tl-n span{font-weight:800;color:var(--ac);margin:0 4px}
+@media (max-width:1000px){.tlr{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.tlr{grid-template-columns:repeat(6,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:-24px}.tlr li{scroll-snap-align:start}}
+/* 준비물 */
+.pk2{background:var(--soft)}
+.pkg{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:0 auto}
+.pkc{background:var(--paper);border-radius:var(--r);padding:30px 32px;border:1px solid var(--line)}
+.pkc h3{display:flex;align-items:center;gap:12px;font-size:21px;margin-bottom:16px}
+.pkc h3 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-size:17px}
+.pkc.bring h3 span{background:#c2712a}
+.pkc ul{display:grid;gap:10px}
+.pkc li{padding:12px 14px;background:var(--bg);border-radius:10px;font-weight:600}
+@media (max-width:760px){.pkg{grid-template-columns:1fr}}
