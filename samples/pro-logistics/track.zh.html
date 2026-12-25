@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物流查询 | 连接物流（PROFESSIONAL 示例）</title>
+<meta name="description" content="根据运单号显示配送阶段和运输记录的示例查询页面（虚构企业）。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="连接物流（PROFESSIONAL 示例）">
+<meta property="og:title" content="物流查询 | 连接物流（PROFESSIONAL 示例）">
+<meta property="og:description" content="根据运单号显示配送阶段和运输记录的示例查询页面（虚构企业）。">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/pro-logistics/img/hero.jpg">
+<meta name="theme-color" content="#f3f3f1">
+<link rel="icon" type="image/svg+xml" href="img/brand.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261225">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-logistics/track.html">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/pro-logistics/track.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/pro-logistics/track.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/pro-logistics/track.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;left:16px;bottom:16px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;left:0;bottom:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body class="pg-track "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>中文</span><span class="oa-sr"> 语言</span></summary><ul><li><a href="track.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="track.en.html" hreflang="en" lang="en">English</a></li><li><a href="track.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="track.zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
+<a class="skip" href="#top">跳到正文</a>
+<div class="sample"><span class="s-t">这是用 O ANNANI </span><b>PROFESSIONAL 方案<span class="s-t">（390,000韩元起）</span></b><span class="s-t">制作的8页物流企业示例网站（虚构企业）。</span><span class="s-m" style="display:none"> 示例</span><a href="../">更多<span class="s-t">示例</span></a><a href="../../pricing.html">返回<span class="s-t"> O ANNANI</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.zh.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>连接物流</b><small>IEUM LOGISTICS</small></span></a>
+  <nav class="gnb" aria-label="主菜单"><a href="track.zh.html" aria-current="page">物流查询</a><a href="network.zh.html">物流网络</a><a href="service.zh.html">服务</a><a href="quote.zh.html">运费计算</a><a href="fulfill.zh.html">仓配一体</a><a href="company.zh.html">公司介绍</a><a href="contact.zh.html">合作咨询</a></nav>
+  <div class="hact"><a class="btn b-ac" href="contact.zh.html">合作咨询</a></div>
+  <button class="menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="移动端菜单"><a href="index.zh.html">首页</a><a href="track.zh.html" aria-current="page">物流查询</a><a href="network.zh.html">物流网络</a><a href="service.zh.html">服务</a><a href="quote.zh.html">运费计算</a><a href="fulfill.zh.html">仓配一体</a><a href="company.zh.html">公司介绍</a><a href="contact.zh.html">合作咨询</a><a class="btn b-ac" href="contact.zh.html">合作咨询</a></nav>
+</header>
+<main id="top">
+<section class="ph"><div class="wrap"><p class="eye">TRACKING</p><h1 class="h1">物流查询</h1><p class="lead">输入运单号，即可查看箱子现在的位置。所有结果均为示例。</p></div></section>
+<section class="sec"><div class="wrap">
+ <form class="tq big" id="tq2"><label for="tn2" class="sr">运单号</label><input id="tn2" class="mono" placeholder="运单号" autocomplete="off"><button class="btn b-ac" type="submit">查询</button></form>
+ <div class="trk" id="trk" aria-live="polite" hidden></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.zh.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>连接物流</b><small>IEUM LOGISTICS</small></span></a><p class="fd">连接全国5个枢纽的B2B货运 · 仓配物流（虚构企业）</p></div><div><b>快速链接</b><a href="track.zh.html">物流查询</a><a href="network.zh.html">物流网络</a><a href="service.zh.html">服务</a><a href="quote.zh.html">运费计算</a><a href="fulfill.zh.html">仓配一体</a><a href="company.zh.html">公司介绍</a><a href="contact.zh.html">合作咨询</a></div><div><b>总部</b><span>京畿 ○○市 ○○路 00号（虚构地址）</span><span>1588-0000（示例）</span></div><div><b>营业</b><span>客服中心 工作日 08:00 – 20:00</span><span>枢纽24小时运营（示例）</span></div></div>
+ <p class="fb">这是虚构的物流企业，运单、运费、网点和业绩均为示例。不能实际查询或下单。照片：Unsplash · © 2026 O ANNANI</p>
+</div></footer>
+<button class="totop" type="button" aria-label="回到顶部"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="track.zh.html">物流查询</a><a class="btn b-ac" href="quote.zh.html">运费计算</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">示例网站说明</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>确定</button></div></div>
+
+<script src="assets/app.zh.js?v=20261225"></script>
+<script>const HB=[["ICN", "仁川枢纽", 150, 150], ["PYT", "平泽超级枢纽", 175, 230], ["DJN", "大田枢纽", 265, 330], ["DGU", "大邱枢纽", 400, 380], ["BSN", "釜山港口枢纽", 470, 470], ["GWJ", "光州枢纽", 195, 470]];
+function show(no){const clean=no.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);if(!clean){say('请输入运单号','只能输入数字和 -。');return}
+ let h=0;for(const c of clean)h=(h*33+c.charCodeAt(0))%9973;const from=HB[h%3],to=HB[3+h%3],stage=h%5;
+ const S=[['已揽收','已从寄件人处揽收',from[1]],['干线出发',`${from[0]} → ${to[0]} 干线车辆已出发`,from[1]],['到达枢纽',`${to[1]}分拣中`,to[1]],['派送中','派送员开始派送',to[1].replace(/(超级)?枢纽$/,'')+'地区'],['已送达','已放在门口（示例）','收件人']];
+ const t0=new Date();t0.setHours(t0.getHours()-stage*3-2);
+ $('#trk').hidden=false;$('#trk').innerHTML=`<div class="th"><div><span class="mono">NO. ${esc(clean)}</span><h3>${S[stage][0]}</h3></div><div class="rt mono">${from[0]} <i></i> ${to[0]}</div></div>
+ <div class="pb"><em style="width:${stage/4*100}%"></em>${S.map((s,i)=>`<b class="${i<=stage?'on':''}" style="left:${i*25}%"><span class="sr">${s[0]}</span></b>`).join('')}</div>
+ <ol class="ev">${S.map((s,i)=>{const t=new Date(t0);t.setHours(t.getHours()+i*3);return`<li class="${i<=stage?'on':''}"><time class="mono">${i<=stage?String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0')+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'):'— 预计'}</time><b>${s[0]}</b><span>${s[1]} · ${s[2]}</span></li>`}).reverse().join('')}</ol>
+ <p class="note">这是示例画面。实际服务会与配送系统对接。运单号不会留在地址栏中。</p>`}
+$('#tq2').addEventListener('submit',e=>{e.preventDefault();show($('#tn2').value)});
+const q=new URLSearchParams(location.search).get('no');if(q){$('#tn2').value=q.replace(/[^0-9A-Za-z-]/g,'').slice(0,20);history.replaceState(null,'',location.pathname);show(q)}</script>
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
