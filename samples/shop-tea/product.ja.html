@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商品詳細 | チャダム ティーハウス(E-COMMERCE サンプル)</title>
+<meta name="description" content="味のグラフ、お湯の温度と時間、数量選択と抽出タイマーがある商品詳細(架空のブランド)。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="チャダム ティーハウス(E-COMMERCE サンプル)">
+<meta property="og:title" content="商品詳細 | チャダム ティーハウス(E-COMMERCE サンプル)">
+<meta property="og:description" content="味のグラフ、お湯の温度と時間、数量選択と抽出タイマーがある商品詳細(架空のブランド)。">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/shop-tea/img/hero.jpg">
+<meta name="theme-color" content="#f2ede1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='20' fill='%233f4a2c'/%3E%3Cg fill='none' stroke='%23efe6cf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261225">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/shop-tea/product.html">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/shop-tea/product.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/shop-tea/product.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/shop-tea/product.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;left:16px;bottom:16px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;left:0;bottom:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body class="pg-product "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>JA</span><span class="oa-sr"> 言語</span></summary><ul><li><a href="product.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="product.en.html" hreflang="en" lang="en">English</a></li><li><a href="product.ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="product.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
+<a class="skip" href="#top">本文へスキップ</a>
+<div class="sample"><span class="s-t">オアンナニの</span><b>E-COMMERCE プラン<span class="s-t">(790,000ウォン〜)</span></b><span class="s-t">で制作した5ページのお茶の通販のサンプルサイトです(架空のブランド)。</span><span class="s-m" style="display:none"> サンプル</span><a href="../">ほかの<span class="s-t">サンプル</span></a><a href="../../pricing.html">オアンナニ<span class="s-t">へ戻る</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.ja.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>チャダム ティーハウス</b><small>CHADAM TEA HOUSE</small></span></a>
+  <nav class="gnb" aria-label="メインメニュー"><a href="shop.ja.html">お茶を選ぶ</a><a href="product.ja.html" aria-current="page">今月のお茶</a><a href="story.ja.html">茶畑の話</a><a href="cart.ja.html">カート</a></nav>
+  <div class="hact"><a class="btn b-ac" href="cart.ja.html">カート <span class="cc" data-cc>0</span></a></div>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="モバイルメニュー"><a href="index.ja.html">ホーム</a><a href="shop.ja.html">お茶を選ぶ</a><a href="product.ja.html" aria-current="page">今月のお茶</a><a href="story.ja.html">茶畑の話</a><a href="cart.ja.html">カート</a><a class="btn b-ac" href="cart.ja.html">カート <span class="cc" data-cc>0</span></a></nav>
+</header>
+<main id="top">
+<section class="sec pd"><div class="wrap two top">
+ <div class="pv" id="pv"><img id="pI" src="img/p-t1.webp" alt="" width="900" height="1200"><span class="vt" id="pN"></span></div>
+ <div><p class="eye" id="pK"></p><h1 class="h1" id="pT"></h1><p class="lead" id="pD"></p><b class="price" id="pP"></b>
+  <dl class="spec"><div><dt>容量</dt><dd id="pW"></dd></div><div><dt>お湯の温度</dt><dd id="pC"></dd></div><div><dt>抽出時間</dt><dd id="pS"></dd></div></dl>
+  <div class="radar"><svg viewBox="0 0 220 200" id="rd" role="img"></svg></div>
+  <div class="buy"><div class="stepper" role="group" aria-label="数量"><button type="button" id="qm" aria-label="1つ減らす"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="qv">1</output><button type="button" id="qp" aria-label="1つ増やす"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><button type="button" class="btn b-ac" id="pA" data-add="">カートに入れる</button></div>
+  <p class="note">味と香りの説明は主観的な表現です。健康効果はうたっていません。</p></div></div></section>
+<section class="sec brs"><div class="wrap"><div class="brew"><div class="pot" aria-hidden="true"><div class="liq" id="liq"></div><div class="steam"><i></i><i></i><i></i></div></div>
+ <div class="bi"><p class="eye">BREWING TIMER</p><div class="f"><label for="bt">お茶を選ぶ</label><select id="bt"><option value="0">一番摘み 雨前 · 70℃</option><option value="1">河東 細雀 · 75℃</option><option value="2">ジェクサル発酵茶 · 95℃</option><option value="3">ゆずブレンド · 90℃</option><option value="4">香ばしい玄米緑茶 · 85℃</option><option value="5">木蓮の花茶 · 85℃</option><option value="6">プーアル熟茶 2019 · 100℃</option><option value="7">菊と柿の葉茶 · 90℃</option></select></div>
+ <div class="bnum"><b id="bT" role="timer">1:00</b><span id="bTmp">70℃</span></div><p class="note" id="bH"></p>
+ <div class="bb"><button type="button" class="btn b-ac" id="bGo">抽出スタート</button><button type="button" class="btn b-ln" id="bRs">もう一度</button></div></div></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.ja.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="20" fill="#3f4a2c"/><g fill="none" stroke="#efe6cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h14v6a7 7 0 0 1-14 0zM26 20h3a3 3 0 0 1 0 6h-3M16 10c0 2 2 2 2 4M21 10c0 2 2 2 2 4"/></g></svg><span><b>チャダム ティーハウス</b><small>CHADAM TEA HOUSE</small></span></a><p class="fd">河東の茶畑の茶葉とブレンドティー(架空のブランド)</p></div><div><b>リンク</b><a href="shop.ja.html">お茶を選ぶ</a><a href="product.ja.html">今月のお茶</a><a href="story.ja.html">茶畑の話</a><a href="cart.ja.html">カート</a></div><div><b>カスタマーセンター</b><span>055-000-0000(サンプル)</span><span>平日 10:00 – 17:00</span></div><div><b>配送</b><span>3万ウォン以上で送料無料</span><span>午後2時までのご注文は当日発送(例示)</span></div></div>
+ <p class="fb">架空のお茶ブランドで、効能の表現はせず味と香りだけを説明しています。実際の決済・注文はできません。写真: Unsplash · © 2026 オアンナニ</p>
+</div></footer>
+<button class="totop" type="button" aria-label="ページの先頭へ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="shop.ja.html">お茶を選ぶ</a><a class="btn b-ac" href="cart.ja.html">カート <span class="cc" data-cc>0</span></a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">サンプルサイトのご案内</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>OK</button></div></div>
+
+<script src="assets/app.ja.js?v=20261225"></script>
+<script>const TEAS=[["t1", "一番摘み 雨前", "緑茶", 32000, "50g", 70, 60, [2, 5, 2, 1, 3], "#9db35a", "穀雨の前に摘んだ若葉。草の香りが澄んでいて、後味が甘いです。"], ["t2", "河東 細雀", "緑茶", 24000, "80g", 75, 90, [1, 4, 3, 1, 2], "#7f9a43", "毎日飲みやすい緑茶。香ばしさと草の香りのバランスが良いです。"], ["t3", "ジェクサル発酵茶", "紅茶", 26000, "60g", 95, 180, [2, 1, 4, 3, 4], "#a5522c", "河東式の発酵茶。蜂蜜のような甘みと焼き芋の香り。"], ["t4", "ゆずブレンド", "ブレンド", 19000, "ティーバッグ15個", 90, 180, [2, 1, 1, 5, 4], "#d8a63a", "細雀に南海産ゆずの皮を加えました。"], ["t5", "香ばしい玄米緑茶", "ブレンド", 14000, "ティーバッグ20個", 85, 120, [0, 2, 5, 0, 2], "#b8975a", "炒った玄米の香ばしさ。食後にぴったりです。"], ["t6", "木蓮の花茶", "花茶", 28000, "20g", 85, 150, [5, 1, 1, 2, 3], "#c99aa8", "春の木蓮を炒りました。花の香りが濃いです。"], ["t7", "プーアル熟茶 2019", "紅茶", 38000, "100g", 100, 30, [0, 1, 5, 1, 2], "#5b3324", "深くまろやかな熟茶。何煎淹れても味が残ります。"], ["t8", "菊と柿の葉茶", "花茶", 17000, "ティーバッグ15個", 90, 180, [4, 3, 2, 1, 2], "#cfb04a", "カフェインのないブレンド。ほのかな菊の香り。"]];const CK='chadam-cart-sample';
+const getC=()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return{}}};const setC=c=>{try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}cnt()};
+const cnt=()=>{const n=Object.values(getC()).reduce((a,b)=>a+b,0);$$('[data-cc]').forEach(x=>x.textContent=n)};cnt();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const c=getC(),id=b.dataset.add,q=+(b.dataset.q||1);c[id]=Math.min(20,(c[id]||0)+q);setC(c);const t=TEAS.find(x=>x[0]===id);
+ const toast=$('#toast')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'toast',className:'toast',role:'status'}));toast.innerHTML=`${esc(t[1])}をカートに入れました · <a href="cart.ja.html">カートを見る</a>`;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),2600)});const id=new URLSearchParams(location.search).get('id');const t=TEAS.find(x=>x[0]===id)||TEAS[0];document.title=t[1]+' · チャダム ティーハウス(E-COMMERCE サンプル)';
+$('#pv').style.setProperty('--tc',t[8]);$('#pI').src='img/p-'+t[0]+'.webp';$('#pI').alt=t[1]+'の写真';$('#pN').textContent=t[1];$('#pK').textContent=t[2];$('#pT').textContent=t[1];$('#pD').textContent=t[9];$('#pP').textContent=won(t[3])+' ウォン';$('#pW').textContent=t[4];$('#pC').textContent=t[5]+'℃';$('#pS').textContent=t[6]+'秒';$('#pA').dataset.add=t[0];
+const F=['花','草','香ばしさ','果実','甘さ'],cx=110,cy=105,R=72;const P=(i,r)=>{const a=(i*72-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+$('#rd').setAttribute('aria-label','味のグラフ: '+F.map((f,i)=>`${f} ${t[7][i]}`).join(', ')+'(5点満点)');
+$('#rd').innerHTML=[1,2,3,4,5].map(l=>`<polygon class="rg" points="${F.map((f,i)=>P(i,R*l/5).join(',')).join(' ')}"/>`).join('')+`<polygon class="rvl" style="--tc:${t[8]}" points="${t[7].map((v,i)=>P(i,R*v/5).join(',')).join(' ')}"/>`+F.map((f,i)=>{const[x,y]=P(i,R+16);return`<text x="${x}" y="${y+4}">${f}</text>`}).join('');
+let q=1;const qs=()=>{$('#qv').textContent=q;$('#pA').dataset.q=q};$('#qm').onclick=()=>{q=Math.max(1,q-1);qs()};$('#qp').onclick=()=>{q=Math.min(20,q+1);qs()};qs();
+$('#bt').value=TEAS.indexOf(t);let bs=0,bl=0,brun=null;const bt=$('#bt');function bset(){const t=TEAS[+bt.value];bs=t[6];bl=bs;$('#bTmp').textContent=t[5]+'℃';$('#bH').textContent=t[5]<=75?'沸かしたお湯を少し冷ましてください。別の器に一度移すと約10℃下がります。':t[5]>=95?'沸騰したお湯をそのまま注いでください。':'沸かしたお湯を1分ほど置いてから注いでください。';$('#liq').style.setProperty('--tc',t[8]);bdraw()}
+function bdraw(){$('#bT').textContent=Math.floor(bl/60)+':'+String(bl%60).padStart(2,'0');$('#liq').style.setProperty('--p',(1-bl/bs));}
+function bstop(){clearInterval(brun);brun=null;$('#bGo').textContent='抽出スタート';$('.pot').classList.remove('on')}
+$('#bGo').onclick=()=>{if(brun){bstop();return}if(bl<=0)bl=bs;$('#bGo').textContent='一時停止';$('.pot').classList.add('on');brun=setInterval(()=>{bl--;bdraw();if(bl<=0){bstop();say('お茶が入りました','茶葉を取り出して、温かいうちにどうぞ。2煎目は30秒長く抽出します。')}},1000)};
+$('#bRs').onclick=()=>{bstop();bl=bs;bdraw()};bt.addEventListener('change',()=>{bstop();bset()});bset();</script>
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
