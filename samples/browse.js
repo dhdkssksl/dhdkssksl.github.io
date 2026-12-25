@@ -80,18 +80,9 @@ function render(){
   }
  }
  const count=list.length;
- const size=view==='전체'?(match&&shown===8?3:shown):count;
+ const size=count;
  list=list.slice(0,size);
- $('found').textContent=count+'개 중 '+list.length+'개'+(rec&&count?' · 추천순':'');
- const more=$('nextBatch');
- more.hidden=list.length>=count;
- more.textContent='샘플 '+Math.min(8,count-list.length)+'개 더 보기 ('+list.length+'/'+count+')';
- more.onclick=()=>{
-   const old=list.length;
-   shown=old+8;render();storeState();
-   $('cards').children[old]?.querySelector('.shot')?.focus({preventScroll:true});
-   $('cards').children[old]?.scrollIntoView({block:'nearest'});
- };
+ $('found').textContent=count+'개'+(rec&&count?' · 추천순':'');
  $('cards').innerHTML=list.map((a,index)=>`<article class="tile">
  <a class="shot ${mobile?'portrait':''}" data-visit="${a.key}" href="${a.key}/" aria-label="${a.name} 사이트 열기"><img src="${preview(a)}" loading="${index<2?'eager':'lazy'}" decoding="async" width="${mobile?300:800}" height="${mobile?600:500}" alt="${a.name}"></a>
  <button class="fav" data-save="${a.key}" aria-label="${a.name} 저장"></button>

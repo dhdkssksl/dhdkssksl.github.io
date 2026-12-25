@@ -86,8 +86,6 @@
 #gallery #budget option{background:#211f1d;color:#fff}
 #gallery .counts{top:calc(var(--navH,72px) + 62px)}
 #gallery .planline strong{color:#ff9866}
-#gallery #nextBatch:not([hidden]){display:block;margin:26px auto 0;padding:14px 26px;font-weight:700;border:1px solid #73665e;border-radius:30px}
-#gallery #nextBatch:hover{border-color:#ff9866;color:#ff9866}
 #gallery .tile{scroll-margin-top:calc(var(--navH,72px) + 126px);scroll-margin-bottom:80px}
 @media(max-width:600px){#gallery .timing{display:block;font-size:12px;line-height:1.55;margin:5px 0}.findbar{gap:5px;margin-top:7px}#gallery #budget{font-size:13px;padding:0 3px}#gallery #search::placeholder{font-size:13px}}
 @media(max-height:500px){.findbar,#gallery .counts{position:static}}
