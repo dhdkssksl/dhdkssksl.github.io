@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发电量计算 | 海谈能源（PROFESSIONAL 示例）</title>
+<meta name="description" content="根据地区、屋顶面积、朝向和遮挡计算发电量、节省金额、回收期和碳减排量的模拟器（示例计算 · 虚构企业）。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="海谈能源（PROFESSIONAL 示例）">
+<meta property="og:title" content="发电量计算 | 海谈能源（PROFESSIONAL 示例）">
+<meta property="og:description" content="根据地区、屋顶面积、朝向和遮挡计算发电量、节省金额、回收期和碳减排量的模拟器（示例计算 · 虚构企业）。">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/pro-energy/img/hero.jpg">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" type="image/svg+xml" href="img/brand.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261225">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/pro-energy/simulate.html">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/pro-energy/simulate.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/pro-energy/simulate.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/pro-energy/simulate.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;left:16px;bottom:16px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;left:0;bottom:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body class="pg-simulate "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>中文</span><span class="oa-sr"> 语言</span></summary><ul><li><a href="simulate.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="simulate.en.html" hreflang="en" lang="en">English</a></li><li><a href="simulate.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="simulate.zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
+<a class="skip" href="#top">跳到正文</a>
+<div class="sample"><span class="s-t">这是用 O ANNANI </span><b>PROFESSIONAL 方案<span class="s-t">（390,000韩元起）</span></b><span class="s-t">制作的8页太阳能企业示例网站（虚构企业）。</span><span class="s-m" style="display:none"> 示例</span><a href="../">更多<span class="s-t">示例</span></a><a href="../../pricing.html">返回<span class="s-t"> O ANNANI</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.zh.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>海谈能源</b><small>HAEDAM ENERGY</small></span></a>
+  <nav class="gnb" aria-label="主菜单"><a href="simulate.zh.html" aria-current="page">发电量计算</a><a href="home.zh.html">住宅用</a><a href="biz.zh.html">企业 · 工厂</a><a href="process.zh.html">安装流程</a><a href="cases.zh.html">安装案例</a><a href="about.zh.html">公司介绍</a><a href="contact.zh.html">申请咨询</a></nav>
+  <div class="hact"><a class="btn b-ac" href="contact.zh.html">免费咨询</a></div>
+  <button class="menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="移动端菜单"><a href="index.zh.html">首页</a><a href="simulate.zh.html" aria-current="page">发电量计算</a><a href="home.zh.html">住宅用</a><a href="biz.zh.html">企业 · 工厂</a><a href="process.zh.html">安装流程</a><a href="cases.zh.html">安装案例</a><a href="about.zh.html">公司介绍</a><a href="contact.zh.html">申请咨询</a><a class="btn b-ac" href="contact.zh.html">免费咨询</a></nav>
+</header>
+<main id="top">
+<section class="ph"><div class="wrap"><p class="eye">SIMULATOR</p><h1 class="h1">计算我家屋顶<br>发电量</h1><p class="lead">输入地区、屋顶面积和朝向，即可计算月发电量、节省金额和减少的碳排放。计算按示例标准。</p></div></section>
+<section class="sec"><div class="wrap two top"><div class="calc">
+ <div class="f"><label for="sR">地区</label><select id="sR"><option value="3.4">首尔 · 京畿（每天3.4小时）</option><option value="3.6">江原（每天3.6小时）</option><option value="3.6">忠清（每天3.6小时）</option><option value="3.8">全罗（每天3.8小时）</option><option value="3.9">庆尚（每天3.9小时）</option><option value="3.5">济州（每天3.5小时）</option></select></div>
+ <div class="f"><label for="sA">可安装屋顶面积 <b id="sAv"></b></label><input type="range" id="sA" min="10" max="200" step="5" value="35"></div>
+ <fieldset class="f"><legend>屋顶朝向</legend><div class="seg" id="sD"><button type="button" data-v="1" aria-pressed="true">南</button><button type="button" data-v="0.94" aria-pressed="false">东南 · 西南</button><button type="button" data-v="0.82" aria-pressed="false">东 · 西</button><button type="button" data-v="0.6" aria-pressed="false">北</button></div></fieldset>
+ <fieldset class="f"><legend>遮挡</legend><div class="seg" id="sS"><button type="button" data-v="1" aria-pressed="true">几乎没有</button><button type="button" data-v="0.9" aria-pressed="false">下午少许</button><button type="button" data-v="0.7" aria-pressed="false">较多</button></div></fieldset>
+ <div class="f"><label for="sP">电价（韩元/kWh） <b id="sPv"></b></label><input type="range" id="sP" min="100" max="300" step="5" value="150"></div></div>
+ <div class="res" aria-live="polite"><p class="eye">计算结果</p><div class="rg"><div><span>装机容量</span><b id="o1"></b></div><div><span>月发电量</span><b id="o2"></b></div><div><span>月节省金额</span><b id="o3"></b></div><div><span>回收期</span><b id="o4"></b></div></div>
+  <div class="mo12" id="mo12" aria-hidden="true"></div><p class="note dk">各月发电量（含季节因素示例）</p>
+  <div class="eco"><div><b id="o5"></b><span>每年减少的CO₂</span></div><div><b id="o6"></b><span>相当于种植松树</span></div></div>
+  <a class="btn b-ac" href="contact.zh.html">按此结果咨询 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.zh.html"><img src="img/brand.svg" width="48" height="48" alt="" style="width:clamp(38px,5vw,48px);height:auto;flex:none"><span><b>海谈能源</b><small>HAEDAM ENERGY</small></span></a><p class="fd">将屋顶阳光转化为电力的太阳能安装 · 运维企业（虚构企业）</p></div><div><b>快速链接</b><a href="simulate.zh.html">发电量计算</a><a href="home.zh.html">住宅用</a><a href="biz.zh.html">企业 · 工厂</a><a href="process.zh.html">安装流程</a><a href="cases.zh.html">安装案例</a><a href="about.zh.html">公司介绍</a><a href="contact.zh.html">申请咨询</a></div><div><b>总部</b><span>大田市 ○○区 ○○路 00号（虚构地址）</span><span>1600-0000（示例）</span></div><div><b>营业</b><span>工作日 09:00 – 18:00</span><span>售后受理24小时（示例）</span></div></div>
+ <p class="fb">这是虚构的能源企业，发电量、节省金额、补贴和业绩均为示例计算。实际报价以现场勘察为准。照片：Unsplash · © 2026 O ANNANI</p>
+</div></footer>
+<button class="totop" type="button" aria-label="回到顶部"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="simulate.zh.html">发电量计算</a><a class="btn b-ac" href="contact.zh.html">免费咨询</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">示例网站说明</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>确定</button></div></div>
+
+<script src="assets/app.zh.js?v=20261225"></script>
+<script>const SEA=[.72,.85,1.02,1.15,1.2,1.08,.92,1.0,1.03,.98,.78,.68];let dir=1,sh=1;
+const sg=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(+b.dataset.v);calc()});sg('#sD',v=>dir=v);sg('#sS',v=>sh=v);
+function calc(){const h=+$('#sR').value,a=+$('#sA').value,p=+$('#sP').value;$('#sAv').textContent=a+'㎡（约'+Math.round(a/3.3)+'坪）';$('#sPv').textContent=p+' 韩元';
+ const kw=Math.floor(a/6.5*2)/2||.5;const m=kw*h*30*dir*sh*.86;const sav=m*p;const cost=kw*1400000;
+ $('#o1').textContent=kw+' kW';$('#o2').textContent=won(Math.round(m))+' kWh';$('#o3').textContent=won(Math.round(sav/100)*100)+' 韩元';$('#o4').textContent=(cost/(sav*12)).toFixed(1)+'年';
+ const co=m*12*.4594/1000;$('#o5').textContent=co.toFixed(1)+' 吨';$('#o6').textContent=won(Math.round(co*1000/6.6))+' 棵';
+ const mx=Math.max(...SEA);$('#mo12').innerHTML=SEA.map((s,i)=>`<i style="--h:${s/mx*100}%"><em>${Math.round(m*s)}</em><small>${i+1}月</small></i>`).join('')}
+['#sR','#sA','#sP'].forEach(s=>$(s).addEventListener('input',calc));calc();</script>
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
