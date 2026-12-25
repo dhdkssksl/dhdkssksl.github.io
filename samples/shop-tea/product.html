@@ -34,7 +34,7 @@
 </header>
 <main id="top">
 <section class="sec pd"><div class="wrap two top">
- <div class="pv" id="pv"><span class="vt" id="pN"></span></div>
+ <div class="pv" id="pv"><img id="pI" src="img/p-t1.webp" alt="" width="900" height="1200"><span class="vt" id="pN"></span></div>
  <div><p class="eye" id="pK"></p><h1 class="h1" id="pT"></h1><p class="lead" id="pD"></p><b class="price" id="pP"></b>
   <dl class="spec"><div><dt>용량</dt><dd id="pW"></dd></div><div><dt>물 온도</dt><dd id="pC"></dd></div><div><dt>우리는 시간</dt><dd id="pS"></dd></div></dl>
   <div class="radar"><svg viewBox="0 0 220 200" id="rd" role="img"></svg></div>
@@ -59,7 +59,7 @@ const getC=()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){ret
 const cnt=()=>{const n=Object.values(getC()).reduce((a,b)=>a+b,0);$$('[data-cc]').forEach(x=>x.textContent=n)};cnt();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const c=getC(),id=b.dataset.add,q=+(b.dataset.q||1);c[id]=Math.min(20,(c[id]||0)+q);setC(c);const t=TEAS.find(x=>x[0]===id);
  const toast=$('#toast')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'toast',className:'toast',role:'status'}));toast.innerHTML=`${esc(t[1])} 담았어요 · <a href="cart.html">장바구니 보기</a>`;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),2600)});const id=new URLSearchParams(location.search).get('id');const t=TEAS.find(x=>x[0]===id)||TEAS[0];document.title=t[1]+' · 차담 티하우스 (E-COMMERCE 샘플)';
-$('#pv').style.setProperty('--tc',t[8]);$('#pN').textContent=t[1];$('#pK').textContent=t[2];$('#pT').textContent=t[1];$('#pD').textContent=t[9];$('#pP').textContent=won(t[3])+'원';$('#pW').textContent=t[4];$('#pC').textContent=t[5]+'℃';$('#pS').textContent=t[6]+'초';$('#pA').dataset.add=t[0];
+$('#pv').style.setProperty('--tc',t[8]);$('#pI').src='img/p-'+t[0]+'.webp';$('#pI').alt=t[1]+' 사진';$('#pN').textContent=t[1];$('#pK').textContent=t[2];$('#pT').textContent=t[1];$('#pD').textContent=t[9];$('#pP').textContent=won(t[3])+'원';$('#pW').textContent=t[4];$('#pC').textContent=t[5]+'℃';$('#pS').textContent=t[6]+'초';$('#pA').dataset.add=t[0];
 const F=['꽃','풀','구수','과일','달콤'],cx=110,cy=105,R=72;const P=(i,r)=>{const a=(i*72-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
 $('#rd').setAttribute('aria-label','맛 그래프: '+F.map((f,i)=>`${f} ${t[7][i]}`).join(', ')+' (5점 만점)');
 $('#rd').innerHTML=[1,2,3,4,5].map(l=>`<polygon class="rg" points="${F.map((f,i)=>P(i,R*l/5).join(',')).join(' ')}"/>`).join('')+`<polygon class="rvl" style="--tc:${t[8]}" points="${t[7].map((v,i)=>P(i,R*v/5).join(',')).join(' ')}"/>`+F.map((f,i)=>{const[x,y]=P(i,R+16);return`<text x="${x}" y="${y+4}">${f}</text>`}).join('');

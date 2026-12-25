@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巷弄书店 | 小小书店（STARTER 示例）</title>
+<meta name="description" content="包含本月推荐书与分类筛选、三题阅读口味推荐、读书会日程、订书单和营业时间的社区书店示例（虚构商家）。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小小书店（STARTER 示例）">
+<meta property="og:title" content="巷弄书店 | 小小书店（STARTER 示例）">
+<meta property="og:description" content="包含本月推荐书与分类筛选、三题阅读口味推荐、读书会日程、订书单和营业时间的社区书店示例（虚构商家）。">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/starter-bookshop/img/hero.jpg">
+<meta name="theme-color" content="#f6f0e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='6' fill='%2324443a'/%3E%3Cg fill='none' stroke='%23f3ead8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 12c4-1.5 8-1.5 11 1v15c-3-2.5-7-2.5-11-1zM31 12c-4-1.5-8-1.5-11 1v15c3-2.5 7-2.5 11-1z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261225">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-bookshop/">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;left:16px;bottom:16px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;left:0;bottom:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body class="pg-index "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>中文</span><span class="oa-sr"> 语言</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
+<a class="skip" href="#top">跳到正文</a>
+<div class="sample"><span class="s-t">这是用 O ANNANI </span><b>STARTER 方案<span class="s-t">（90,000韩元起）</span></b><span class="s-t">制作的1页社区书店示例网站（虚构商家）。</span><span class="s-m" style="display:none"> 示例</span><a href="../">更多<span class="s-t">示例</span></a><a href="../../pricing.html">返回<span class="s-t"> O ANNANI</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.zh.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#24443a"/><g fill="none" stroke="#f3ead8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12c4-1.5 8-1.5 11 1v15c-3-2.5-7-2.5-11-1zM31 12c-4-1.5-8-1.5-11 1v15c3-2.5 7-2.5 11-1z"/></g></svg><span><b>小小书店</b><small>SOSO BOOKSHOP</small></span></a>
+  <nav class="gnb" aria-label="主菜单"><a href="#pick">本月好书</a><a href="#quiz">口味测试</a><a href="#club">读书会</a><a href="#order">订书</a><a href="#visit">交通</a></nav>
+  <div class="hact"><a class="btn b-ac" href="#order">订书</a></div>
+  <button class="menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="移动端菜单"><a href="#pick">本月好书</a><a href="#quiz">口味测试</a><a href="#club">读书会</a><a href="#order">订书</a><a href="#visit">交通</a><a class="btn b-ac" href="#order">订书</a></nav>
+</header>
+<main id="top">
+
+<section class="hero"><div class="wrap hgr">
+ <div class="ht"><p class="pill" data-open><i></i><b>正在确认营业时间</b></p>
+  <h1>点一下书脊，<br>抽出一本书。</h1>
+  <p class="lead">架上只放店主亲自读过、挑过的书。每本书都附有手写推荐卡。</p>
+  <div class="cta"><a class="btn b-ac" href="#quiz">找适合我的书 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-wh" href="#pick">看本月好书</a></div></div>
+ <div class="shelfw"><div class="shelf" id="shelf" role="group" aria-label="书架。点书脊可查看推荐卡。"></div><div class="plank"></div>
+  <div class="memo" id="memo" aria-live="polite"><span class="note">便签</span><strong>对哪本书感兴趣？</strong><p>点一下上方书架上的任意书脊。</p></div></div>
+</div></section>
+<section class="sec" id="pick"><div class="wrap">
+ <div class="shd "><p class="eye">本月好书</p><h2 class="h2">店主挑选的八本书</h2><p class="lead2">选择分类。加入订书单后，会直接填入下方的订书表。</p></div>
+ <div class="chips" id="gF" role="group" aria-label="分类"><button class="chip" type="button" data-f="all" aria-pressed="true">全部</button><button class="chip" type="button" data-f="lit" aria-pressed="false">小说</button><button class="chip" type="button" data-f="ess" aria-pressed="false">散文</button><button class="chip" type="button" data-f="pic" aria-pressed="false">绘本</button><button class="chip" type="button" data-f="sci" aria-pressed="false">科普</button></div>
+ <ul class="bks" id="bks"><li data-g="lit"><div class="cv" style="--c:#a54a2a"><b>慢邮件的季节</b><small>韩○○ 小说</small></div><h3>慢邮件的季节</h3><p class="au">韩○○ 小说 · 16,800韩元</p><p class="cm">“只靠书信相连的两个人的十二个月。适合冬夜里一页一页慢慢读。”</p><button type="button" class="btn b-ln sm" data-add="慢邮件的季节">加入订书单</button></li><li data-g="lit"><div class="cv" style="--c:#2f5d7c"><b>海浪下的图书馆</b><small>尹○○ 小说</small></div><h3>海浪下的图书馆</h3><p class="au">尹○○ 小说 · 15,000韩元</p><p class="cm">“被水淹没的村庄里最后一位图书管理员的故事。店主今年推荐最多的书。”</p><button type="button" class="btn b-ln sm" data-add="海浪下的图书馆">加入订书单</button></li><li data-g="ess"><div class="cv" style="--c:#86651a"><b>一个人吃晚饭的技术</b><small>徐○○ 散文</small></div><h3>一个人吃晚饭的技术</h3><p class="au">徐○○ 散文 · 14,000韩元</p><p class="cm">“一人份料理和日常小仪式。篇幅短，适合通勤路上读。”</p><button type="button" class="btn b-ln sm" data-add="一个人吃晚饭的技术">加入订书单</button></li><li data-g="ess"><div class="cv" style="--c:#4a6339"><b>行走者的地图</b><small>朴○○ 散文</small></div><h3>行走者的地图</h3><p class="au">朴○○ 散文 · 17,500韩元</p><p class="cm">“边走边画的手绘社区地图和笔记。喜欢散步的人一定会爱上。”</p><button type="button" class="btn b-ln sm" data-add="行走者的地图">加入订书单</button></li><li data-g="pic"><div class="cv" style="--c:#6e4582"><b>猫咪搬家</b><small>金○○ 绘本</small></div><h3>猫咪搬家</h3><p class="au">金○○ 绘本 · 13,500韩元</p><p class="cm">“猫咪适应新家的一周。孩子和大人可以一起看的绘本。”</p><button type="button" class="btn b-ln sm" data-add="猫咪搬家">加入订书单</button></li><li data-g="pic"><div class="cv" style="--c:#22314f"><b>夜晚的颜色</b><small>李○○ 绘本</small></div><h3>夜晚的颜色</h3><p class="au">李○○ 绘本 · 18,000韩元</p><p class="cm">“没有文字，只用色彩流淌的夜晚。很多人买来送礼。”</p><button type="button" class="btn b-ln sm" data-add="夜晚的颜色">加入订书单</button></li><li data-g="sci"><div class="cv" style="--c:#2d6b66"><b>微小事物的科学</b><small>郑○○ 科普</small></div><h3>微小事物的科学</h3><p class="au">郑○○ 科普 · 19,800韩元</p><p class="cm">“藏在灰尘、苔藓、盐晶这些微小事物里的科学故事。”</p><button type="button" class="btn b-ln sm" data-add="微小事物的科学">加入订书单</button></li><li data-g="sci"><div class="cv" style="--c:#47407a"><b>数星星的方法</b><small>崔○○ 科普</small></div><h3>数星星的方法</h3><p class="au">崔○○ 科普 · 16,500韩元</p><p class="cm">“从在城市里看星星到宇宙有多大。推荐作为入门书。”</p><button type="button" class="btn b-ln sm" data-add="数星星的方法">加入订书单</button></li></ul>
+</div></section>
+<section class="sec alt" id="quiz"><div class="wrap two top">
+ <div><div class="shd "><p class="eye">口味测试</p><h2 class="h2">回答三个问题，<br>我们帮你挑一本。</h2></div><figure class="pic"><img src="img/stack.webp" alt="叠放的书" loading="lazy" width="900" height="1100"></figure></div>
+ <form class="qz" id="qz">
+  <fieldset><legend>1. 现在的心情是？</legend><div class="chips"><label><input type="radio" name="q1" value="calm"> 想静下来</label><label><input type="radio" name="q1" value="far"> 想去远方</label><label><input type="radio" name="q1" value="know"> 想学点东西</label></div></fieldset>
+  <fieldset><legend>2. 有多少阅读时间？</legend><div class="chips"><label><input type="radio" name="q2" value="short"> 通勤20分钟</label><label><input type="radio" name="q2" value="long"> 周末半天</label></div></fieldset>
+  <fieldset><legend>3. 和谁一起读？</legend><div class="chips"><label><input type="radio" name="q3" value="me"> 自己</label><label><input type="radio" name="q3" value="kid"> 和孩子一起</label><label><input type="radio" name="q3" value="gift"> 要送人</label></div></fieldset>
+  <button class="btn b-ac" type="submit">获取推荐 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <div class="qr" id="qR" aria-live="polite" hidden></div>
+ </form>
+</div></section>
+<section class="sec" id="club"><div class="wrap two top">
+ <div><div class="shd "><p class="eye">读书会 · 活动</p><h2 class="h2">和读过同一本书的<br>人们一起</h2><p class="lead2">小规模举办，先到先得（示例日程）。</p></div><figure class="pic"><img src="img/round.webp" alt="有圆形书架的图书馆" loading="lazy" width="1200" height="900"></figure></div>
+ <ul class="club"><li><time>12月最后一周周三 19:30</time><b>共读《慢邮件的季节》</b><span>6人 · 剩2个名额</span><button type="button" class="btn b-ln sm"  data-demo="这是示例网站，不会实际报名。正式制作时会接入报名表或短信。">报名</button></li><li><time>1月第二周周六 15:00</time><b>绘本朗读会（亲子）</b><span>10人 · 剩4个名额</span><button type="button" class="btn b-ln sm"  data-demo="这是示例网站，不会实际报名。正式制作时会接入报名表或短信。">报名</button></li><li><time>1月第四周周五 19:30</time><b>作家对谈（虚构作家）</b><span>20人 · 已满</span><button type="button" class="btn b-ln sm" disabled data-demo="这是示例网站，不会实际报名。正式制作时会接入报名表或短信。">已满</button></li></ul>
+</div></section>
+<section class="sec alt" id="order"><div class="wrap two top">
+ <div><div class="shd "><p class="eye">订书</p><h2 class="h2">找不到想要的书？<br>我们帮您订。</h2><p class="lead2">通常2 – 3天后可到店取书。到货后会短信通知您。</p></div>
+  <div class="out"><b>订书单中的书</b><ul id="cart" class="cart"><li class="note">还没有。请点击上方的“加入订书单”。</li></ul></div></div>
+ <form class="frm vform" id="oF" novalidate data-ok="已收到订书"><div class="f"><label for="oB">书名（多本请用逗号分隔）</label><input id="oB" type="text" placeholder="例：慢邮件的季节" data-req="请填写书名。"></div><div class="row2"><div class="f"><label for="oN">姓名</label><input id="oN" type="text" placeholder="王小明" data-req="请填写姓名。"></div><div class="f"><label for="oM">联系电话</label><input id="oM" data-tel inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" data-req="请按 010-0000-0000 格式填写。"></div></div><div class="f"><label for="oW">取书方式</label><select id="oW" data-req="请选择取书方式。"><option value="">请选择</option><option value="到店自取">到店自取</option><option value="快递（3,000韩元 · 满3万韩元免运费）">快递（3,000韩元 · 满3万韩元免运费）</option></select></div><div class="f"><label for="oX">备注（选填）</label><textarea id="oX" placeholder="如需礼品包装请注明。"></textarea></div>
+<label class="agree"><input type="checkbox" data-agree> 同意为咨询联系收集联系方式。(示例 · 不会保存)</label>
+<button class="btn b-ac" type="submit">提交订单 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div></section>
+<section class="sec" id="visit"><div class="wrap two">
+ <figure class="pic"><img src="img/row.webp" alt="整齐排列的书" loading="lazy" width="1200" height="900"></figure>
+ <div><div class="shd "><p class="eye">交通指南</p><h2 class="h2">巷子尽头的绿色大门</h2></div><table class="tbl"><tbody>
+  <tr data-day="3"><th>周三</th><td>12:00 – 21:00</td></tr><tr data-day="4"><th>周四</th><td>12:00 – 21:00</td></tr><tr data-day="5"><th>周五</th><td>12:00 – 21:00</td></tr><tr data-day="6"><th>周六</th><td>12:00 – 21:00</td></tr><tr data-day="0"><th>周日</th><td>12:00 – 21:00</td></tr><tr><th>周一 · 周二</th><td>休息</td></tr></tbody></table>
+  <p class="note" style="margin-top:14px">从○○站2号出口步行6分钟（虚构位置）· 无停车位。</p></div>
+</div></section>
+
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.zh.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#24443a"/><g fill="none" stroke="#f3ead8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12c4-1.5 8-1.5 11 1v15c-3-2.5-7-2.5-11-1zM31 12c-4-1.5-8-1.5-11 1v15c3-2.5 7-2.5 11-1z"/></g></svg><span><b>小小书店</b><small>SOSO BOOKSHOP</small></span></a><p class="fd">摆满精心挑选好书的巷弄书店（虚构商家）</p></div><div><b>营业时间</b><span>周三 – 周日 12:00 – 21:00</span><span>周一 · 周二休息（示例）</span></div><div><b>咨询</b><span>02-000-0000（示例）</span><span>首尔市 ○○区 ○○街 00号 1层（虚构地址）</span></div></div>
+ <p class="fb">这是虚构的书店，书名、作者、价格和活动均为编造的示例，并非实际在售图书。照片：Unsplash · © 2026 O ANNANI</p>
+</div></footer>
+<button class="totop" type="button" aria-label="回到顶部"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="#quiz">口味测试</a><a class="btn b-ac" href="#order">订书</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">示例网站说明</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>确定</button></div></div>
+
+<script src="assets/app.zh.js?v=20261225"></script>
+
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>

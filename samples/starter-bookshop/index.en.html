@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alley bookshop | Soso Books (STARTER sample)</title>
+<meta name="description" content="A neighborhood bookshop sample with monthly picks and genre filter, a three-question reading match, book club dates, a book order form and opening hours (fictional business).">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soso Books (STARTER sample)">
+<meta property="og:title" content="Alley bookshop | Soso Books (STARTER sample)">
+<meta property="og:description" content="A neighborhood bookshop sample with monthly picks and genre filter, a three-question reading match, book club dates, a book order form and opening hours (fictional business).">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/starter-bookshop/img/hero.jpg">
+<meta name="theme-color" content="#f6f0e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='6' fill='%2324443a'/%3E%3Cg fill='none' stroke='%23f3ead8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 12c4-1.5 8-1.5 11 1v15c-3-2.5-7-2.5-11-1zM31 12c-4-1.5-8-1.5-11 1v15c3-2.5 7-2.5 11-1z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261225">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-bookshop/">
+<link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.en.html">
+<link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.zh.html">
+<style id="oa-lang-css">.oa-lang{position:fixed;left:16px;bottom:16px;z-index:9998;font:600 12px/1 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.oa-lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.94);color:#141414;border:1px solid rgba(0,0,0,.14);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.oa-lang summary::-webkit-details-marker{display:none}.oa-lang svg{width:15px;height:15px}
+.oa-lang ul{position:absolute;left:0;bottom:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);min-width:128px}
+.oa-lang a{display:block;padding:10px 12px;border-radius:8px;color:#141414;text-decoration:none;font-size:14px}.oa-lang a:hover,.oa-lang a:focus-visible{background:#f1f1f1}.oa-lang a[aria-current]{font-weight:800}
+.oa-lang a[aria-current]::after{content:" ✓"}
+.oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+:lang(zh-Hans) body{font-family:"Pretendard Variable",Pretendard,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* 일본어 · 중국어는 띄어쓰기가 없어 한국어용 keep-all을 풀어 줘요 */
+:lang(ja) body *,:lang(zh-Hans) body *{word-break:normal!important;line-break:strict;overflow-wrap:anywhere}
+:lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
+@media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media print{.oa-lang{display:none}}</style>
+</head>
+<body class="pg-index "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>EN</span><span class="oa-sr"> Language</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
+<a class="skip" href="#top">Skip to content</a>
+<div class="sample"><span class="s-t">A 1-page neighborhood bookshop sample built with O ANNANI's </span><b>STARTER plan<span class="s-t"> (from ₩90,000)</span></b><span class="s-t"> (fictional business).</span><span class="s-m" style="display:none"> sample</span><a href="../">More<span class="s-t"> samples</span></a><a href="../../pricing.html">Back<span class="s-t"> to O ANNANI</span></a></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.en.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#24443a"/><g fill="none" stroke="#f3ead8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12c4-1.5 8-1.5 11 1v15c-3-2.5-7-2.5-11-1zM31 12c-4-1.5-8-1.5-11 1v15c3-2.5 7-2.5 11-1z"/></g></svg><span><b>Soso Books</b><small>SOSO BOOKSHOP</small></span></a>
+  <nav class="gnb" aria-label="Main menu"><a href="#pick">Monthly picks</a><a href="#quiz">Reading match</a><a href="#club">Book club</a><a href="#order">Order</a><a href="#visit">Visit</a></nav>
+  <div class="hact"><a class="btn b-ac" href="#order">Order a book</a></div>
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="Mobile menu"><a href="#pick">Monthly picks</a><a href="#quiz">Reading match</a><a href="#club">Book club</a><a href="#order">Order</a><a href="#visit">Visit</a><a class="btn b-ac" href="#order">Order a book</a></nav>
+</header>
+<main id="top">
+
+<section class="hero"><div class="wrap hgr">
+ <div class="ht"><p class="pill" data-open><i></i><b>Checking opening hours</b></p>
+  <h1>Tap a spine<br>and pull out a book.</h1>
+  <p class="lead">Every book on our shelves was read and chosen by the owner, and each one comes with a handwritten note.</p>
+  <div class="cta"><a class="btn b-ac" href="#quiz">Find my kind of book <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-wh" href="#pick">See monthly picks</a></div></div>
+ <div class="shelfw"><div class="shelf" id="shelf" role="group" aria-label="Bookshelf. Tap a spine to see the owner's note."></div><div class="plank"></div>
+  <div class="memo" id="memo" aria-live="polite"><span class="note">Note</span><strong>Which book caught your eye?</strong><p>Tap one of the spines on the shelf above.</p></div></div>
+</div></section>
+<section class="sec" id="pick"><div class="wrap">
+ <div class="shd "><p class="eye">Monthly picks</p><h2 class="h2">Eight books chosen by the owner</h2><p class="lead2">Pick a genre. Books you add go straight into the order form below.</p></div>
+ <div class="chips" id="gF" role="group" aria-label="Genre"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="lit" aria-pressed="false">Fiction</button><button class="chip" type="button" data-f="ess" aria-pressed="false">Essays</button><button class="chip" type="button" data-f="pic" aria-pressed="false">Picture books</button><button class="chip" type="button" data-f="sci" aria-pressed="false">Popular science</button></div>
+ <ul class="bks" id="bks"><li data-g="lit"><div class="cv" style="--c:#a54a2a"><b>The Season of Slow Mail</b><small>Han ○○ · fiction</small></div><h3>The Season of Slow Mail</h3><p class="au">Han ○○ · fiction · ₩16,800</p><p class="cm">“Twelve months of two people connected only by letters. Perfect for savoring one page at a time on winter nights.”</p><button type="button" class="btn b-ln sm" data-add="The Season of Slow Mail">Add to order</button></li><li data-g="lit"><div class="cv" style="--c:#2f5d7c"><b>The Library Under the Waves</b><small>Yoon ○○ · fiction</small></div><h3>The Library Under the Waves</h3><p class="au">Yoon ○○ · fiction · ₩15,000</p><p class="cm">“The story of the last librarian in a flooded village. The book the owner recommended most this year.”</p><button type="button" class="btn b-ln sm" data-add="The Library Under the Waves">Add to order</button></li><li data-g="ess"><div class="cv" style="--c:#86651a"><b>The Art of Dinner for One</b><small>Seo ○○ · essays</small></div><h3>The Art of Dinner for One</h3><p class="au">Seo ○○ · essays · ₩14,000</p><p class="cm">“Cooking for one and the small rituals of everyday life. Short pieces, great for the commute.”</p><button type="button" class="btn b-ln sm" data-add="The Art of Dinner for One">Add to order</button></li><li data-g="ess"><div class="cv" style="--c:#4a6339"><b>A Walker's Map</b><small>Park ○○ · essays</small></div><h3>A Walker's Map</h3><p class="au">Park ○○ · essays · ₩17,500</p><p class="cm">“Hand-drawn maps and notes from walks around the neighborhood. For anyone who loves a stroll.”</p><button type="button" class="btn b-ln sm" data-add="A Walker's Map">Add to order</button></li><li data-g="pic"><div class="cv" style="--c:#6e4582"><b>The Cat Moves House</b><small>Kim ○○ · picture book</small></div><h3>The Cat Moves House</h3><p class="au">Kim ○○ · picture book · ₩13,500</p><p class="cm">“A cat's first week in a new home. A picture book for kids and grown-ups to share.”</p><button type="button" class="btn b-ln sm" data-add="The Cat Moves House">Add to order</button></li><li data-g="pic"><div class="cv" style="--c:#22314f"><b>The Colors of Night</b><small>Lee ○○ · picture book</small></div><h3>The Colors of Night</h3><p class="au">Lee ○○ · picture book · ₩18,000</p><p class="cm">“A night that flows in color alone, without words. A popular gift.”</p><button type="button" class="btn b-ln sm" data-add="The Colors of Night">Add to order</button></li><li data-g="sci"><div class="cv" style="--c:#2d6b66"><b>The Science of Small Things</b><small>Jung ○○ · popular science</small></div><h3>The Science of Small Things</h3><p class="au">Jung ○○ · popular science · ₩19,800</p><p class="cm">“The science hidden in small things like dust, moss and salt crystals.”</p><button type="button" class="btn b-ln sm" data-add="The Science of Small Things">Add to order</button></li><li data-g="sci"><div class="cv" style="--c:#47407a"><b>How to Count Stars</b><small>Choi ○○ · popular science</small></div><h3>How to Count Stars</h3><p class="au">Choi ○○ · popular science · ₩16,500</p><p class="cm">“From stargazing in the city to the size of the universe. A great first read.”</p><button type="button" class="btn b-ln sm" data-add="How to Count Stars">Add to order</button></li></ul>
+</div></section>
+<section class="sec alt" id="quiz"><div class="wrap two top">
+ <div><div class="shd "><p class="eye">Reading match</p><h2 class="h2">Answer three questions<br>and we'll pick a book.</h2></div><figure class="pic"><img src="img/stack.webp" alt="A stack of books" loading="lazy" width="900" height="1100"></figure></div>
+ <form class="qz" id="qz">
+  <fieldset><legend>1. How are you feeling?</legend><div class="chips"><label><input type="radio" name="q1" value="calm"> I want to slow down</label><label><input type="radio" name="q1" value="far"> I want to get away</label><label><input type="radio" name="q1" value="know"> I want to learn something</label></div></fieldset>
+  <fieldset><legend>2. How much time do you have?</legend><div class="chips"><label><input type="radio" name="q2" value="short"> 20 min on the commute</label><label><input type="radio" name="q2" value="long"> Half a weekend day</label></div></fieldset>
+  <fieldset><legend>3. Who are you reading with?</legend><div class="chips"><label><input type="radio" name="q3" value="me"> Just me</label><label><input type="radio" name="q3" value="kid"> With a child</label><label><input type="radio" name="q3" value="gift"> It's a gift</label></div></fieldset>
+  <button class="btn b-ac" type="submit">Get my pick <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <div class="qr" id="qR" aria-live="polite" hidden></div>
+ </form>
+</div></section>
+<section class="sec" id="club"><div class="wrap two top">
+ <div><div class="shd "><p class="eye">Book club · events</p><h2 class="h2">With people who<br>read the same book</h2><p class="lead2">Small groups, first come, first served (sample schedule).</p></div><figure class="pic"><img src="img/round.webp" alt="A library with round bookshelves" loading="lazy" width="1200" height="900"></figure></div>
+ <ul class="club"><li><time>Last Wednesday of December, 19:30</time><b>Reading together: <i>The Season of Slow Mail</i></b><span>6 seats · 2 left</span><button type="button" class="btn b-ln sm"  data-demo="This is a sample site, so no sign-up is made. In a real build, this links to a form or text message.">Join</button></li><li><time>Second Saturday of January, 15:00</time><b>Picture book read-aloud (with kids)</b><span>10 seats · 4 left</span><button type="button" class="btn b-ln sm"  data-demo="This is a sample site, so no sign-up is made. In a real build, this links to a form or text message.">Join</button></li><li><time>Fourth Friday of January, 19:30</time><b>Author talk (fictional author)</b><span>20 seats · full</span><button type="button" class="btn b-ln sm" disabled data-demo="This is a sample site, so no sign-up is made. In a real build, this links to a form or text message.">Full</button></li></ul>
+</div></section>
+<section class="sec alt" id="order"><div class="wrap two top">
+ <div><div class="shd "><p class="eye">Order a book</p><h2 class="h2">Can't find it?<br>We'll order it for you.</h2><p class="lead2">Usually ready for pickup in 2 – 3 days. We'll text you when it arrives.</p></div>
+  <div class="out"><b>Books in your order</b><ul id="cart" class="cart"><li class="note">Nothing yet. Tap "Add to order" above.</li></ul></div></div>
+ <form class="frm vform" id="oF" novalidate data-ok="Book order received"><div class="f"><label for="oB">Book titles (separate with commas)</label><input id="oB" type="text" placeholder="e.g. The Season of Slow Mail" data-req="Please enter a book title."></div><div class="row2"><div class="f"><label for="oN">Name</label><input id="oN" type="text" placeholder="Alex Kim" data-req="Please enter your name."></div><div class="f"><label for="oM">Phone</label><input id="oM" data-tel inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" data-req="Please use the format 010-0000-0000."></div></div><div class="f"><label for="oW">Delivery</label><select id="oW" data-req="Please choose how to receive it."><option value="">Select</option><option value="Pick up at the shop">Pick up at the shop</option><option value="Delivery (₩3,000 · free over ₩30,000)">Delivery (₩3,000 · free over ₩30,000)</option></select></div><div class="f"><label for="oX">Note (optional)</label><textarea id="oX" placeholder="Let us know if you'd like gift wrapping."></textarea></div>
+<label class="agree"><input type="checkbox" data-agree> I agree to share my contact details for a consultation. (Sample · nothing is stored)</label>
+<button class="btn b-ac" type="submit">Send order <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div></section>
+<section class="sec" id="visit"><div class="wrap two">
+ <figure class="pic"><img src="img/row.webp" alt="Books lined up on a shelf" loading="lazy" width="1200" height="900"></figure>
+ <div><div class="shd "><p class="eye">Visit us</p><h2 class="h2">At the end of the alley, the green door</h2></div><table class="tbl"><tbody>
+  <tr data-day="3"><th>Wed</th><td>12:00 – 21:00</td></tr><tr data-day="4"><th>Thu</th><td>12:00 – 21:00</td></tr><tr data-day="5"><th>Fri</th><td>12:00 – 21:00</td></tr><tr data-day="6"><th>Sat</th><td>12:00 – 21:00</td></tr><tr data-day="0"><th>Sun</th><td>12:00 – 21:00</td></tr><tr><th>Mon · Tue</th><td>Closed today</td></tr></tbody></table>
+  <p class="note" style="margin-top:14px">6 min walk from Exit 2 of ○○ Station (fictional location) · No parking.</p></div>
+</div></section>
+
+</main>
+<footer class="ft"><div class="wrap">
+ <div class="fc"><div><a class="logo" href="index.en.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#24443a"/><g fill="none" stroke="#f3ead8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12c4-1.5 8-1.5 11 1v15c-3-2.5-7-2.5-11-1zM31 12c-4-1.5-8-1.5-11 1v15c3-2.5 7-2.5 11-1z"/></g></svg><span><b>Soso Books</b><small>SOSO BOOKSHOP</small></span></a><p class="fd">An alley bookshop of slowly chosen books (fictional business)</p></div><div><b>Hours</b><span>Wed – Sun 12:00 – 21:00</span><span>Closed Mon · Tue (sample)</span></div><div><b>Contact</b><span>02-000-0000 (sample)</span><span>1F, 00 ○○-gil, ○○-gu, Seoul (fictional address)</span></div></div>
+ <p class="fb">This is a fictional bookshop; all titles, authors, prices and events are made up. These books are not for sale. Photos: Unsplash · © 2026 O ANNANI</p>
+</div></footer>
+<button class="totop" type="button" aria-label="Back to top"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="mbar"><a class="btn b-ln" href="#quiz">Reading match</a><a class="btn b-ac" href="#order">Order a book</a></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">About this sample</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>OK</button></div></div>
+
+<script src="assets/app.en.js?v=20261225"></script>
+
+<script src="../vendor/mobile.js?v=20261217"></script>
+</body>
+</html>
