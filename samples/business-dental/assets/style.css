@@ -172,3 +172,20 @@ header{background:#ffffffeb;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+/* hero 개선 (2026-12): 치아 지도 */
+.hvw{position:relative;padding-bottom:70px}
+.tmap{position:absolute;right:-12px;bottom:0;width:min(340px,86%);background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 24px 60px -20px rgba(22,32,44,.3);border:1px solid var(--line)}
+.tm-k{font-weight:700;font-size:15px}
+.tm-svg{width:100%;height:auto;margin-top:4px;display:block}
+.tm-svg .th{cursor:pointer;outline:none}
+.tm-svg .th path{fill:#f3f7fb;stroke:#b9c7d8;stroke-width:1.6;transition:fill .2s,stroke .2s}
+.tm-svg .th:hover path{fill:#e2ecf8}
+.tm-svg .th:focus-visible path{stroke:var(--ac);stroke-width:3}
+.tm-svg .th[aria-pressed="true"] path{fill:var(--ac);stroke:var(--ac)}
+.tm-i b{display:block;font-size:16px;margin-top:2px}
+.tm-i p{font-size:14px;color:var(--mut);line-height:1.6;margin-top:4px}
+.tm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tm-tags span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ac)}
+.tm-tags span.w{background:#fdf3e7;color:#9a4d00}
+.tm-note{font-size:12px;color:var(--sub);margin-top:10px}
+@media (max-width:900px){.hvw{padding-bottom:0}.tmap{position:relative;right:auto;width:auto;margin:-36px 14px 0}}

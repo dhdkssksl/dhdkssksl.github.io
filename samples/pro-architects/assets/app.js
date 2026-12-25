@@ -25,7 +25,7 @@ if(ld){
   const seen=sessionStorage.getItem('oa-ld');
   window.PM&&PM.lenis&&PM.lenis.stop();
   gsap.set('.h-title .ln>span',{yPercent:115});
-  const num=$('.ld-num b'),o={v:0},dur=seen?.7:2;
+  const num=$('.ld-num b'),o={v:0},dur=seen?.6:1.1;
   const tl=gsap.timeline({onComplete:()=>{ld.classList.add('gone');sessionStorage.setItem('oa-ld',1);PM.lenis&&PM.lenis.start()}});
   tl.from('.ld-name span',{yPercent:110,duration:.9,ease:'expo.out',stagger:.1})
     .to(o,{v:100,duration:dur,ease:'power2.inOut',onUpdate:()=>num.textContent=Math.round(o.v)},0)

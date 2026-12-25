@@ -75,3 +75,20 @@ if($('#rF')){const T=[['t-gen','일반 진료'],['t-imp','임플란트 상담'],
   if(err.length){say('예약 내용을 확인해 주세요',err.join('<br>'));return}
   say('예약 요청을 보냈어요 (샘플)',`<b>${fmtD(day)} ${tm}</b> · ${T.find(x=>x[0]===tp)[1]}<br>${esc($('#rN').value.trim())}님, 실제 사이트라면 확정 문자가 발송돼요.<br>샘플이라 예약되지 않아요.`);
   e.target.reset();tp='';day=tm=null;cal.reset();$$('#rT .chip').forEach(x=>x.setAttribute('aria-pressed','false'));$('#rS').innerHTML='<p class="note">날짜를 먼저 골라 주세요.</p>';S()});S()}
+
+/* 치아 지도 (예시 안내) */
+(()=>{const svg=document.getElementById('tmSvg');if(!svg)return;const NS='http://www.w3.org/2000/svg';
+const T=['M','M','P','P','C','I','I','I','I','C','P','P','M','M'];
+const INFO={I:['앞니','깨지거나 벌어진 앞니는 레진으로 메우거나 라미네이트를 상담해요. 색이 변했다면 신경 상태부터 확인해요.',['레진','라미네이트 상담'],['미백은 지켜봐도 돼요']],
+C:['송곳니','잇몸이 내려가 시린 경우가 많아요. 시린이 처치와 칫솔질 방법부터 안내해요.',['시린이 처치'],['마모는 지켜봐도 돼요']],
+P:['작은 어금니','치아 사이 충치가 잘 생기는 자리예요. 사진으로 크기를 보여 드리고 범위에 맞게 치료해요.',['충치 치료','인레이'],['초기 충치는 관찰 가능']],
+M:['큰 어금니','씹는 힘을 가장 많이 받는 치아예요. 금이 갔거나 신경치료 후라면 크라운을 상담해요.',['신경치료','크라운','임플란트 상담'],[]]};
+const cx=150,cy=140,rx=128,ry=118;const els=[];
+T.forEach((t,i)=>{const a=Math.PI*(0.98-i*(0.96/13));const x=cx+rx*Math.cos(a),y=cy-ry*Math.sin(a);const w=t==='M'?26:t==='P'?20:t==='C'?17:18,h=t==='M'?24:t==='P'?21:t==='C'?22:24;
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','th');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed','false');g.setAttribute('aria-label',INFO[t][0]+' ('+(i<7?'오른쪽':'왼쪽')+')');
+ const rot=90-a*180/Math.PI;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+ const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${-w/2} ${-h/2+6}q0-6 6-6h${w-12}q6 0 6 6v${h-10}q0 4-4 4h${-(w-8)}q-4 0-4-4z`);g.appendChild(p);svg.appendChild(g);els.push([g,t])});
+const show=k=>{els.forEach(([g],j)=>g.setAttribute('aria-pressed',String(j===k)));const d=INFO[els[k][1]];
+ document.getElementById('tmN').textContent=d[0]+' ('+(k<7?'오른쪽':'왼쪽')+')';document.getElementById('tmD').textContent=d[1];
+ document.getElementById('tmT').innerHTML=d[2].map(x=>`<span>${x}</span>`).join('')+d[3].map(x=>`<span class="w">${x}</span>`).join('')};
+els.forEach(([g],k)=>{g.addEventListener('click',()=>show(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(k)}})})})();
