@@ -195,3 +195,32 @@ header{background:#fff;border-bottom:1px solid var(--line)}.gnb a{font-weight:70
 .st-i dl div{display:flex;justify-content:space-between;font-size:13px;border-top:1px solid #ffffff22;padding-top:6px}
 .st-i dt{color:#aab4c4}.st-i dd{margin:0;font-weight:700}
 @media (max-width:1000px){.hx4 .hc{padding-right:0}.site{position:relative;right:auto;top:auto;width:auto;margin:-50px 0 40px}.hx4 .site{margin-left:24px;margin-right:24px}}
+/* 2026-12 고도화: 공정 단계 */
+.proc .sh{align-items:flex-end}.pr-n{font-size:14px;color:var(--mut);max-width:320px;text-align:right}
+.pt{position:relative;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);margin-top:8px}
+.pt button{padding:18px 8px 16px;text-align:left;font-weight:700;font-size:16px;color:var(--mut);display:flex;gap:10px;align-items:baseline;transition:color .2s}
+.pt button em{font:700 13px "Barlow",sans-serif;font-style:normal;color:var(--act)}
+.pt button[aria-selected="true"]{color:var(--ink)}
+.pt-bar{position:absolute;bottom:-1px;height:3px;background:var(--ac);transition:left .4s cubic-bezier(.2,.7,.2,1),width .4s}
+.pp{display:grid;grid-template-columns:1.3fr 1fr;margin-top:28px;background:var(--soft);animation:ppI .45s ease}
+@keyframes ppI{from{opacity:0}to{opacity:1}}
+.pp img{width:100%;height:100%;aspect-ratio:14/9;object-fit:cover}
+.pp-c{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.pp-c em{font:700 14px "Barlow",sans-serif;letter-spacing:.16em;font-style:normal;color:var(--act)}
+.pp-c h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em}
+.pp-c p{color:var(--mut);font-size:17px}
+.pp-c dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:10px}
+.pp-c dl div{background:#fff;padding:16px 18px}.pp-c dt{font-size:13px;color:var(--mut)}.pp-c dd{margin:2px 0 0;font-weight:800;font-size:19px}
+@media (max-width:900px){.pt{grid-template-columns:repeat(5,auto);overflow-x:auto}.pt button{white-space:nowrap;padding:16px 14px}.pp{grid-template-columns:1fr}.pr-n{text-align:left}.proc .sh{flex-direction:column;align-items:flex-start}}
+/* 안전 원칙 */
+.saf{position:relative;color:#fff;overflow:hidden}
+.saf>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.saf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,43,.82),rgba(14,26,43,.94))}
+.saf-in{position:relative;z-index:1;padding:110px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.saf .h2{color:#fff}
+.saf-l{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.15)}
+.saf-l li{background:rgba(14,26,43,.7);padding:28px 26px}
+.saf-l b{font:700 30px "Barlow",sans-serif;color:var(--ac)}
+.saf-l h3{font-size:19px;margin:10px 0 6px}.saf-l p{color:rgba(255,255,255,.82);font-size:15px}
+@media (max-width:900px){.saf-in{grid-template-columns:1fr;padding:80px 0;gap:30px}}
+@media (max-width:520px){.saf-l{grid-template-columns:1fr}}
