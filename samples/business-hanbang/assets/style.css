@@ -175,3 +175,40 @@ h1,.h1,.h2,.logo b,.docs b,.tp h3{font-family:"Nanum Myeongjo",serif;font-weight
 .tbl td:last-child{font-weight:700;white-space:nowrap}
 @media (max-width:960px){.hg,.tp{grid-template-columns:1fr}.docs,.gal3{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.chk ul,.docs,.gal3{grid-template-columns:1fr}.chk{padding:18px}.bars{font-size:14px}.tp{padding:16px}}
+/* 2026-12 고도화: 첫 진료 흐름 */
+.fv{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:f}
+.fv li{background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.fv figure{position:relative;aspect-ratio:4/3;margin:0;overflow:hidden}
+.fv img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.fv li:hover img{transform:scale(1.05)}
+.fv figure span{position:absolute;left:14px;top:12px;font:600 34px/1 "Gowun Batang",serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.fv li>div{padding:20px 22px 24px}
+.fv small{display:inline-block;font-size:12.5px;font-weight:700;color:var(--eye);background:var(--soft);padding:3px 10px;border-radius:999px}
+.fv b{display:block;font-size:19px;margin:10px 0 6px}.fv p{color:var(--mut);font-size:15px}
+.fv-n{text-align:center;margin-top:22px;font-size:13.5px;color:var(--mut)}
+@media (max-width:960px){.fv{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.fv{grid-template-columns:1fr}}
+/* 진료 시간표 */
+.tt2{background:var(--soft)}
+.tt{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center}
+.tt-lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;font-weight:600;color:var(--mut)}
+.tt-lg i{display:inline-block;width:22px;height:10px;border-radius:5px;margin-right:8px;vertical-align:1px}
+.tt-n{margin-top:12px;font-size:13px;color:var(--mut)}
+i.op{background:var(--ac)}i.lu{background:repeating-linear-gradient(45deg,#d8c7aa 0 4px,#efe4d0 4px 8px)}
+.tt-c{background:var(--paper);border-radius:20px;padding:24px 26px;border:1px solid var(--line)}
+.tt-h,.tt-l li{display:grid;grid-template-columns:34px 1fr 118px;gap:14px;align-items:center}
+.tt-h>div{position:relative;height:18px}
+.tt-h span[style]{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mut);font-weight:600}
+.tt-l li{padding:11px 10px;margin:0 -10px;border-radius:12px}
+.tt-l b{font-size:16px}
+.tt-b{position:relative;height:14px;background:var(--bg);border-radius:7px}
+.tt-b i{position:absolute;top:0;bottom:0;border-radius:7px}
+.tt-b i.lu{border-radius:0}
+.tt-t{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.tt-t .off{color:#9a3b2a}
+.tt-l li.today{background:var(--soft)}
+.tt-l li.today b{color:var(--eye)}
+.tt-l li.today b::after{content:"●";font-size:8px;vertical-align:4px;margin-left:3px}
+@media (max-width:900px){.tt{grid-template-columns:1fr}}
+@media (max-width:480px){.tt-h,.tt-l li{grid-template-columns:26px 1fr 96px;gap:8px}.tt-t{font-size:12.5px}.tt-c{padding:18px 16px}}
+.tt-l b{white-space:nowrap}@media (max-width:480px){.tt-h,.tt-l li{grid-template-columns:32px 1fr 96px}}
