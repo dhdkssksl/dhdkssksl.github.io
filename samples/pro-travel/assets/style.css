@@ -191,3 +191,43 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+/* 2026-12 고도화: 이달의 여행지 */
+.mz-m{display:flex;gap:6px;flex-wrap:wrap}
+.mz-m button{height:40px;min-width:54px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;transition:.2s}
+.mz-m button:hover{border-color:var(--ac)}
+.mz-m button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.mz-s{margin:16px 0 18px;font-weight:700;color:var(--ac)}
+.mz-g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;grid-auto-flow:dense}
+.mz-c{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;isolation:isolate;transition:opacity .35s,filter .35s}
+.mz-c.big{grid-column:span 2;grid-row:span 2}.mz-c.tall{grid-row:span 2}.mz-c.wide{grid-column:span 2}
+.mz-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mz-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72))}
+.mz-c:hover img{transform:scale(1.06)}
+.mz-b{position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column}
+.mz-t{font-size:12.5px;opacity:.9}.mz-b b{font-size:22px;letter-spacing:-.03em}.mz-c.big .mz-b b{font-size:34px}.mz-d{font-size:14px;opacity:.92}
+.mz-ok{position:absolute;top:14px;left:14px;background:var(--yl);color:#111;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:.3s}
+.mz-c.ok .mz-ok{opacity:1;transform:none}
+.mz-c.dim{filter:grayscale(.85) brightness(.85);opacity:.55}
+.mz-c.dim:hover,.mz-c.dim:focus-visible{filter:none;opacity:1}
+.mz-n{margin-top:14px;font-size:13px;color:var(--mut)}
+@media (max-width:900px){.mz-g{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.mz-c.wide{grid-column:span 2}}
+@media (max-width:520px){.mz-g{grid-auto-rows:150px}.mz-c.big .mz-b b{font-size:26px}.mz-d{display:none}}
+/* 여행 스타일 추천 */
+.qz{background:linear-gradient(135deg,#0a2f6b,#0a5bd8);color:#fff}
+.qz-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center}
+.qz .eye{color:var(--yl)}.qz .h2{color:#fff;line-height:1.3}.qz-p{margin-top:12px;color:rgba(255,255,255,.85)}
+.qz-b{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.qz fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qz legend{font-weight:800;margin-bottom:8px;padding:0}
+.qz label{position:relative;cursor:pointer}
+.qz label input{position:absolute;opacity:0;inset:0}
+.qz label span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;font-size:15px;transition:.2s;text-align:center;padding:4px 8px}
+.qz label input:checked+span{border-color:var(--ac);background:#eaf2ff;color:var(--ac)}
+.qz label input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.qz-r>div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:var(--soft);border-radius:14px;padding:12px;animation:qzI .4s ease}
+@keyframes qzI{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qz-r img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.qz-r small{font-size:12.5px;font-weight:800;color:var(--rd)}.qz-r b{display:block;font-size:19px;letter-spacing:-.02em}.qz-r p{font-size:14px;color:var(--mut);margin:2px 0 6px}.qz-r a{font-weight:800;color:var(--ac)}
+@media (max-width:860px){.qz-g{grid-template-columns:1fr}}
+@media (max-width:480px){.qz-r>div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.qz-r>div{animation:none}.mz-c img{transition:none}}
