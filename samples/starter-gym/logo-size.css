@@ -2,3 +2,6 @@
 a[class*="logo"] img:not(#_z){height:56px!important;width:56px!important;max-height:none!important;max-width:none!important}
 @media (max-width:760px){a[class*="logo"] img:not(#_z){height:51px!important;width:51px!important}}
 footer a[class*="logo"] img:not(#_z){height:56px!important;width:56px!important}
+.logo:has(.oa-mark){gap:8px}
+.logo .oa-mark+span b{font-weight:900;letter-spacing:-.06em;transform:skewX(-9deg)}
+.logo .oa-mark+span small{font-weight:800;letter-spacing:.14em;color:#2ee6b6}
