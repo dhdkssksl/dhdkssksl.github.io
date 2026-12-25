@@ -263,3 +263,24 @@ footer ul{list-style:none;display:grid;gap:8px}footer a:hover{color:#fff}
 
 /* mobile */
 @media (max-width:600px){.lg small{font-size:8.5px;letter-spacing:.08em}}
+/* hero 개선 (2026-12): 성장 단계 진단 카드 */
+.hx2{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,100px);background:linear-gradient(180deg,var(--bg) 0%,var(--goldbg) 100%)}
+.hx2 .hg{grid-template-columns:1fr 1.1fr}
+.kick2{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:18px}
+.hx2 h1{font-size:clamp(36px,5vw,62px);line-height:1.2}
+.hx2 h1 .gd{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;color:var(--gold);font-size:1.12em}
+.hvis{position:relative;padding-bottom:64px}
+.hvis .hi{aspect-ratio:4/3.1}
+.dx{position:absolute;left:-48px;bottom:0;width:min(360px,80%);background:var(--sf);border-radius:14px;padding:22px 22px 18px;box-shadow:0 30px 60px -24px rgba(60,40,10,.35);border:1px solid var(--line)}
+.dx-k{font-weight:700;font-size:15px}
+.dx-t{display:flex;gap:6px;margin-top:12px;background:var(--bg);padding:4px;border-radius:8px}
+.dx-t button{flex:1;height:36px;border:0;background:none;border-radius:6px;font:inherit;font-weight:600;font-size:14px;color:var(--sub);cursor:pointer}
+.dx-t button[aria-selected="true"]{background:var(--dark);color:#fff}
+.dx-b{margin-top:14px}.dx-b b{display:block;font-size:17px;letter-spacing:-.02em}
+.dx-b ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.dx-b li{font-size:14px;color:var(--sub);padding-left:18px;position:relative}
+.dx-b li::before{content:'';position:absolute;left:0;top:.65em;width:8px;height:1.5px;background:var(--gold)}
+.dx-w{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.dx-w em{font-style:normal;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;color:var(--ink)}
+.dx-n{margin-top:8px;font-size:12px;color:var(--mut)}
+@media (max-width:900px){.hx2 .hg{grid-template-columns:1fr}.hvis{padding-bottom:0}.dx{position:relative;left:auto;bottom:auto;width:auto;margin:-40px 16px 0}.hvis .hi{order:0}}

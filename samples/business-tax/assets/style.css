@@ -201,3 +201,30 @@ header{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdr
 .cta-band h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;line-height:1.3}.cta-band .btn{background:#fff;color:var(--acd);height:58px;padding:0 30px;font-size:17px}
 @media (max-width:960px){.row,.calc,.ct{grid-template-columns:1fr;gap:40px}.row.rev .tx{order:0}.bign,.prin,.team,.docs{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.steps,.months{grid-template-columns:1fr 1fr}.out{position:static}.fc{grid-template-columns:1fr}.sec{padding:90px 0}}
 @media (max-width:600px){.hero{padding:64px 0 40px}.bign{margin-top:50px}.mock{padding:20px;min-height:0}.qbox,.out,.form,.sv{padding:24px}.form .two{grid-template-columns:1fr}.months{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.cta-band{padding:34px 26px}.ph{padding:60px 0 20px}.tbl{font-size:14.5px}.tbl th,.tbl td{padding:14px 10px}.photo{aspect-ratio:4/3}}
+/* hero: 세무 달력 (2026-12 개선) */
+.hero.hx{padding:72px 0 40px;text-align:left}
+.hx-g{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hx .lead{margin:24px 0 0;max-width:520px}
+.hx .cta{justify-content:flex-start}
+.tcal{background:var(--soft);border-radius:28px;padding:28px;position:relative}
+.tc-top{background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px}
+.tc-k{font-size:14px;color:#b8c2d0;font-weight:600}
+.tc-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
+.tc-n{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.tc-d{font-family:var(--num);font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#8fb0ff;flex:none}
+.tc-dt{display:block;margin-top:6px;color:#b8c2d0;font-size:14px}
+.tc-m{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+.tc-m button{background:#fff;border-radius:12px;height:52px;font-weight:700;font-size:15px;position:relative;transition:background .2s,color .2s;color:var(--ink)}
+.tc-m button i{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);display:flex;gap:3px}
+.tc-m button i b{width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.tc-m button.now{box-shadow:inset 0 0 0 2px var(--ac)}
+.tc-m button[aria-pressed="true"]{background:var(--ac);color:#fff}
+.tc-m button[aria-pressed="true"] i b{background:#fff}
+.tc-h{margin-top:18px;font-weight:700;font-size:15px}
+.tc-l{margin-top:8px;display:grid;gap:6px}
+.tc-l li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;font-size:15px}
+.tc-l li b{font-family:var(--num);min-width:52px;color:var(--ac);font-weight:800}
+.tc-l li.past{opacity:.55}
+.tc-note{margin-top:14px;font-size:13px;color:var(--sub);line-height:1.6}
+@media (max-width:960px){.hx-g{grid-template-columns:1fr;gap:36px}.hero.hx{padding:44px 0 30px}}
+@media (max-width:480px){.tcal{padding:18px;border-radius:22px}.tc-m{gap:6px}.tc-m button{height:46px;font-size:14px}.tc-d{font-size:38px}}

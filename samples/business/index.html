@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b1530">
 <link rel="icon" href="img/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"미르 테크 (샘플)","url":"https://dhdkssksl.github.io/samples/business/","logo":"https://dhdkssksl.github.io/samples/business/img/logo-full.png","description":"오안나니 BUSINESS 플랜 샘플 사이트의 가상 기업입니다."}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
@@ -33,11 +33,23 @@
  <nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="index.html" aria-current="page">홈</a><a href="about.html">회사소개</a><a href="business.html">사업분야</a><a href="projects.html">납품 실적</a><a href="contact.html">문의하기</a><a class="btn b-pri" href="contact.html">견적 문의하기</a></nav>
 </header>
 <main>
-<section class="hero"><img src="img/hero.webp" alt="자동화 설비 앞에서 노트북으로 작업하는 엔지니어" width="1600" height="900" fetchpriority="high">
+<section class="hero hx3"><img src="img/hero.webp" alt="자동화 설비 앞에서 노트북으로 작업하는 엔지니어" width="1600" height="900" fetchpriority="high">
  <div class="wrap rv"><span class="tag"><i></i>전자 부품 · 스마트 제조 전문 기업</span>
  <h1>설계부터 양산까지,<br><em>제조의 모든 과정</em>을<br>한 곳에서</h1>
  <p>미르 테크는 회로 설계, SMT 조립, 스마트 팩토리 구축을 하나로 연결해 고객사의 제품이 더 빠르고 정확하게 시장에 나가도록 돕습니다.</p>
- <div class="cta"><a class="btn b-pri" href="contact.html">견적 문의하기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ln" href="business.html">사업분야 보기</a></div></div></section>
+ <div class="cta"><a class="btn b-pri" href="contact.html">견적 문의하기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ln" href="business.html">사업분야 보기</a></div></div>
+ <aside class="line" aria-label="생산 라인 흐름 (예시)">
+  <div class="ln-h"><span><i></i>LINE 02 · 가동 중 (예시)</span><b id="lnN">0</b><small>오늘 출하 보드</small></div>
+  <ol class="ln-s" id="lnS">
+   <li><button type="button" data-i="0" aria-pressed="true"><em>01</em>회로 설계</button></li>
+   <li><button type="button" data-i="1" aria-pressed="false"><em>02</em>시제품</button></li>
+   <li><button type="button" data-i="2" aria-pressed="false"><em>03</em>SMT 조립</button></li>
+   <li><button type="button" data-i="3" aria-pressed="false"><em>04</em>검사 · 출하</button></li>
+  </ol>
+  <div class="ln-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ln-d" id="lnD" aria-live="polite"></p>
+ </aside>
+</section>
 <div class="wrap"><div class="stats rv"><div><b><span data-count="18">0</span><small>년</small></b><span>업력</span></div><div><b><span data-count="320">0</span><small>곳+</small></b><span>거래 고객사</span></div><div><b><span data-count="1200">0</span><small>건+</small></b><span>누적 프로젝트</span></div><div><b><span data-count="99.2">0</span><small>%</small></b><span>납기 준수율</span></div></div></div>
 <section class="band"><div class="wrap">
  <div class="center rv"><span class="kick">BUSINESS AREA</span><h2>제조 기업을 위한<br>4가지 핵심 사업</h2><p class="lead">필요한 단계만 맡기셔도, 전 과정을 맡기셔도 됩니다.</p></div>
@@ -73,7 +85,7 @@
 </footer>
 <button class="totop" type="button" aria-label="맨 위로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div><h3 id="dlg-t">샘플 사이트의 연결 버튼입니다</h3><p>실제 제작 시에는 전화, 문자, 카카오톡 채널, 회사 소개서 다운로드 등 원하시는 방식으로 연결해 드립니다.</p><div class="acts"><a class="btn b-pri" href="../../contact.html">오안나니에 제작 문의</a><button class="btn b-gh" type="button" data-x>닫기</button></div></div></div>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=2" defer></script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
 </body>
 </html>

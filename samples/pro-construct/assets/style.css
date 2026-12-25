@@ -178,3 +178,20 @@ header{background:#fff;border-bottom:1px solid var(--line)}.gnb a{font-weight:70
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+/* hero 개선 (2026-12): 현장 공정 현황 */
+.hx4 .hc{padding-right:min(420px,34vw)}
+.site{position:absolute;z-index:2;right:max(24px,calc((100% - 1200px)/2));top:110px;width:min(380px,32vw);background:rgba(14,26,43,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff26;padding:20px;color:#fff}
+.st-h span{font:600 12px "Barlow",sans-serif;letter-spacing:.14em;color:#f9a66c}
+.st-t{display:flex;margin-top:10px;border:1px solid #ffffff33}
+.st-t button{flex:1;height:36px;background:none;border:0;color:#cfd6e2;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.st-t button+button{border-left:1px solid #ffffff33}
+.st-t button[aria-selected="true"]{background:var(--ac);color:var(--acink)}
+.st-b{display:grid;grid-template-columns:120px 1fr;gap:16px;margin-top:16px;align-items:end}
+.st-svg{width:100%;height:auto}
+.st-svg #stF rect{transition:fill .5s}
+.st-i b{font:700 48px/1 "Barlow",sans-serif;display:block;color:#fff}
+.st-i span{display:block;font-size:14px;color:#cfd6e2;margin-top:6px}
+.st-i dl{margin:14px 0 0;display:grid;gap:6px}
+.st-i dl div{display:flex;justify-content:space-between;font-size:13px;border-top:1px solid #ffffff22;padding-top:6px}
+.st-i dt{color:#aab4c4}.st-i dd{margin:0;font-weight:700}
+@media (max-width:1000px){.hx4 .hc{padding-right:0}.site{position:relative;right:auto;top:auto;width:auto;margin:-50px 0 40px}.hx4 .site{margin-left:24px;margin-right:24px}}

@@ -92,3 +92,13 @@ if($('#cF')){const anon=()=>$('#cT').value.includes('제보');$('#cT').onchange=
  $('#cF').addEventListener('submit',e=>{e.preventDefault();const an=anon();const ok=[vField($('#cT'),!!$('#cT').value,'문의 유형을 골라 주세요.'),vField($('#cO'),an||$('#cO').value.trim().length>=2,'회사 또는 성함을 적어 주세요.'),vField($('#cP'),an&&!$('#cP').value||/^01\d-\d{3,4}-\d{4}$/.test($('#cP').value)||/^0\d{1,2}-\d{3,4}-\d{4}$/.test($('#cP').value),'연락처 형식을 확인해 주세요.'),vField($('#cE'),(an&&!$('#cE').value)||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#cE').value),'이메일 형식을 확인해 주세요.'),vField($('#cM'),$('#cM').value.trim().length>=10,'내용을 10자 이상 적어 주세요.')].every(Boolean);
   if(!ok){$('#cF .bad input,#cF .bad select,#cF .bad textarea')?.focus();return}if(!an&&!$('#cA').checked){say('동의가 필요해요','문의 처리를 위한 정보 수집에 동의해 주세요.');return}
   say('문의가 접수됐어요 (샘플)',`${esc($('#cT').value)}${an?' · 익명':''}<br>샘플 사이트라 실제로 전송되지 않아요.`);e.target.reset();$('#cTn').hidden=true;$('#cMc').textContent='0 / 1000'})}
+
+/* 현장 공정 현황 (예시) */
+(()=>{const t=document.querySelector('.st-t');if(!t)return;
+const P=[['판교 업무시설 신축 (예시)',24,72,'2027년 9월','D+412 무재해'],['세종 공동주택 1단지 (예시)',29,41,'2028년 3월','D+268 무재해'],['평택 물류센터 (예시)',6,88,'2027년 4월','D+530 무재해']];
+const g=document.getElementById('stF');const NS='http://www.w3.org/2000/svg';
+const show=i=>{t.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));const [n,fl,pc,end,safe]=P[i];
+ g.innerHTML='';const H=230,top=252-H,w=i===2?130:96,x=i===2?14:30,fh=H/fl,done=Math.round(fl*pc/100);
+ for(let k=0;k<fl;k++){const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('width',w);r.setAttribute('height',Math.max(fh-2,2));r.setAttribute('y',252-(k+1)*fh);r.setAttribute('fill',k<done?'#e8edf4':'none');r.setAttribute('stroke',k<done?'none':'#ffffff55');r.setAttribute('stroke-dasharray',k<done?'':'3 3');g.appendChild(r)}
+ document.getElementById('stP').textContent=pc+'%';document.getElementById('stN').textContent=n;document.getElementById('stL').textContent=(i===2?'지상 ':'지상 ')+fl+'층';document.getElementById('stE').textContent=end;document.getElementById('stS').textContent=safe};
+t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0)})();

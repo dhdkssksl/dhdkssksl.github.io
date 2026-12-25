@@ -60,3 +60,19 @@ const fm=$('#form');if(fm){const p=new URLSearchParams(location.search);const RV
   if(!r.every(Boolean)){$('.f.bad input,.f.bad select').focus();return}
   if(!$('#c-ok').checked){say('동의가 필요해요','상담 연락을 위해 개인정보 수집에 동의해 주세요.');return}
   say('상담 신청을 받았어요 (샘플)',`실제 사이트에서는 영업일 기준 하루 안에 담당 세무사가 연락드려요.<br>샘플이라 실제로 접수되지는 않았어요.`);fm.reset();$('#fromq').hidden=true})}
+
+/* 세무 달력 (예시 일정) */
+(()=>{const box=document.getElementById('tcMonths');if(!box)return;
+const D=[[1,25,'부가세 2기 확정신고'],[2,10,'면세사업자 사업장현황신고'],[3,31,'법인세 신고 (12월 결산)'],[4,25,'부가세 1기 예정신고 (법인)'],[5,31,'종합소득세 신고'],[7,25,'부가세 1기 확정신고'],[10,25,'부가세 2기 예정신고 (법인)'],[11,30,'종합소득세 중간예납']];
+const today=new Date();today.setHours(0,0,0,0);const Y=today.getFullYear();
+const list=m=>{const a=[[m,10,'원천세 신고 · 납부']];D.forEach(d=>{if(d[0]===m)a.push(d)});return a.sort((x,y)=>x[1]-y[1])};
+const dd=(m,d,y)=>new Date(y,m-1,d);
+// 다음 마감
+let nx=null;for(let k=0;k<14&&!nx;k++){const m=((today.getMonth()+k)%12)+1,y=Y+Math.floor((today.getMonth()+k)/12);for(const e of list(m)){const t=dd(m,e[1],y);if(t>=today){nx=[t,e[2]];break}}}
+const W='일월화수목금토';
+if(nx){const n=Math.round((nx[0]-today)/864e5);document.getElementById('tcName').textContent=nx[1];document.getElementById('tcD').textContent=n===0?'D-DAY':'D-'+n;document.getElementById('tcDate').textContent=`${nx[0].getMonth()+1}월 ${nx[0].getDate()}일 (${W[nx[0].getDay()]}) 마감`}
+const cur=today.getMonth()+1;const head=document.getElementById('tcHead'),ul=document.getElementById('tcList');
+const show=m=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));head.textContent=(m===cur?'이번 달':m+'월')+' 일정';
+ ul.innerHTML=list(m).map(e=>{const past=m===cur&&e[1]<today.getDate();return`<li class="${past?'past':''}"><b>${m}.${String(e[1]).padStart(2,'0')}</b><span>${e[2]}</span></li>`}).join('')};
+box.innerHTML=Array.from({length:12},(_,i)=>{const m=i+1,n=list(m).length;return`<button type="button" data-m="${m}" class="${m===cur?'now':''}" aria-label="${m}월 · 일정 ${n}건">${m}월<i aria-hidden="true">${'<b></b>'.repeat(Math.min(n,3))}</i></button>`}).join('');
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.m)});show(cur)})();

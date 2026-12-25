@@ -54,3 +54,12 @@ if(f){const q=new URLSearchParams(location.search).get('type');if(q){const r=$(`
   f.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><b>상담 문의가 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 담당자 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-dark" href="../../contact.html" style="margin-top:22px">오안나니에 제작 문의</a></div>`;
   $('#done').focus()});}
 })();
+
+/* 성장 단계 진단 (예시) */
+(()=>{const t=document.querySelector('.dx-t');if(!t)return;
+const D=[['사업 모델을 다듬는 단계',['고객과 시장 규모 다시 보기','수익 구조와 가격 정리','첫 1년 실행 계획'],'6 – 8주'],
+['조직과 공간을 키우는 단계',['신규 거점 · 사옥 입지 검토','팀 구조와 의사결정 체계','브랜드 일관성 점검'],'10 – 14주'],
+['다음 사업으로 옮겨 가는 단계',['기존 사업 포트폴리오 진단','신사업 타당성 검토','전환 로드맵과 공간 재배치'],'12 – 16주']];
+const show=i=>{t.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));const d=D[i];
+ document.getElementById('dxT').textContent=d[0];document.getElementById('dxL').innerHTML=d[1].map(x=>`<li>${x}</li>`).join('');document.getElementById('dxW').textContent=d[2]};
+t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0)})();

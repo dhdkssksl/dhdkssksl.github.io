@@ -173,6 +173,21 @@ footer b{color:#fff}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"여백 스페이스 (샘플)","logo":"https://dhdkssksl.github.io/samples/starter-space/img/logo-full.png","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 업체입니다.","image":"https://dhdkssksl.github.io/samples/starter-space/img/hero.jpg"}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <link rel="stylesheet" href="logo-size.css?v=2">
+<style>/* 무드 미리보기 (2026-12) */
+.sig .mood{position:absolute;z-index:3;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sig .mood span{font-size:12px;color:#fff;font-weight:600;margin-right:4px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sig .mood button{height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(15,23,42,.45);backdrop-filter:blur(6px);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sig .mood button[aria-pressed="true"]{background:var(--am2);border-color:var(--am2);color:var(--navy)}
+.sig img{transition:filter .6s}
+.sig .tint{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;transition:background .6s}
+.sig .cap{z-index:2}
+.sig[data-mood="0"] .tint{background:rgba(217,119,6,.35)}
+.sig[data-mood="1"] img{filter:saturate(.35) brightness(1.08)}.sig[data-mood="1"] .tint{background:rgba(180,200,220,.35)}
+.sig[data-mood="2"] img{filter:saturate(.7) brightness(.7) contrast(1.1) hue-rotate(-10deg)}.sig[data-mood="2"] .tint{background:rgba(25,45,110,.75)}
+.sig .cap .sw{display:flex;gap:0;padding:0;background:none;border-radius:6px;overflow:hidden;width:100%;margin:6px 0 4px}
+.sig .cap .sw i{flex:1;height:14px;transition:background .5s}
+.sig .cap .mn{display:block;font-style:normal;font-size:12px;color:#cbd5e1}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -207,8 +222,8 @@ footer b{color:#fff}
    <div class="cta"><a class="btn b-am" href="#contact">무료 견적 상담<svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-gh" href="#works">프로젝트 보기</a></div>
    <div class="stats"><div><b>120<small>+</small></b><span>완공 프로젝트</span></div><div><b>3D</b><span>시공 전 투시도 제공</span></div><div><b>2<small>년</small></b><span>무상 A/S 보증</span></div></div>
   </div>
-  <figure class="sig rv"><img src="img/hero.webp" alt="밝은 창가의 라운지 의자와 소파가 놓인 오피스 공간" width="960" height="1200" fetchpriority="high">
-   <figcaption class="cap"><small>SIGNATURE PROJECT</small><b>성수동 크리에이티브 라운지</b><span>48평</span><span>오피스 · 라운지</span><span>6주 완공</span></figcaption></figure>
+  <figure class="sig rv" data-mood="0"><div class="mood" role="group" aria-label="무드 미리보기 (예시)"><button type="button" aria-pressed="true" data-m="0">웜 우드</button><button type="button" aria-pressed="false" data-m="1">쿨 미니멀</button><button type="button" aria-pressed="false" data-m="2">딥 네이비</button></div><i class="tint" aria-hidden="true"></i><img src="img/hero.webp" alt="밝은 창가의 라운지 의자와 소파가 놓인 오피스 공간" width="960" height="1200" fetchpriority="high">
+   <figcaption class="cap"><small>SIGNATURE PROJECT</small><b>성수동 크리에이티브 라운지</b><span>48평</span><span>오피스 · 라운지</span><span>6주 완공</span><span class="sw" aria-label="컬러 팔레트"><i></i><i></i><i></i><i></i></span><em class="mn" aria-live="polite">오크 · 리넨 · 테라코타 · 브라스</em></figcaption></figure>
  </div>
 </section>
 
@@ -331,5 +346,12 @@ if('IntersectionObserver' in window){
 }
 </script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 무드 미리보기 (예시) */
+(()=>{const f=document.querySelector('.sig[data-mood]');if(!f)return;
+const M=[[['#a0703f','#e9e1d3','#c2603a','#b8933f'],'오크 · 리넨 · 테라코타 · 브라스'],[['#d9dcdf','#f5f5f2','#9aa3ab','#2f3338'],'라이트 그레이 · 화이트 · 스틸 · 차콜'],[['#1d2a4d','#3b4f7a','#d9c7a3','#8c6b3e'],'네이비 · 블루 그레이 · 샌드 · 월넛']];
+const sw=f.querySelectorAll('.sw i'),mn=f.querySelector('.mn');
+const set=i=>{f.dataset.mood=i;f.querySelectorAll('.mood button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===i)));M[i][0].forEach((c,k)=>sw[k].style.background=c);mn.textContent=M[i][1]};
+f.querySelector('.mood').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.m)});set(0)})();
+</script>
 </body>
 </html>

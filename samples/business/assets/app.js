@@ -66,3 +66,15 @@ if(f){const q=new URLSearchParams(location.search).get('type');if(q){const r=$(`
   f.outerHTML=`<div class="done" role="status" tabindex="-1" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><b>문의가 접수되었습니다 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않습니다.<br>실제 제작 시에는 담당자 이메일이나 문자로 바로 받아보실 수 있어요.</p><a class="btn b-pri" href="../../contact.html" style="margin-top:20px">오안나니에 제작 문의</a></div>`;
   $('#done').focus()});}
 })();
+
+/* 생산 라인 패널 (예시 수치) */
+(()=>{const S=document.getElementById('lnS');if(!S)return;
+const D=['고객사 사양을 받아 회로와 부품 목록을 확정해요. 보통 1 – 2주 (예시).','시제품 10 – 50장을 만들어 기능을 확인해요. 보통 1주 (예시).','자동화 라인에서 부품을 실장해요. 하루 최대 2만 장 (예시).','AOI · 기능 검사를 거쳐 포장 · 출하해요. 검사 기록은 고객 포털에서 확인 (예시).'];
+const d=document.getElementById('lnD');let cur=0,user=false;
+const show=i=>{cur=i;S.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));d.textContent=D[i]};
+S.addEventListener('click',e=>{const b=e.target.closest('button');if(b){user=true;show(+b.dataset.i)}});show(0);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm)setInterval(()=>{if(!user&&!document.hidden)show((cur+1)%4)},3200);
+const n=document.getElementById('lnN');const now=new Date();const base=Math.round(((now.getHours()*60+now.getMinutes())/1440)*18000);let v=base;
+const fmt=x=>x.toLocaleString('ko-KR');n.textContent=fmt(v);
+if(!rm)setInterval(()=>{if(!document.hidden){v+=Math.floor(Math.random()*4)+1;n.textContent=fmt(v)}},1400)})();
