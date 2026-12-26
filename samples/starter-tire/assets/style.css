@@ -158,3 +158,20 @@ header{background:#f3f3f1e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 .fc{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}.fc>div{display:flex;flex-direction:column;gap:6px}.fc b{color:#fff}.fb{margin-top:40px;font-size:12.5px;color:#888}
 @media (max-width:960px){.hg,.hd,.tq,.bg2,.vs{grid-template-columns:1fr;gap:30px}.kpi{grid-template-columns:1fr 1fr}.kpi li:nth-child(2){border-right:0}.kpi li:nth-child(3){padding-left:0}.st{grid-template-columns:1fr 1fr}.fc{grid-template-columns:1fr}.sec{padding:80px 0}.hf figcaption{left:12px}}
 @media (max-width:600px){.mt th:nth-child(2),.mt td:nth-child(2){display:none}.mt td:nth-child(n+3){font-size:17px}.mt th,.mt td{padding:12px 8px}.fs{grid-template-columns:1fr 1fr}.sz,.frm{padding:22px 18px}.st{grid-template-columns:1fr}.times{grid-template-columns:repeat(4,1fr)}.days button{font-size:13px}.gr{padding:18px}.gr .pr strong{font-size:30px}.side span{font-size:32px}}
+/* 2026-12 고도화: 타이어 홈 셀프 체크 */
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tw-v{position:relative;background:var(--paper);border-radius:var(--r);padding:30px;display:grid;place-items:center}
+.tw-v svg{width:100%;max-width:420px}
+.tw-v svg rect{transition:height .3s ease}
+.tw-v b{position:absolute;right:24px;top:20px;font:800 34px "Barlow Condensed",sans-serif}
+.tw-c{background:var(--paper);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:14px}
+.tw-f{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.tw-f output{font-family:"Barlow Condensed";font-size:24px}
+.tw-c input{width:100%;accent-color:#111}
+.tw-s{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);line-height:1.35}
+.tw-s span:nth-child(2){text-align:center}.tw-s span:last-child{text-align:right}
+.tw-r{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tw-b{display:inline-block;padding:5px 12px;border-radius:4px;font-weight:800}
+.tw-b.good{background:#dff3e4;color:#14532d}.tw-b.warn{background:var(--ac);color:#111}.tw-b.bad{background:#111;color:#fff}
+.tw-r p{margin:0;font-size:16px}
+@media(max-width:860px){.tw{grid-template-columns:1fr}}

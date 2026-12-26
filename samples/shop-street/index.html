@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261223b">
+<link rel="stylesheet" href="assets/style.css?v=20261226a">
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.logo .oa-mark,.pt-mk .oa-mark,.lg .oa-mark{display:block;flex:none;object-fit:contain;background:transparent;width:var(--mark-size);height:var(--mark-size)}.logo{--mark-size:54px}.logo .mk{width:var(--mark-size);height:var(--mark-size)}.pt-mk{--mark-size:58px}.lg{--mark-size:38px}header .logo>img.oa-mark:not(.mk){width:var(--mark-size)!important;height:var(--mark-size)!important}@media(max-width:900px){.logo{--mark-size:42px;gap:7px}}@media(max-width:360px){.logo{--mark-size:36px;gap:5px}}.logo>svg{height:30px;width:auto}.adw aside .lg .oa-mark{filter:brightness(0) invert(1)}@media(max-width:900px){.logo>svg{height:24px}}@media(max-width:360px){.logo>svg{height:21px}}</style>
 <link rel="stylesheet" href="logo-size.css?v=2">
@@ -53,6 +53,26 @@
 <div class="wrap">
 <section class="sec" id="brands" aria-labelledby="brT"><div class="sh"><h2 id="brT">브랜드</h2><a href="shop.html">전체 상품</a></div><div class="brands"><a href="shop.html?q=GRAY HOUR"><b>GRAY HOUR</b><span>3개 상품</span></a><a href="shop.html?q=LOW TIDE"><b>LOW TIDE</b><span>3개 상품</span></a><a href="shop.html?q=NOWHERE CLUB"><b>NOWHERE CLUB</b><span>3개 상품</span></a><a href="shop.html?q=OFFLINE"><b>OFFLINE</b><span>4개 상품</span></a><a href="shop.html?q=PAVEMENT"><b>PAVEMENT</b><span>4개 상품</span></a><a href="shop.html?q=SIDE B"><b>SIDE B</b><span>3개 상품</span></a></div></section>
 <section class="sec" aria-labelledby="nwT"><div class="sh"><h2 id="nwT">신상품</h2><a href="shop.html?sort=new">더 보기</a></div><div class="grid newg" id="newG"></div></section>
+<section class="sec lk2" aria-labelledby="lkT"><div class="sh"><h2 id="lkT">이 룩 그대로 <small>사진 속 점을 눌러 보세요 · 비슷한 상품</small></h2><a href="shop.html?cat=outer">아우터 더 보기</a></div>
+ <div class="lk">
+  <figure class="lk-f"><img src="img/e4.webp" alt="레더 재킷과 검정 바지를 입고 담장 위에 앉은 남성" width="1000" height="1250" loading="lazy"><button type="button" class="lk-d" style="left:64%;top:35%" aria-pressed="true" data-i="0"><span class="sr">바이커 레더 재킷 보기</span></button><button type="button" class="lk-d" style="left:52%;top:44%" aria-pressed="false" data-i="1"><span class="sr">로고 헤비 반팔 티셔츠 보기</span></button><button type="button" class="lk-d" style="left:30%;top:63%" aria-pressed="false" data-i="2"><span class="sr">와이드 트랙 조거 팬츠 보기</span></button></figure>
+  <div class="lk-c"><small class="lk-k">LOOK 07 · ROOFTOP</small><p class="lk-t">검정 하나로 맞춰 입고, 안에 흰 티로 숨 쉴 틈을 줬어요.</p><ul class="lk-l"><li data-i="0" class="on"><a href="product.html?id=s7"><img src="img/s7.webp" alt="" width="600" height="750" loading="lazy"><span><small>OFFLINE</small><b>바이커 레더 재킷</b><em>249,000원</em></span></a></li><li data-i="1"><a href="product.html?id=s1"><img src="img/s1.webp" alt="" width="600" height="750" loading="lazy"><span><small>OFFLINE</small><b>로고 헤비 반팔 티셔츠</b><em>39,000원</em></span></a></li><li data-i="2"><a href="product.html?id=s13"><img src="img/s13.webp" alt="" width="600" height="750" loading="lazy"><span><small>PAVEMENT</small><b>와이드 트랙 조거 팬츠</b><em>59,000원</em></span></a></li></ul>
+   <div class="lk-s"><span>세 가지 함께 담으면</span><b>347,000원</b></div><a class="lk-b" href="shop.html?cat=outer">룩 상품 모두 보기</a></div>
+ </div>
+</section>
+<section class="sec sz2" aria-labelledby="szT"><div class="sh"><h2 id="szT">내 사이즈 찾기 <small>키 · 몸무게로 보는 예시 추천</small></h2></div>
+ <div class="szg">
+  <div class="sz-in">
+   <label class="sz-f"><span>키</span><output id="szHo"></output><input type="range" id="szH" min="150" max="195" value="175" aria-label="키 (cm)"></label>
+   <label class="sz-f"><span>몸무게</span><output id="szWo"></output><input type="range" id="szW" min="40" max="110" value="68" aria-label="몸무게 (kg)"></label>
+   <div class="sz-fit" role="group" aria-label="선호하는 핏"><button type="button" aria-pressed="true" data-f="0">딱 맞게</button><button type="button" aria-pressed="false" data-f="1">여유 있게</button><button type="button" aria-pressed="false" data-f="2">오버핏</button></div>
+  </div>
+  <div class="sz-out" aria-live="polite">
+   <div><small>상의 · 아우터</small><b id="szT1">M</b></div><div><small>하의 (허리)</small><b id="szB1">30</b></div>
+   <p>브랜드마다 실측이 달라요. 상품 페이지의 실측표와 함께 확인해 주세요.</p>
+  </div>
+ </div>
+</section>
 <section class="sec" id="mag" aria-labelledby="mgT"><div class="sh"><h2 id="mgT">스타일 매거진</h2></div><div class="mag">
  <a href="shop.html?cat=outer"><img src="img/e3.webp" alt="" loading="lazy" width="1600" height="900"><span class="t"><small>STYLE GUIDE</small><b>패딩 하나로 일주일 코디하기</b></span></a>
  <a href="shop.html?cat=top"><img src="img/e4.webp" alt="" loading="lazy" width="1000" height="1250"><span class="t"><small>LAYERING</small><b>후드 위에 재킷, 실패 없는 조합</b></span></a>
@@ -70,5 +90,17 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" aria-hidden="true"><div><h3 id="dlg-t"></h3><p id="dlg-m"></p><div class="acts"></div></div></div>
 <script src="assets/data.js?v=20261223b" defer></script><script src="assets/app.js?v=20261223b" defer></script><script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 이 룩 그대로 · 사이즈 찾기 */
+(()=>{const D=[...document.querySelectorAll('.lk-d')],L=[...document.querySelectorAll('.lk-l li')];
+const sel=i=>{D.forEach((d,j)=>d.setAttribute('aria-pressed',j==i));L.forEach((l,j)=>l.classList.toggle('on',j==i))};
+D.forEach(d=>d.addEventListener('click',()=>sel(d.dataset.i)));L.forEach(l=>l.addEventListener('mouseenter',()=>sel(l.dataset.i)));
+const H=document.getElementById('szH'),W=document.getElementById('szW');if(!H)return;const F=[...document.querySelectorAll('.sz-fit button')];let fit=0;
+const T=['XS','S','M','L','XL','XXL'];
+const up=()=>{const h=+H.value,w=+W.value;document.getElementById('szHo').textContent=h+'cm';document.getElementById('szWo').textContent=w+'kg';
+const sc=(h-172)/7+(w-66)/8;let i=Math.round(2+sc/2.2)+fit;i=Math.max(0,Math.min(5,i));
+const ws=Math.max(26,Math.min(36,Math.round((w*.29+11)/2)*2));
+document.getElementById('szT1').textContent=T[i];document.getElementById('szB1').textContent=ws};
+F.forEach(b=>b.addEventListener('click',()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));fit=+b.dataset.f;up()}));H.addEventListener('input',up);W.addEventListener('input',up);up()})();
+</script>
 </body>
 </html>

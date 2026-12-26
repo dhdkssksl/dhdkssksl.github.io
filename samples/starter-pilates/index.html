@@ -152,6 +152,27 @@ footer b{color:#fff}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* 2026-12 고도화: 주간 시간표 */
+.tt2{background:var(--mint)}
+.tt-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+.tt-f{display:flex;gap:6px;flex-wrap:wrap}
+.tt-f button{border:1px solid var(--line);background:var(--w);color:var(--mut);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tt-f button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tt{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.tt-c{background:var(--w);border-radius:18px;padding:16px 14px}
+.tt-c h3{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.tt-td{display:none;font-size:11px;font-weight:700;background:var(--terra);color:#fff;padding:2px 8px;border-radius:999px}
+.tt-c.today{box-shadow:inset 0 0 0 2px var(--sage)}
+.tt-c.today .tt-td{display:inline-block}
+.tt-c ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tt-c li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;transition:opacity .2s}
+.tt-c li.off{display:none}
+.tt-c time{font-weight:700;font-variant-numeric:tabular-nums}
+.tt-c b{grid-column:1/-1;font-size:14.5px;font-weight:600}
+.tt-c em{font-style:normal;font-size:12.5px;color:var(--sage2);grid-column:1}
+.lv{grid-row:1;grid-column:2;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;align-self:center}
+.lv-0{background:var(--mint);color:var(--sage2)}.lv-1{background:#f6e7dc;color:#8a4a2f}.lv-2{background:var(--deep);color:#fff}
+.tt-n{margin:16px 0 0;font-size:13px;color:var(--mut)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"숨결 필라테스 (샘플)","logo":"https://dhdkssksl.github.io/samples/starter-pilates/img/logo-full.png","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 업체입니다.","image":"https://dhdkssksl.github.io/samples/starter-pilates/img/hero.jpg"}</script>
@@ -212,6 +233,15 @@ footer b{color:#fff}
  <div class="wrap">
   <div class="center rv"><span class="kick">PROGRAMS</span><h2>맞춤형 레슨 프로그램</h2><p class="lead">모든 레슨은 50분 기준이며 리포머 · 캐딜락 · 체어 · 바렐 기구를 함께 활용합니다.</p></div>
   <div class="progs" id="progs"></div>
+ </div>
+</section>
+
+<section class="band tt2" id="timetable">
+ <div class="wrap">
+  <div class="tt-h rv"><div><span class="kick">WEEKLY CLASS</span><h2>이번 주 소그룹 시간표</h2></div>
+   <div class="tt-f" role="group" aria-label="난이도로 거르기"><button type="button" aria-pressed="true" data-f="all">전체</button><button type="button" aria-pressed="false" data-f="기초">기초</button><button type="button" aria-pressed="false" data-f="중급">중급</button><button type="button" aria-pressed="false" data-f="심화">심화</button></div></div>
+  <div class="tt rv" tabindex="0" role="region" aria-label="요일별 수업 시간표"><div class="tt-c" data-d="1"><h3>월<small class="tt-td">오늘</small></h3><ul><li data-lv="기초"><time>07:00</time><b>모닝 리포머</b><span class="lv lv-0">기초</span><em>2자리 남음</em></li><li data-lv="중급"><time>19:30</time><b>코어 집중</b><span class="lv lv-1">중급</span><em>1자리 남음</em></li><li data-lv="기초"><time>20:40</time><b>바른 자세</b><span class="lv lv-0">기초</span><em>3자리 남음</em></li></ul></div><div class="tt-c" data-d="2"><h3>화<small class="tt-td">오늘</small></h3><ul><li data-lv="기초"><time>10:00</time><b>산전후 소그룹</b><span class="lv lv-0">기초</span><em>2자리 남음</em></li><li data-lv="중급"><time>19:30</time><b>리포머 플로우</b><span class="lv lv-1">중급</span><em>마감</em></li><li data-lv="심화"><time>20:40</time><b>체어 & 바렐</b><span class="lv lv-2">심화</span><em>2자리 남음</em></li></ul></div><div class="tt-c" data-d="3"><h3>수<small class="tt-td">오늘</small></h3><ul><li data-lv="기초"><time>07:00</time><b>모닝 리포머</b><span class="lv lv-0">기초</span><em>1자리 남음</em></li><li data-lv="기초"><time>12:20</time><b>점심 30분 스트레칭</b><span class="lv lv-0">기초</span><em>3자리 남음</em></li><li data-lv="중급"><time>19:30</time><b>코어 집중</b><span class="lv lv-1">중급</span><em>2자리 남음</em></li></ul></div><div class="tt-c" data-d="4"><h3>목<small class="tt-td">오늘</small></h3><ul><li data-lv="기초"><time>10:00</time><b>시니어 밸런스</b><span class="lv lv-0">기초</span><em>2자리 남음</em></li><li data-lv="중급"><time>19:30</time><b>리포머 플로우</b><span class="lv lv-1">중급</span><em>1자리 남음</em></li><li data-lv="심화"><time>20:40</time><b>점프 보드</b><span class="lv lv-2">심화</span><em>마감</em></li></ul></div><div class="tt-c" data-d="5"><h3>금<small class="tt-td">오늘</small></h3><ul><li data-lv="기초"><time>07:00</time><b>모닝 리포머</b><span class="lv lv-0">기초</span><em>3자리 남음</em></li><li data-lv="기초"><time>19:30</time><b>바른 자세</b><span class="lv lv-0">기초</span><em>2자리 남음</em></li></ul></div><div class="tt-c" data-d="6"><h3>토<small class="tt-td">오늘</small></h3><ul><li data-lv="중급"><time>10:00</time><b>주말 리포머</b><span class="lv lv-1">중급</span><em>1자리 남음</em></li><li data-lv="기초"><time>11:20</time><b>주말 리포머</b><span class="lv lv-0">기초</span><em>2자리 남음</em></li></ul></div></div>
+  <p class="tt-n">정원 4명 소그룹 기준 예시 시간표예요. 일요일은 1:1 레슨만 운영해요.</p>
  </div>
 </section>
 
@@ -308,5 +338,9 @@ if('IntersectionObserver' in window){
 }
 </script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 주간 시간표 */
+(()=>{const F=[...document.querySelectorAll('.tt-f button')];if(!F.length)return;const d=new Date().getDay();const c=document.querySelector('.tt-c[data-d="'+d+'"]');if(c)c.classList.add('today');
+F.forEach(b=>b.addEventListener('click',()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('.tt-c li').forEach(li=>li.classList.toggle('off',f!=='all'&&li.dataset.lv!==f))}))})();
+</script>
 </body>
 </html>

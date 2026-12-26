@@ -168,6 +168,26 @@ footer b{color:#fff}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* 2026-12 고도화: 예산 배분 */
+.bp2{background:var(--warm)}
+.bp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.bp-i{margin:0;border-radius:20px;overflow:hidden}
+.bp-i img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:opacity .3s}
+.bp-c{background:var(--w);border-radius:20px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:22px}
+.bp-f{display:grid;grid-template-columns:1fr auto;gap:8px;font-weight:700}
+.bp-f output{font-size:22px;color:var(--am)}
+.bp-f input{grid-column:1/-1;width:100%;accent-color:var(--am)}
+.bp-row{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+.bp-d{width:150px;height:150px;transform:rotate(-90deg)}
+.bp-d circle{fill:none;stroke-width:7;transition:stroke-dasharray .5s ease,stroke-dashoffset .5s ease}
+.bp-l{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bp-l li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;font-size:14.5px}
+.bp-l i{width:12px;height:12px;border-radius:3px}
+.bp-l b{font-variant-numeric:tabular-nums}
+.bp-n{margin:0;font-size:13px;color:var(--mut)}
+.bp2 .tabs{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.bp{grid-template-columns:1fr}}
+@media(max-width:480px){.bp-row{grid-template-columns:1fr;justify-items:center}.bp-l{width:100%}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"여백 스페이스 (샘플)","logo":"https://dhdkssksl.github.io/samples/starter-space/img/logo-full.png","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 업체입니다.","image":"https://dhdkssksl.github.io/samples/starter-space/img/hero.jpg"}</script>
@@ -224,7 +244,7 @@ footer b{color:#fff}
    <div class="stats"><div><b>120<small>+</small></b><span>완공 프로젝트</span></div><div><b>3D</b><span>시공 전 투시도 제공</span></div><div><b>2<small>년</small></b><span>무상 A/S 보증</span></div></div>
   </div>
   <figure class="sig rv" data-mood="0"><div class="mood" role="group" aria-label="무드 미리보기 (예시)"><button type="button" aria-pressed="true" data-m="0">웜 우드</button><button type="button" aria-pressed="false" data-m="1">쿨 미니멀</button><button type="button" aria-pressed="false" data-m="2">딥 네이비</button></div><i class="tint" aria-hidden="true"></i><img src="img/hero.webp" alt="밝은 창가의 라운지 의자와 소파가 놓인 오피스 공간" width="960" height="1200" fetchpriority="high">
-   <figcaption class="cap"><small>SIGNATURE PROJECT</small><b>성수동 크리에이티브 라운지</b><span>48평</span><span>오피스 · 라운지</span><span>6주 완공</span><span class="sw" aria-label="컬러 팔레트"><i></i><i></i><i></i><i></i></span><em class="mn" aria-live="polite">오크 · 리넨 · 테라코타 · 브라스</em></figcaption></figure>
+   <figcaption class="cap"><small>SIGNATURE PROJECT</small><b>성수동 크리에이티브 라운지</b><span>48평</span><span>오피스 · 라운지</span><span>6주 완공</span><span class="sw" role="img" aria-label="컬러 팔레트"><i></i><i></i><i></i><i></i></span><em class="mn" aria-live="polite">오크 · 리넨 · 테라코타 · 브라스</em></figcaption></figure>
  </div>
 </section>
 
@@ -239,6 +259,21 @@ footer b{color:#fff}
  <div class="wrap">
   <div class="wh rv"><div><span class="kick">SELECTED WORKS</span><h2>주요 프로젝트</h2></div><div class="tabs" id="tabs" role="group" aria-label="프로젝트 분류"></div></div>
   <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band bp2" id="budget">
+ <div class="wrap">
+  <div class="wh rv"><div><span class="kick">BUDGET PLANNER</span><h2>예산은 이렇게 나눠요</h2></div><div class="tabs" role="group" aria-label="업종 선택"><button type="button" aria-pressed="true" data-t="cafe" data-r="42,20,12,14,12" data-img="img/cafe.webp" data-alt="원두 향이 머무는 카페">카페</button><button type="button" aria-pressed="false" data-t="dining" data-r="50,14,10,12,14" data-img="img/dining.webp" data-alt="테이블이 놓인 식당">식당</button><button type="button" aria-pressed="false" data-t="office" data-r="38,28,12,10,12" data-img="img/office.webp" data-alt="책상이 놓인 밝은 오피스">오피스</button><button type="button" aria-pressed="false" data-t="showroom" data-r="36,16,20,16,12" data-img="img/showroom.webp" data-alt="제품이 진열된 쇼룸">쇼룸</button></div></div>
+  <div class="bp rv">
+   <figure class="bp-i"><img id="bpImg" src="img/cafe.webp" alt="원두 향이 머무는 카페" width="1200" height="800" loading="lazy"></figure>
+   <div class="bp-c">
+    <label class="bp-f"><span>총 예산</span><output id="bpTo"></output><input type="range" id="bpT" min="2000" max="20000" step="500" value="6000" aria-label="총 예산 (만원)"></label>
+    <div class="bp-row"><svg viewBox="0 0 42 42" class="bp-d" aria-hidden="true"><circle cx="21" cy="21" r="15.9" stroke="#141d2c" data-s="0"/><circle cx="21" cy="21" r="15.9" stroke="#a35904" data-s="1"/><circle cx="21" cy="21" r="15.9" stroke="#fbbf24" data-s="2"/><circle cx="21" cy="21" r="15.9" stroke="#6b7f99" data-s="3"/><circle cx="21" cy="21" r="15.9" stroke="#d9d4c7" data-s="4"/></svg>
+     <ul class="bp-l" aria-live="polite"><li><i style="background:#141d2c"></i><span>시공 (철거 · 목공 · 설비)</span><b data-k="0"></b></li><li><i style="background:#a35904"></i><span>가구 · 집기</span><b data-k="1"></b></li><li><i style="background:#fbbf24"></i><span>조명</span><b data-k="2"></b></li><li><i style="background:#6b7f99"></i><span>사인 · 브랜딩</span><b data-k="3"></b></li><li><i style="background:#d9d4c7"></i><span>예비비</span><b data-k="4"></b></li></ul></div>
+    <p class="bp-n">업종별로 자주 쓰는 비율을 단순화한 예시예요. 실제 배분은 현장 실측 후 견적서로 안내해요.</p>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -353,6 +388,13 @@ const M=[[['#a0703f','#e9e1d3','#c2603a','#b8933f'],'오크 · 리넨 · 테라�
 const sw=f.querySelectorAll('.sw i'),mn=f.querySelector('.mn');
 const set=i=>{f.dataset.mood=i;f.querySelectorAll('.mood button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===i)));M[i][0].forEach((c,k)=>sw[k].style.background=c);mn.textContent=M[i][1]};
 f.querySelector('.mood').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.m)});set(0)})();
+</script>
+<script>/* 예산 배분 */
+(()=>{const T=document.getElementById('bpT');if(!T)return;const B=[...document.querySelectorAll('.bp2 .tabs button')],C=[...document.querySelectorAll('.bp-d circle')],V=[...document.querySelectorAll('.bp-l b')],img=document.getElementById('bpImg');
+const L=2*Math.PI*15.9;let R=B[0].dataset.r.split(',').map(Number);
+const man=v=>{v=Math.round(v/10)*10;return v>=10000?Math.floor(v/10000)+'억'+(v%10000?' '+(v%10000).toLocaleString()+'만':'')+'원':v.toLocaleString()+'만원'};
+const up=()=>{const t=+T.value;document.getElementById('bpTo').textContent=man(t);let acc=0;R.forEach((r,i)=>{const len=L*r/100;C[i].style.strokeDasharray=len+' '+(L-len);C[i].style.strokeDashoffset=-acc;acc+=len;V[i].textContent=r+'% · '+man(t*r/100)})};
+B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));R=b.dataset.r.split(',').map(Number);img.src=b.dataset.img;img.alt=b.dataset.alt;up()}));T.addEventListener('input',up);up()})();
 </script>
 </body>
 </html>
