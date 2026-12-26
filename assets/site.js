@@ -247,7 +247,7 @@ const requestedSample=refs[0];
 if(requestedSample){
  formPlan.value=requestedSample[1];document.querySelector('#moreFields').open=true;
  attach('참고 샘플 · '+refs.map(([key,plan,name])=>name+' ('+plan+') '+new URL('samples/'+key+'/',document.baseURI).href).join(' / '));
- document.querySelectorAll('input[name=type]')[({STARTER:1,BUSINESS:0,PROFESSIONAL:0,'E-COMMERCE':2})[requestedSample[1]]].checked=true;
+ document.querySelectorAll('input[name=type]')[({STARTER:1,BUSINESS:0,PROFESSIONAL:0,'E-COMMERCE':2,ENTERPRISE:3})[requestedSample[1]]].checked=true;
 }
 try{
  const params=new URLSearchParams(location.search);
