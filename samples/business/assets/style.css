@@ -276,3 +276,26 @@ footer .bt b{color:#fff}
 .ln-d{margin-top:12px;font-size:14px;color:#d0d6e4;line-height:1.6;min-height:3.2em}
 @media (prefers-reduced-motion:reduce){.ln-bar i,.ln-h span i{animation:none}}
 @media (max-width:1000px){.hx3{flex-direction:column;align-items:stretch}.hx3 .wrap{padding-right:0}.line{position:relative;right:auto;top:auto;transform:none;width:auto;margin:36px 24px 0}}
+/* 2026-12 고도화: 리드타임 계산 */
+.ltc{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.lt-in,.lt-out{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px)}
+.lt-l{font-weight:700;margin:0 0 12px}
+.lt-ck{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:26px}
+.lt-ck label{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;font-size:15px}
+.lt-ck label:has(input:checked){border-color:var(--pri);background:#eef3ff}
+.lt-ck input{accent-color:var(--pri);width:18px;height:18px}
+.lt-q{display:grid;grid-template-columns:1fr auto;gap:8px;font-weight:700}
+.lt-q output{color:var(--pri);font-size:18px}
+.lt-q input{grid-column:1/-1;width:100%;accent-color:var(--pri)}
+.lt-tk{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+.lt-out{background:var(--dk);color:#fff;border-color:var(--dk);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.lt-out small{color:#aab4cc}
+.lt-out>b{font-size:clamp(40px,5vw,60px);letter-spacing:-.04em;line-height:1}
+.lt-gt{display:flex;gap:4px;min-height:52px}
+.lt-gt span{min-width:64px;background:var(--pri);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;justify-content:center}
+.lt-gt span:nth-child(2){background:#1f5ae6}.lt-gt span:nth-child(3){background:var(--acc);color:#04201d}.lt-gt span:nth-child(4){background:#e6ecf8;color:var(--dk)}
+.lt-gt i{font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap}.lt-gt em{font-style:normal;font-size:12px}
+.lt-out p{margin:0;color:#cfd6e6;font-size:15px}
+@media(max-width:860px){.ltc{grid-template-columns:1fr}}
+/* 2026-12 고도화: 어두운 영역 로고 보조 글자 대비 */
+footer .logo small,.ph .logo small{color:#aab4cc}

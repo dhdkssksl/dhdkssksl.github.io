@@ -194,10 +194,35 @@ footer .big i{color:var(--tm)}
  .mbar .btn{flex:1;height:46px;font-size:14.5px}
  .mbar .b-ln{color:var(--cr)}
 }
+/* 2026-12 고도화: 핸드드립 타이머 */
+.br2{background:var(--cr2)}
+.br2 .eye{color:#9a3a1c}.br2 .lead,.br-n,.br-l p,.br-w,.br-r dt{color:#57524a}
+.br{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,70px);align-items:start}
+.br-p{position:relative;border-radius:24px;overflow:hidden}
+.br-p img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.br-r{position:absolute;left:14px;right:14px;bottom:14px;margin:0;background:rgba(243,236,223,.94);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.br-r dt{font-size:12px;color:var(--mut)}.br-r dd{margin:2px 0 0;font-weight:800;font-size:14.5px}
+.br-t{margin:26px 0 18px;background:var(--g);color:var(--cr);border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center}
+.br-t>b{font:500 54px/1 var(--serif);font-variant-numeric:tabular-nums}
+.br-bar{height:6px;background:rgba(243,236,223,.2);border-radius:99px;overflow:hidden}
+.br-bar i{display:block;height:100%;width:0;background:#f0b38f;transition:width .3s linear}
+.br-c{grid-column:1/-1;display:flex;gap:8px}
+.br-c .b-ln{color:var(--cr);border:1px solid rgba(243,236,223,.5);background:none}
+#brGo .g2,#brGo.run .g1{display:none}#brGo.run .g2{display:inline}
+.br-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.br-l li{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.45);transition:background .3s}
+.br-l time{font:600 17px var(--serif);color:var(--tm);white-space:nowrap}
+.br-l b{font-size:16px}.br-w{margin-left:8px;font-size:12.5px;color:var(--mut)}
+.br-l p{margin:4px 0 0;font-size:14.5px;color:var(--mut);line-height:1.55}
+.br-l li.now{background:#fff;box-shadow:inset 4px 0 0 var(--tm)}
+.br-l li.done{opacity:.75}.br-l li.done time::after{content:" ✓"}
+.br-n{margin:14px 0 0;font-size:13px;color:#57524a}
+@media(max-width:860px){.br{grid-template-columns:1fr}.br-p img{aspect-ratio:4/3}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Solbit 烘焙咖啡馆(样本)","description":"O ANNANI STARTER 套餐样本网站中的虚构咖啡馆。","image":"https://dhdkssksl.github.io/samples/starter-cafe/img/hero.jpg"}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
+<link rel="stylesheet" href="logo-size.css?v=2">
 <link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-cafe/">
 <link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/starter-cafe/index.en.html">
 <link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/starter-cafe/index.ja.html">
@@ -216,7 +241,6 @@ footer .big i{color:var(--tm)}
 :lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
 @media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media print{.oa-lang{display:none}}</style>
-<link rel="stylesheet" href="logo-size.css?v=2">
 </head>
 <body><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>中文</span><span class="oa-sr"> 语言</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
 <div class="sample"><span class="s-t">这是使用 O ANNANI </span><b>STARTER 套餐<span class="s-t">(90,000韩元起)</span></b><span class="s-t">制作的单页样本网站。</span><span class="s-m" style="display:none"> 样本</span><a href="../">更多<span class="s-t">样本</span></a><a href="../../pricing.html">返回<span class="s-t"> O ANNANI</span></a></div>
@@ -280,6 +304,20 @@ footer .big i{color:var(--tm)}
  </div>
 </div></section>
 
+<section class="sec br2" id="brew"><div class="wrap br">
+ <div class="br-p rv"><img src="img/tools.webp" alt="带拉花的咖啡和咖啡豆" width="900" height="1350" loading="lazy">
+  <dl class="br-r"><div><dt>咖啡豆</dt><dd>20g</dd></div><div><dt>水</dt><dd>300g · 92℃</dd></div><div><dt>研磨</dt><dd>粗砂糖大小</dd></div></dl></div>
+ <div>
+  <span class="eye rv">Brew at home</span>
+  <h2 class="h2 rv">在家冲一杯<br><span class="serif">手冲咖啡 2分45秒</span></h2>
+  <p class="lead rv">这是店里使用的基本配方。按下开始，跟着画面注水吧。</p>
+  <div class="br-t rv"><b id="brT" aria-live="off">0:00</b><div class="br-bar"><i id="brB"></i></div>
+   <div class="br-c"><button type="button" class="btn b-tm" id="brGo"><span class="g1">开始</span><span class="g2">暂停</span></button><button type="button" class="btn b-ln" id="brRs">重新开始</button></div></div>
+  <ol class="br-l rv" aria-live="polite"><li data-a="0" data-b="30"><time>0:00</time><div><b>闷蒸</b><span class="br-w">累计 40g</span><p>注入刚好浸湿全部咖啡粉的水量，等待30秒，粉层会随排气膨胀。</p></div></li><li data-a="30" data-b="60"><time>0:30</time><div><b>第一次注水</b><span class="br-w">累计 120g</span><p>从中心向外画小圈，慢慢注水。</p></div></li><li data-a="60" data-b="90"><time>1:00</time><div><b>第二次注水</b><span class="br-w">累计 200g</span><p>水位下降后，用同样的方法继续注水。</p></div></li><li data-a="90" data-b="120"><time>1:30</time><div><b>第三次注水</b><span class="br-w">累计 300g</span><p>注入最后的水，轻轻冲下滤杯壁上的咖啡粉。</p></div></li><li data-a="120" data-b="165"><time>2:00</time><div><b>等待滴完</b><span class="br-w">累计 300g</span><p>等水全部滴完就完成了，2分30秒左右最好。</p></div></li></ol>
+  <p class="br-n">每种咖啡豆适合的配方略有不同，购买时会一并告诉您。</p>
+ </div>
+</div></section>
+
 <section class="sec" id="space" style="padding-top:0"><div class="wrap">
  <span class="eye rv">Space</span>
  <h2 class="h2 rv">让人想久坐的<br><span class="serif">位子</span></h2>
@@ -316,7 +354,7 @@ footer .big i{color:var(--tm)}
  <div class="row"><div class="big">Starter<i>.</i><br>Cafe</div><div>Solbit 烘焙咖啡馆(虚构店铺) · 负责人 ○○○ · 营业执照号 000-00-00000<br>© 2026 O ANNANI STARTER 样本 · 照片: Unsplash</div></div>
 </div></footer>
 <div class="mbar"><a class="btn b-ln" href="tel:020000000">电话</a><a class="btn b-tm" href="#visit">交通指南</a></div>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="in"><b id="dlg-t">样本网站说明</b><p>实际制作时,会直接连接到 Naver 地图 · Kakao 地图的路线导航。</p><button class="btn b-tm" type="button" data-x>确定</button></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="in"><b id="dlg-t">示例网站说明</b><p>实际制作时,会直接连接到 Naver 地图 · Kakao 地图的路线导航。</p><button class="btn b-tm" type="button" data-x>确定</button></div></div>
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -351,5 +389,12 @@ const els=$$('.rv');if('IntersectionObserver' in window){const io=new Intersecti
 })();
 </script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 핸드드립 타이머 */
+(()=>{const go=document.getElementById('brGo');if(!go)return;const T=document.getElementById('brT'),B=document.getElementById('brB'),L=[...document.querySelectorAll('.br-l li')],END=165;let t=0,iv=null;
+const draw=()=>{T.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');B.style.width=(t/END*100)+'%';L.forEach(li=>{const a=+li.dataset.a,b=+li.dataset.b;li.classList.toggle('now',t>=a&&t<b&&(t>0||iv));li.classList.toggle('done',t>=b)})};
+const stop=()=>{clearInterval(iv);iv=null;go.classList.remove('run')};
+go.addEventListener('click',()=>{if(iv){stop();return}if(t>=END)t=0;go.classList.add('run');iv=setInterval(()=>{t++;if(t>=END){t=END;stop()}draw()},1000);draw()});
+document.getElementById('brRs').addEventListener('click',()=>{stop();t=0;draw()});draw()})();
+</script>
 </body>
 </html>

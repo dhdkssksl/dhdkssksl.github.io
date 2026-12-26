@@ -135,6 +135,28 @@ footer .fr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.float{animation:none}html{scroll-behavior:auto}.sheet .in{animation:none}}
 @media (max-width:960px){.menu{display:none}.hero,.calc,.prom,.visit{grid-template-columns:1fr}.svc,.gal{grid-template-columns:1fr 1fr}.res{position:static}.b1{left:10px}.b2{right:10px}}
 @media (max-width:600px){.wrap{width:calc(100% - 32px)}.hero{padding:24px 0 50px;gap:30px}.sec{padding:62px 0}.qs,.res,.card{padding:22px}.opts{grid-template-columns:repeat(2,1fr)}.opts.c3{grid-template-columns:repeat(3,1fr)}.svc{grid-template-columns:1fr}.gal{gap:10px}.gc .tx{padding:10px 12px 12px}.gc .chips{display:none}.lead{font-size:16.5px}.bubble{font-size:13px;padding:10px 12px}.bubble .ic{width:32px;height:32px}.b1{bottom:14px}.facts{gap:20px}}
+/* 2026-12 고도화: 미용 주기 */
+.cy{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,60px);align-items:center}
+.cy-pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.cy-f{border:0;padding:0;margin:0 0 16px}
+.cy-f legend{font-weight:800;margin-bottom:10px}
+.cy-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cy-o{cursor:pointer}
+.cy-o input{position:absolute;opacity:0;width:1px;height:1px}
+.cy-o span{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .2s,background .2s}
+.cy-o small{color:var(--mut);font-size:12.5px}
+.cy-o input:checked+span{border-color:var(--ac);background:var(--ac2)}
+.cy-o input:focus-visible+span{outline:3px solid var(--acd);outline-offset:2px}
+.cy-d{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;margin-bottom:18px}
+.cy-d input{font:inherit;font-weight:600;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.cy-r{background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 6px 24px rgba(240,106,29,.1)}
+.cy-bar{height:12px;border-radius:99px;background:var(--mint);overflow:hidden}
+.cy-bar i{display:block;height:100%;width:0;background:var(--mintd);border-radius:99px;transition:width .5s}
+.cy-bar.late i{background:var(--acd)}
+#cyOut{margin:12px 0 4px;font-size:17px}#cyOut b{color:var(--acd)}
+.cy-tip{margin:0;color:var(--mut);font-size:14.5px}.cy-tip[hidden]{display:none}
+@media(max-width:860px){.cy{grid-template-columns:1fr}.cy-pic img{aspect-ratio:16/9}}
+@media(max-width:420px){.cy-g{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.logo .oa-mark,.pt-mk .oa-mark,.lg .oa-mark{display:block;flex:none;object-fit:contain;background:transparent;width:var(--mark-size);height:var(--mark-size)}.logo{--mark-size:54px}.logo .mk{width:var(--mark-size);height:var(--mark-size)}.pt-mk{--mark-size:58px}.lg{--mark-size:38px}header .logo>img.oa-mark:not(.mk){width:var(--mark-size)!important;height:var(--mark-size)!important}@media(max-width:900px){.logo{--mark-size:46px;gap:7px}}@media(max-width:360px){.logo{--mark-size:42px;gap:5px}}</style>
@@ -201,6 +223,18 @@ footer .fr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <div class="sv rv"><span class="e" aria-hidden="true">✂️</span><b>가위컷 스타일</b><p>얼굴은 동그랗게, 다리는 보송하게. 원하는 사진을 보여 주시면 비슷하게 맞춰요.</p><em>75,000원부터</em></div>
    <div class="sv rv"><span class="e" aria-hidden="true">🐾</span><b>노견 · 예민견 케어</b><p>나눠서 미용하고, 중간에 보호자와 쉬는 시간을 가져요. 처음엔 15분 적응부터.</p><em>상담 후 안내</em></div>
    <div class="sv rv"><span class="e" aria-hidden="true">🐈</span><b>고양이 미용</b><p>마취 없이, 고양이만 받는 수요일 오전에 조용히 진행해요.</p><em>60,000원부터</em></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec cy2" id="cycle" aria-labelledby="cyt">
+ <div class="wrap cy">
+  <div class="cy-pic rv"><img src="img/r2.webp" alt="노을 진 길 위를 나란히 걷는 강아지 두 마리" width="1200" height="800" loading="lazy"></div>
+  <div>
+   <div class="head"><span class="tag">미용 주기</span><h2 id="cyt">다음 미용은<br>언제가 좋을까요?</h2><p class="sd">털 종류와 지난 미용 날짜를 고르면 다음 미용 날짜를 알려 드려요.</p></div>
+   <fieldset class="cy-f"><legend>털 종류</legend><div class="cy-g"><label class="cy-o"><input type="radio" name="cyc" value="8" data-k="short"><span><b>짧은 털</b><small>비글 · 웰시코기</small></span></label><label class="cy-o"><input type="radio" name="cyc" value="4" data-k="curly" checked><span><b>곱슬 털</b><small>푸들 · 비숑</small></span></label><label class="cy-o"><input type="radio" name="cyc" value="5" data-k="long"><span><b>긴 털</b><small>말티즈 · 시츄 · 요크셔</small></span></label><label class="cy-o"><input type="radio" name="cyc" value="6" data-k="double"><span><b>이중모</b><small>포메라니안 · 스피츠</small></span></label></div></fieldset>
+   <label class="cy-d"><span>지난 미용 날짜</span><input type="date" id="cyLast"></label>
+   <div class="cy-r" aria-live="polite"><div class="cy-bar"><i id="cyBar"></i></div><p id="cyOut"></p><p class="cy-tip" data-k="short" hidden>빗질만 잘해도 충분해요. 목욕 위주로 오세요.</p><p class="cy-tip" data-k="curly">털이 엉키기 쉬워요. 4주마다 다듬으면 엉킴 없이 지내요.</p><p class="cy-tip" data-k="long" hidden>눈 주변 털이 자라면 눈물이 늘어요. 얼굴 정리만 중간에 해도 좋아요.</p><p class="cy-tip" data-k="double" hidden>여름에도 바짝 밀지 않아요. 속털 정리로 시원하게.</p></div>
   </div>
  </div>
 </section>
@@ -300,5 +334,15 @@ const els=$$('.rv');if('IntersectionObserver' in window&&!matchMedia('(prefers-r
 })();
 </script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 미용 주기 */
+(()=>{const L=document.getElementById('cyLast');if(!L)return;const R=[...document.querySelectorAll('input[name=cyc]')],T=[...document.querySelectorAll('.cy-tip')],O=document.getElementById('cyOut'),B=document.getElementById('cyBar');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const t0=new Date();t0.setHours(0,0,0,0);const d0=new Date(t0);d0.setDate(d0.getDate()-18);L.value=iso(d0);L.max=iso(t0);
+const up=()=>{const r=R.find(x=>x.checked);T.forEach(t=>t.hidden=t.dataset.k!==r.dataset.k);const last=new Date(L.value+'T00:00');if(isNaN(last)){O.textContent='지난 미용 날짜를 골라 주세요.';B.style.width=0;return}
+const wk=+r.value,nx=new Date(last);nx.setDate(nx.getDate()+wk*7);const left=Math.round((nx-t0)/864e5),pc=Math.min(100,Math.max(0,(1-left/(wk*7))*100));
+B.style.width=pc+'%';B.parentElement.classList.toggle('late',left<0);
+O.innerHTML=left>0?`다음 미용은 <b>${nx.getMonth()+1}월 ${nx.getDate()}일</b> 무렵이에요. (${left}일 남음 · ${wk}주 주기)`:left===0?'<b>오늘</b>이 미용하기 좋은 날이에요.':`권장 날짜보다 <b>${-left}일</b> 지났어요. 엉키기 전에 예약해 주세요.`};
+R.forEach(x=>x.addEventListener('change',up));L.addEventListener('change',up);up()})();
+</script>
 </body>
 </html>

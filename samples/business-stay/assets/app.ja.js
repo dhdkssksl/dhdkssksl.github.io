@@ -8,15 +8,15 @@ const dlg=$('#dlg');let dlgBack=null;
 function say(t,p){if(!dlg)return;dlgBack=document.activeElement;$('#dlg-t').textContent=t;$('#dlg-p').innerHTML=p;dlg.classList.add('on');setTimeout(()=>$('[data-x]',dlg).focus(),30)}
 function unsay(){dlg.classList.remove('on');dlgBack&&dlgBack.focus&&dlgBack.focus()}
 if(dlg){dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))unsay()});addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))unsay()});}
-$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('サンプルサイトのご案内',a.dataset.demo||'サンプルサイトのため、実際にはつながりません。<br>実際の制作では、ご希望の機能につながります。')}));
+$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('サンプルサイトのご案内',a.dataset.demo||'サンプルサイトのため、実際には接続されません。<br>本番制作では、ご希望の機能につなげます。')}));
 (()=>{const t=$('.totop');if(!t)return;addEventListener('scroll',()=>t.classList.toggle('on',scrollY>700),{passive:true});t.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));})();
 /* 영업시간: window.HOURS = {0:null,1:[9,18],...} (24h, 소수 가능) */
 function hoursState(H){const d=new Date(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=H[w];
  const f=x=>{const hh=Math.floor(x),mm=Math.round((x-hh)*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
- if(r&&h>=r[0]&&h<r[1])return{open:true,text:'営業中 ·'+f(r[1])+'まで'};
- if(r&&h<r[0])return{open:false,text:'本日'+f(r[0])+' オープン'};
- for(let i=1;i<8;i++){const n=H[(w+i)%7];if(n){return{open:false,text:'営業終了 ·'+(i===1?'明日':['日','月','火','水','木','金','土'][(w+i)%7]+'曜日')+' '+f(n[0])+' オープン'}}}
- return{open:false,text:'休業'}}
+ if(r&&h>=r[0]&&h<r[1])return{open:true,text:'営業中 · '+f(r[1])+'まで'};
+ if(r&&h<r[0])return{open:false,text:'本日 '+f(r[0])+' オープン'};
+ for(let i=1;i<8;i++){const n=H[(w+i)%7];if(n){return{open:false,text:'営業時間外 · '+(i===1?'明日':['日','月','火','水','木','金','土'][(w+i)%7]+'曜日')+' '+f(n[0])+' オープン'}}}
+ return{open:false,text:'定休日'}}
 if(window.HOURS){const s=hoursState(window.HOURS);$$('[data-open]').forEach(e=>{e.classList.toggle('is-open',s.open);e.querySelector('b')?e.querySelector('b').textContent=s.text:e.textContent=s.text});
  const w=new Date().getDay();$$('[data-day]').forEach(r=>{if(+r.dataset.day===w){r.classList.add('today');r.insertAdjacentHTML('beforeend','')}})}
 /* 아코디언 */

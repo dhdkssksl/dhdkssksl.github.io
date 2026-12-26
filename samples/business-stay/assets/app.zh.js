@@ -8,14 +8,14 @@ const dlg=$('#dlg');let dlgBack=null;
 function say(t,p){if(!dlg)return;dlgBack=document.activeElement;$('#dlg-t').textContent=t;$('#dlg-p').innerHTML=p;dlg.classList.add('on');setTimeout(()=>$('[data-x]',dlg).focus(),30)}
 function unsay(){dlg.classList.remove('on');dlgBack&&dlgBack.focus&&dlgBack.focus()}
 if(dlg){dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))unsay()});addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))unsay()});}
-$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('样本网站说明',a.dataset.demo||'这是样本网站,实际不会连接。<br>实际制作时会连接到您需要的功能。')}));
+$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('示例网站说明',a.dataset.demo||'这是示例网站，不会实际连接。<br>正式制作时会接入您需要的功能。')}));
 (()=>{const t=$('.totop');if(!t)return;addEventListener('scroll',()=>t.classList.toggle('on',scrollY>700),{passive:true});t.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));})();
 /* 영업시간: window.HOURS = {0:null,1:[9,18],...} (24h, 소수 가능) */
 function hoursState(H){const d=new Date(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=H[w];
  const f=x=>{const hh=Math.floor(x),mm=Math.round((x-hh)*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
- if(r&&h>=r[0]&&h<r[1])return{open:true,text:'营业中 · 营业至'+f(r[1])+''};
- if(r&&h<r[0])return{open:false,text:'今天'+f(r[0])+' 开门'};
- for(let i=1;i<8;i++){const n=H[(w+i)%7];if(n){return{open:false,text:'已打烊 ·'+(i===1?'明天':['周日','周一','周二','周三','周四','周五','周六'][(w+i)%7]+'')+' '+f(n[0])+' 开门'}}}
+ if(r&&h>=r[0]&&h<r[1])return{open:true,text:'营业中 · '+f(r[1])+'前'};
+ if(r&&h<r[0])return{open:false,text:'今天 '+f(r[0])+' 开门'};
+ for(let i=1;i<8;i++){const n=H[(w+i)%7];if(n){return{open:false,text:'已打烊 · '+(i===1?'明天':['周日','周一','周二','周三','周四','周五','周六'][(w+i)%7]+'')+' '+f(n[0])+' 开门'}}}
  return{open:false,text:'休息'}}
 if(window.HOURS){const s=hoursState(window.HOURS);$$('[data-open]').forEach(e=>{e.classList.toggle('is-open',s.open);e.querySelector('b')?e.querySelector('b').textContent=s.text:e.textContent=s.text});
  const w=new Date().getDay();$$('[data-day]').forEach(r=>{if(+r.dataset.day===w){r.classList.add('today');r.insertAdjacentHTML('beforeend','')}})}

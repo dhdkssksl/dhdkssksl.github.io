@@ -129,6 +129,26 @@ footer .fr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:1000px){.hero{grid-template-columns:1fr}.plans,.steps{grid-template-columns:1fr 1fr}.visit,.order{grid-template-columns:1fr}.pills{display:none}.nav .btn{margin-left:auto}}
 @media (max-width:640px){.wrap{width:calc(100% - 32px)}.sec{padding:60px 0}.collage{grid-template-rows:110px 110px 110px;gap:8px}.plans,.steps,.row2{grid-template-columns:1fr}.board{columns:2;column-gap:10px}.card{margin-bottom:10px;border-radius:16px}.card .cb{padding:10px 12px 12px;flex-direction:column;gap:2px}.card .tg{display:none}.dlg .in{grid-template-columns:1fr}.dlg .ph img{min-height:220px;max-height:260px}.form,.box{padding:22px}.lead{font-size:16px}.count{width:100%;margin:0}}
+/* 2026-12 고도화: 제철 꽃 */
+.ss-t{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.ss-t button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.ss-t small{font-weight:500;color:var(--mut);font-size:12.5px}
+.ss-t button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ss-t button[aria-pressed="true"] small{color:#d9d5cc}
+.ss-t button.now::after{content:"지금";font-size:11px;font-weight:700;background:var(--ac);color:#fff;border-radius:999px;padding:2px 7px}
+.ss-p{display:grid;grid-template-columns:1fr 1fr;gap:18px;animation:ssI .45s ease}
+.ss-p[hidden]{display:none}
+@keyframes ssI{from{opacity:0;transform:translateY(8px)}}
+.ss-p article{display:grid;grid-template-columns:1fr 1.1fr;background:var(--card);border-radius:var(--r);overflow:hidden}
+.ss-p img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+.ss-p article>div{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ss-p h3{font-size:26px;letter-spacing:-.04em}
+.sz-w{font-family:var(--serif);font-size:19px;color:var(--leaf);margin:0}
+.ss-p p:not(.sz-w){color:var(--mut);font-size:15px;line-height:1.6;margin:0}
+.ss-n{margin-top:14px;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.ss-p{grid-template-columns:1fr}}
+@media(max-width:480px){.ss-p article{grid-template-columns:1fr}.ss-p img{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.ss-p{animation:none}}
 </style>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.logo .oa-mark,.pt-mk .oa-mark,.lg .oa-mark{display:block;flex:none;object-fit:contain;background:transparent;width:var(--mark-size);height:var(--mark-size)}.logo{--mark-size:54px}.logo .mk{width:var(--mark-size);height:var(--mark-size)}.pt-mk{--mark-size:58px}.lg{--mark-size:38px}header .logo>img.oa-mark:not(.mk){width:var(--mark-size)!important;height:var(--mark-size)!important}@media(max-width:900px){.logo{--mark-size:46px;gap:7px}}@media(max-width:360px){.logo{--mark-size:42px;gap:5px}}</style>
@@ -183,6 +203,15 @@ footer .fr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
    <article class="plan hot rv"><span class="bd">가장 많이 골라요</span><h3>2주에 한 번</h3><div class="pr">35,000<small>원 / 회</small></div><ul><li>제철 꽃 한 단 + 그린 소재</li><li>유리 화병 1개 (첫 배송)</li><li>원하는 요일로 배송</li></ul><a class="btn" href="#order" data-plan="2주에 한 번 구독">이 구독으로 문의</a></article>
    <article class="plan rv"><h3>매주 (사무실)</h3><div class="pr">59,000<small>원 / 회</small></div><ul><li>로비 · 회의실용 큰 어레인지먼트</li><li>지난 꽃 수거 · 화병 관리</li><li>세금계산서 대신 거래명세서 발행</li></ul><a class="btn ln" href="#order" data-plan="매주 사무실 구독">이 구독으로 문의</a></article>
   </div>
+ </div>
+</section>
+
+<section class="sec ss2" id="season" aria-labelledby="sst">
+ <div class="wrap">
+  <div class="sh"><h2 id="sst">지금 예쁜 꽃 <span class="serif">in season</span></h2><p>계절마다 경매장에 가장 많이 나오는 꽃과 오래 보는 방법이에요.</p></div>
+  <div class="ss-t" role="group" aria-label="계절 고르기"><button type="button" aria-pressed="true" data-s="spring">봄<small>3–5월</small></button><button type="button" aria-pressed="false" data-s="summer">여름<small>6–8월</small></button><button type="button" aria-pressed="false" data-s="autumn">가을<small>9–11월</small></button><button type="button" aria-pressed="false" data-s="winter">겨울<small>12–2월</small></button></div>
+  <div class="ss-w" aria-live="polite"><div class="ss-p" data-s="spring"><article><img src="img/f3.webp" alt="튤립" width="800" height="1000" loading="lazy"><div><h3>튤립</h3><p class="sz-w">꽃말 · 사랑의 고백</p><p>줄기가 계속 자라요. 물은 얕게, 매일 갈아 주세요.</p></div></article><article><img src="img/f7.webp" alt="작약" width="800" height="1000" loading="lazy"><div><h3>작약</h3><p class="sz-w">꽃말 · 수줍음</p><p>봉오리로 받아 2~3일 뒤 활짝 피는 모습을 즐겨요.</p></div></article></div><div class="ss-p" data-s="summer" hidden><article><img src="img/f12.webp" alt="백합" width="800" height="1000" loading="lazy"><div><h3>백합</h3><p class="sz-w">꽃말 · 순결</p><p>꽃가루는 휴지로 살짝 떼어 내면 옷에 묻지 않아요.</p></div></article><article><img src="img/f13.webp" alt="달리아" width="800" height="1000" loading="lazy"><div><h3>달리아</h3><p class="sz-w">꽃말 · 감사</p><p>더위에 약해요. 에어컨 바람이 닿지 않는 그늘에 두세요.</p></div></article></div><div class="ss-p" data-s="autumn" hidden><article><img src="img/f8.webp" alt="장미" width="800" height="1000" loading="lazy"><div><h3>장미</h3><p class="sz-w">꽃말 · 사랑</p><p>줄기 끝을 사선으로 1cm 잘라 주면 물을 잘 올려요.</p></div></article><article><img src="img/f4.webp" alt="가을 믹스" width="800" height="1000" loading="lazy"><div><h3>가을 믹스</h3><p class="sz-w">꽃말 · 풍성한 마음</p><p>색이 깊은 계절 꽃을 모아 한 다발로 묶어요.</p></div></article></div><div class="ss-p" data-s="winter" hidden><article><img src="img/f18.webp" alt="튤립" width="800" height="1000" loading="lazy"><div><h3>튤립</h3><p class="sz-w">꽃말 · 새로운 시작</p><p>따뜻한 실내에선 빨리 피어요. 밤엔 창가로 옮겨 주세요.</p></div></article><article><img src="img/f10.webp" alt="유리병에 꽂힌 핑크 장미 한 송이" width="800" height="1000" loading="lazy"><div><h3>핑크 장미</h3><p class="sz-w">꽃말 · 행복한 사랑</p><p>난방기 옆은 피해 주세요. 꽃병 물은 차갑게 자주 갈면 오래가요.</p></div></article></div></div>
+  <p class="ss-n">입고 상황에 따라 달라질 수 있어요. 꽃말은 널리 알려진 뜻을 옮겼어요.</p>
  </div>
 </section>
 
@@ -330,5 +359,11 @@ const els=$$('.rv');if('IntersectionObserver' in window&&!matchMedia('(prefers-r
 })();
 </script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 제철 꽃 */
+(()=>{const B=[...document.querySelectorAll('.ss-t button')];if(!B.length)return;const P=[...document.querySelectorAll('.ss-p')];
+const go=k=>{B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));P.forEach(p=>p.hidden=p.dataset.s!==k)};
+const m=new Date().getMonth()+1,cur=m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter';
+B.forEach(b=>{if(b.dataset.s===cur)b.classList.add('now');b.addEventListener('click',()=>go(b.dataset.s))});go(cur)})();
+</script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b1530">
 <link rel="icon" href="img/logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261226b">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"미르 테크 (샘플)","url":"https://dhdkssksl.github.io/samples/business/","logo":"https://dhdkssksl.github.io/samples/business/img/logo-full.png","description":"오안나니 BUSINESS 플랜 샘플 사이트의 가상 기업입니다."}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
@@ -55,6 +55,18 @@
  <div class="center rv"><span class="kick">BUSINESS AREA</span><h2>제조 기업을 위한<br>4가지 핵심 사업</h2><p class="lead">필요한 단계만 맡기셔도, 전 과정을 맡기셔도 됩니다.</p></div>
  <div class="cards" style="--n:4" data-stagger><a class="card rv" href="business.html#design"><figure><img src="img/pcb.webp" alt="회로 · PCB 설계 작업 모습" width="900" height="675" loading="lazy"></figure><div class="in"><small>01</small><h3>회로 · PCB 설계</h3><p>아이디어를 양산 가능한 회로로. 회로도 설계부터 PCB 아트웍, 시제품 검증까지 진행합니다.</p><span class="more">자세히 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="card rv" href="business.html#smt"><figure><img src="img/smt.webp" alt="SMT · 전자 조립 작업 모습" width="900" height="675" loading="lazy"></figure><div class="in"><small>02</small><h3>SMT · 전자 조립</h3><p>고속 실장 라인에서 소량 시제품부터 대량 양산까지 안정적인 품질로 생산합니다.</p><span class="more">자세히 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="card rv" href="business.html#iot"><figure><img src="img/iot.webp" alt="스마트 팩토리 · IoT 작업 모습" width="900" height="675" loading="lazy"></figure><div class="in"><small>03</small><h3>스마트 팩토리 · IoT</h3><p>설비에 센서를 연결해 가동률, 불량률, 에너지를 실시간으로 모니터링합니다.</p><span class="more">자세히 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="card rv" href="business.html#logistics"><figure><img src="img/logistics.webp" alt="품질 · 물류 관리 작업 모습" width="900" height="675" loading="lazy"></figure><div class="in"><small>04</small><h3>품질 · 물류 관리</h3><p>입고 검사부터 출하까지 전 과정을 추적해 납기와 품질을 함께 지킵니다.</p><span class="more">자세히 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
 </div></section>
+<section class="band lt2"><div class="wrap">
+ <div class="center rv"><span class="kick">LEAD TIME</span><h2>우리 제품, 언제 받을 수 있을까?</h2><p class="lead">맡길 공정과 수량을 고르면 대략적인 일정을 보여 드려요. 정확한 일정은 사양서를 받은 뒤 확정해요.</p></div>
+ <div class="ltc rv">
+  <div class="lt-in">
+   <p class="lt-l" id="ltP">맡길 공정</p><div class="lt-ck" role="group" aria-labelledby="ltP"><label><input type="checkbox" value="design" checked><span>회로 · PCB 설계</span></label><label><input type="checkbox" value="proto" checked><span>시제품 제작</span></label><label><input type="checkbox" value="smt" checked><span>SMT 조립</span></label><label><input type="checkbox" value="test" ><span>기능 검사 · 포장</span></label></div>
+   <label class="lt-q"><span>생산 수량</span><output id="ltQo"></output><input type="range" id="ltQ" min="0" max="5" step="1" value="2" aria-label="생산 수량"></label>
+   <div class="lt-tk" aria-hidden="true"><span>100</span><span>500</span><span>1천</span><span>5천</span><span>1만</span><span>5만</span></div>
+  </div>
+  <div class="lt-out" aria-live="polite"><small>예상 소요 기간</small><b id="ltW">-</b><div class="lt-gt" id="ltG"></div><p id="ltD"></p></div>
+ </div>
+ <p class="center" style="color:var(--mut);font-size:13px;margin-top:14px">※ 부품 수급이 원활한 경우를 가정한 예시 일정이에요.</p>
+</div></section>
 <section class="band soft"><div class="wrap split">
  <img class="rv" src="img/team.webp" alt="회의실에서 프로젝트를 논의하는 팀" width="900" height="675" loading="lazy">
  <div class="rv"><span class="kick">WHY MIRU TECH</span><h2>고객사가 다시 찾는<br>세 가지 이유</h2>
@@ -87,5 +99,17 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div><h3 id="dlg-t">샘플 사이트의 연결 버튼입니다</h3><p>실제 제작 시에는 전화, 문자, 카카오톡 채널, 회사 소개서 다운로드 등 원하시는 방식으로 연결해 드립니다.</p><div class="acts"><a class="btn b-pri" href="../../contact.html">오안나니에 제작 문의</a><button class="btn b-gh" type="button" data-x>닫기</button></div></div></div>
 <script src="assets/app.js?v=2" defer></script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 리드타임 계산 */
+(()=>{const Q=document.getElementById('ltQ');if(!Q)return;const C=[...document.querySelectorAll('.lt-ck input')];
+const QV=[100,500,1000,5000,10000,50000],QL=['100개','500개','1,000개','5,000개','1만 개','5만 개'];
+const N={design:['설계',3],proto:['시제품',2],smt:['SMT',0],test:['검사 · 포장',0]};
+const up=()=>{const q=QV[+Q.value];document.getElementById('ltQo').textContent=QL[+Q.value];
+const smtW=q<=1000?1:q<=10000?2:4,testW=q<=5000?.5:1;const st=[];C.forEach(c=>{if(!c.checked)return;let w=N[c.value][1];if(c.value==='smt')w=smtW;if(c.value==='test')w=testW;st.push([N[c.value][0],w])});
+const tot=st.reduce((a,b)=>a+b[1],0);const W=document.getElementById('ltW'),G=document.getElementById('ltG');
+if(!st.length){W.textContent='-';G.innerHTML='';document.getElementById('ltD').textContent='공정을 하나 이상 골라 주세요.';return}
+W.textContent='약 '+(tot%1?tot.toFixed(1):tot)+'주';G.innerHTML=st.map(([n,w])=>`<span style="flex:${w}"><i>${n}</i><em>${w%1?w.toFixed(1):w}주</em></span>`).join('');
+const d=new Date();d.setDate(d.getDate()+Math.round(tot*7));document.getElementById('ltD').textContent='오늘 의뢰하면 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 무렵 출하 (예시)'};
+C.forEach(c=>c.addEventListener('change',up));Q.addEventListener('input',up);up()})();
+</script>
 </body>
 </html>

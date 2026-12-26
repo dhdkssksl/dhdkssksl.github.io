@@ -8,15 +8,15 @@ const dlg=$('#dlg');let dlgBack=null;
 function say(t,p){if(!dlg)return;dlgBack=document.activeElement;$('#dlg-t').textContent=t;$('#dlg-p').innerHTML=p;dlg.classList.add('on');setTimeout(()=>$('[data-x]',dlg).focus(),30)}
 function unsay(){dlg.classList.remove('on');dlgBack&&dlgBack.focus&&dlgBack.focus()}
 if(dlg){dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))unsay()});addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('on'))unsay()});}
-$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('About this sample site',a.dataset.demo||'This is a sample site, so nothing is actually connected.<br>On a real site, this links to the feature you want.')}));
+$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say('About this sample',a.dataset.demo||'This is a sample site, so nothing is actually connected.<br>In a real build, this links to the feature you need.')}));
 (()=>{const t=$('.totop');if(!t)return;addEventListener('scroll',()=>t.classList.toggle('on',scrollY>700),{passive:true});t.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));})();
 /* 영업시간: window.HOURS = {0:null,1:[9,18],...} (24h, 소수 가능) */
 function hoursState(H){const d=new Date(),w=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=H[w];
  const f=x=>{const hh=Math.floor(x),mm=Math.round((x-hh)*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
- if(r&&h>=r[0]&&h<r[1])return{open:true,text:'Open now · until'+f(r[1])+''};
- if(r&&h<r[0])return{open:false,text:'Opens today at'+f(r[0])+''};
- for(let i=1;i<8;i++){const n=H[(w+i)%7];if(n){return{open:false,text:'Closed · opens'+(i===1?'tomorrow':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(w+i)%7]+'')+' '+f(n[0])+''}}}
- return{open:false,text:'Closed'}}
+ if(r&&h>=r[0]&&h<r[1])return{open:true,text:'Open now · until '+f(r[1])};
+ if(r&&h<r[0])return{open:false,text:'Opens today at '+f(r[0])+''};
+ for(let i=1;i<8;i++){const n=H[(w+i)%7];if(n){return{open:false,text:'Closed · Opens '+(i===1?'Tomorrow':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(w+i)%7]+'')+' '+f(n[0])+''}}}
+ return{open:false,text:'Closed today'}}
 if(window.HOURS){const s=hoursState(window.HOURS);$$('[data-open]').forEach(e=>{e.classList.toggle('is-open',s.open);e.querySelector('b')?e.querySelector('b').textContent=s.text:e.textContent=s.text});
  const w=new Date().getDay();$$('[data-day]').forEach(r=>{if(+r.dataset.day===w){r.classList.add('today');r.insertAdjacentHTML('beforeend','')}})}
 /* 아코디언 */

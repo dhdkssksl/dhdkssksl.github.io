@@ -398,3 +398,22 @@ footer{background:#18221d;color:#d8d2c6;padding:90px 0 40px}
  .gal{border-radius:160px 160px 4px 4px}
  .ft-cols{grid-template-columns:1fr}
 }
+/* 2026-12 고도화: 사계절 */
+.se2{background:var(--paper)}
+.se-t{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin-bottom:34px}
+.se-t button{padding:14px 6px 16px;font-size:17px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.se-t em{font:italic 500 15px var(--serif);letter-spacing:.02em}
+.se-t button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ac)}
+.se-p{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;animation:seI .5s ease}
+@keyframes seI{from{opacity:0}}
+.se-p .arch img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.se-m{font-size:13px;letter-spacing:.2em;font-weight:700;color:var(--ac)}
+.se-c h3{font-size:clamp(30px,3.4vw,42px);margin:10px 0 14px;font-weight:600}
+.se-c h3 em{font-family:var(--serif);font-weight:500}
+.se-c p{color:var(--mut);font-size:17px;line-height:1.75}
+.se-c dl{margin:22px 0 0;border-top:1px solid var(--line)}
+.se-c dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.se-c dt{color:var(--mut)}.se-c dd{margin:0;font-weight:700}
+.se-p[hidden]{display:none}
+@media(max-width:860px){.se-p{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.se-p{animation:none}}

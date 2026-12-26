@@ -403,3 +403,24 @@ footer .wrap{padding:80px 0 36px}
  .wt th,.wt td{padding:14px 4px;font-size:13.5px}
  .ft-cols{grid-template-columns:1fr}
 }
+/* 2026-12 고도화: 경고등 안내 */
+.wl{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.wl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#111;border-radius:14px;padding:14px}
+.wl-b{background:#1c1c1c;border:1px solid #2c2c2c;border-radius:10px;color:#6f6f6a;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.wl-b svg{width:54px;height:54px}
+.wl-b span{color:#bdbdb6}
+.wl-b.wl-r:hover,.wl-b.wl-r[aria-pressed="true"]{color:#ff4b3e}
+.wl-b.wl-a:hover,.wl-b.wl-a[aria-pressed="true"]{color:#ffb21a}
+.wl-b[aria-pressed="true"]{background:#262626;border-color:currentColor}
+.wl-b[aria-pressed="true"] svg{filter:drop-shadow(0 0 8px currentColor)}
+.wl-o{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.wl-p[hidden]{display:none}
+.wl-c{display:inline-block;font-size:13px;font-weight:800;padding:4px 10px;border-radius:4px;color:#fff;background:#c42b20}
+.wl-p.wl-a .wl-c{background:#ffb21a;color:#111}
+.wl-p h3{font-size:clamp(26px,2.6vw,34px);margin:12px 0 8px;letter-spacing:-.03em}
+.wl-p p{color:var(--mut);line-height:1.7;margin:0}
+.wl-p .wl-do{margin-top:16px;color:var(--ink);font-weight:700;border-left:4px solid var(--ac);padding-left:12px}
+.wl-do b{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.wl-o .btn{margin-top:auto}
+@media(max-width:860px){.wl{grid-template-columns:1fr}}
+@media(max-width:480px){.wl-g{grid-template-columns:repeat(2,1fr)}}

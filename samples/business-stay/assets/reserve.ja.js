@@ -35,7 +35,7 @@ function calc(){$('#ad').textContent=ad;$('#ch').textContent=ch;$('#s-room').inn
   if(extra){const e=extra*30000*nights;L.push([`人数追加 ${extra}名`,e]);tot+=e}
   $$('input[name=opt]:checked').forEach(i=>{const p=+i.dataset.p,mul=i.value==='bf'?(ad+ch)*nights:i.value==='late'?1:nights;const t=p*mul;L.push([i.nextElementSibling.querySelector('b').textContent,t]);tot+=t});
  }else $('#s-date').textContent=ci?'チェックアウト日を選んでください':'日付を選んでください';
- $('#s-l').innerHTML=L.map(([k,v])=>`<li><span>${k}</span><b>${won(v)}ウォン</b></li>`).join('');$('#s-tot').textContent=won(tot)+'ウォン'}
+ $('#s-l').innerHTML=L.map(([k,v])=>`<li><span>${k}</span><b>${won(v)}ウォン</b></li>`).join('');$('#s-tot').textContent=won(tot)+' ウォン'}
 f.addEventListener('submit',e=>{e.preventDefault();if(!(ci&&co)){say('日付を選んでください','カレンダーでチェックイン日とチェックアウト日を選んでください。');$('#cal').scrollIntoView({behavior:'smooth',block:'center'});return}
  const n=$('#r-name'),t=$('#r-tel');let ok=vField(n,n.value.trim().length>1,'お名前を入力してください');ok=vField(t,/^01\d-\d{3,4}-\d{4}$/.test(t.value),'連絡先を正しく入力してください')&&ok;
  if(!ok){n.closest('fieldset').scrollIntoView({behavior:'smooth',block:'center'});return}

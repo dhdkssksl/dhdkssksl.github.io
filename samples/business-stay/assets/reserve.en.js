@@ -39,7 +39,7 @@ function calc(){$('#ad').textContent=ad;$('#ch').textContent=ch;$('#s-room').inn
 f.addEventListener('submit',e=>{e.preventDefault();if(!(ci&&co)){say('Please choose your dates','Pick your check-in and check-out dates on the calendar.');$('#cal').scrollIntoView({behavior:'smooth',block:'center'});return}
  const n=$('#r-name'),t=$('#r-tel');let ok=vField(n,n.value.trim().length>1,'Please enter your name');ok=vField(t,/^01\d-\d{3,4}-\d{4}$/.test(t.value),'Please enter a valid phone number')&&ok;
  if(!ok){n.closest('fieldset').scrollIntoView({behavior:'smooth',block:'center'});return}
- if(!$('#r-ag').checked){say('Consent required','Please agree to the collection and use of personal information and the refund policy.');return}
+ if(!$('#r-ag').checked){say('Consent needed','Please agree to the collection and use of personal information and the refund policy.');return}
  say('Booking request received (example)',`${room.ko} house · ${$('#s-date').textContent}<br>Estimated total <b>${$('#s-tot').textContent}</b><br><small>On a real site, we'd text you payment details. This is a sample, so no booking was made.</small>`)});
 /* 언어 전환 때 넘길 선택 상태 (개인정보 제외) */
 window.oaLangState=()=>({room:room.id,in:ci&&co?iso(ci):'',out:ci&&co?iso(co):'',g:ad,ch:ch||''});
