@@ -121,7 +121,7 @@ const drawer=$('#drawer'),dim=$('#dim');
 function openDrawer(on){if(!drawer)return;drawer.classList.toggle('open',on);dim.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);drawer.inert=!on;lock(on);
  if(on){renderDrawer();setTimeout(()=>$('[data-close-cart]').focus(),100)}}
 function renderDrawer(){const el=$('#drlist');if(!el)return;const c=cart();
- el.innerHTML=c.length?c.map(it=>{const p=byId(it.id);return `<div class="dr-item" data-key="${esc(it.key)}"><a href="product.html?id=${p.id}"><img src="${p.img}" alt=""></a><div><h3>${esc(p.name)}</h3><p>${esc(optText(it))}</p>
+ el.innerHTML=c.length?c.map(it=>{const p=byId(it.id);return `<div class="dr-item" data-key="${esc(it.key)}"><a href="product.html?id=${p.id}"><img src="${p.img}" alt="" loading="lazy"></a><div><h3>${esc(p.name)}</h3><p>${esc(optText(it))}</p>
   <div class="qty"><button type="button" data-dq="-1" aria-label="수량 줄이기">${IC.minus}</button><input value="${it.qty}" aria-label="수량" readonly><button type="button" data-dq="1" aria-label="수량 늘리기">${IC.plus}</button></div></div>
   <div style="text-align:right"><button type="button" class="rm" data-drm aria-label="삭제">${IC.x}</button><p class="pr">${won(itemPrice(it)*it.qty)}</p></div></div>`}).join('')
  :`<div class="dr-empty">${IC.bag}<b>장바구니가 비어 있어요</b>마음에 드는 물건을 담아 보세요.<br><a href="shop.html">쇼핑하러 가기</a></div>`;
@@ -137,7 +137,7 @@ const match=(p,q)=>{q=q.trim().toLowerCase();if(!q)return true;return [p.name,p.
 function liveSearch(){const q=($('#sq')||{}).value||'',box=$('#sres');if(!box)return;
  const list=(q.trim()?PRODUCTS.filter(p=>match(p,q)):[...PRODUCTS].sort((a,b)=>b.sold-a.sold)).slice(0,8);
  const hl=s=>{const t=esc(s);if(!q.trim())return t;const i=s.toLowerCase().indexOf(q.trim().toLowerCase());return i<0?t:esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.trim().length))+'</mark>'+esc(s.slice(i+q.trim().length))};
- box.innerHTML=(q.trim()?'':'<p class="s-none" style="grid-column:1/-1">지금 많이 찾는 상품</p>')+(list.length?list.map(p=>`<a class="s-item" href="product.html?id=${p.id}"><img src="${p.img}" alt=""><div><b>${hl(p.name)}</b><span>${won(p.price)}</span></div></a>`).join(''):`<p class="s-none">‘${esc(q)}’에 맞는 상품이 없어요.</p>`)}
+ box.innerHTML=(q.trim()?'':'<p class="s-none" style="grid-column:1/-1">지금 많이 찾는 상품</p>')+(list.length?list.map(p=>`<a class="s-item" href="product.html?id=${p.id}"><img src="${p.img}" alt="" loading="lazy"><div><b>${hl(p.name)}</b><span>${won(p.price)}</span></div></a>`).join(''):`<p class="s-none">‘${esc(q)}’에 맞는 상품이 없어요.</p>`)}
 if(srch){$('#sq').addEventListener('input',liveSearch);srch.addEventListener('click',e=>{if(e.target===srch)openSearch(false)})}
 
 /* newsletter */
@@ -176,7 +176,7 @@ if(page==='home'){
   G.from('.sh-stamp',{scale:0,rotate:-120,duration:1.2,ease:'back.out(1.6)',delay:1.2});
   G.to('.sh-img img',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.s-hero',start:'top top',end:'bottom top',scrub:true}});
  });
- const mini=(p,i,tag)=>`<li data-l="${p.id}"><em>${tag||('0'+(i+1))}</em><img src="${p.img}" alt=""><div><small>${esc((CAT[p.cat]||{}).ko)}</small><b><a href="product.html?id=${p.id}">${esc(p.name)}</a></b><span>${esc(p.sizes[0].n)} · ${won(p.price)}</span></div><button type="button" data-add-one="${p.id}" aria-label="${esc(p.name)} 담기">${IC.plus}</button></li>`;
+ const mini=(p,i,tag)=>`<li data-l="${p.id}"><em>${tag||('0'+(i+1))}</em><img src="${p.img}" alt="" loading="lazy"><div><small>${esc((CAT[p.cat]||{}).ko)}</small><b><a href="product.html?id=${p.id}">${esc(p.name)}</a></b><span>${esc(p.sizes[0].n)} · ${won(p.price)}</span></div><button type="button" data-add-one="${p.id}" aria-label="${esc(p.name)} 담기">${IC.plus}</button></li>`;
  const addAll=(ids,sel,msg)=>{ids=ids.filter(id=>{const p=byId(id);return p&&p.stock>0});ids.forEach((id,i)=>setTimeout(()=>addToCart(id,{img:$(`${sel} li[data-l="${id}"] img`),silent:true}),i*140));setTimeout(()=>toast(msg.replace('N',ids.length),{icon:IC.bag,link:['장바구니','cart.html']}),ids.length*140+300)};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-add-one]');if(b)addToCart(b.dataset.addOne,{img:b.closest('li').querySelector('img')})});
  // 피부 타입 테스트
@@ -215,7 +215,7 @@ if(page==='home'){
  $('#rtAll').addEventListener('click',()=>addAll(RT[rt].ids,'#rtList',(rt==='am'?'아침':'저녁')+' 루틴 N개를 모두 담았어요'));
  // 후기 (예시)
  const TY=['건성','지성','복합성','민감성'];
- const rv=(i)=>{const p=PRODUCTS[(i*5)%PRODUCTS.length];return `<div class="rv-card"><img src="${p.img}" alt=""><div><span class="stars" style="--r:${i%4?5:4.5}"></span><p>${esc(S.rv.t[i%S.rv.t.length])}</p><small>${S.rv.n[i%S.rv.n.length]} · ${TY[i%4]} · ${esc(p.name)} · 예시 후기</small></div></div>`};
+ const rv=(i)=>{const p=PRODUCTS[(i*5)%PRODUCTS.length];return `<div class="rv-card"><img src="${p.img}" alt="" loading="lazy"><div><span class="stars" style="--r:${i%4?5:4.5}"></span><p>${esc(S.rv.t[i%S.rv.t.length])}</p><small>${S.rv.n[i%S.rv.n.length]} · ${TY[i%4]} · ${esc(p.name)} · 예시 후기</small></div></div>`};
  $('#rvRow1').innerHTML=[0,1,2,3,4,5].map(rv).join('');$('#rvRow2').innerHTML=[6,7,8,9,10,11].map(rv).join('');
 }
 
@@ -362,7 +362,7 @@ if(page==='cart'){
  const sel=new Set(cart().map(it=>it.key));
  const render=()=>{const c=cart();$('#cartWrap').hidden=!c.length;$('#cartEmpty').hidden=!!c.length;[...sel].forEach(k=>{if(!c.find(it=>it.key===k))sel.delete(k)});
   $('#cList').innerHTML=c.map(it=>{const p=byId(it.id),o=itemOrig(it),pr=itemPrice(it);return `<li class="c-item" data-key="${esc(it.key)}"><label class="chk"><input type="checkbox" ${sel.has(it.key)?'checked':''} data-sel aria-label="${esc(p.name)} 선택"><span></span></label>
-   <a href="product.html?id=${p.id}"><img src="${p.img}" alt=""></a><div><h3><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3><p>${esc(optText(it))}</p><p>${it.sub?'<em class="subtag in">리필 −20%</em> ':''}${arrive(p)} 도착 예정</p></div>
+   <a href="product.html?id=${p.id}"><img src="${p.img}" alt="" loading="lazy"></a><div><h3><a href="product.html?id=${p.id}">${esc(p.name)}</a></h3><p>${esc(optText(it))}</p><p>${it.sub?'<em class="subtag in">리필 −20%</em> ':''}${arrive(p)} 도착 예정</p></div>
    <div class="qty"><button type="button" data-cq="-1" aria-label="수량 줄이기">${IC.minus}</button><input value="${it.qty}" aria-label="수량" readonly><button type="button" data-cq="1" aria-label="수량 늘리기">${IC.plus}</button></div>
    <div class="pr"><b>${won(pr*it.qty)}</b>${o>pr?`<s>${won(o*it.qty)}</s>`:''}</div><button type="button" class="rm" data-crm aria-label="삭제">${IC.x}</button></li>`}).join('');
   $('#cAll').checked=c.length&&sel.size===c.length;$('#cSel').textContent=`(${sel.size}/${c.length})`;sum()};
@@ -388,7 +388,7 @@ if(page==='checkout'){
  else{
  const u=LS.get('user');const have=u?(u.points??3000):3000;$('#ptHave').textContent=num(have);
  $('#coCnt').textContent=items.reduce((a,b)=>a+b.qty,0)+'개';
- $('#coItems').innerHTML=items.map(it=>{const p=byId(it.id);return `<li><img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><span>${esc(optText(it))} · ${it.qty}개</span></div><em>${won(itemPrice(it)*it.qty)}</em></li>`}).join('');
+ $('#coItems').innerHTML=items.map(it=>{const p=byId(it.id);return `<li><img src="${p.img}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><span>${esc(optText(it))} · ${it.qty}개</span></div><em>${won(itemPrice(it)*it.qty)}</em></li>`}).join('');
  if(u){$('#oName').value=u.name||'';$('#oMail').value=u.email||''}
  const same=()=>{if($('#sameOrd').checked){$('#rName').value=$('#oName').value;$('#rTel').value=$('#oTel').value}};
  ['oName','oTel'].forEach(id=>$('#'+id).addEventListener('input',same));$('#sameOrd').addEventListener('change',same);same();
@@ -481,7 +481,7 @@ if(page==='mypage'){
   $('#mOrd').textContent=orders.length;
   const sk=LS.get('skin'),T={dry:'건성',oily:'지성',combi:'복합성',sens:'민감성'},C={hydra:'수분',calm:'편안함',bright:'생기',fresh:'산뜻함'};
   const skIds=sk&&sk.ids?sk.ids.filter(byId):[];$('#mSub').textContent=skIds.length?skIds.length+'단계':'-';
-  $('#subList').innerHTML=skIds.length?`<li class="sk-head"><div><b>${T[sk.type]} · ${C[sk.care]}</b><span>${dayStr(new Date(sk.date))} 테스트 결과 · 예시 추천</span></div><a class="btn b-line sm" href="index.html#quiz"><span>다시 테스트</span></a></li>`+skIds.map((id,i)=>{const p=byId(id);return `<li class="sub-it"><img src="${p.img}" alt=""><div><b>STEP ${i+1} · ${esc(p.name)}</b><span>${esc(p.sizes[0].n)} · ${won(p.price)}</span><small>${esc(p.skin||'')}</small></div><div class="btns"><a class="btn b-line sm" href="product.html?id=${p.id}"><span>상세 보기</span></a><button type="button" class="btn b-dark sm" data-add="${p.id}"><span>담기</span></button></div></li>`}).join('')
+  $('#subList').innerHTML=skIds.length?`<li class="sk-head"><div><b>${T[sk.type]} · ${C[sk.care]}</b><span>${dayStr(new Date(sk.date))} 테스트 결과 · 예시 추천</span></div><a class="btn b-line sm" href="index.html#quiz"><span>다시 테스트</span></a></li>`+skIds.map((id,i)=>{const p=byId(id);return `<li class="sub-it"><img src="${p.img}" alt="" loading="lazy"><div><b>STEP ${i+1} · ${esc(p.name)}</b><span>${esc(p.sizes[0].n)} · ${won(p.price)}</span><small>${esc(p.skin||'')}</small></div><div class="btns"><a class="btn b-line sm" href="product.html?id=${p.id}"><span>상세 보기</span></a><button type="button" class="btn b-dark sm" data-add="${p.id}"><span>담기</span></button></div></li>`}).join('')
    :`<li class="empty">${IC.bag}<h3>아직 피부 타입 테스트를 하지 않았어요</h3><p>세 가지 질문에 답하면 루틴을 추천해 드려요.</p><a class="btn b-dark" href="index.html#quiz"><span>테스트하러 가기</span></a></li>`;$('#mPt').textContent=num(u.points??3000);$('#mWish').textContent=wish().length;
   $('#orders').innerHTML=orders.map(o=>{const s=ordStatus(o),si=STEPS.indexOf(s);return `<li class="ord"><div class="ord-h"><div><b>${esc(o.no)}</b><span>${dayStr(new Date(o.date),true)}${o.sample?' · 예시 주문':''}</span></div><span class="ord-st">${s}</span></div>
    <ol class="track"><span class="fill" style="width:0" data-w="${si/3*75}"></span>${STEPS.map((t,i)=>`<li class="${i<=si?'on':''}">${t}</li>`).join('')}</ol>
@@ -537,12 +537,12 @@ if(page==='admin'){
  $('#ordFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ordFilter button').forEach(x=>x.classList.toggle('on',x===b));of=b.dataset.f;renderOrd()});
  document.addEventListener('change',e=>{const s=e.target.closest('[data-ost]');if(!s)return;const m=LS.get('ostat',{});m[s.dataset.ost]=s.value;LS.set('ostat',m);renderOrd();toast(`주문 상태를 ‘${s.value}’(으)로 바꿨어요`,{icon:IC.check})});
  // stock alerts
- $('#stockAl').innerHTML=[...ALL].sort((a,b)=>a.stock-b.stock).slice(0,5).map(p=>`<li><img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><span>${p.stock<=0?'품절':'재고 '+p.stock+'개'}</span></div><em class="num">${won(p.price)}</em></li>`).join('');
+ $('#stockAl').innerHTML=[...ALL].sort((a,b)=>a.stock-b.stock).slice(0,5).map(p=>`<li><img src="${p.img}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><span>${p.stock<=0?'품절':'재고 '+p.stock+'개'}</span></div><em class="num">${won(p.price)}</em></li>`).join('');
  // products
  const pov=()=>LS.get('pov',{});const padd=()=>LS.get('padd',[]);
  const cur=()=>[...S.products,...padd()].map(p=>Object.assign({},p,pov()[p.id]||{})).filter(p=>!p.deleted);
  let pq='';const renderProd=()=>{const l=cur().filter(p=>!pq||p.name.includes(pq));$('#pCount').textContent=`${l.length}개`;
-  $('#prodTable').innerHTML='<thead><tr><th>상품</th><th>카테고리</th><th>판매가</th><th>재고</th><th>판매</th><th>관리</th></tr></thead><tbody>'+l.map(p=>`<tr><td><div class="pn"><img src="${p.img}" alt="">${esc(p.name)}${p.badge?` <span class="st">${p.badge}</span>`:''}</div></td><td>${(CAT[p.cat]||{}).ko||''}</td><td class="num">${won(p.price)}</td><td class="num" style="color:${p.stock<=10?'var(--sale)':''}">${p.stock}</td>
+  $('#prodTable').innerHTML='<thead><tr><th>상품</th><th>카테고리</th><th>판매가</th><th>재고</th><th>판매</th><th>관리</th></tr></thead><tbody>'+l.map(p=>`<tr><td><div class="pn"><img src="${p.img}" alt="" loading="lazy">${esc(p.name)}${p.badge?` <span class="st">${p.badge}</span>`:''}</div></td><td>${(CAT[p.cat]||{}).ko||''}</td><td class="num">${won(p.price)}</td><td class="num" style="color:${p.stock<=10?'var(--sale)':''}">${p.stock}</td>
    <td><button type="button" class="tg${p.hidden?'':' on'}" data-tg="${p.id}" aria-pressed="${!p.hidden}" aria-label="${esc(p.name)} 판매 상태"></button></td><td><button type="button" class="ib" data-pe="${p.id}" aria-label="수정">${IC.edit}</button><button type="button" class="ib" data-pd="${p.id}" aria-label="삭제">${IC.trash}</button></td></tr>`).join('')+'</tbody>'};
  renderProd();$('#pSearch').addEventListener('input',e=>{pq=e.target.value.trim();renderProd()});
  const setOv=(id,patch)=>{if(padd().some(p=>p.id===id)){LS.set('padd',padd().map(p=>p.id===id?{...p,...patch}:p))}else{const m=pov();m[id]={...(m[id]||{}),...patch};LS.set('pov',m)}};

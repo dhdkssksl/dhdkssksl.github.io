@@ -14,9 +14,9 @@
  .sample .s-m{display:inline!important}
  .sample:not([role=note]) a{margin-left:10px!important}
  /* 하단 샘플 알약: 작게, 내려갈 때 숨김 */
- .sample[role=note]{left:12px!important;right:auto!important;transform:none!important;max-width:calc(100vw - 84px);font-size:11.5px!important;transition:opacity .3s,translate .35s}
+ .sample[role=note]:not(.oa-strip){left:12px!important;right:auto!important;transform:none!important;max-width:calc(100vw - 84px);font-size:11.5px!important;transition:opacity .3s,translate .35s}
  .sample[role=note]>span{display:none!important}
- body.m-down .sample[role=note]{translate:0 160%;opacity:0;pointer-events:none}
+ body.m-down .sample[role=note]:not(.oa-strip){translate:0 160%;opacity:0;pointer-events:none}
  /* 헤더: 로고 · 버튼 줄바꿈 방지 */
  header .logo,header .logo span,header .logo b,header .btn,header [class*=cta]{white-space:nowrap}
  header .btn{flex:none}
