@@ -375,3 +375,34 @@ html:not(.has-cursor) .cursor{display:none}
  .join,.nv-d{padding:56px 22px 28px}
  .f-tel b{font-size:28px}
 }
+/* 2026-12 고도화: 네 개의 무대 */
+.vx{display:grid;grid-template-columns:280px 1fr;gap:28px}
+.vx-t{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.vx-t button{text-align:left;padding:20px 4px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;transition:padding .3s var(--ease),background .2s}
+.vx-t em{font:600 11.5px var(--en);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.vx-t b{font-size:22px;letter-spacing:-.02em}
+.vx-t button:hover{padding-left:12px}
+.vx-t button[aria-selected="true"]{background:var(--y);padding-left:16px}
+.vx-t button[aria-selected="true"] em{color:var(--ink)}
+.vx-p{position:relative;overflow:hidden;min-height:460px;animation:vxI .5s ease}
+@keyframes vxI{from{opacity:0}}
+.vx-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vx-c{position:absolute;left:0;bottom:0;max-width:440px;background:#fff;padding:28px 30px}
+.vx-n{font:700 40px/1 var(--en);letter-spacing:-.03em}
+.vx-g{font-weight:700;margin:10px 0 8px}.vx-c p:not(.vx-g){color:var(--mut);font-size:15.5px}
+.vx-c .more{display:inline-block;margin-top:14px;font-weight:700;border-bottom:2px solid var(--y)}
+@media (max-width:900px){.vx{grid-template-columns:1fr}.vx-t{flex-direction:row;overflow-x:auto}.vx-t button{flex:none;padding:14px 16px;border-bottom:0}.vx-t button:hover{padding-left:16px}.vx-p{min-height:0;display:flex;flex-direction:column}.vx-p img{position:static;aspect-ratio:3/2}.vx-c{position:static;max-width:none}}
+@media (prefers-reduced-motion:reduce){.vx-p{animation:none}}
+/* 공연 보러 오는 날 */
+.dvs2{position:relative;color:#fff;overflow:hidden;background:#111}
+.dvs2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.dvs{position:relative;z-index:1;padding:120px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.dvs2 .eyebrow{color:var(--y)}
+.dvs-h h2{font-size:clamp(32px,4.4vw,58px);letter-spacing:-.035em;margin-top:16px;line-height:1.1}
+.dvs-h p{margin-top:16px;color:#d4d4d4;max-width:380px}
+.dvs-l{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16)}
+.dvs-l li{background:rgba(17,17,17,.82);padding:26px 24px}
+.dvs-l time{display:inline-block;font:700 13px var(--en);background:var(--y);color:#111;padding:4px 10px;letter-spacing:.04em}
+.dvs-l b{display:block;font-size:19px;margin:12px 0 6px}.dvs-l p{color:#cfcfcf;font-size:14.5px}
+@media (max-width:900px){.dvs{grid-template-columns:1fr;padding:84px 0;gap:30px}}
+@media (max-width:540px){.dvs-l{grid-template-columns:1fr}}

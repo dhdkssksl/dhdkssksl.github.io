@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261226c">
+<link rel="stylesheet" href="assets/style.css?v=20261226e">
 <script>document.documentElement.classList.add('js-pm')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <link rel="stylesheet" href="../vendor/pro-id.css?v=1"><link rel="stylesheet" href="logo-size.css?v=2">
@@ -49,7 +49,7 @@
  <div class="cal-w">
   <div class="cal-h"><h2>캘린더 <svg class="li" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 19h32M16 7v8M32 7v8" stroke="currentColor" stroke-width="3"/></svg></h2><p>날짜를 누르면 그날의 일정을 볼 수 있어요.</p></div>
   <div class="cal-nav"><b id="cmT"></b><button type="button" id="cmP" aria-label="이전 달"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="cmN" aria-label="다음 달"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><a class="cal-more" href="calendar.html" aria-label="캘린더 전체 보기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a></div>
-  <div class="cal" id="cal" role="grid" aria-label="공연 캘린더"></div>
+  <div class="cal" id="cal" role="group" aria-label="공연 캘린더"></div>
   <ul class="legend" id="legend"></ul>
  </div>
  <div class="day-w"><p class="day-t" id="dayT"></p><ul class="day-l" id="dayL" aria-live="polite"></ul></div>
@@ -59,6 +59,14 @@
  <div class="h-view"><div class="h-track" id="nowT"></div></div>
  <p style="margin-top:30px"><a class="more" href="performances.html">전체 공연 · 전시 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </div></section>
+<section class="sec vx2"><div class="wrap">
+ <div class="sh"><div><p class="eyebrow">Venues</p><h2>네 개의 무대</h2></div><p>공연과 전시의 성격에 맞춰 고를 수 있는 네 공간이에요. (가상 시설)</p></div>
+ <div class="vx"><div class="vx-t" role="tablist" aria-label="공간 선택"><button type="button" role="tab" id="vt0" aria-controls="vp" aria-selected="true"><em>Grand Theater</em><b>대극장</b></button><button type="button" role="tab" id="vt1" aria-controls="vp" aria-selected="false" tabindex="-1"><em>Concert Hall</em><b>콘서트홀</b></button><button type="button" role="tab" id="vt2" aria-controls="vp" aria-selected="false" tabindex="-1"><em>Black Box</em><b>블랙박스</b></button><button type="button" role="tab" id="vt3" aria-controls="vp" aria-selected="false" tabindex="-1"><em>Gallery</em><b>갤러리</b></button></div><div id="vp" role="tabpanel" aria-labelledby="vt0"><div class="vx-p" data-i="0"><img src="img/theater.webp" alt="붉은 객석과 무대가 있는 대극장" loading="lazy" width="1600" height="1067"><div class="vx-c"><b class="vx-n">1,480석</b><p class="vx-g">오페라 · 뮤지컬 · 무용</p><p>3층 발코니까지 무대가 잘 보이도록 객석 경사를 설계했어요.</p><a class="more" href="venues.html">공간 자세히 보기 →</a></div></div><div class="vx-p" data-i="1" hidden><img src="img/hall.webp" alt="오케스트라가 연주하는 콘서트홀" loading="lazy" width="1600" height="1067"><div class="vx-c"><b class="vx-n">1,020석</b><p class="vx-g">오케스트라 · 실내악 · 리사이틀</p><p>소리가 고르게 퍼지도록 벽과 천장을 나무로 마감했어요.</p><a class="more" href="venues.html">공간 자세히 보기 →</a></div></div><div class="vx-p" data-i="2" hidden><img src="img/stage.webp" alt="관객이 무대를 둘러싼 작은 극장" loading="lazy" width="1600" height="1067"><div class="vx-c"><b class="vx-n">최대 300석</b><p class="vx-g">연극 · 실험 공연 · 낭독</p><p>객석과 무대 배치를 공연마다 바꿀 수 있는 가변형 극장이에요.</p><a class="more" href="venues.html">공간 자세히 보기 →</a></div></div><div class="vx-p" data-i="3" hidden><img src="img/gallery.webp" alt="작품이 걸린 하얀 전시실" loading="lazy" width="1600" height="1067"><div class="vx-c"><b class="vx-n">4개 전시실</b><p class="vx-g">현대미술 · 사진 · 기획전</p><p>층고 6m의 하얀 전시실 네 개가 이어져 있어요.</p><a class="more" href="venues.html">공간 자세히 보기 →</a></div></div></div></div>
+</div></section>
+<section class="dvs2"><img src="img/curtain.webp" alt="" width="1600" height="1000" loading="lazy">
+ <div class="wrap dvs"><div class="dvs-h"><p class="eyebrow">Your Visit</p><h2>공연 보러 오는 날</h2><p>처음 오셔도 헤매지 않도록, 도착부터 커튼콜까지 순서대로 정리했어요.</p></div>
+ <ol class="dvs-l"><li class="rv"><time>60분 전</time><b>주차 · 도착</b><p>지하 주차장은 공연 1시간 전부터 붐벼요. 대중교통을 권해요.</p></li><li class="rv"><time>40분 전</time><b>티켓 수령</b><p>예매 번호로 1층 무인 발권기에서 받을 수 있어요.</p></li><li class="rv"><time>30분 전</time><b>로비 · 물품 보관</b><p>큰 짐은 물품 보관소에 맡기고, 카페에서 잠시 쉬어요.</p></li><li class="rv"><time>15분 전</time><b>입장</b><p>공연이 시작되면 다음 쉬는 시간까지 입장이 제한될 수 있어요.</p></li><li class="rv"><time>인터미션</time><b>20분 휴식</b><p>화장실은 2 · 3층에도 있어요. 종이 울리면 자리로.</p></li><li class="rv"><time>공연 후</time><b>커튼콜 · 굿즈</b><p>커튼콜 촬영은 공연마다 달라요. 굿즈숍은 30분 더 열어요.</p></li></ol></div>
+</section>
 <section class="sec news-pv"><div class="wrap nv-g">
  <div class="nv-l"><div class="nv-tabs" role="tablist" id="nvTabs"><button role="tab" aria-selected="true" class="on" data-c="공지">새소식</button><button role="tab" aria-selected="false" data-c="대관">대관공고</button><a href="news.html" class="nv-plus" aria-label="새소식 전체 보기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a></div><ul class="nv-list" id="nvList"></ul></div>
  <div class="nv-r"><h2>바로가기</h2><div class="qg">
@@ -93,5 +101,10 @@
 <script src="assets/app.js?v=20261219w"></script>
 
 <script src="../vendor/mobile.js?v=20261217"></script>
+<script>/* 네 개의 무대 */
+(()=>{const T=[...document.querySelectorAll('.vx-t [role=tab]')];if(!T.length)return;const P=[...document.querySelectorAll('.vx-p')],box=document.getElementById('vp');
+const go=(k,f)=>{T.forEach((t,j)=>{t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1});P.forEach((p,j)=>p.hidden=j!==k);box.setAttribute('aria-labelledby',T[k].id);if(f)T[k].focus()};
+T.forEach((t,j)=>{t.addEventListener('click',()=>go(j));t.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go((j+1)%T.length,1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go((j+T.length-1)%T.length,1)}})})})();
+</script>
 </body>
 </html>
