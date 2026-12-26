@@ -30,7 +30,7 @@
   // 요청
   const R = [...db.requests].sort((a, b) => (a.st === 'done') - (b.st === 'done') || b.d.localeCompare(a.d));
   $('#rRows').replaceChildren(...R.map(r => { const s = el('select', { class: 'st', 'aria-label': (proj(r.pid)?.client || '') + ' 요청 상태' }, ...Object.entries(ST).map(([k, v]) => el('option', { value: k, text: v, selected: k === r.st })));
-   s.addEventListener('change', () => { r.st = s.value; OAP.save(); draw(); OAP.toast('요청 상태를 "' + ST[r.st] + '"(으)로 바꿨어요.'); });
+   s.addEventListener('change', async () => { r.st = s.value; if (!await OAP.save(r.pid)) return; draw(); OAP.toast('요청 상태를 "' + ST[r.st] + '"(으)로 바꿨어요.'); });
    return el('tr', {}, el('td', { text: md(r.d) }), el('td', {}, el('b', { text: proj(r.pid)?.client || '-' }), el('div', { class: 'sub', text: r.page })), el('td', { text: r.text + (r.extra ? ' (추가 수정 · 견적 필요)' : '') }), el('td', {}, s)); }));
   // 문서
   $('#dRows').replaceChildren(...db.projects.map(p => el('tr', {}, el('td', { text: p.client }), el('td', {}, el('a', { href: 'quote.html?p=' + p.id, text: '견적서 보기 · PDF' })),
@@ -45,7 +45,7 @@
    el('p', { class: 'sub', text: p.plan + ' · 월 유지보수 (예시)' }), el('p', { class: 'sub', text: p.domain ? '도메인 만료 ' + dday(p.domain.exp) : '도메인 없음' }))));
   // 장애
   $('#oRows').replaceChildren(...db.outages.map(o => { const b = el('button', { type: 'button', class: 'btn sm', text: o.st === 'open' ? '해결로 표시' : '다시 열기' });
-   b.addEventListener('click', () => { o.st = o.st === 'open' ? 'done' : 'open'; const p = proj(o.pid); if (p && p.maint) p.health = db.outages.some(x => x.pid === p.id && x.st === 'open') ? 'warn' : 'ok'; OAP.save(); draw(); });
+   b.addEventListener('click', async () => { o.st = o.st === 'open' ? 'done' : 'open'; const p = proj(o.pid); if (p && p.maint) p.health = db.outages.some(x => x.pid === p.id && x.st === 'open') ? 'warn' : 'ok'; if (!await OAP.save(o.pid)) return; draw(); });
    return el('tr', {}, el('td', { text: md(o.d) }), el('td', { text: proj(o.pid)?.client || '-' }), el('td', { text: o.t }), el('td', {}, el('div', { class: 'row' }, el('span', { class: 'chip ' + (o.st === 'open' ? 'bad' : 'ok'), text: o.st === 'open' ? '처리 중' : '해결' }), b))); }));
   drawCal();
  }

@@ -11,9 +11,9 @@
  }
  if (!p.proofs.length) { $('.pv').hidden = true; $('#noProof').hidden = false; }
  else { $('#ifr').src = p.preview; drawVer(); }
- $('#approve').addEventListener('click', () => {
+ $('#approve').addEventListener('click', async () => {
   if (!confirm(pick + ' 시안으로 확정할까요? 확정 후 큰 디자인 변경은 수정 횟수를 사용해요.')) return;
-  p.approved = pick; if (p.step === 2) p.step = 3; OAP.save(); drawVer(); OAP.toast(pick + ' 시안을 확정했어요. (데모)');
+  p.approved = pick; if (p.step === 2) p.step = 3; if (!await OAP.save(p.id)) return; drawVer(); OAP.toast(pick + ' 시안을 확정했어요. (데모)');
  });
  $$('.seg button').forEach(b => b.addEventListener('click', () => {
   $$('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#frame').classList.toggle('m', b.dataset.w === 'm');
@@ -27,7 +27,7 @@
    el('span', { class: 'chip ' + (r.st === 'done' ? 'ok' : r.st === 'doing' ? 'or' : ''), text: ST[r.st] + (r.extra ? ' · 견적 필요' : '') }))) : [el('li', { class: 'empty', text: '아직 보낸 요청이 없어요.' })]));
  }
  $('#rText').addEventListener('input', () => { $('#rCnt').textContent = $('#rText').value.length + ' / 500자'; });
- $('#rf').addEventListener('submit', e => {
+ $('#rf').addEventListener('submit', async e => {
   e.preventDefault();
   const pg = $('#rPage').value, tx = $('#rText').value.trim();
   const a = !!pg, b = tx.length >= 5;
@@ -37,7 +37,7 @@
   const extra = p.revLeft <= 0;
   if (!extra) p.revLeft--;
   db.requests.push({ id: OAP.uid('r'), pid: p.id, d: OAP.iso(OAP.today()), page: pg, text: tx, st: 'wait', extra });
-  OAP.save(); e.target.reset(); $('#rCnt').textContent = '0 / 500자'; left(); drawReq();
+  if (!await OAP.save(p.id)) return; e.target.reset(); $('#rCnt').textContent = '0 / 500자'; left(); drawReq();
   OAP.toast(extra ? '추가 수정 요청을 받았어요. 견적을 먼저 안내드릴게요. (데모)' : '수정 요청을 받았어요. 남은 수정 ' + p.revLeft + '회 (데모)');
  });
  left(); drawReq();

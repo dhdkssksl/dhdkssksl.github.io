@@ -4,14 +4,72 @@
  const D = window.OA_DEMO;
  const clone = o => JSON.parse(JSON.stringify(o));
  function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.version === D.version) return s; } catch (e) {}
-  return clone(D);
+  const raw = localStorage.getItem(KEY);
+  if (raw === null) return clone(D);
+  const data = JSON.parse(raw);
+  if (data.version !== D.version || !['projects','requests','outages'].every(k => Array.isArray(data[k]))) throw Error('invalid data');
+  return data;
  }
- let db = load();
+ let db, blocked = false;
+ try { db = load(); } catch { db = clone(D); blocked = true; }
+ let baseline = clone(db);
+ // Compare project, requests and outages as one unit. Keep other tabs' projects intact.
+ function group(data, id) {
+  return [data.projects.find(p => p.id === id), data.requests.filter(r => r.pid === id), data.outages.filter(o => o.pid === id)];
+ }
+ function stop(message) {
+  blocked = true;
+  if (!document.getElementById('saveWarning')) {
+   const box = document.createElement('div');
+   box.id = 'saveWarning'; box.setAttribute('role','alert');
+   box.style.cssText = 'position:sticky;top:0;z-index:9999;background:#fff0d7;color:#432712;padding:16px;text-align:center';
+   const reload = document.createElement('button');
+   reload.textContent = '새로고침'; reload.className = 'btn sm ink';
+   reload.onclick = () => location.reload();
+   box.append(message + ' 입력한 내용을 복사한 뒤 새로고침해 주세요. ', reload);
+   document.body.prepend(box);
+   document.querySelectorAll('button:not([data-reset]),select').forEach(b => { if (b !== reload) b.disabled = true; });
+  }
+  return false;
+ }
+ async function write(id, reset = false) {
+  if (blocked && !reset) return stop('브라우저 저장소를 확인할 수 없어요.');
+  const snapshot = clone(db);
+  const commit = () => {
+   if (reset) {
+    const fresh = clone(D);
+    fresh.generation = P.uid('reset');
+    localStorage.setItem(KEY, JSON.stringify(fresh));
+    return true;
+   }
+   if (blocked) return false;
+   const latest = load();
+   if (latest.generation !== baseline.generation ||
+       JSON.stringify(group(latest,id)) !== JSON.stringify(group(baseline,id))) {
+    return stop('다른 탭에서 이 프로젝트를 변경하거나 초기화해 저장하지 않았어요.');
+   }
+   const [project,requests,outages] = group(snapshot,id);
+   if (!project) throw Error('missing project');
+   latest.projects = latest.projects.map(p => p.id === id ? project : p);
+   for (const [key,rows] of [['requests',requests],['outages',outages]]) {
+    const pending = new Map(rows.map(row => [row.id,row]));
+    latest[key] = latest[key].map(row => {
+     if (row.pid !== id) return row;
+     const next = pending.get(row.id); pending.delete(row.id); return next;
+    }).concat([...pending.values()]);
+   }
+   localStorage.setItem(KEY, JSON.stringify(latest));
+   baseline = snapshot;
+   return true;
+  };
+  try {
+   return navigator.locks ? await navigator.locks.request(KEY,commit) : commit();
+  } catch { return stop('저장하지 못했어요. 브라우저의 저장 권한과 여유 공간을 확인해 주세요.'); }
+ }
  const P = window.OAP = {
   get db() { return db; },
-  save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { return false; } },
-  reset() { try { localStorage.removeItem(KEY); } catch (e) {} db = clone(D); },
+  save: write,
+  reset: () => write(null,true),
   $: (s, r = document) => r.querySelector(s),
   $$: (s, r = document) => [...r.querySelectorAll(s)],
   el(tag, attrs = {}, ...kids) { // textContent만 사용 (HTML 삽입 없음)
@@ -48,8 +106,8 @@
   }
  };
  // 데모 초기화 버튼
- document.addEventListener('click', e => {
+ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-reset]'); if (!b) return;
-  if (confirm('이 브라우저에 저장된 데모 변경 내용을 지우고 처음 상태로 되돌릴까요?')) { P.reset(); location.reload(); }
+  if (confirm('이 브라우저에 저장된 데모 변경 내용을 지우고 처음 상태로 되돌릴까요?')) { if (await P.reset()) location.reload(); }
  });
 })();

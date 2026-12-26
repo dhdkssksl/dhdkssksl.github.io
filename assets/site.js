@@ -119,6 +119,19 @@ function calculate(){
  const amount=base?money(total)+'~':'별도 견적';
  $('#miniBill').innerHTML=base?'<span>견적 내역 ↓</span><b>'+amount+(unknown?' + 별도 비용':'')+'</b>':'';
  $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적') + chosen.map(item=>line(item[0],item[2])).join('')+`<p>${unknown?'별도 견적 항목 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 확정해요. 계약 시 50%, 최종 검수 후 공개 전 50%입니다.</p>')+line('기본 제작 기간',days[name]);
+ const allowance=[1,5,10][i];
+ const pageScope=allowance?'최대 '+(allowance+pages)+'페이지':'기본 수량 협의';
+ $('#summaryBill').insertAdjacentHTML('beforeend',line('제작 범위',pageScope)+line('제작 중 수정',plans[i][5].at(-1).replace('기본 수정 ','')));
+ const info=$('#scopeOptions');
+ if(info){
+  const included=addons.slice(1).filter((_,k)=>includedIn(i,k+1)).map(a=>a[0]);
+  const hints=[i===4?'맞춤 개발은 페이지 수와 기능별 비용을 상담 후 정해요.':included.length?'추가 제작비 없이 선택 가능 · '+included.join(', ')+'.':'추가 기능은 위 옵션에서 선택하면 제작비에 반영돼요.'];
+  if(selectedExtras.has(2))hints.push('한국어·영어·일본어·중국어 전환을 지원해요. 번역과 감수 범위는 상담 시 정해요.');
+  if(selectedExtras.has(3))hints.push('예약 가능 시간과 확정 방식, 알림 발송 비용을 확인해 주세요.');
+  if(selectedExtras.has(4))hints.push('회원 등급과 접근 권한, 개인정보 보관 범위를 정해 주세요.');
+  if(selectedExtras.has(5))hints.push('연동할 서비스와 별도로 부과되는 이용료를 확인해 주세요.');
+  info.textContent=hints.join('\n\n');
+ }
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#summaryBill strong').animate?.([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240});
  const opt=[...selectedExtras].sort((a,b)=>a-b);
  estimateNote=quoteText(i,pages,opt);

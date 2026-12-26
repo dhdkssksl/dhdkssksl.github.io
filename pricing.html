@@ -53,8 +53,13 @@
 <select id="goal"><option>STARTER · 한 페이지로 가게나 브랜드 홍보</option><option>BUSINESS · 기업 소개와 문의 접수</option><option>PROFESSIONAL · 게시판과 콘텐츠 직접 관리</option><option>E-COMMERCE · 상품 판매와 온라인 결제</option><option>ENTERPRISE · 맞춤 시스템과 외부 서비스 연동</option></select>
 <div id="suggest"></div><p style="font-size:14px;line-height:1.55;margin:8px 0 12px;color:var(--ink)">전 플랜 공통 · 반응형 디자인, 기본 애니메이션, 검색 최적화, 로고·컬러 가이드, 관리자 페이지, QR코드 제작</p><details><summary>공통 운영 지원 보기</summary><p>도메인 연결 지원, SSL 설정, SNS 공유 썸네일, 백업, 운영 안내서, 오픈 후 30일 무상 지원</p></details><a id="miniBill" href="#summaryBill"></a>
 <details id="extras" open><summary style="cursor:pointer;font-weight:700">제작 옵션 선택 <small style="font-weight:500;color:var(--ink)">플랜별 포함 항목과 추가 요금</small></summary><div id="extraList"></div></details></div>
-<div class="bill"><h3>예상 제작 견적</h3><div id="upgrade" aria-live="polite" hidden></div><div id="summaryBill" aria-live="polite"></div><details id="delivery"><summary>예상 완료일 계산</summary><label>계약금·자료 준비일 <input type="date" id="readyDate"></label><div role="status" id="dateRange"></div>다음 평일부터 계산해요. 공휴일과 추가 작업, 검수 지연은 반영하지 않은 참고 일정이에요.</details>
-<p>기본 구성 기준이며 도메인·호스팅과 외부 서비스 이용료는 별도예요. 필요한 기능은 제작 의뢰 시 선택해 주세요. 구현 범위와 일정은 계약 전에 확정해요.</p>
+<div class="bill"><h3>예상 제작 견적</h3><div id="upgrade" aria-live="polite" hidden></div><div id="summaryBill" aria-live="polite"></div><details class="rateFold" id="scopeInfo"><summary>기본 제공과 별도 비용 확인하기</summary>
+<p>로고와 관리자 페이지를 포함해요. 직접 바꿀 메뉴와 관리 권한, 로고 시안 수는 계약 전에 정해요.</p>
+<p id="scopeOptions" style="white-space:pre-line"></p>
+<p>오픈 후 30일간 문구·이미지 교체는 최대 3회예요. 제작 중 발생한 기능 오류는 횟수와 관계없이 무상으로 고쳐요.</p>
+<p>새 페이지나 기능을 추가할 때는 작업 전에 비용을 안내해요. 여러 변경을 한 번에 요청할 때의 수정 횟수는 계약 전에 정해요.</p>
+<a href="#careRates">선택형 유지보수 요금 보기 ↓</a></details><details id="delivery"><summary>예상 완료일 계산</summary><label>계약금·자료 준비일 <input type="date" id="readyDate"></label><div role="status" id="dateRange"></div>다음 평일부터 계산해요. 공휴일과 추가 작업, 검수 지연은 반영하지 않은 참고 일정이에요.</details>
+<p>도메인·호스팅·유료 외부 서비스 비용은 별도예요. 세금 포함 여부와 최종 금액은 계약 전에 확인해 주세요.</p>
 <a href="contact.html?quote=1" class="btn b-or" id="useBill">이 견적으로 상담 신청</a><a class="btn b-ln" id="smsBill" href="sms:01053084833">이 견적으로 문자 작성</a><button id="shareRate" class="btn b-ln">견적 링크 복사</button><button type="button" id="quotePrint" class="btn b-ln">예상 견적 인쇄 / PDF 저장</button></div></div>
 <details class="rateFold"><summary>전체 플랜 비교표와 기본 구성</summary>
   <div class="cmp" id="cmp"></div>
@@ -121,7 +126,7 @@
 
 <script src="assets/content.js?v=26half1"></script>
 <script src="assets/catalog.js?v=20261225qa"></script>
-<script src="assets/site.js?v=26half1"></script>
+<script src="assets/site.js?v=26scope"></script>
 <script defer src="sms-qr.js"></script>
 <dialog id="smsDraft" aria-labelledby="smsTitle">
 <button type="button" aria-label="닫기" id="smsClose">×</button>
