@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Archivo+Narrow:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261219">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js-pm')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <style>.logo .oa-mark,.pt-mk .oa-mark,.lg .oa-mark{display:block;flex:none;object-fit:contain;background:transparent;width:var(--mark-size);height:var(--mark-size)}.logo{--mark-size:54px}.logo .mk{width:var(--mark-size);height:var(--mark-size)}.pt-mk{--mark-size:58px}.lg{--mark-size:38px}header .logo>img.oa-mark:not(.mk){width:var(--mark-size)!important;height:var(--mark-size)!important}@media(max-width:900px){.logo{--mark-size:46px;gap:7px}}@media(max-width:360px){.logo{--mark-size:42px;gap:5px}}.menu-open .logo .oa-mark,.pt-mk .oa-mark{filter:brightness(0) invert(1)}.hd .logo .oa-mark{filter:drop-shadow(0 0 1px #edc688)}</style>
@@ -49,6 +49,15 @@
 <div class="mq" data-marquee="34" aria-hidden="true"><div class="mq-track"><span>Velvetine</span><span>Mira Sol</span><span>Nørth</span><span>Orbit Youth</span><span>Harudam</span><span>Kaio</span></div></div>
 <section class="sec"><div class="wrap"><div class="sh"><div><span class="eyebrow">Artists</span><h2 data-split>아티스트</h2></div><a class="more" href="artists.html">모두 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
  <div class="wrap"><div class="hs" id="hs" tabindex="0" role="region" aria-label="아티스트 목록 (옆으로 넘기기)"></div></div></section>
+<section class="sec nr2" id="radio"><div class="wrap">
+ <div class="sh"><div><span class="eyebrow">Night shift radio</span><h2>밤의 시간마다<br>어울리는 음악</h2></div><p class="nr-l">시간을 고르면 그 시간에 듣기 좋은 우리 아티스트를 틀어 드려요.</p></div>
+ <div class="nr" id="nrBox">
+  <div class="nr-t" role="tablist" aria-label="밤 시간 고르기"><button type="button" role="tab" id="nr-0" aria-controls="nrP" aria-selected="true" data-bg="#3a2a5c">20:00</button><button type="button" role="tab" id="nr-1" aria-controls="nrP" aria-selected="false" tabindex="-1" data-bg="#24204a">22:00</button><button type="button" role="tab" id="nr-2" aria-controls="nrP" aria-selected="false" tabindex="-1" data-bg="#141633">00:00</button><button type="button" role="tab" id="nr-3" aria-controls="nrP" aria-selected="false" tabindex="-1" data-bg="#0d1022">02:00</button><button type="button" role="tab" id="nr-4" aria-controls="nrP" aria-selected="false" tabindex="-1" data-bg="#1a1430">03:30</button><button type="button" role="tab" id="nr-5" aria-controls="nrP" aria-selected="false" tabindex="-1" data-bg="#3b3350">05:00</button></div>
+  <div id="nrP" role="tabpanel" aria-labelledby="nr-0" aria-live="polite"><div class="nr-p" data-i="0"><img src="img/l20.webp" alt="ORBIT YOUTH 아티스트 사진" width="900" height="1100" loading="lazy"><div><small>NOW PLAYING · 20:00</small><h3>퇴근길 볼륨 업</h3><p class="nr-a"><a href="artist.html?id=orbit">ORBIT YOUTH</a></p><p>밤이 시작되는 시간, 발끝부터 들썩이는 인디 록.</p></div></div><div class="nr-p" data-i="1" hidden><img src="img/l25.webp" alt="VELVETINE 아티스트 사진" width="900" height="1100" loading="lazy"><div><small>NOW PLAYING · 22:00</small><h3>한강 드라이브</h3><p class="nr-a"><a href="artist.html?id=velvetine">VELVETINE</a></p><p>창문을 조금 내리고 듣는 몽롱한 기타.</p></div></div><div class="nr-p" data-i="2" hidden><img src="img/l10.webp" alt="KAIO 아티스트 사진" width="900" height="1100" loading="lazy"><div><small>NOW PLAYING · 00:00</small><h3>자정의 재즈 바</h3><p class="nr-a"><a href="artist.html?id=kaio">KAIO</a></p><p>색소폰이 낮게 깔리는 도시의 한가운데.</p></div></div><div class="nr-p" data-i="3" hidden><img src="img/l21.webp" alt="NØRTH 아티스트 사진" width="900" height="1100" loading="lazy"><div><small>NOW PLAYING · 02:00</small><h3>새벽 두 시 플로어</h3><p class="nr-a"><a href="artist.html?id=north">NØRTH</a></p><p>차갑고 단단한 신스가 계속 이어지는 시간.</p></div></div><div class="nr-p" data-i="4" hidden><img src="img/l23.webp" alt="MIRA SOL 아티스트 사진" width="900" height="1100" loading="lazy"><div><small>NOW PLAYING · 03:30</small><h3>혼자 듣는 밤</h3><p class="nr-a"><a href="artist.html?id=mirasol">MIRA SOL</a></p><p>잠 못 드는 새벽, 이어폰 속 낮은 목소리.</p></div></div><div class="nr-p" data-i="5" hidden><img src="img/l15.webp" alt="HARUDAM 아티스트 사진" width="900" height="1100" loading="lazy"><div><small>NOW PLAYING · 05:00</small><h3>첫차를 기다리며</h3><p class="nr-a"><a href="artist.html?id=harudam">HARUDAM</a></p><p>기타 두 대로 여는 조용한 아침.</p></div></div></div>
+  <div class="nr-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <p class="nr-n">곡 정보와 추천 시간은 샘플용 예시예요. 실제 음원은 재생되지 않아요.</p>
+</div></section>
 <section class="band"><img src="img/l19.webp" alt="" data-parallax="-10" loading="lazy" width="1600" height="1000"><div class="q"><h2 class="qt" data-split>“음악은 밤에 더 크게 들린다.”</h2></div></section>
 <section class="sec"><div class="wrap"><div class="sh"><div><span class="eyebrow">On tour</span><h2 data-split>다가오는 공연</h2></div><a class="more" href="tour.html">전체 일정 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
  <input type="hidden" id="tlimit" value="4"><div class="tl" id="tl"></div></div></section>
@@ -74,5 +83,11 @@
 <script src="assets/app.js?v=20261219"></script>
 
 <script src="../vendor/mobile.js?v=20261217"></script>
+<script>/* 밤의 라디오 */
+(()=>{const T=[...document.querySelectorAll('.nr-t [role=tab]')];if(!T.length)return;const P=[...document.querySelectorAll('.nr-p')],box=document.getElementById('nrP'),B=document.getElementById('nrBox');
+const go=(k,f)=>{T.forEach((t,j)=>{t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1});P.forEach((p,j)=>p.hidden=j!==k);box.setAttribute('aria-labelledby',T[k].id);B.style.setProperty('--sky',T[k].dataset.bg);if(f)T[k].focus()};
+T.forEach((t,j)=>{t.addEventListener('click',()=>go(j));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go((j+1)%T.length,1)}if(e.key==='ArrowLeft'){e.preventDefault();go((j+T.length-1)%T.length,1)}})});
+document.querySelectorAll('.nr-eq i').forEach((i,n)=>i.style.animationDelay=(-(n*137)%900)/1000+'s');go(0)})();
+</script>
 </body>
 </html>

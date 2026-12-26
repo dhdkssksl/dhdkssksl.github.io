@@ -166,3 +166,25 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:800;font-size:14px;margi
 .cl .btn{height:54px}
 @media (max-width:960px){.hg{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.gal{gap:12px}.hk{gap:20px}.hv figcaption{left:10px;bottom:16px}.mn{padding:4px 18px}.mn li{grid-template-columns:1fr auto;gap:4px 12px}.mt{grid-row:2}.cl{padding:22px 18px}}
+/* 2026-12 고도화: 손톱 모양 미리 보기 */
+.ns2{background:var(--paper)}
+.ns{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(30px,5vw,70px);align-items:center}
+.ns-f{margin:0;background:var(--soft);border-radius:var(--r);display:flex;justify-content:center;align-items:flex-start;height:440px;overflow:hidden;padding-top:30px}
+.ns-f svg{width:200px;height:auto}
+#nsN{transition:fill .3s}#nsG{transition:opacity .3s}
+.ns-l{font-weight:800;margin:24px 0 10px}
+.ns-s{display:flex;flex-wrap:wrap;gap:8px}
+.ns-s button{display:flex;flex-direction:column;align-items:center;gap:6px;width:88px;padding:12px 6px 10px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);font:inherit;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer}
+.ns-s svg{width:28px;height:44px;fill:var(--soft);stroke:var(--ac);stroke-width:4}
+.ns-s button[aria-pressed="true"]{border-color:var(--ac);background:var(--soft)}
+.ns-s button[aria-pressed="true"] svg{fill:var(--ac)}
+.ns-t{margin:14px 0 0;color:var(--mut)}.ns-t[hidden]{display:none}
+.ns-c{display:flex;flex-wrap:wrap;gap:10px}
+.ns-c button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);padding:4px;cursor:pointer}
+.ns-c i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c)}
+.ns-c button[aria-pressed="true"]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.ns-g{display:inline-flex;margin-top:18px;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.ns-g button{padding:9px 18px;background:var(--paper);border:0;font:inherit;font-weight:700;font-size:14px;color:var(--mut);cursor:pointer}
+.ns-g button[aria-pressed="true"]{background:var(--ac);color:#fff}
+.ns-n{margin-top:16px;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.ns{grid-template-columns:1fr}.ns-f{height:320px}.ns-f svg{width:150px}}
