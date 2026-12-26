@@ -1,0 +1,65 @@
+.sample a.oa-open{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;background:#ffe3cc;color:#412308!important;border-radius:20px;text-decoration:none;font:700 12px/1.3 system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+.sample a.oa-open:hover{background:white}
+.sample[role=note] button{min-width:32px;min-height:32px}
+html:has(#oa-tour[open]){overflow:hidden}
+#oa-tour{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(440px,92vw);max-height:88dvh;height:fit-content;overflow:auto;overscroll-behavior:contain;border:0;border-radius:22px;padding:24px;color:#1d1e20;background:#fffdfa;box-shadow:0 24px 90px #0005;font:15px/1.65 system-ui,sans-serif;text-align:left;word-break:keep-all;overflow-wrap:anywhere;color-scheme:light}
+#oa-tour::backdrop{background:#101014a8;backdrop-filter:blur(5px)}
+#oa-tour .oa-tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#oa-tour b{color:#9f3915;font:750 12px/1.5 system-ui;letter-spacing:.05em}
+#oa-tour h2{margin:16px 0 4px;color:#171718;font:800 28px/1.3 system-ui;letter-spacing:-.04em}
+#oa-tour .oa-cost{font-weight:700;font-size:18px}
+#oa-tour p{margin:14px 0;font:inherit;color:#42454b}
+#oa-tour small{display:block;padding-top:12px;border-top:1px solid #ddd;font:13px/1.55 system-ui;color:#646466}
+#oa-tour .oa-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+#oa-tour :is(button,a){box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:46px;background:#f1efeb;color:#202123;border:none;border-radius:12px;cursor:pointer;text-decoration:none;font:650 14px/1.4 system-ui;text-align:center;padding:8px}
+#oa-tour .oa-tools button{font-size:23px;min-width:40px;min-height:40px;line-height:1;border-radius:50%}
+#oa-tour a:first-child,#oa-tour a:last-child{grid-column:1/-1}
+#oa-tour a:first-child{background:#222;color:white}
+#oa-tour a:last-child{background:transparent;text-decoration:underline}
+#oa-tour button[aria-pressed=true]{background:#ffe3cc;color:#772910}
+#oa-tour :is(button,a):hover{box-shadow:inset 0 0 0 2px #da632f}
+body :where(a,button,input,select,summary,textarea,[tabindex]):focus-visible{outline:3px solid #1264d4;outline-offset:2px;box-shadow:0 0 0 3px white}
+body :where(input,select,textarea,button,a){scroll-margin-block:90px 100px}
+html body .pc-org{white-space:normal;line-height:1.5;height:auto;overflow-wrap:anywhere}
+html body .pt[role=tablist] button{min-width:max-content}
+html body .pt[role=tablist]{overflow-x:auto}
+@media(max-width:760px){
+ .sample:not([role=note]){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;padding-inline:4px!important}
+ .sample:not([role=note]) :is(.s-m,.s-t){display:none!important}
+ .sample:not([role=note])>a{display:inline-flex;align-items:center;min-height:34px;margin-inline:2px!important}
+ .sample:not([role=note])>b{font-size:11px}
+ .sample[role=note]{flex-wrap:wrap;max-width:calc(100vw - 64px);gap:6px}
+ .sample[role=note] a.oa-open{padding-inline:7px;font-size:11px}
+ body:has(dialog[open]) .sample[role=note]{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within,html{scroll-behavior:auto!important}
+ .sample *,#oa-tour *,body .rv{animation:none!important;transition:none!important}
+}
+/* On narrow screens leave room for the order button and language switch. */
+@media(max-width:800px){
+ html .sample.oa-strip{padding:5px 8px!important;display:flex;gap:5px;align-items:center;justify-content:center;min-height:44px}
+ html .sample.oa-strip>a{white-space:nowrap;min-height:34px;margin:0!important}
+ html .sample.oa-strip>button{position:static;transform:none}
+ html .sample.oa-strip #oaLocale,html .sample.oa-float #oaLocale{margin:0}
+ html .sample.oa-float{max-width:calc(100vw - 22px);gap:6px;padding:5px 8px}
+ html .sample.oa-float.oa-tucked:not(:focus-within){visibility:hidden}
+ html .sample.oa-float:focus-within{opacity:1;translate:none;pointer-events:auto}
+ html .sample.oa-float>b,html .sample.oa-strip:has(#oaLocale)>b{display:none}
+ html .sample.oa-strip:not(:has(.s-m))>span{display:none}
+}
+@media(max-width:480px){
+ html[data-oa-theme="starter-cafe"]:lang(ja) header .logo b{font-size:14px!important;white-space:normal;word-break:normal;line-height:1.25}
+ html[data-oa-theme="starter-hair"] header .logo span{white-space:normal;line-height:1.2}
+ html[data-oa-theme="starter-hair"] header .logo i{display:none}
+ html[data-oa-theme="starter-hair"] header .logo{font-size:16px}
+}
+html[data-oa-theme="business-clinic"] header .logo{min-width:max-content}
+html[data-oa-theme="business-language"] .qt button{white-space:normal;height:auto;min-height:44px;overflow-wrap:anywhere}
+html[data-oa-theme="pro-bio"] #tick button{white-space:normal;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media(max-width:900px){
+ html[data-oa-theme="pro-bio"] .jr-t{grid-template-columns:repeat(6,max-content)}
+ html[data-oa-theme="pro-bio"] .jr-t button{min-width:max-content}
+}
+html .sample.oa-strip:has(#oaLocale) .s-m{display:none!important}
+@media(max-width:800px){html .sample.oa-strip>a{flex:none}html .sample.oa-strip .s-t{display:none!important}}

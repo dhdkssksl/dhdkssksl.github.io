@@ -138,5 +138,10 @@ window.addEventListener('hashchange',hashPlan);
 document.querySelectorAll('#hd a[href^="#"]').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)hashPlan()});
 if(history.state?.view){const v=history.state;controls.forEach(k=>$(k).value=v[k]||'');view=v.view;mobile=v.mobile}
 window.addEventListener('pageshow',e=>{if(e.persisted){saved=read('saved');chosen=read('compare').slice(0,3);recent=read('recent');render()}});
+window.addEventListener('storage',e=>{
+ if(!['oa-saved','oa-recent'].includes(e.key))return;
+ saved=read('saved');recent=read('recent');
+ if(view==='저장'||view==='최근 본')render();else sync();
+});
 hashPlan();
 })();

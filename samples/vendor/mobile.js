@@ -19,3 +19,12 @@
  const script=document.createElement('script');
  script.src='../vendor/locale.js?v=1';document.head.append(script)
 })();
+
+// Shared sample controls. Some themes also load pro-motion.
+;(()=>{
+ if(window.oaTourLoaded || !document.querySelector('.sample'))return;
+ window.oaTourLoaded=true;
+ const script=document.createElement('script');
+ script.src='../vendor/tour.js?v=26a';
+ document.head.append(script);
+})();
