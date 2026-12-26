@@ -143,7 +143,8 @@ window.OA_CONTENT = {
     "기본 수정 협의"
    ],
    "중견기업, 대기업, 기관 및 대규모 프로젝트",
-   ""
+   "",
+   "samples/#enterprise"
   ]
  ],
  "days": {
