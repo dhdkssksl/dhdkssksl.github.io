@@ -63,3 +63,4 @@ html[data-oa-theme="pro-bio"] #tick button{white-space:normal;font-size:14px;lin
 }
 html .sample.oa-strip:has(#oaLocale) .s-m{display:none!important}
 @media(max-width:800px){html .sample.oa-strip>a{flex:none}html .sample.oa-strip .s-t{display:none!important}}
+@media(max-width:800px){html[data-site] p.sample.oa-strip{display:block!important;font-size:12px;white-space:normal;line-height:1.55;padding:6px 12px!important}}

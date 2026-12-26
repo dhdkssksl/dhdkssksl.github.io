@@ -31,7 +31,7 @@
  update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  const list=k=>{try{const a=JSON.parse(localStorage.getItem('oa-'+k));return Array.isArray(a)?a.filter(v=>typeof v==='string'):[]}catch{return []}};
  const put=(k,a)=>localStorage.setItem('oa-'+k,JSON.stringify(a));
- try{put('recent',[key,...list('recent').filter(k=>k!==key)].slice(0,53))}catch{}
+ try{put('recent',[key,...list('recent').filter(k=>k!==key)].slice(0,58))}catch{}
  let loading=false;
  entry.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||!window.HTMLDialogElement)return;
@@ -58,7 +58,7 @@
   const el=q=>d.querySelector(q);
   el('b').textContent='OANNANI   /   '+plan;
   el('h2').textContent=name;
-  el('.oa-cost').textContent=language()==='ko'?price:'₩'+price.replace('원','');
+  el('.oa-cost').textContent=language()==='ko'?price:i===4?({en:'Custom quote',ja:'個別見積もり',zh:'单独报价'}[language()]||price):'₩'+price.replace('원','');
   const translated={en:'Your inquiry will include this sample and its plan. The quote and contact pages are in Korean.',ja:'このサンプルとプランが相談フォームに反映されます。見積もりとお問い合わせは韓国語です。',zh:'咨询时会自动附上此示例和套餐。报价与咨询页面使用韩语。'};
   el('p').textContent=translated[language()]||industry+' · '+desc;
   el('small').textContent=t[8];
