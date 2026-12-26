@@ -171,3 +171,40 @@ header{background:#f6f1eaee;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+/* 2026-12 고도화: 본식 하루 */
+.dsn{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.dsn figure{aspect-ratio:3/4;overflow:hidden;margin:0 0 12px}
+.dsn img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.dsn li:nth-child(even) figure{margin-top:40px}
+.dsn li:hover img{transform:scale(1.05)}
+.dsn time{font:italic 17px "Cormorant Garamond",serif;color:var(--gd)}
+.dsn b{display:block;font-size:17px;margin:2px 0 4px;font-weight:600}.dsn p{font-size:14px;color:var(--mut);line-height:1.6}
+@media (max-width:1000px){.dsn{grid-template-columns:repeat(3,1fr)}.dsn li:nth-child(even) figure{margin-top:0}}
+@media (max-width:600px){.dsn{grid-template-columns:repeat(6,70%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px;padding-bottom:8px}.dsn li{scroll-snap-align:start}}
+/* 준비 일정 */
+.wtl{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.wtl-h{position:sticky;top:110px}
+.wtl-f{display:flex;flex-direction:column;gap:8px;margin-top:28px;max-width:280px}
+.wtl-f label{font-weight:600;font-size:14px}
+.wtl-f input{padding:13px 14px;border:1px solid var(--line);background:var(--paper);font:inherit;color:var(--ink);border-radius:var(--r)}
+.wtl-s{margin-top:16px;font-size:17px}.wtl-s b{font:600 26px "Cormorant Garamond",serif;color:var(--gd);padding:0 2px}
+.wtl-n{margin-top:6px;font-size:13px;color:var(--mut)}
+.wtl-l{position:relative;padding-left:4px}
+.wtl-l::before{content:"";position:absolute;left:47px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.wtl-l li{display:grid;grid-template-columns:88px 1fr;gap:18px;padding:16px 0;position:relative;transition:opacity .3s}
+.wtl-l li::before{content:"";position:absolute;left:40px;top:24px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--gd);z-index:1}
+.tl-d{font:600 15px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--gd);padding-top:2px;text-align:right;padding-right:58px;white-space:nowrap;grid-column:1;position:relative;left:58px;text-align:left;padding-right:0}
+.wtl-l li>div{grid-column:2;padding-left:30px}
+.wtl-l b{font-size:17px;font-weight:600}.wtl-l p{font-size:14.5px;color:var(--mut);margin-top:2px}
+.wtl-l time{display:block;font-size:13px;color:var(--gd);margin-top:4px;font-weight:600}
+.wtl-l li.done{opacity:.45}.wtl-l li.done::before{background:var(--gd)}
+.wtl-l li.now>div{background:var(--paper);padding:14px 18px 14px 30px;margin:-14px 0;border:1px solid var(--line)}
+.wtl-l li.now::before{background:var(--gd);box-shadow:0 0 0 5px rgba(113,86,55,.18)}
+@media (max-width:900px){.wtl{grid-template-columns:1fr}.wtl-h{position:static}}
+.wtl-l::before{left:91px}
+.wtl-l li{grid-template-columns:70px 1fr;gap:0}
+.wtl-l li::before{left:85px}
+.tl-d{position:static;text-align:right;padding:2px 0 0;font-size:16px;color:var(--gd)}
+.wtl-l li>div{padding-left:44px}
+.wtl-l li.now>div{padding-left:44px;margin-left:26px;padding:14px 18px 14px 18px}
+.wtl-l li.done{opacity:1}.wtl-l li.done b{color:var(--mut);font-weight:500}.wtl-l li.done time::before{content:"✓ "}
