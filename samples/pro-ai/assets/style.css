@@ -374,3 +374,23 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;co
 img.mk.lg{width:auto!important;height:30px!important;border-radius:0!important;box-shadow:none!important;flex:none;object-fit:contain}
 .pt img.mk.lg{height:60px!important}
 @media (max-width:600px){.hd img.mk.lg{height:26px!important}}
+/* 2026-12 고도화: ROI 계산 */
+.roi2{padding:clamp(80px,9vw,120px) 0}
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.roi-in,.roi-out{border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);background:rgba(255,255,255,.03)}
+.roi-in label{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;color:var(--sub);font-weight:600}
+.roi-in label span{display:flex;justify-content:space-between}
+.roi-in output{color:var(--ink);font:700 17px var(--en)}
+.roi-in input{width:100%;accent-color:var(--pri)}
+.roi-ty{display:flex;flex-wrap:wrap;gap:8px}
+.roi-ty button{padding:10px 16px;border-radius:99px;border:1px solid var(--line);color:var(--sub);font-weight:700;font-size:14px}
+.roi-ty button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.roi-out{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start;background:linear-gradient(160deg,rgba(91,140,255,.14),rgba(192,107,255,.08))}
+.roi-out small{display:block;color:var(--sub);font-size:13px;margin-bottom:4px}
+.roi-out b{font:700 clamp(26px,3vw,38px)/1.1 var(--en);letter-spacing:-.02em}
+.roi-out b.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.roi-bar{grid-column:1/-1;display:grid;grid-template-columns:64px 1fr;gap:8px 12px;align-items:center;font-size:13px;color:var(--sub)}
+.roi-bar i{height:10px;border-radius:9px;background:rgba(160,180,255,.35);transition:width .4s}
+.roi-bar i#roB2{background:var(--cy)}
+.roi-out p{grid-column:1/-1;margin:0;font-size:13px;color:var(--sub);line-height:1.6}
+@media(max-width:900px){.roi{grid-template-columns:1fr}}

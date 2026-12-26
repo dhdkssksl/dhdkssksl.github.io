@@ -175,3 +175,20 @@ header{background:rgba(11,13,13,.82);backdrop-filter:blur(12px);-webkit-backdrop
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+/* 2026-12 고도화: 주간 루틴 */
+.rt-c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:34px 0 22px}
+.rt-g,.rt-d{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rt-d span{color:var(--mut);font-weight:700;margin-right:4px}
+.rt-c button{padding:11px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.rt-c button[aria-pressed="true"]{background:var(--ac);color:var(--acink);border-color:var(--ac)}
+.rt-w{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.rt-w li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px;min-height:170px;display:flex;flex-direction:column;gap:6px}
+.rt-w li b{font-size:14px;color:var(--mut)}
+.rt-w li.on{border-color:rgba(46,230,182,.5);background:linear-gradient(180deg,rgba(46,230,182,.12),var(--paper))}
+.rt-w li.on b{color:var(--ac)}
+.rt-w strong{font-size:17px;line-height:1.3}
+.rt-w span{font-size:13px;color:var(--mut);line-height:1.5}
+.rt-w em{margin-top:auto;font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink);background:#22292a;border-radius:99px;padding:3px 10px;align-self:flex-start}
+.rt-w .rest{margin-top:auto;color:var(--sub)}
+.rt-n{margin-top:16px;color:var(--mut);font-size:13.5px}
+@media(max-width:900px){.rt-w{grid-template-columns:1fr}.rt-w li{min-height:0;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:4px 12px}.rt-w li strong{grid-column:2}.rt-w li span{grid-column:2}.rt-w li em{grid-column:3;grid-row:1/3;margin:0;align-self:center}.rt-w li b{grid-row:1/3}.rt-w .rest{margin:0}}

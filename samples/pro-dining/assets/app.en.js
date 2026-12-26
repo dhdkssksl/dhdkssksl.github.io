@@ -60,7 +60,7 @@ if($('#rd')){const r=R.find(x=>x.id===+new URLSearchParams(location.search).get(
  tabs($('#mnT'),mn);mn(Object.keys(r.menu)[0]);
  $('#galT').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;$$('#galM img').forEach((m,j)=>m.classList.toggle('on',j===k));$$('#galT button').forEach((m,j)=>m.classList.toggle('on',j===k))};
  $('#rdRel').innerHTML=R.filter(x=>x.id!==r.id).sort((a,b)=>(a.cat===r.cat?-1:0)-(b.cat===r.cat?-1:0)).slice(0,3).map(card).join('');
- document.addEventListener('click',e=>{if(e.target.closest('[data-demo]'))say('About this sample site','On a real site, the menu file can be downloaded here.')});}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-demo]'))say('About this sample','On a real site, the menu file can be downloaded here.')});}
 
 /* offers */
 if($('#oList')){const draw=v=>{const L=OFF.filter(o=>!v||offStatus(o)===v);$('#oList').innerHTML=L.map(offCard).join('');$('#oEmpty').hidden=L.length>0};tabs($('#oTabs'),draw);draw('')}

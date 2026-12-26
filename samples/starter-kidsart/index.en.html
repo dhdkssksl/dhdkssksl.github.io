@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-kidsart/">
@@ -81,6 +81,13 @@
  <div class="shd "><p class="eye">This month</p><h2 class="h2">Twelve months, twelve materials</h2><p class="lead2">A new material every month. This month is highlighted.</p></div>
  <ol class="mon" id="mon"><li data-m="1"><b>Jan</b><span>Snowman collage</span><small>Cotton · hanji paper</small></li><li data-m="2"><b>Feb</b><span>My own mask</span><small>Papier-mâché</small></li><li data-m="3"><b>Mar</b><span>Spring flower study</span><small>Watercolor</small></li><li data-m="4"><b>Apr</b><span>Sea friends</span><small>Clay</small></li><li data-m="5"><b>May</b><span>Family portrait</span><small>Crayons</small></li><li data-m="6"><b>Jun</b><span>Light and shadow</span><small>Cellophane</small></li><li data-m="7"><b>Jul</b><span>Summer fruit still life</span><small>Acrylic</small></li><li data-m="8"><b>Aug</b><span>Space explorer map</span><small>Mixed media</small></li><li data-m="9"><b>Sep</b><span>Drawing our neighborhood</span><small>Felt pens</small></li><li data-m="10"><b>Oct</b><span>Leaf rubbings</span><small>Natural objects</small></li><li data-m="11"><b>Nov</b><span>Masterpiece remix</span><small>Pastels</small></li><li data-m="12"><b>Dec</b><span>Christmas ornaments</span><small>Felt</small></li></ol>
 </div></section>
+<section class="sec mx2" id="mix"><div class="wrap mx">
+ <div><p class="eye">Color mixing play</p><h2 class="h2">Two drops of paint<br>make a brand-new color</h2><p class="lead2">Tap a paint pot to drop it into the bowl. It is the kids’ favorite game on their first day.</p>
+  <div class="mx-ps" role="group" aria-label="Choose a paint"><button type="button" class="mx-p" data-c="r" style="--c:#e03131"><i></i><span>Red</span></button><button type="button" class="mx-p" data-c="y" style="--c:#fcc419"><i></i><span>Yellow</span></button><button type="button" class="mx-p" data-c="b" style="--c:#1c7ed6"><i></i><span>Blue</span></button><button type="button" class="mx-p" data-c="w" style="--c:#ffffff"><i></i><span>White</span></button></div>
+  <button type="button" class="btn b-ln sm" id="mxRe">Empty the bowl</button></div>
+ <div class="mx-b" aria-live="polite"><div class="mx-bowl"><i id="mxC"></i></div><p class="mx-n" id="mxN"></p><p class="mx-d" id="mxD"></p></div>
+ <template id="mxTx"><span data-k="">The bowl is empty</span><span data-k="r">Red</span><span data-k="y">Yellow</span><span data-k="b">Blue</span><span data-k="w">White</span><span data-k="ry">Orange</span><span data-k="yb">Green</span><span data-k="rb">Purple</span><span data-k="ryb">Brown</span><span data-k="+w">Light </span><span data-k="drops">drops</span></template>
+</div></section>
 <section class="sec alt" id="works"><div class="wrap">
  <div class="shd "><p class="eye">Artwork</p><h2 class="h2">Moments the kids made</h2><p class="lead2">Tap a photo to enlarge it.</p></div>
  <ul class="wk"><li><a href="img/paint.webp" data-lb data-cap="Paint experiment · age 6"><img src="img/paint.webp" alt="Paint experiment" loading="lazy" width="1200" height="900"></a><b>Paint experiment</b><small>Age 6 · sample</small></li><li><a href="img/table.webp" data-lb data-cap="Exploring materials · age 7"><img src="img/table.webp" alt="Exploring materials" loading="lazy" width="1200" height="900"></a><b>Exploring materials</b><small>Age 7 · sample</small></li><li><a href="img/girl.webp" data-lb data-cap="Paint on the face is art too · age 5"><img src="img/girl.webp" alt="Paint on the face is art too" loading="lazy" width="1200" height="900"></a><b>Paint on the face is art too</b><small>Age 5 · sample</small></li><li><a href="img/toy.webp" data-lb data-cap="Clay zoo · age 6"><img src="img/toy.webp" alt="Clay zoo" loading="lazy" width="1200" height="900"></a><b>Clay zoo</b><small>Age 6 · sample</small></li><li><a href="img/kids.webp" data-lb data-cap="Exhibition day · grade 1"><img src="img/kids.webp" alt="Exhibition day" loading="lazy" width="1200" height="900"></a><b>Exhibition day</b><small>Grade 1 · sample</small></li><li><a href="img/hero.webp" data-lb data-cap="Big group painting · age 7"><img src="img/hero.webp" alt="Big group painting" loading="lazy" width="1200" height="900"></a><b>Big group painting</b><small>Age 7 · sample</small></li></ul>
@@ -106,5 +113,16 @@
 <script src="assets/app.en.js?v=20261225"></script>
 
 <script src="../vendor/mobile.js?v=20261217"></script>
+<script>/* 색 섞기 */
+(()=>{const C=document.getElementById('mxC');if(!C)return;const T=k=>document.querySelector(`#mxTx`).content.querySelector(`[data-k="${k}"]`).textContent;let n={r:0,y:0,b:0,w:0};
+const ryb=(r,y,b)=>{const c=[[1,1,1],[1,0,0],[1,1,0],[1,.5,0],[.163,.373,.6],[.5,0,.5],[0,.66,.2],[.2,.094,0]];const L=(a,b,t)=>a+(b-a)*t;
+const f=i=>L(L(L(c[0][i],c[1][i],r),L(c[2][i],c[3][i],r),y),L(L(c[4][i],c[5][i],r),L(c[7][i],c[6][i],1-r),y),b);return [0,1,2].map(f)};
+const up=()=>{const t=n.r+n.y+n.b+n.w,d=document.getElementById('mxD');if(!t){C.style.background='transparent';C.style.height='0';document.getElementById('mxN').textContent=T('');d.textContent='';return}
+const m=Math.max(n.r,n.y,n.b)||1;let rgb=n.r+n.y+n.b?ryb(n.r/m,n.y/m,n.b/m):[1,1,1];const wf=n.w/t;rgb=rgb.map(v=>v+(1-v)*wf*.8);
+C.style.background='rgb('+rgb.map(v=>Math.round(Math.min(1,v)*255)).join(',')+')';C.style.height=Math.min(100,30+t*10)+'%';
+const k=['r','y','b'].filter(x=>n[x]).join('');document.getElementById('mxN').textContent=(n.w&&k?T('+w'):'')+T(k||'w');d.textContent=['r','y','b','w'].filter(x=>n[x]).map(x=>T(x)+' '+n[x]).join(' + ')+' '+T('drops')};
+document.querySelectorAll('.mx-p').forEach(b=>b.addEventListener('click',()=>{if(Object.values(n).reduce((a,c)=>a+c,0)<8)n[b.dataset.c]++;up()}));
+document.getElementById('mxRe').addEventListener('click',()=>{n={r:0,y:0,b:0,w:0};up()});up()})();
+</script>
 </body>
 </html>

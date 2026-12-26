@@ -347,3 +347,24 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .pt .mk.lg .d,.ft .mk.lg .d,.home .hd:not(.solid) .mk.lg .d,.dark-top .hd:not(.solid) .mk.lg .d,.menu-open .hd .mk.lg .d{display:block}
 .pt .mk.lg{height:76px!important}
 @media (max-width:600px){.hd .mk.lg{height:34px!important}}
+/* 2026-12 고도화: 볼륨 스터디 */
+.vol2{padding:clamp(90px,10vw,140px) 0;background:var(--bg2)}
+.vol{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:center;margin-top:40px}
+.vol-in label{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;font-weight:600;color:var(--sub)}
+.vol-in label span{display:flex;justify-content:space-between}
+.vol-in output{color:var(--ink);font:700 18px var(--en)}
+.vol-in input{width:100%;accent-color:var(--acc-t)}
+.vol-l{margin:0 0 10px;font-weight:600;color:var(--sub)}
+.vol-z{display:flex;gap:8px;margin-bottom:28px}
+.vol-z button{padding:10px 18px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--sub)}
+.vol-z button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.vol-o{margin:0;border-top:1px solid var(--line)}
+.vol-o div{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.vol-o dt{color:var(--mut)}.vol-o dd{margin:0;font:700 22px var(--en);letter-spacing:-.02em}
+.vol-f{margin:0;background:var(--cream);border-radius:8px;padding:24px}
+.vol-f svg{width:100%;height:auto;display:block}
+.vol-f rect{transition:all .35s var(--ease)}
+.vol-f figcaption{margin-top:12px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.vol{grid-template-columns:1fr}}
+.vol2 .lab,.vol-o dt,.vol-l,.vol-f figcaption{color:#55534d}
+footer .wm i{color:#918f8a}

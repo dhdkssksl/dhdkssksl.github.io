@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261226c">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js-pm')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"오름 아키텍츠 (샘플)","url":"https://dhdkssksl.github.io/samples/pro-architects/","description":"오안나니 PROFESSIONAL 플랜 샘플 사이트의 가상 건축 사무소입니다."}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
@@ -72,6 +72,20 @@
  <ol class="srow" data-stagger><li><span>01</span><h3>상담 · 대지 분석</h3><p>건축주의 생활과 대지를 함께 읽습니다.</p></li><li><span>02</span><h3>기획 · 계획 설계</h3><p>배치와 매스를 여러 안으로 비교합니다.</p></li><li><span>03</span><h3>기본 · 실시 설계</h3><p>도면과 재료, 디테일을 확정합니다.</p></li><li><span>04</span><h3>인허가 · 시공사 선정</h3><p>허가 절차와 견적 비교를 돕습니다.</p></li><li><span>05</span><h3>감리 · 준공</h3><p>현장을 끝까지 지켜 완성합니다.</p></li></ol>
  <div class="sline" aria-hidden="true"><i></i></div>
 </div></section>
+<section class="vol2"><div class="wrap">
+ <div class="sec-h"><span class="lab">( Volume Study )</span><h2>우리 땅에는<br>얼마나 지을 수 있을까요</h2></div>
+ <div class="vol">
+  <div class="vol-in">
+   <label><span>대지 면적 <output id="vAo"></output></span><input type="range" id="vA" min="40" max="200" step="5" value="80"></label>
+   <label><span>층수 <output id="vFo"></output></span><input type="range" id="vF" min="1" max="5" value="3"></label>
+   <p class="vol-l" id="vZl">용도 지역 (예시)</p>
+   <div class="vol-z" role="group" aria-labelledby="vZl"><button type="button" aria-pressed="false" data-c="50">건폐율 50%</button><button type="button" aria-pressed="true" data-c="60">건폐율 60%</button></div>
+   <dl class="vol-o" aria-live="polite"><div><dt>1층 바닥 면적</dt><dd id="vB">-</dd></div><div><dt>연면적</dt><dd id="vT">-</dd></div><div><dt>예상 공사비</dt><dd id="vC">-</dd></div></dl>
+  </div>
+  <figure class="vol-f"><svg viewBox="0 0 420 320" role="img" aria-label="대지와 건물 규모 그림 (예시)"><rect x="10" y="286" width="400" height="10" fill="#d9d4ca"/><g id="vG"></g><line x1="10" y1="306" x2="410" y2="306" stroke="#6b6861" stroke-dasharray="3 4"/><text x="210" y="318" text-anchor="middle" font-size="11" fill="#6b6861" id="vLt">대지 폭</text></svg>
+  <figcaption>평당 공사비 750만~950만 원을 가정한 예시예요. 실제 규모는 용적률 · 높이 제한 · 주차 대수에 따라 달라져요.</figcaption></figure>
+ </div>
+</div></section>
 <section class="aw"><div class="wrap">
  <div class="sec-h"><span class="lab" data-up>( Recognition )</span><h2 data-split>수상 · 소개</h2></div>
  <ul class="awl"><li data-up><span>2026</span><b>올해의 주택상 본상</b><small>마루 하우스</small></li><li data-up><span>2025</span><b>건축문화대상 우수상</b><small>온도 사옥</small></li><li data-up><span>2025</span><b>인테리어 디자인 어워드</b><small>샘 카페</small></li><li data-up><span>2024</span><b>젊은 건축가상</b><small>오름 아키텍츠</small></li><li data-up><span>2023</span><b>리모델링 우수 사례</b><small>리본 1987</small></li></ul>
@@ -101,5 +115,14 @@
 <script src="../vendor/gsap.min.js" defer></script><script src="../vendor/ScrollTrigger.min.js" defer></script><script src="../vendor/SplitText.min.js" defer></script><script src="../vendor/lenis.min.js" defer></script>
 <script src="assets/data.js?v=20261219w" defer></script><script src="../vendor/pro-motion.js?v=20261216b" defer></script><script src="assets/app.js?v=20261226" defer></script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 볼륨 스터디 */
+(()=>{const A=document.getElementById('vA');if(!A)return;const F=document.getElementById('vF'),Z=[...document.querySelectorAll('.vol-z button')],G=document.getElementById('vG');let c=60;
+const up=()=>{const a=+A.value,f=+F.value,b=Math.round(a*c/100),t=b*f;document.getElementById('vAo').textContent=a+'평';document.getElementById('vFo').textContent=f+'층';
+document.getElementById('vB').textContent=b+'평';document.getElementById('vT').textContent=t+'평';const lo=t*750,hi=t*950,fm=v=>v>=1e4?(v/1e4).toFixed(1)+'억':v.toLocaleString('ko-KR')+'만';document.getElementById('vC').textContent=fm(lo)+' ~ '+fm(hi)+' 원';
+const lw=400*a/200,bw=lw*c/100,x0=10+(400-lw)/2,bx=x0+(lw-bw)/2,fh=Math.min(48,250/f);let g=`<rect x="${x0}" y="282" width="${lw}" height="4" fill="#b4532a"/>`;
+for(let i=0;i<f;i++){const y=282-(i+1)*fh;g+=`<rect x="${bx}" y="${y}" width="${bw}" height="${fh-3}" fill="${i%2?'#e5e1d9':'#f6f4ef'}" stroke="#141413" stroke-width="1.5"/>`;for(let w=bx+12;w<bx+bw-20;w+=28)g+=`<rect x="${w}" y="${y+fh*.3}" width="14" height="${fh*.38}" fill="#9fb3c0"/>`}
+G.innerHTML=g;document.getElementById('vLt').setAttribute('x',x0+lw/2)};
+[A,F].forEach(i=>i.addEventListener('input',up));Z.forEach(b=>b.addEventListener('click',()=>{Z.forEach(x=>x.setAttribute('aria-pressed',x===b));c=+b.dataset.c;up()}));up()})();
+</script>
 </body>
 </html>

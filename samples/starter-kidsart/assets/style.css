@@ -175,3 +175,18 @@ h1,.h2,.logo b,.ctab button,.mon b,.st{font-family:"Jua","Pretendard Variable",s
 .wall{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap;min-height:20px}.wall li{background:#fff;padding:8px 8px 22px;box-shadow:0 8px 20px rgba(31,42,92,.15);transform:rotate(var(--r));width:150px;position:relative}.wall li::before{content:"";position:absolute;top:-8px;left:50%;width:40px;height:16px;margin-left:-20px;background:#ffcf3fcc}.wall img{border:1px solid var(--line)}.wall small{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:11px;color:var(--sub)}.frm{border:2px solid var(--ink)}
 @media (max-width:960px){.hg{grid-template-columns:1fr}.mon{grid-template-columns:repeat(3,1fr)}.cpan{grid-template-columns:1fr 1fr}.ctab{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){#hang{margin-left:0;width:100%}.cray button{width:20px;height:46px}.mon{grid-template-columns:1fr 1fr}.wk{grid-template-columns:1fr 1fr;gap:12px}.cpan{grid-template-columns:1fr;padding:22px}.ctab button{font-size:20px}.s1{left:8px}.s2{right:8px}.rm img{height:240px}.rm figcaption{border-radius:16px}}
+/* 2026-12 고도화: 색 섞기 놀이 */
+.mx2{background:var(--paper)}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.mx-ps{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 20px}
+.mx-p{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.mx-p i{width:64px;height:64px;border-radius:50% 50% 46% 46%;background:var(--c);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .15s}
+.mx-p:hover i{transform:translateY(-3px)}.mx-p:active i{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.mx-b{display:flex;flex-direction:column;align-items:center;text-align:center}
+.mx-bowl{width:min(320px,80%);aspect-ratio:2/1.15;border:4px solid var(--ink);border-top:0;border-radius:0 0 999px 999px;position:relative;overflow:hidden;background:#fff}
+.mx-bowl::before{content:"";position:absolute;left:-4%;right:-4%;top:0;height:4px;background:var(--ink)}
+.mx-bowl i{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .4s,background .4s}
+.mx-n{font-size:clamp(28px,3vw,38px);font-weight:900;margin:20px 0 4px;letter-spacing:-.03em}
+.mx-d{color:var(--mut);margin:0;min-height:1.5em}
+@media(max-width:860px){.mx{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mx-bowl i,.mx-p i{transition:none}}

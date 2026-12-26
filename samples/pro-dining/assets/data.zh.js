@@ -4,7 +4,7 @@ const dOff=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d};
 const fmtD=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const WK=['周日','周一','周二','周三','周四','周五','周六'];
-const won=n=>n.toLocaleString('ko-KR')+'韩元';
+const won=n=>n.toLocaleString('ko-KR')+' 韩元';
 const HOTEL={seoul:{ko:'Laviel 首尔酒店',loc:'首尔 ○○区'},busan:{ko:'Laviel 釜山酒店',loc:'釜山 ○○区'},jeju:{ko:'Laviel 济州度假村',loc:'济州 ○○市'}};
 const CAT={restaurant:'餐厅',bar:'酒廊与酒吧',cafe:'烘焙坊与咖啡厅',banquet:'宴会'};
 const R=[

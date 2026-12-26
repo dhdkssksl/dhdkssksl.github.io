@@ -222,6 +222,25 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
  .mbar .btn{flex:1;height:46px;font-size:14.5px;border-radius:10px}
  .mbar .btn:hover{transform:none;box-shadow:none}
 }
+/* 2026-12 고도화: 수학 맛보기 */
+.qz{max-width:760px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:clamp(22px,4vw,40px)}
+.qz-bar{height:10px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin-bottom:24px}
+.qz-bar i{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
+.qz-l{list-style:none;margin:0;padding:0}
+.qz-q[hidden],.qz-r[hidden]{display:none}
+.qz-n{font-weight:800;font-size:13.5px;color:var(--mut);margin:0}
+.qz-t{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em;margin:8px 0 22px}
+.qz-o{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qz-o button{height:64px;border:2px solid var(--ink);border-radius:14px;background:#fff;font:inherit;font-size:20px;font-weight:800;cursor:pointer;transition:transform .15s,background .15s}
+.qz-o button:hover{transform:translateY(-2px);background:var(--y2)}
+.qz-o button.ok{background:#d3f9d8}.qz-o button.no{background:#ffe3e3}
+.qz-r{text-align:center}
+.qz-s{font-weight:800;margin:0}.qz-s b{font-size:56px;font-family:var(--hand);line-height:1}
+.qz-c{display:inline-block;font-size:22px;font-weight:900;background:var(--y);border:2px solid var(--ink);border-radius:999px;padding:6px 18px;margin:10px 0}
+#qzD{color:var(--mut);margin:6px 0 18px}
+.qz-a{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.qz-a .btn{width:auto;margin:0}
+.qz-x{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}
+@media(max-width:520px){.qz-o{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"다온결 학원 (샘플)","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 학원입니다.","image":"https://dhdkssksl.github.io/samples/starter-academy/img/hero.jpg"}</script>
@@ -300,9 +319,19 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
  <div class="tt rv" id="tt"><table><caption style="position:absolute;left:-9999px">요일별 수업 시간표</caption><thead><tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead><tbody id="ttb"></tbody></table></div>
 </div></section>
 
+<section class="sec" id="quiz" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><span class="num rv"><i>06</i>QUICK QUIZ</span><h2 class="h2 rv">1분 <span class="hl">수학 맛보기</span></h2></div><p class="rv">다섯 문제만 풀어 보세요. 지금 어떤 반이 맞는지 알려 드려요.</p></div>
+ <div class="qz rv">
+  <div class="qz-bar" aria-hidden="true"><i id="qzB"></i></div>
+  <ol class="qz-l"><li class="qz-q" data-a="0"><p class="qz-n">문제 1 / 5</p><p class="qz-t">3/4 + 1/6 = ?</p><div class="qz-o"><button type="button" data-i="0">11/12</button><button type="button" data-i="1">4/10</button><button type="button" data-i="2">5/12</button></div></li><li class="qz-q" data-a="1" hidden><p class="qz-n">문제 2 / 5</p><p class="qz-t">2x + 5 = 17 일 때, x = ?</p><div class="qz-o"><button type="button" data-i="0">11</button><button type="button" data-i="1">6</button><button type="button" data-i="2">8</button></div></li><li class="qz-q" data-a="2" hidden><p class="qz-n">문제 3 / 5</p><p class="qz-t">둘레가 24cm인 정사각형의 넓이는?</p><div class="qz-o"><button type="button" data-i="0">24cm²</button><button type="button" data-i="1">144cm²</button><button type="button" data-i="2">36cm²</button></div></li><li class="qz-q" data-a="0" hidden><p class="qz-n">문제 4 / 5</p><p class="qz-t">30의 20%는?</p><div class="qz-o"><button type="button" data-i="0">6</button><button type="button" data-i="1">3</button><button type="button" data-i="2">15</button></div></li><li class="qz-q" data-a="1" hidden><p class="qz-n">문제 5 / 5</p><p class="qz-t">(−3) × (−4) − 5 = ?</p><div class="qz-o"><button type="button" data-i="0">−17</button><button type="button" data-i="1">7</button><button type="button" data-i="2">17</button></div></li></ol>
+  <div class="qz-r" id="qzR" hidden aria-live="polite"><p class="qz-s"><b id="qzS">0</b> / 5 정답</p><p class="qz-c" id="qzC"></p><p id="qzD"></p><div class="qz-a"><a class="btn b-y" href="#consult">레벨 테스트 신청하기</a><button type="button" class="btn b-w" id="qzRe">다시 풀기</button></div></div>
+  <template id="qzTx"><span data-c="개념 다지기 반">개념을 차근차근 다시 잡으면 금방 올라와요. 1:1 진단으로 빈 곳부터 채워 드려요.</span><span data-c="실력 쌓기 반">기본기는 탄탄해요. 서술형과 응용 문제로 실력을 넓혀 봐요.</span><span data-c="심화 · 경시 반">모두 맞혔어요! 심화 문제와 사고력 수업이 잘 맞을 거예요.</span></template>
+ </div>
+ <p class="qz-x">맛보기 문제예요. 정확한 반 배정은 무료 레벨 테스트로 정해요.</p>
+</div></section>
 <section class="sec grid-bg" id="consult" style="border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)"><div class="wrap consult">
  <div class="cl">
-  <span class="num rv"><i>06</i>LEVEL TEST</span>
+  <span class="num rv"><i>07</i>LEVEL TEST</span>
   <h2 class="h2 rv">무료 레벨 테스트,<br><span class="hl">부담 없이</span> 신청하세요</h2>
   <ol class="steps">
    <li class="rv"><div><b>신청</b><p>오른쪽 양식을 남기면 하루 안에 연락드려요.</p></div></li>
@@ -325,7 +354,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
- <div class="sh"><div><span class="num rv"><i>07</i>FAQ</span><h2 class="h2 rv">자주 묻는 질문</h2></div></div>
+ <div class="sh"><div><span class="num rv"><i>08</i>FAQ</span><h2 class="h2 rv">자주 묻는 질문</h2></div></div>
  <div class="faq rv">
   <details><summary>중간에 들어가도 수업을 따라갈 수 있나요?</summary><p>레벨 테스트 결과에 맞는 반으로 배정하고, 처음 2주는 빈 단원을 보충 과제로 채워 드려요.</p></details>
   <details><summary>숙제는 얼마나 나오나요?</summary><p>수업 1회당 30–40분 분량이에요. 학생마다 오답이 다르기 때문에 숙제도 학생별로 다르게 나가요.</p></details>
@@ -381,5 +410,11 @@ const els=$$('.rv');if('IntersectionObserver' in window){const io=new Intersecti
 })();
 </script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 수학 맛보기 */
+(()=>{const Q=[...document.querySelectorAll('.qz-q')];if(!Q.length)return;const R=document.getElementById('qzR'),B=document.getElementById('qzB'),tx=document.getElementById('qzTx').content.children;let i=0,sc=0;
+const show=()=>{Q.forEach((q,j)=>q.hidden=j!==i);B.style.width=(i/Q.length*100)+'%';if(i>=Q.length){R.hidden=false;document.getElementById('qzS').textContent=sc;const k=sc<=2?0:sc<=4?1:2;document.getElementById('qzC').textContent=tx[k].dataset.c;document.getElementById('qzD').textContent=tx[k].textContent}};
+Q.forEach(q=>q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(q.dataset.done)return;q.dataset.done=1;const ok=b.dataset.i===q.dataset.a;if(ok)sc++;b.classList.add(ok?'ok':'no');if(!ok)q.querySelector(`button[data-i="${q.dataset.a}"]`).classList.add('ok');setTimeout(()=>{i++;show()},650)})));
+document.getElementById('qzRe').addEventListener('click',()=>{i=0;sc=0;R.hidden=true;Q.forEach(q=>{delete q.dataset.done;q.querySelectorAll('button').forEach(b=>b.className='')});show()});show()})();
+</script>
 </body>
 </html>

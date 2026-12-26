@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261226c">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js-pm')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"오르빗 AI 랩스 (샘플)","url":"https://dhdkssksl.github.io/samples/pro-ai/","description":"오안나니 PROFESSIONAL 플랜 샘플 사이트의 가상 AI 기업입니다."}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
@@ -101,6 +101,24 @@
  <figure><img src="img/code2.webp" alt="" width="1400" height="933" loading="lazy"><figcaption>Atlas Capital</figcaption></figure></div></article><article class="stk"><div class="stk-in"><div class="stk-t"><span class="tag">유통 · 2025</span><h3>전국 120개 매장 수요 예측</h3><p>날씨 · 행사 · 지역 데이터를 함께 학습해 매장별 발주량을 자동 추천합니다.</p>
  <div class="stk-k"><div><strong>-31%</strong><small>재고 비용</small></div><div><strong>94%</strong><small>예측 정확도</small></div><div><strong>120곳</strong><small>적용 매장</small></div></div><a class="tl" href="cases.html">사례 더 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
  <figure><img src="img/data.webp" alt="" width="1400" height="933" loading="lazy"><figcaption>Orbit Retail</figcaption></figure></div></article></div></div></section>
+<section class="roi2"><div class="wrap">
+ <div class="sh"><div><span class="kick">ROI SIMULATOR</span><h2>우리 회사에 도입하면<br>얼마나 아낄 수 있을까</h2></div></div>
+ <div class="roi">
+  <div class="roi-in">
+   <label><span>반복 업무를 하는 직원 수 <output id="roNo"></output></span><input type="range" id="roN" min="5" max="500" step="5" value="60"></label>
+   <label><span>1인당 주간 반복 업무 시간 <output id="roHo"></output></span><input type="range" id="roH" min="1" max="20" value="8"></label>
+   <label><span>시간당 인건비 <output id="roWo"></output></span><input type="range" id="roW" min="20000" max="80000" step="5000" value="35000"></label>
+   <div class="roi-ty" role="group" aria-label="자동화할 업무 종류"><button type="button" aria-pressed="true" data-r=".6">문서 처리</button><button type="button" aria-pressed="false" data-r=".45">고객 응대</button><button type="button" aria-pressed="false" data-r=".35">데이터 분석</button></div>
+  </div>
+  <div class="roi-out" aria-live="polite">
+   <div><small>연간 절감 시간</small><b id="roT">-</b></div>
+   <div><small>연간 절감 비용</small><b id="roC" class="g">-</b></div>
+   <div><small>되돌려 받는 인력</small><b id="roF">-</b></div>
+   <div class="roi-bar"><span>지금</span><i id="roB1"></i><span>도입 후</span><i id="roB2"></i></div>
+   <p>업무 종류별 평균 자동화율(문서 60% · 응대 45% · 분석 35%)을 가정한 예시 계산이에요. 실제 효과는 무료 진단에서 확인해 드려요.</p>
+  </div>
+ </div>
+</div></section>
 <section class="feat"><div class="wrap">
  <div class="sh"><div><span class="kick" data-up>WHY ORBIT</span><h2 data-split>기업이 안심하고 쓰는 AI</h2></div></div>
  <div class="fgrid" data-stagger>
@@ -136,5 +154,13 @@
 <script src="../vendor/gsap.min.js" defer></script><script src="../vendor/ScrollTrigger.min.js" defer></script><script src="../vendor/SplitText.min.js" defer></script><script src="../vendor/lenis.min.js" defer></script>
 <script src="assets/data.js?v=20261219w" defer></script><script src="../vendor/pro-motion.js?v=20261216b" defer></script><script src="assets/app.js?v=20261219w" defer></script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* ROI 계산 */
+(()=>{const N=document.getElementById('roN');if(!N)return;const H=document.getElementById('roH'),W=document.getElementById('roW'),T=[...document.querySelectorAll('.roi-ty button')];let r=.6;
+const f=n=>n.toLocaleString('ko-KR'),won=n=>n>=1e8?(n/1e8).toFixed(1)+'억 원':Math.round(n/1e4).toLocaleString('ko-KR')+'만 원';
+const up=()=>{const n=+N.value,h=+H.value,w=+W.value;document.getElementById('roNo').textContent=f(n)+'명';document.getElementById('roHo').textContent=h+'시간';document.getElementById('roWo').textContent=f(w)+'원';
+const tot=n*h*52,sv=Math.round(tot*r);document.getElementById('roT').textContent=f(sv)+'시간';document.getElementById('roC').textContent=won(sv*w);document.getElementById('roF').textContent='약 '+(sv/2080).toFixed(1)+'명분';
+document.getElementById('roB1').style.width='100%';document.getElementById('roB2').style.width=((1-r)*100)+'%'};
+[N,H,W].forEach(i=>i.addEventListener('input',up));T.forEach(b=>b.addEventListener('click',()=>{T.forEach(x=>x.setAttribute('aria-pressed',x===b));r=+b.dataset.r;up()}));up()})();
+</script>
 </body>
 </html>

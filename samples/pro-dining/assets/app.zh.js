@@ -60,7 +60,7 @@ if($('#rd')){const r=R.find(x=>x.id===+new URLSearchParams(location.search).get(
  tabs($('#mnT'),mn);mn(Object.keys(r.menu)[0]);
  $('#galT').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;$$('#galM img').forEach((m,j)=>m.classList.toggle('on',j===k));$$('#galT button').forEach((m,j)=>m.classList.toggle('on',j===k))};
  $('#rdRel').innerHTML=R.filter(x=>x.id!==r.id).sort((a,b)=>(a.cat===r.cat?-1:0)-(b.cat===r.cat?-1:0)).slice(0,3).map(card).join('');
- document.addEventListener('click',e=>{if(e.target.closest('[data-demo]'))say('样本网站说明','在实际网站中,可以在这里下载菜单文件。')});}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-demo]'))say('示例网站说明','在实际网站中,可以在这里下载菜单文件。')});}
 
 /* offers */
 if($('#oList')){const draw=v=>{const L=OFF.filter(o=>!v||offStatus(o)===v);$('#oList').innerHTML=L.map(offCard).join('');$('#oEmpty').hidden=L.length>0};tabs($('#oTabs'),draw);draw('')}
