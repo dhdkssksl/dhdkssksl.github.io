@@ -197,3 +197,31 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:800;margin-bottom:10px;f
 .mp-p>p:last-child{color:var(--mut);margin:12px 0 0;line-height:1.7}
 @media(max-width:900px){.mp{grid-template-columns:1fr}}
 @media(max-width:520px){.mp-f{grid-template-rows:60px 96px 96px 48px;gap:6px;padding:10px}.mp-f button{font-size:13px}}
+
+/* Eight clothbound covers, shared by the shelf, catalogue and reading quiz. */
+.shelfw{background:#21190f url(../img/editions.webp) center top/100% auto no-repeat;padding:0;box-shadow:0 20px 50px #0004}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);aspect-ratio:3/2;height:auto;gap:0;padding:0;overflow:visible}
+.shelf button,.cv{background-image:url(../img/editions.webp);background-size:480% 230%;background-position:var(--pos);border:0;box-shadow:0 5px 10px #170e0840;border-radius:3px}
+.shelf button{width:84%;height:88%;place-self:center;padding:0;cursor:pointer}
+.shelf button:nth-child(4n+1){margin-left:6%}
+.shelf button:nth-child(4n){margin-right:5%}
+.shelf button:hover,.shelf button[aria-pressed=true]{transform:translateY(-5%) scale(1.04);box-shadow:0 10px 16px #190d09aa;outline:2px solid #ffe1a0}
+.shelf button:focus-visible{outline:3px solid white;outline-offset:2px}
+.shelfw .plank{margin:0;height:6px}
+.shelfw .memo{margin-top:-22px}
+.cv{padding:14% 10% 8% 13%;text-align:center;color:#fff3cf;justify-content:flex-start;gap:6px;text-shadow:0 1px 4px #000;overflow-wrap:anywhere}
+.cv b{font-size:clamp(14px,1.6vw,21px)}
+.cv small{font-size:12px}
+@media(max-width:600px){.cv small{display:none}.bks .cv b{font-size:14px}.shelfw .memo{margin-inline:4px}.hero{padding-top:36px}.hgr{gap:26px}}
+[data-b="0"],.cv[style*="#a54a2a"]{--pos:3.7% 5.4%}
+[data-b="1"],.cv[style*="#2f5d7c"]{--pos:34.1% 5.4%}
+[data-b="2"],.cv[style*="#86651a"]{--pos:65.3% 5.4%}
+[data-b="3"],.cv[style*="#4a6339"]{--pos:96.6% 5.4%}
+[data-b="4"],.cv[style*="#6e4582"]{--pos:3.7% 91%}
+[data-b="5"],.cv[style*="#22314f"]{--pos:34.1% 91%}
+[data-b="6"],.cv[style*="#2d6b66"]{--pos:65.3% 91%}
+[data-b="7"],.cv[style*="#47407a"]{--pos:96.6% 91%}
+.shelf button{background:none;box-shadow:none}
+.shelf button:hover,.shelf button[aria-pressed=true]{transform:none;box-shadow:inset 0 0 24px #ffd79040;outline:3px solid #ffe1a0}
+.qr .cv{padding:14px 9px 0 13px}
+.qr .cv small{display:none}

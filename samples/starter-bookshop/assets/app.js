@@ -68,10 +68,14 @@ $$('input[type=date][data-days]').forEach(i=>{const t=new Date();i.min=iso(new D
 const BOOKS=[["lit", "느린 우편의 계절", "한○○ 소설", 16800, "#a54a2a", "편지로만 이어진 두 사람의 열두 달. 겨울밤에 한 장씩 아껴 읽기 좋아요."], ["lit", "파도 아래 도서관", "윤○○ 소설", 15000, "#2f5d7c", "물에 잠긴 마을의 마지막 사서 이야기. 책방지기가 올해 가장 많이 권한 책."], ["ess", "혼자 먹는 저녁의 기술", "서○○ 산문", 14000, "#86651a", "1인분 요리와 일상의 작은 의식들. 짧은 글이라 출퇴근길에 좋아요."], ["ess", "걷는 사람의 지도", "박○○ 산문", 17500, "#4a6339", "동네를 걸으며 그린 손 지도와 메모. 산책을 좋아한다면."], ["pic", "고양이의 이사", "김○○ 그림책", 13500, "#6e4582", "새집에 적응하는 고양이의 일주일. 아이와 어른이 함께 보는 그림책."], ["pic", "밤의 색깔", "이○○ 그림책", 18000, "#22314f", "글자 없이 색으로만 흐르는 밤. 선물용으로 많이 찾아요."], ["sci", "작은 것들의 과학", "정○○ 교양", 19800, "#2d6b66", "먼지 · 이끼 · 소금 결정처럼 작은 것에 숨은 과학 이야기."], ["sci", "별을 세는 법", "최○○ 교양", 16500, "#47407a", "도시에서 별 보는 법부터 우주의 크기까지. 입문서로 추천."]];
 $('#gF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;$$('#gF [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#bks li').forEach(li=>li.hidden=!(b.dataset.f==='all'||li.dataset.g===b.dataset.f))});
 /* 책장 */
-(()=>{const sh=$('#shelf');const deco=['#6b4f3a','#a7895f','#3d3a33','#8c3f2f','#2e4b44','#b9a37a'];let h='';const W=[34,40,30,44,36,38,32,42];
- BOOKS.forEach((B,i)=>{h+=`<button type="button" aria-pressed="false" data-b="${i}" style="--c:${B[4]};--w:${W[i]}px;--h:${210+((i*37)%80)}px">${B[1]}<small>${B[2].split(' ')[0]}</small></button>`;if(i%3===1)h+=`<i aria-hidden="true" style="--c:${deco[i%6]};--w:${22+i*2}px;--h:${190+i*9}px"></i>`});
- h+=`<i class="lean" aria-hidden="true" style="--c:#c9b48a;--w:30px;--h:230px"></i>`;sh.innerHTML=h;
- sh.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#shelf button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on){$('#memo').innerHTML='<span class="note">메모</span><strong>어떤 책이 궁금하세요?</strong><p>위 책장에서 책등 하나를 눌러 보세요.</p>';return}
+(()=>{const sh=$('#shelf');BOOKS.forEach((book,i)=>{
+ const button=document.createElement('button');
+ button.type='button';button.dataset.b=i;button.setAttribute('aria-pressed','false');
+ button.setAttribute('aria-label',book[1]+' · '+book[2]);
+ button.style.setProperty('--c',book[4]);
+ sh.append(button);
+ });
+ sh.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#shelf button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on){$('#memo').innerHTML='<span class="note">메모</span><strong>어떤 책이 궁금하세요?</strong><p>위 책장에서 표지 하나를 눌러 보세요.</p>';return}
   b.setAttribute('aria-pressed','true');const B=BOOKS[+b.dataset.b];$('#memo').innerHTML=`<span class="note">책방지기 메모 · ${B[2]} · ${won(B[3])}원</span><strong>${B[1]}</strong><p>“${B[5]}”</p><button type="button" class="btn b-ln sm" data-add="${B[1]}">주문서에 담기</button>`;drawCart()})})();
 /* 주문서 담기 */
 const cart=[];function drawCart(){$('#cart').innerHTML=cart.length?cart.map((t,i)=>`<li><span>${esc(t)}</span><button type="button" data-rm="${i}">빼기<span class="sr"> ${esc(t)}</span></button></li>`).join(''):'<li class="note">아직 없어요. 위에서 "주문서에 담기"를 눌러 보세요.</li>';$('#oB').value=cart.join(', ');

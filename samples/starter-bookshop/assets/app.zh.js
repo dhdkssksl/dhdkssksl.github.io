@@ -68,10 +68,14 @@ $$('input[type=date][data-days]').forEach(i=>{const t=new Date();i.min=iso(new D
 const BOOKS=[["lit", "慢邮件的季节", "韩○○ 小说", 16800, "#a54a2a", "只靠书信相连的两个人的十二个月。适合冬夜里一页一页慢慢读。"], ["lit", "海浪下的图书馆", "尹○○ 小说", 15000, "#2f5d7c", "被水淹没的村庄里最后一位图书管理员的故事。店主今年推荐最多的书。"], ["ess", "一个人吃晚饭的技术", "徐○○ 散文", 14000, "#86651a", "一人份料理和日常小仪式。篇幅短，适合通勤路上读。"], ["ess", "行走者的地图", "朴○○ 散文", 17500, "#4a6339", "边走边画的手绘社区地图和笔记。喜欢散步的人一定会爱上。"], ["pic", "猫咪搬家", "金○○ 绘本", 13500, "#6e4582", "猫咪适应新家的一周。孩子和大人可以一起看的绘本。"], ["pic", "夜晚的颜色", "李○○ 绘本", 18000, "#22314f", "没有文字，只用色彩流淌的夜晚。很多人买来送礼。"], ["sci", "微小事物的科学", "郑○○ 科普", 19800, "#2d6b66", "藏在灰尘、苔藓、盐晶这些微小事物里的科学故事。"], ["sci", "数星星的方法", "崔○○ 科普", 16500, "#47407a", "从在城市里看星星到宇宙有多大。推荐作为入门书。"]];
 $('#gF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;$$('#gF [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#bks li').forEach(li=>li.hidden=!(b.dataset.f==='all'||li.dataset.g===b.dataset.f))});
 /* 책장 */
-(()=>{const sh=$('#shelf');const deco=['#6b4f3a','#a7895f','#3d3a33','#8c3f2f','#2e4b44','#b9a37a'];let h='';const W=[34,40,30,44,36,38,32,42];
- BOOKS.forEach((B,i)=>{h+=`<button type="button" aria-pressed="false" data-b="${i}" style="--c:${B[4]};--w:${W[i]}px;--h:${210+((i*37)%80)}px">${B[1]}<small>${B[2].split(' ')[0]}</small></button>`;if(i%3===1)h+=`<i aria-hidden="true" style="--c:${deco[i%6]};--w:${22+i*2}px;--h:${190+i*9}px"></i>`});
- h+=`<i class="lean" aria-hidden="true" style="--c:#c9b48a;--w:30px;--h:230px"></i>`;sh.innerHTML=h;
- sh.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#shelf button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on){$('#memo').innerHTML='<span class="note">便签</span><strong>对哪本书感兴趣？</strong><p>点一下上方书架上的任意书脊。</p>';return}
+(()=>{const sh=$('#shelf');BOOKS.forEach((book,i)=>{
+ const button=document.createElement('button');
+ button.type='button';button.dataset.b=i;button.setAttribute('aria-pressed','false');
+ button.setAttribute('aria-label',book[1]+' · '+book[2]);
+ button.style.setProperty('--c',book[4]);
+ sh.append(button);
+ });
+ sh.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#shelf button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on){$('#memo').innerHTML='<span class="note">便签</span><strong>对哪本书感兴趣？</strong><p>点一下上方书架上的任意封面。</p>';return}
   b.setAttribute('aria-pressed','true');const B=BOOKS[+b.dataset.b];$('#memo').innerHTML=`<span class="note">店主便签 · ${B[2]} · ${won(B[3])}韩元</span><strong>${B[1]}</strong><p>“${B[5]}”</p><button type="button" class="btn b-ln sm" data-add="${B[1]}">加入订书单</button>`;drawCart()})})();
 /* 주문서 담기 */
 const cart=[];function drawCart(){$('#cart').innerHTML=cart.length?cart.map((t,i)=>`<li><span>${esc(t)}</span><button type="button" data-rm="${i}">移除<span class="sr"> ${esc(t)}</span></button></li>`).join(''):'<li class="note">还没有。请点击上方的“加入订书单”。</li>';$('#oB').value=cart.join(', ');

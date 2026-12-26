@@ -68,10 +68,14 @@ $$('input[type=date][data-days]').forEach(i=>{const t=new Date();i.min=iso(new D
 const BOOKS=[["lit", "ゆっくり郵便の季節", "ハン○○ 小説", 16800, "#a54a2a", "手紙だけでつながった二人の12か月。冬の夜に一枚ずつ大切に読みたい本。"], ["lit", "波の下の図書館", "ユン○○ 小説", 15000, "#2f5d7c", "水に沈んだ村の最後の司書の物語。店主が今年いちばん多くすすめた本。"], ["ess", "ひとりで食べる夕食の技術", "ソ○○ エッセイ", 14000, "#86651a", "一人分の料理と日々の小さな儀式。短い文章なので通勤中にぴったり。"], ["ess", "歩く人の地図", "パク○○ エッセイ", 17500, "#4a6339", "町を歩きながら描いた手描きの地図とメモ。散歩が好きな方に。"], ["pic", "ねこのひっこし", "キム○○ 絵本", 13500, "#6e4582", "新しい家になれるまでのねこの一週間。子どもと大人が一緒に楽しめる絵本。"], ["pic", "夜のいろ", "イ○○ 絵本", 18000, "#22314f", "文字がなく、色だけで流れていく夜。贈り物として人気です。"], ["sci", "小さなものの科学", "チョン○○ 教養", 19800, "#2d6b66", "ほこり・コケ・塩の結晶のような小さなものにひそむ科学の話。"], ["sci", "星をかぞえる方法", "チェ○○ 教養", 16500, "#47407a", "都会で星を見る方法から宇宙の大きさまで。入門書としておすすめ。"]];
 $('#gF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;$$('#gF [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#bks li').forEach(li=>li.hidden=!(b.dataset.f==='all'||li.dataset.g===b.dataset.f))});
 /* 책장 */
-(()=>{const sh=$('#shelf');const deco=['#6b4f3a','#a7895f','#3d3a33','#8c3f2f','#2e4b44','#b9a37a'];let h='';const W=[34,40,30,44,36,38,32,42];
- BOOKS.forEach((B,i)=>{h+=`<button type="button" aria-pressed="false" data-b="${i}" style="--c:${B[4]};--w:${W[i]}px;--h:${210+((i*37)%80)}px">${B[1]}<small>${B[2].split(' ')[0]}</small></button>`;if(i%3===1)h+=`<i aria-hidden="true" style="--c:${deco[i%6]};--w:${22+i*2}px;--h:${190+i*9}px"></i>`});
- h+=`<i class="lean" aria-hidden="true" style="--c:#c9b48a;--w:30px;--h:230px"></i>`;sh.innerHTML=h;
- sh.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#shelf button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on){$('#memo').innerHTML='<span class="note">メモ</span><strong>どの本が気になりますか?</strong><p>上の本棚の背表紙を一つ押してみてください。</p>';return}
+(()=>{const sh=$('#shelf');BOOKS.forEach((book,i)=>{
+ const button=document.createElement('button');
+ button.type='button';button.dataset.b=i;button.setAttribute('aria-pressed','false');
+ button.setAttribute('aria-label',book[1]+' · '+book[2]);
+ button.style.setProperty('--c',book[4]);
+ sh.append(button);
+ });
+ sh.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('#shelf button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on){$('#memo').innerHTML='<span class="note">メモ</span><strong>どの本が気になりますか?</strong><p>上の本棚の表紙を一つ押してみてください。</p>';return}
   b.setAttribute('aria-pressed','true');const B=BOOKS[+b.dataset.b];$('#memo').innerHTML=`<span class="note">店主のメモ · ${B[2]} · ${won(B[3])}ウォン</span><strong>${B[1]}</strong><p>「${B[5]}」</p><button type="button" class="btn b-ln sm" data-add="${B[1]}">注文書に入れる</button>`;drawCart()})})();
 /* 주문서 담기 */
 const cart=[];function drawCart(){$('#cart').innerHTML=cart.length?cart.map((t,i)=>`<li><span>${esc(t)}</span><button type="button" data-rm="${i}">外す<span class="sr"> ${esc(t)}</span></button></li>`).join(''):'<li class="note">まだありません。上の「注文書に入れる」を押してみてください。</li>';$('#oB').value=cart.join(', ');
