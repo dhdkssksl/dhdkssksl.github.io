@@ -71,6 +71,7 @@ $('#gF').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b
 (()=>{const sh=$('#shelf');BOOKS.forEach((book,i)=>{
  const button=document.createElement('button');
  button.type='button';button.dataset.b=i;button.setAttribute('aria-pressed','false');
+ button.textContent=book[1];
  button.setAttribute('aria-label',book[1]+' · '+book[2]);
  button.style.setProperty('--c',book[4]);
  sh.append(button);
