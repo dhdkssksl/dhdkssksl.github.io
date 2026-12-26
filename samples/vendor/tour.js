@@ -4,7 +4,7 @@
  const entry=bar?.querySelector('a[href="../../pricing.html"],a[href="../../#price"]');
  if(!entry||!key)return;
  const style=document.createElement('link');
- style.rel='stylesheet';style.href='../vendor/tour.css?v=26a';document.head.append(style);
+ style.rel='stylesheet';style.href='../vendor/tour.css?v=27b';document.head.append(style);
  document.documentElement.dataset.oaTheme=key;
  const language=()=>document.documentElement.lang.split('-')[0];
  const copy={
@@ -16,6 +16,12 @@
  const words=()=>copy[language()]||copy.ko;
  const fixed=getComputedStyle(bar).position==='fixed';
  bar.classList.add(fixed?'oa-float':'oa-strip');
+ const picker=document.querySelector('body > details.oa-lang');
+ if(picker&&!fixed){
+  bar.append(picker);
+  document.addEventListener('click',e=>{if(!picker.contains(e.target))picker.open=false});
+  picker.addEventListener('keydown',e=>{if(e.key==='Escape'){picker.open=false;picker.querySelector('summary').focus()}});
+ }
  if(fixed){
   let last=scrollY;
   addEventListener('scroll',()=>{
@@ -40,7 +46,7 @@
   if(window.oaGroups)return open();
   loading=true;
   const script=document.createElement('script');
-  script.src='../../assets/catalog.js?v=26tour';
+  script.src='../../assets/catalog.js?v=27b';
   script.onload=()=>{loading=false;open()};
   script.onerror=()=>location.assign(contact);
   document.head.append(script);
@@ -76,6 +82,23 @@
   el('button').setAttribute('aria-label',t[6]);el('button').onclick=()=>d.close();
   d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
   d.onclose=()=>{d.remove();entry.focus({preventScroll:true})};
+  if(items.length>1){
+   const nav=document.createElement('div');
+   nav.className='oa-browse';
+   const title=document.createElement('strong');
+   title.textContent=({ko:'같은 플랜의 다른 디자인',ja:'同じプランのデザイン',zh:'同套餐的其他设计',en:'More designs on this plan'})[language()]||plan;
+   nav.append(title);
+   const pos=items.findIndex(a=>a[0]===key);
+   for(const offset of new Set([1,items.length-1])){
+    const [slug,,brand]=items[(pos+offset)%items.length];
+    const link=document.createElement('a'), preview=new Image();
+    link.href='../'+slug+'/';
+    preview.src='../'+slug+'/thumb.jpg';
+    preview.alt='';preview.loading='lazy';
+    link.append(preview,brand+' ↗');nav.append(link);
+   }
+   d.append(nav);
+  }
   document.body.append(d);d.showModal();
  }
 })();
