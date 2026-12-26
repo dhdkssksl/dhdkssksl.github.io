@@ -172,3 +172,33 @@ header{background:#fbf8f4ec;backdrop-filter:blur(10px);-webkit-backdrop-filter:b
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+/* 2026-12 고도화: 스타일 무드보드 · 공사 일정 */
+.md-h{max-width:400px;color:var(--mut)}
+.md-t{display:inline-flex;gap:6px;padding:6px;background:var(--soft);border-radius:999px;margin-bottom:26px}
+.md-t button{padding:10px 20px;border-radius:999px;font-weight:700;color:var(--mut);transition:background .2s,color .2s}
+.md-t button[aria-selected="true"]{background:var(--ink);color:var(--acink)}
+.md-p{display:grid;grid-template-columns:1.35fr 1fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;animation:mdI .45s ease}
+@keyframes mdI{from{opacity:0}}
+.md-p img{width:100%;height:100%;aspect-ratio:7/5;object-fit:cover}
+.md-c{padding:clamp(24px,3.6vw,44px);display:flex;flex-direction:column;gap:10px}
+.md-c h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em}
+.md-c>p{color:var(--mut)}
+.md-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 10px}
+.md-sw i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,0,0,.1);box-shadow:inset 0 -8px 14px rgba(0,0,0,.06)}
+.md-sw span{display:block;text-align:center;font-size:12.5px;color:var(--sub);margin-top:6px}
+.md-c b.md-k{display:block;margin-top:8px;font-size:14px;color:var(--tc)}
+.md-m{display:flex;flex-wrap:wrap;gap:6px}
+.md-m li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.gt{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px}
+.gt-h,.gt li{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:14px}
+.gt-r{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.gt-h b{font-size:13px;color:var(--sub);text-align:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.gt li{padding:9px 0;border-bottom:1px dashed var(--line)}
+.gt li:last-child{border-bottom:0}
+.gt-n{font-weight:700;font-size:15px}
+.gt-r i{display:block;height:20px;border-radius:4px;background:var(--tc);transform-origin:left;animation:gtI .9s var(--e,ease) both}
+.gt li:nth-child(even) .gt-r i{background:var(--ink)}
+@keyframes gtI{from{transform:scaleX(0)}}
+@media (max-width:900px){.md-p{grid-template-columns:1fr}.gt{padding:18px 14px}.gt-h,.gt li{grid-template-columns:96px 1fr;gap:8px}.gt-n{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.md-p,.gt-r i{animation:none}}
+@media (max-width:700px){.md2 .sh,.gt2 .sh{flex-direction:column;align-items:flex-start}}

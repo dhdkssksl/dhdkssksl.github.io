@@ -135,6 +135,41 @@ footer .fw a{display:inline-block;transition:color .3s}footer .fw a:hover{color:
  .strip{grid-template-columns:1fr 1fr}.strip .w{grid-column:span 2}.strip .w img{aspect-ratio:4/3}
  .list button{grid-template-columns:28px 1fr;gap:4px 10px}.list .n{grid-column:1;grid-row:span 2}.list .t{grid-column:2;font-size:21px}.list .c{grid-column:2;font-size:13px;color:var(--mut)}
  .times{grid-template-columns:repeat(3,1fr)}.days button{padding:6px}.fgrid>*{grid-column:span 12}.sec{padding-top:80px}.word{margin-top:18px}}
+/* 2026-12 고도화: 빛 고르기 */
+.lt{display:grid;grid-template-columns:5fr 7fr;gap:16px}
+.lt-f{position:relative;overflow:hidden;background:#000;margin:0}
+.lt-f img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:filter .6s ease}
+.lt-f::after{content:"";position:absolute;inset:0;pointer-events:none;transition:background .6s ease,opacity .6s}
+.lt-f figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;letter-spacing:.04em;z-index:1}
+.lt-f[data-l="soft"] img{filter:brightness(1.12) contrast(.9) saturate(.95)}
+.lt-f[data-l="soft"]::after{background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.22),transparent 60%)}
+.lt-f[data-l="rem"] img{filter:contrast(1.3) brightness(.92)}
+.lt-f[data-l="rem"]::after{background:linear-gradient(100deg,transparent 35%,rgba(0,0,0,.72) 75%)}
+.lt-f[data-l="win"] img{filter:sepia(.22) saturate(1.15) brightness(1.08)}
+.lt-f[data-l="win"]::after{background:linear-gradient(120deg,rgba(255,190,110,.35),transparent 55%)}
+.lt-f[data-l="mono"] img{filter:grayscale(1) contrast(1.35)}
+.lt-c h3.lab{margin-top:0}
+.lt-c{border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column}
+.lt-b{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.lt-b button{border:0;background:none;color:inherit;font-family:inherit;cursor:pointer;padding:14px 10px;text-align:left;font-weight:700;font-size:15px;border-right:1px solid var(--ink);display:flex;flex-direction:column;gap:4px;transition:background .2s,color .2s}
+.lt-b button:last-child{border-right:0}
+.lt-b button{border-right:1px solid var(--ink)}
+.lt-b button:last-child{border-right:0}
+.lt-b button span{font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.lt-b button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lt-b button[aria-pressed="true"] span{color:#c9c7c1}
+.lt-d{min-height:64px;margin-top:18px;font-size:18px;line-height:1.55}
+.lt-n{color:var(--mut);font-size:13px;margin-bottom:34px}
+.lt-t{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.lt-t li{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.lt-t li:nth-child(odd){border-right:1px solid var(--line)}
+.lt-t li:nth-child(even){padding-left:16px}
+.lt-t span{font-size:12px;color:var(--mut)}
+.lt-t b{display:block;font-size:17px;margin:4px 0}
+.lt-t p{color:var(--mut);font-size:14px}
+@media (max-width:860px){.lt{grid-template-columns:1fr}.lt-b{grid-template-columns:1fr 1fr}.lt-b button:nth-child(2){border-right:0}.lt-b button:nth-child(-n+2){border-bottom:1px solid var(--ink)}}
+@media (max-width:520px){.lt-t{grid-template-columns:1fr}.lt-t li:nth-child(odd){border-right:0}.lt-t li:nth-child(even){padding-left:0}}
+@media (prefers-reduced-motion:reduce){.lt-f img,.lt-f::after{transition:none}}
 </style>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-photo/">
@@ -197,8 +232,17 @@ footer .fw a{display:inline-block;transition:color .3s}footer .fw a:hover{color:
  </div>
 </section>
 
+<section class="sec px" id="light" aria-labelledby="lt">
+ <div class="stit"><span class="no en">(03) Light</span><h2 id="lt">换一种光线试试</h2><p>同一张脸在不同光线下印象也不同。拍摄前我们会和您一起挑选想要的光线。</p></div>
+ <div class="lt">
+  <figure class="lt-f" data-l="soft"><img src="img/p7.webp" alt="在深色背景前拍摄的女性人像" loading="lazy" width="900" height="1200"><figcaption class="en">ISO 100 · f/2.8 · 1/125</figcaption></figure>
+  <div class="lt-c"><div class="lt-b" role="group" aria-label="选择灯光"><button type="button" aria-pressed="true" data-l="soft"><span class="en">Soft box</span>柔光箱</button><button type="button" aria-pressed="false" data-l="rem"><span class="en">Rembrandt</span>伦勃朗光</button><button type="button" aria-pressed="false" data-l="win"><span class="en">Window light</span>窗边自然光</button><button type="button" aria-pressed="false" data-l="mono"><span class="en">Monochrome</span>黑白对比</button></div><div class="lt-d" aria-live="polite"><p data-l="soft">把大面积光源放在正前方近处，让肤质显得柔和。这是证件照的基本灯光。</p><p data-l="rem" hidden>从一侧斜向打光，脸颊上会出现一小块三角形光斑，给人有深度的印象。</p><p data-l="win" hidden>从B号影棚大窗户照进来的午后阳光，温暖又放松。</p><p data-l="mono" hidden>去掉颜色只留明暗，表情和轮廓更加清晰。</p></div><small class="lt-n">这是用修图滤镜模拟效果的示例。</small>
+   <h3 class="lab">Before you come · 拍摄前准备</h3><ol class="lt-t"><li><span class="en">(01)</span><b>准备2~3套纯色衣服</b><p>大logo和细碎花纹会抢走视线。白色、黑色或沉稳的颜色最稳妥。</p></li><li><span class="en">(02)</span><b>前一天早点睡</b><p>浮肿和眼睛充血，睡眠比修图更管用。</p></li><li><span class="en">(03)</span><b>3张参考照片</b><p>给我们看看您喜欢的风格照片，我们会据此调整灯光和姿势。</p></li><li><span class="en">(04)</span><b>提前10分钟到达</b><p>留出整理衣服和头发的时间。设有更衣室。</p></li></ol></div>
+ </div>
+</section>
+
 <section class="sec px" id="book" aria-labelledby="bt">
- <div class="stit"><span class="no en">(03) Booking</span><h2 id="bt">选择日期和时间</h2><p>显示未来3周内的空闲时段。周一休息。收到确认短信后,请通过银行转账支付定金。</p></div>
+ <div class="stit"><span class="no en">(04) Booking</span><h2 id="bt">选择日期和时间</h2><p>显示未来3周内的空闲时段。周一休息。收到确认短信后,请通过银行转账支付定金。</p></div>
  <div class="book">
   <div class="l">
    <span class="lab" id="dayL">Date <b id="dayT">请选择日期</b></span>
@@ -220,7 +264,7 @@ footer .fw a{display:inline-block;transition:color .3s}footer .fw a:hover{color:
 </section>
 
 <section class="sec px" id="faq" aria-labelledby="ft">
- <div class="stit"><span class="no en">(04) FAQ</span><h2 id="ft">常见问题</h2><p>其他问题欢迎发短信咨询。</p></div>
+ <div class="stit"><span class="no en">(05) FAQ</span><h2 id="ft">常见问题</h2><p>其他问题欢迎发短信咨询。</p></div>
  <div class="faq"><div>
   <details><summary>可以拿到全部原片吗?</summary><p>可以。拍摄次日我们会通过下载链接发送全部原片,您选中的照片会另外精修后交付。</p></details>
   <details><summary>可以更改或取消预约吗?</summary><p>拍摄前3天之前可以改期,并全额退还定金。之后只能改期一次。</p></details>
@@ -294,7 +338,7 @@ const pad=new Date(days[0]).getDay();
 $('#days').innerHTML=Array.from({length:pad},()=>'<span aria-hidden="true" style="border-right:1px solid var(--line);border-bottom:1px solid var(--line)"></span>').join('')+days.map((d,i)=>{const f=free(d);return `<button type="button" data-d="${i}" aria-pressed="false" ${f.length?'':'disabled'}><small>周${D[d.getDay()]}${d.getDate()===1||i===0?' · '+(d.getMonth()+1)+'月':''}</small><span class="vh">${d.getMonth()+1}月</span><b>${d.getDate()}<span class="vh">日 星期${D[d.getDay()]}</span></b><small>${d.getDay()===1?'休息':f.length?'余'+f.length+'个':'已满'}</small></button>`}).join('');
 function renderTimes(){const f=sel===null?[]:free(days[sel]);$('#times').innerHTML=T.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===tm}" ${f.includes(t)?'':'disabled'}>${t}</button>`).join('')}
 renderTimes();
-const fmt=n=>n.toLocaleString('ko-KR')+'韩元';
+const fmt=n=>n.toLocaleString('ko-KR')+' 韩元';
 function sum(){const p=PR[$('#b-pack').value];$('#sTot').textContent=fmt(p);$('#sDep').textContent=fmt(Math.round(p*.3/1000)*1000);
  const d=sel===null?null:days[sel];const ds=d?`${d.getMonth()+1}月${d.getDate()}日(周${D[d.getDay()]})`:'—';$('#sDay').textContent=ds;$('#dayT').textContent=d?ds:'请选择日期';$('#sTime').textContent=tm||'—';$('#timeT').textContent=tm||(d?'请选择时间':'请先选择日期');
  if($('#b-pack').value==='wedding'&&tm&&T.indexOf(tm)>4){$('#err').textContent='婚礼跟拍需要3小时,必须在14:30之前开始。'}else if($('#err').dataset.k==='w')$('#err').textContent='';$('#err').dataset.k=$('#b-pack').value==='wedding'?'w':''}
@@ -321,5 +365,9 @@ const els=$$('.rv');if('IntersectionObserver' in window&&!RM){const io=new Inter
 })();
 </script>
 <script src="../vendor/mobile.js?v=20261217" defer></script>
+<script>/* 빛 고르기 */
+(()=>{const B=[...document.querySelectorAll('.lt-b button')];if(!B.length)return;const f=document.querySelector('.lt-f'),D=[...document.querySelectorAll('.lt-d p')];
+B.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.l;B.forEach(x=>x.setAttribute('aria-pressed',x===b));f.dataset.l=k;D.forEach(d=>d.hidden=d.dataset.l!==k)}))})();
+</script>
 </body>
 </html>

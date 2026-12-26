@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261226b">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 <link rel="stylesheet" href="logo-size.css?v=2">
@@ -76,6 +76,28 @@
   <p class="note">* 업무 방식 소개는 샘플용 예시 문구입니다.</p>
  </div>
 </section>
+<section class="sec mc2"><div class="wrap">
+ <div class="sh rv"><div><p class="eb">COST CHECK</p><h2>전세 vs 월세, 한 달에 얼마?</h2></div><p class="note">보증금에 묶이는 돈의 이자까지 넣어서 한 달 주거비를 단순 비교해 봐요. 세금 · 중개보수 · 관리비는 빠져 있어요.</p></div>
+ <div class="mc">
+  <div class="mc-in">
+   <div class="mc-f"><label for="mcJ">전세 보증금</label><output id="mcJo" for="mcJ"></output><input type="range" id="mcJ" min="5000" max="60000" step="500" value="30000"></div>
+   <div class="mc-f"><label for="mcD">월세 보증금</label><output id="mcDo" for="mcD"></output><input type="range" id="mcD" min="500" max="10000" step="500" value="3000"></div>
+   <div class="mc-f"><label for="mcW">월세</label><output id="mcWo" for="mcW"></output><input type="range" id="mcW" min="30" max="250" step="5" value="110"></div>
+   <div class="mc-f"><label for="mcR">대출 이자 · 예금 이자 (연)</label><output id="mcRo" for="mcR"></output><input type="range" id="mcR" min="2" max="6" step=".1" value="4"></div>
+  </div>
+  <div class="mc-out" aria-live="polite">
+   <div class="mc-b"><span>전세</span><div class="mc-t"><i id="mcBj"></i></div><b id="mcVj"></b></div>
+   <div class="mc-b"><span>월세</span><div class="mc-t"><i id="mcBw"></i></div><b id="mcVw"></b></div>
+   <p class="mc-r" id="mcRs"></p>
+   <p class="note">예시 계산이에요. 실제 대출 조건과 계약 내용은 상담 때 함께 확인해요.</p>
+  </div>
+ </div>
+</div></section>
+<section class="sec ck2"><div class="wrap ck-w">
+ <div class="ck-h rv"><img src="img/keys.webp" alt="집 모형 옆에 놓인 열쇠" width="1400" height="930" loading="lazy"><div><p class="eb">CHECKLIST</p><h2>계약부터 입주까지<br>놓치기 쉬운 12가지</h2><p class="ck-p"><b id="ckN">0</b> / 12 확인했어요</p><div class="ck-bar"><i id="ckB"></i></div><button type="button" class="ck-x" id="ckX">모두 지우기</button></div></div>
+ <div class="ck-g"><div class="ck-c"><b><em>1</em>계약 전</b><ul><li><label><input type="checkbox" id="ck0"><span>등기부등본으로 집주인 · 근저당 확인</span></label></li><li><label><input type="checkbox" id="ck1"><span>건축물대장으로 용도 · 위반건축물 확인</span></label></li><li><label><input type="checkbox" id="ck2"><span>보증보험 가입 가능 여부 확인</span></label></li></ul></div><div class="ck-c"><b><em>2</em>계약하는 날</b><ul><li><label><input type="checkbox" id="ck3"><span>신분증으로 집주인 본인 확인</span></label></li><li><label><input type="checkbox" id="ck4"><span>특약 사항(수리 · 반려동물 등) 문서로 남기기</span></label></li><li><label><input type="checkbox" id="ck5"><span>계약금은 집주인 명의 계좌로</span></label></li></ul></div><div class="ck-c"><b><em>3</em>잔금 · 이사</b><ul><li><label><input type="checkbox" id="ck6"><span>잔금 직전 등기부등본 다시 확인</span></label></li><li><label><input type="checkbox" id="ck7"><span>전입신고 · 확정일자 받기</span></label></li><li><label><input type="checkbox" id="ck8"><span>공과금 정산 · 계량기 사진 남기기</span></label></li></ul></div><div class="ck-c"><b><em>4</em>입주 후</b><ul><li><label><input type="checkbox" id="ck9"><span>하자 부분 사진으로 기록</span></label></li><li><label><input type="checkbox" id="ck10"><span>관리사무소 · 주차 등록</span></label></li><li><label><input type="checkbox" id="ck11"><span>계약서 · 영수증 한곳에 보관</span></label></li></ul></div></div>
+ <p class="note">일반적인 확인 항목을 정리한 참고용이에요. 체크한 내용은 이 기기에만 저장돼요.</p>
+</div></section>
 <section class="sec area-pv">
  <div class="wrap ap-g">
   <div class="ap-img rv"><img src="img/city.webp" alt="도시 전경" width="1400" height="930" loading="lazy"></div>
@@ -111,5 +133,20 @@
 $$('[data-cnt]').forEach(e=>{const n=LIST.filter(x=>x.type===e.dataset.cnt).length;e.textContent=n+'건'});})();
 </script>
 <script src="../vendor/mobile.js?v=20261217"></script>
+<script>/* 전세·월세 비교 · 체크리스트 */
+(()=>{const $=id=>document.getElementById(id);if(!$('mcJ'))return;
+const man=v=>{v=Math.round(v);return v>=10000?(Math.floor(v/10000)+'억'+(v%10000?' '+(v%10000).toLocaleString()+'만':'')):v.toLocaleString()+'만'};
+const up=()=>{const J=+$('mcJ').value,D=+$('mcD').value,W=+$('mcW').value,R=+$('mcR').value/100;
+$('mcJo').textContent=man(J)+'원';$('mcDo').textContent=man(D)+'원';$('mcWo').textContent=W+'만원';$('mcRo').textContent=(+$('mcR').value).toFixed(1)+'%';
+const cj=J*R/12,cw=W+D*R/12,mx=Math.max(cj,cw,1);
+$('mcBj').style.width=(cj/mx*100)+'%';$('mcBw').style.width=(cw/mx*100)+'%';
+$('mcVj').textContent='월 약 '+Math.round(cj).toLocaleString()+'만원';$('mcVw').textContent='월 약 '+Math.round(cw).toLocaleString()+'만원';
+const d=Math.round(Math.abs(cj-cw));$('mcRs').innerHTML=d<3?'두 방식의 한 달 부담이 <b>거의 같아요</b>.':(cj<cw?'전세':'월세')+'가 한 달에 <b>약 '+d.toLocaleString()+'만원</b> 덜 들어요.'};
+['mcJ','mcD','mcW','mcR'].forEach(k=>$(k).addEventListener('input',up));up();
+const K='chaeum-check',C=[...document.querySelectorAll('.ck-g input')];let sv={};try{sv=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const draw=()=>{const n=C.filter(c=>c.checked).length;$('ckN').textContent=n;$('ckB').style.width=(n/C.length*100)+'%'};
+C.forEach(c=>{c.checked=!!sv[c.id];c.addEventListener('change',()=>{sv[c.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(sv))}catch(e){}draw()})});
+$('ckX').addEventListener('click',()=>{C.forEach(c=>c.checked=false);sv={};try{localStorage.removeItem(K)}catch(e){}draw()});draw()})();
+</script>
 </body>
 </html>

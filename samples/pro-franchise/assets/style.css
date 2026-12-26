@@ -180,3 +180,21 @@ footer .logo .oa-mark{width:76px;height:76px;background:none;border-radius:0;pad
 .bph{display:flex;align-items:center;justify-content:space-between;gap:30px}
 .blogo{width:min(260px,34vw);height:auto;flex:none}
 @media (max-width:600px){.logo .oa-mark{width:44px;height:44px}.bph{flex-direction:column-reverse;align-items:flex-start}.blogo{width:180px}}
+/* 2026-12 고도화: 매장 타입 · 8주 오픈 */
+.st-g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.st-c{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.st-c img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.st-c:hover img{transform:scale(1.04)}
+.st-c>div{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.st-a{align-self:flex-start;font:400 14px "Anton",sans-serif;letter-spacing:.06em;background:var(--ac);color:#fff;padding:4px 10px;border-radius:6px}
+.st-c h3{font-size:23px;font-weight:900;letter-spacing:-.04em}
+.st-c p{color:var(--mut);font-size:15.5px}
+.st-c small{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);color:var(--sub);font-weight:700}
+.wk-l{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:44px;counter-reset:w;position:relative}
+.wk-l::before{content:"";position:absolute;left:0;right:0;top:26px;height:3px;background:repeating-linear-gradient(90deg,#ffcf6e 0 10px,transparent 10px 18px)}
+.wk-l li{position:relative;padding-right:22px}
+.wk-n{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 12px;border-radius:28px;background:#ffcf6e;color:var(--ink);font:400 18px "Anton",sans-serif;letter-spacing:.04em}
+.wk-l b{display:block;font-size:18px;margin:18px 0 6px;color:#fff}
+.wk-l p{color:#e8d8c2;font-size:14.5px}
+@media (max-width:900px){.st-g{grid-template-columns:1fr}.st-c{flex-direction:row}.st-c img{width:42%;aspect-ratio:auto}.wk-l{grid-template-columns:1fr;gap:22px}.wk-l::before{left:27px;right:auto;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,#ffcf6e 0 10px,transparent 10px 18px)}.wk-l li{display:grid;grid-template-columns:56px 1fr;column-gap:18px;padding:0}.wk-n{grid-row:span 2}.wk-l b{margin:6px 0 4px}}
+@media (max-width:540px){.st-c{flex-direction:column}.st-c img{width:100%;aspect-ratio:16/10}}

@@ -288,3 +288,34 @@ html:not(.has-cursor) .cursor{display:none}
 .status{display:grid;gap:10px;margin-top:20px}.status div{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:14px 16px;font-weight:600}.status em{font-style:normal;color:#15803d}
 @media (max-width:1024px){.feat,.biz-hero,.calc,.ask{grid-template-columns:1fr;gap:34px}.feat.rev .tx{order:0}.tiles,.ng{grid-template-columns:1fr 1fr}.float{display:none}.vals2{grid-template-columns:1fr 1fr}.nfeat{grid-template-columns:1fr}.jl a{grid-template-columns:1fr 1fr 30px}.jl a span:nth-child(3){display:none}}
 @media (max-width:640px){.hero{padding-top:40px}.stage{height:590px;margin-top:50px}.phone{width:270px;height:570px}.band .g,.tiles,.ng,.shield,.prin,.vals2{grid-template-columns:1fr}.band{padding:80px 0}.calc,.ask{padding:26px}.cta-band{padding:56px 24px;border-radius:26px}.feat{padding:56px 0}.feat .vis{padding:20px;border-radius:24px}.photo-row{grid-template-columns:1fr 1fr}.photo-row figure:first-child{grid-column:span 2;aspect-ratio:16/10}.ask .two{grid-template-columns:1fr}.settle{gap:3px}.settle div{padding:8px 2px;font-size:11px}.settle div b{font-size:14px}.fee{font-size:14px}.fee th,.fee td{padding:14px 6px}.jl a{grid-template-columns:1fr 24px}.jl a span{display:none}.art .tx{padding:22px}.donut svg{width:100px;height:100px}}
+/* 2026-12 고도화: 생활 장면 · 자동 모으기 */
+.uc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.uc li{border-radius:22px;overflow:hidden;background:var(--paper)}
+.uc img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s var(--ease)}
+.uc li:hover img{transform:scale(1.05)}
+.uc div{padding:20px 22px 24px}
+.uc b{font-size:18px;letter-spacing:-.02em}
+.uc p{margin-top:6px;color:var(--mut);font-size:15px}
+.gl2{background:var(--dark);color:#fff}
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.gl-v{position:relative}
+.gl-v img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.gl-ring{position:absolute;right:-20px;bottom:-24px;width:150px;height:150px;border-radius:50%;background:var(--dark);display:grid;place-items:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.gl-ring svg{position:absolute;inset:12px;transform:rotate(-90deg)}
+.gl-ring circle{fill:none;stroke:rgba(255,255,255,.12);stroke-width:10}
+.gl-ring #glArc{stroke:var(--mint);stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease)}
+.gl-ring b{position:relative;font:800 26px var(--en)}
+.gl-c .eyebrow{color:var(--mint)}
+.gl-c h2{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.035em;line-height:1.2;margin:16px 0 26px}
+.gl-g{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.gl-g button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:600;font-size:14.5px}
+.gl-g button[aria-pressed="true"]{background:var(--mint);color:var(--dark);border-color:var(--mint)}
+.gl-f{display:grid;grid-template-columns:1fr auto;gap:10px}
+.gl-f label{color:#c9cede}.gl-f output{font:800 20px var(--en)}
+.gl-f input{grid-column:1/-1;accent-color:var(--mint);width:100%}
+.gl-r{margin-top:26px;font-size:20px}.gl-r b{color:var(--mint);font-family:var(--en)}
+.gl-s{margin-top:10px;font-size:13.5px;color:#a7adbd}
+
+@media (max-width:900px){.uc{grid-template-columns:1fr 1fr}.gl{grid-template-columns:1fr;gap:50px}.gl-ring{right:10px;width:120px;height:120px}}
+@media (max-width:540px){.uc{grid-template-columns:1fr}}
+.gl-ring{grid-template-rows:auto auto;align-content:center;gap:0}.gl-12{position:relative;font-size:12px;color:#c9cede}

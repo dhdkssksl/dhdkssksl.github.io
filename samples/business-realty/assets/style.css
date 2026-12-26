@@ -394,3 +394,44 @@ footer{background:var(--ink);color:#b9bec9;padding:70px 0 34px}
  .cs-b{grid-template-columns:1fr}
  .ft-t{grid-template-columns:1fr}
 }
+/* 2026-12 고도화: 전세·월세 비교 · 체크리스트 */
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mc-in,.mc-out{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.mc-f{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:22px}
+.mc-f:last-child{margin-bottom:0}
+.mc-f label{font-weight:700}
+.mc-f output{font:700 17px var(--num);color:var(--ac)}
+.mc-f input{grid-column:1/-1;accent-color:var(--ac);width:100%}
+.mc-out{display:flex;flex-direction:column;justify-content:center;gap:18px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.mc-b{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px 14px}
+.mc-b span{font-weight:700}
+.mc-t{height:16px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.mc-t i{display:block;height:100%;border-radius:99px;background:var(--lime);transition:width .4s ease}
+.mc-b:nth-child(2) .mc-t i{background:#a998ff}
+.mc-b b{grid-column:2;font:700 20px var(--num)}
+.mc-r{font-size:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.mc-r b{color:var(--lime)}
+.mc-out .note{color:#b7bcc8;margin:0}
+.ck2{background:var(--paper)}
+.ck-h{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-bottom:34px}
+.ck-h img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
+.ck-h h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;line-height:1.25}
+.ck-p{margin-top:20px;font-weight:700}.ck-p b{font:700 26px var(--num);color:var(--ac)}
+.ck-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px;max-width:360px}
+.ck-bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.ck-x{margin-top:14px;font-size:14px;color:var(--mut);text-decoration:underline}
+.ck-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ck-c{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--bg)}
+.ck-c>b{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:12px}
+.ck-c em{font:700 13px var(--num);font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff}
+.ck-c li+li{margin-top:8px}
+.ck-c label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;line-height:1.5}
+.ck-c input{accent-color:var(--ac);width:18px;height:18px;margin-top:2px;flex:none}
+.ck-c input:checked+span{color:var(--mut);text-decoration:line-through}
+.ck2 .note{margin-top:18px;max-width:none}
+@media (max-width:900px){.mc,.ck-h{grid-template-columns:1fr}.ck-g{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.ck-g{grid-template-columns:1fr}}
+/* 대비 보정 */
+footer .logo small{color:#a998ff}
+.wg .num{color:#7d8496}
+.cta-c p:not(.eb){opacity:.92}
