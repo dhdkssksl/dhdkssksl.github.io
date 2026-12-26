@@ -186,6 +186,19 @@ $('#extraList').onchange=e=>{
  syncPages();calculate();
 };
 goal.onchange=recommend;
+if ($('#rateGrid')) {
+ const restore = query => {
+  const params=new URLSearchParams(query), plan=Number(params.get('plan')), count=Number(params.get('pages'));
+  const options=(params.get('extras')||'').split(',').filter(Boolean).map(Number);
+  if(!Number.isInteger(plan)||!plans[plan-1]||!Number.isSafeInteger(count)||count<0||
+    !Number.isSafeInteger(count*asNum(addons[0][2])+10000000)||
+    options.some(k=>!Number.isInteger(k)||k<1||!addons[k]))return;
+  goal.selectedIndex=plan-1; pages=count; selectedExtras.clear();
+  options.forEach(k=>selectedExtras.add(k));recommend();
+ };
+ if(new URLSearchParams(location.search).has('pages')) restore(location.search);
+ $('#rateGrid').addEventListener('loadquote',e=>restore(e.detail));
+}
 $('#clearQuote').onclick=()=>{pages=0;selectedExtras.clear();goal.selectedIndex=0;recommend()};
 document.querySelectorAll('[data-quote]').forEach(a=>a.onclick=()=>{goal.selectedIndex=Number(a.dataset.quote)-1;recommend()});
 {const qp=Number(new URLSearchParams(location.search).get('plan'));if(Number.isInteger(qp)&&qp>=1&&qp<=plans.length)goal.selectedIndex=qp-1;}

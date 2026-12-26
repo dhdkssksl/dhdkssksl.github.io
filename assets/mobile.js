@@ -89,7 +89,7 @@
         list.append(row);
       });
     }
-    if (document.querySelector('#goal')) {
+    if (document.querySelector('#goal') && !document.querySelector('#rateGrid')) {
       fold('#plans','플랜별 포함 항목 보기');
       fold('#cmp, .inc','가격 비교표와 기본 구성');
       fold('.extra, .policy','추가 서비스와 유지보수');

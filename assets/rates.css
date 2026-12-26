@@ -1,0 +1,66 @@
+@media screen{
+#price,#contract{padding-block:62px}
+#price .sh,#contract .sh{margin-bottom:16px}
+#price h1{font-size:clamp(32px,4vw,60px);line-height:1.2}
+.costNote,#delivery,.rateFold{font-size:15px;line-height:1.65;color:var(--mut)}
+.costNote{margin:12px 0 20px}
+.costNote a,#suggest a,#rateExamples a:last-child,#lastRate,#dateRange{color:#ff9066}
+#rateGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#rateGrid article{background:var(--paper);border-radius:16px;border:1px solid var(--line);position:relative}
+#rateGrid article:has([aria-current=true]),#rateGrid article:hover{border-color:var(--or)}
+#rateGrid a:first-child{display:grid;gap:15px;padding:22px;font-size:18px;font-weight:700}
+#rateGrid small{display:block;color:var(--mut);font-size:12px;letter-spacing:1px}
+#rateGrid b{font-size:32px;letter-spacing:-.05em;line-height:1.2}
+#rateGrid a div{font-size:15px;color:#ddd;font-weight:400;line-height:1.85}
+#rateGrid strong{padding:11px 0;text-align:center;background:#30302e;border-radius:9px;font-size:15px}
+#rateGrid [aria-current=true] strong{color:#141414;background:var(--or)}
+#rateGrid article:nth-child(2) span{color:#ff9066}
+#rateGrid .rateSample{display:block;text-align:center;font-size:14px;padding:0 0 16px}
+#rateGrid article:last-child{grid-column:1/-1}
+#rateGrid article:last-child a{grid-template-columns:1fr 1fr 1.4fr 1fr;align-items:center;padding-block:14px}
+#rateGrid article:last-child b{font-size:21px}
+#rateGrid article:last-child div{line-height:1.45}
+.rateFold{border-top:1px solid var(--line);scroll-margin-top:95px}
+.rateFold>summary,#delivery summary,#lastRate{padding:14px 0;cursor:pointer;font-weight:700;color:var(--ink);font-size:16px}
+.rateFold[open]{padding-bottom:20px}
+.rateFold .rv{opacity:1!important;transform:none!important}
+#rateExamples div{display:flex;justify-content:space-between;padding:10px 0}
+#lastRate{border:none;background:none;text-decoration:underline}
+#quoteStart{margin-top:36px}
+#estimate{margin-bottom:28px}
+#estimate>*{min-width:0}
+#delivery{border-block:1px solid var(--line);margin-top:14px}
+#delivery input{padding:8px;background:#222;color:white;border:1px solid #666;font:inherit;max-width:100%}
+#delivery label{display:block}
+#contract .careFacts{margin-bottom:18px}
+#contract{padding-top:24px}
+}
+@media screen and (min-width:801px) and (min-height:940px){
+#estimate .bill{position:sticky;top:86px;align-self:start}
+}
+@media screen and (max-width:1060px){
+#rateGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:767px){
+#rateGrid{grid-template-columns:100%;gap:6px}
+#rateGrid article{border-radius:10px}
+#rateGrid article a:first-child,#rateGrid article:last-child a{grid-template-columns:1fr auto;align-items:center;padding:9px 13px;font-size:16px;gap:5px}
+#rateGrid article a:first-child b{font-size:20px}
+#rateGrid b:after{content:' ›';color:var(--or)}
+#rateGrid article a div,#rateGrid .rateSample,#rateGrid strong{display:none}
+#rateGrid small{font-size:11px}
+.costNote{font-size:14px;margin:10px 0}
+#price .rateFold>summary{font-size:15px;padding:11px 0}
+#estimate #goal{width:100%;font-size:15px}
+#price #rateExamples{font-size:14px}
+}
+@media screen{
+#estimate #readyDate{width:100%;height:44px;display:block;margin:6px 0}
+#estimate #delivery label{display:block}
+.costNote a{white-space:nowrap}
+#price .rateFold .cmp{overflow:auto}
+#suggest>a{display:inline-block;padding-block:5px}
+}
+@media screen and (min-width:768px){
+#price.phead{padding-top:104px!important}
+}
