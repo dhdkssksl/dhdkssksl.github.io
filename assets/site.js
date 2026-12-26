@@ -114,12 +114,11 @@ function calculate(){
  const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))]:[addons[el.value][0],addons[el.value][1],optionFee(i,Number(el.value))]);
  const extra=chosen.reduce((sum,item)=>sum+asNum(item[2]),0),total=base+extra,unknown=chosen.some(item=>item[2]==='별도 견적');
  const line=(l,r)=>`<div class="billrow">${l}<b>${r}</b></div>`;
- const half=Math.round(total/2), mid=Math.round(total*.3);
- const split=i===0?line('계약 시 50%',money(half))+line('최종 검수 후 50%',money(total-half)):
- line('계약 시 50%',money(half))+line('시안 확정 후 30%',money(mid))+line('최종 검수 후 20%',money(total-half-mid));
+ const half=Math.round(total/2);
+ const split=line('계약 시 50%',money(half))+line('최종 검수 후 공개 전 50%',money(total-half));
  const amount=base?money(total)+'~':'별도 견적';
  $('#miniBill').innerHTML=base?'<span>견적 내역 ↓</span><b>'+amount+(unknown?' + 별도 비용':'')+'</b>':'';
- $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적') + chosen.map(item=>line(item[0],item[2])).join('')+`<p>${unknown?'별도 견적 항목 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 안내해요.</p>')+line('기본 제작 기간',days[name]);
+ $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적') + chosen.map(item=>line(item[0],item[2])).join('')+`<p>${unknown?'별도 견적 항목 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 확정해요. 계약 시 50%, 최종 검수 후 공개 전 50%입니다.</p>')+line('기본 제작 기간',days[name]);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('#summaryBill strong').animate?.([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240});
  const opt=[...selectedExtras].sort((a,b)=>a-b);
  estimateNote=quoteText(i,pages,opt);

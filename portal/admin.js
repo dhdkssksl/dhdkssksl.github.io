@@ -5,8 +5,8 @@
  const sectionLink = (id) => { $$('.side nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.sec === id)); };
  $$('.side nav a').forEach(a => a.addEventListener('click', () => sectionLink(a.dataset.sec)));
  sectionLink((location.hash || '#dash').slice(1));
- const nextBill = p => { const t = OAP.total(p), pd = OAP.paid(p); const a = Math.round(t * .5 / 1000) * 1000, b = Math.round(t * .3 / 1000) * 1000;
-  return pd < a ? ['계약금', a - pd] : pd < a + b ? ['중도금 (시안 확정 후)', a + b - pd] : pd < t ? ['잔금 (공개 전)', t - pd] : ['-', 0]; };
+ const nextBill = p => { const t = OAP.total(p), pd = OAP.paid(p); const a = Math.round(t / 2);
+  return pd < a ? ['계약금', a - pd] : pd < t ? ['잔금 (최종 검수 후 공개 전)', t - pd] : ['-', 0]; };
  function draw() {
   const run = db.projects.filter(p => p.step < N), wait = db.requests.filter(r => r.st !== 'done'), open = db.outages.filter(o => o.st === 'open');
   const total = db.projects.reduce((s, p) => s + OAP.total(p), 0), paid = db.projects.reduce((s, p) => s + OAP.paid(p), 0);
