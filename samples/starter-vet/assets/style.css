@@ -150,3 +150,24 @@ h1,.h2,.logo b{font-family:"Fraunces","Pretendard Variable",serif}
 
 /* 로고 마크 (대표님 제공 이미지) */
 .logo .oa-mark{width:40px;height:40px;flex:none;object-fit:contain;display:block}
+/* 2026-12 고도화: 사람 나이 계산 */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
+.ag-f{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
+.ag-f img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.ag-f figcaption{position:absolute;right:16px;bottom:16px;background:var(--paper);border-radius:16px;padding:14px 20px;text-align:right;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.ag-f small{display:block;color:var(--mut);font-weight:700;font-size:13px}
+.ag-f b{font-size:clamp(36px,4vw,50px);color:var(--ac);letter-spacing:-.04em;line-height:1.1}
+.ag-k{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+.ag-k input{position:absolute;opacity:0;width:1px;height:1px}
+.ag-k span{display:block;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;background:var(--paper);cursor:pointer}
+.ag-k input:checked+span{background:var(--ac);border-color:var(--ac);color:#fff}
+.ag-k input:focus-visible+span{outline:3px solid #a55229;outline-offset:2px}
+.ag-r{display:flex;flex-direction:column;gap:10px;font-weight:800}
+.ag-r output{color:var(--ac);margin-left:6px}
+.ag-r input{width:100%;accent-color:var(--ac)}
+.ag-s{display:grid;grid-template-columns:1fr 5fr 4fr;gap:4px;margin-top:10px}
+.ag-s i{font-style:normal;font-size:12.5px;font-weight:700;text-align:center;padding:6px 0;border-radius:6px;background:var(--soft);color:var(--mut)}
+.ag-s i.on{background:var(--ac);color:#fff}
+.ag-t{margin:18px 0 0;font-size:16px}
+.ag-n{margin:10px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:860px){.ag{grid-template-columns:1fr}}

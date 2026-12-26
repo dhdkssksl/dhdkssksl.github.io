@@ -376,3 +376,25 @@ legend.l{padding:0;margin-bottom:12px;font-size:15px}
  .cta-band{min-height:70vh}
  .ab-hero figure{height:46vh}
 }
+/* 2026-12 고도화: 상담 준비물 */
+.pp2{background:var(--paper)}
+.pp{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,72px);align-items:start}
+.pp-h h2{margin:14px 0 16px;font-size:clamp(30px,3.4vw,46px);line-height:1.2;letter-spacing:-.04em}
+.pp-h>p{color:var(--mut);line-height:1.75}
+.pp-pr{margin:26px 0 22px;font-weight:700;color:var(--mut)}
+.pp-pr span{font:600 30px/1 var(--en);color:var(--ac);margin-right:6px}
+.pp-bar{height:4px;background:var(--line);margin-top:12px;border-radius:9px;overflow:hidden}
+.pp-bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s var(--ease)}
+.pp-b{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px)}
+.pp-t{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.pp-t button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14.5px;color:var(--mut);background:var(--bg)}
+.pp-t button[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.pp-p[hidden]{display:none}
+.pp-p ul{list-style:none;margin:0;padding:0}
+.pp-p li{border-bottom:1px solid var(--line)}
+.pp-p label{display:flex;gap:14px;align-items:center;padding:15px 4px;cursor:pointer;font-size:16px}
+.pp-p input{width:20px;height:20px;accent-color:var(--ac);flex:none}
+.pp-p input:checked+span{color:var(--mut);text-decoration:line-through}
+.pp-tip{margin:18px 0 0;background:var(--cream);border-left:3px solid var(--ac);padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.pp-n{margin:14px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.pp{grid-template-columns:1fr}}

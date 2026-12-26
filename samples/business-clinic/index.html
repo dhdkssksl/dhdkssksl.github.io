@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261226b">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
 </head>
@@ -109,6 +109,16 @@
  </div>
 </div></section>
 
+<section class="sec cp2"><div class="wrap cp">
+ <div class="cp-h">
+  <span class="eye rv">Preparation</span>
+  <h2 class="h2 rv">대장내시경,<br><span class="serif">날짜만 고르면 준비 일정</span></h2>
+  <p class="rv">검사 날짜를 고르면 언제부터 무엇을 해야 하는지 날짜로 정리해 드려요.</p>
+  <label class="cp-in rv"><span>검사 예정일</span><input type="date" id="cpDay"></label>
+  <p class="cp-n rv">일반적인 준비 과정 예시예요. 복용 중인 약(특히 혈전 약 · 당뇨약)은 반드시 진료 때 알려 주시고, 병원에서 받은 안내문을 우선해 주세요.</p>
+ </div>
+ <ol class="cp-l rv" aria-live="polite"><li data-o="-3"><span class="cp-d"><b>D-3</b><time></time></span><div><h3>가려 먹기 시작</h3><p>씨 있는 과일(키위 · 수박 · 참외), 잡곡밥, 김 · 미역 같은 해조류, 견과류는 피해 주세요.</p></div></li><li data-o="-1"><span class="cp-d"><b>D-1</b><time></time></span><div><h3>가벼운 식사</h3><p>아침 · 점심은 흰죽이나 흰밥 위주로 조금만. 저녁은 맑은 미음까지만 드세요.</p></div></li><li data-o="-1"><span class="cp-d"><b>D-1 저녁</b><time></time></span><div><h3>장 정결제 1차</h3><p>안내문에 적힌 시간에 맞춰 장 정결제를 나눠 드세요. 물을 충분히 함께 마셔요.</p></div></li><li data-o="0"><span class="cp-d"><b>당일 새벽</b><time></time></span><div><h3>장 정결제 2차</h3><p>검사 4~6시간 전에 2차를 드세요. 맑은 노란 물이 나오면 준비가 잘 된 거예요.</p></div></li><li data-o="0"><span class="cp-d"><b>검사 시간</b><time></time></span><div><h3>내원</h3><p>보호자와 함께 오시거나 대중교통을 이용해 주세요. 수면 검사 후에는 운전할 수 없어요.</p></div></li></ol>
+</div></section>
 <section class="sec white" id="news"><div class="wrap">
  <div class="sh"><div><span class="eye rv">News &amp; Health</span><h2 class="rv">병원 소식과<br><span class="serif">건강 정보</span></h2></div></div>
  <div class="news">
@@ -150,5 +160,12 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="in"><b id="dlg-t">샘플 사이트 안내</b><p>이 기능은 샘플 사이트라 동작하지 않아요.<br>실제 제작 시에는 게시판 · 상세 페이지로 연결됩니다.</p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
 <script src="assets/app.js?v=1"></script>
 <script src="../vendor/mobile.js?v=20261217"></script>
+<script>/* 대장내시경 준비 일정 */
+(()=>{const I=document.getElementById('cpDay');if(!I)return;const W=['일','월','화','수','목','금','토'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const t=new Date();t.setHours(0,0,0,0);const d0=new Date(t);d0.setDate(d0.getDate()+7);I.value=iso(d0);I.min=iso(t);
+const up=()=>{const d=new Date(I.value+'T00:00');if(isNaN(d))return;document.querySelectorAll('.cp-l li').forEach(li=>{const x=new Date(d);x.setDate(x.getDate()+ +li.dataset.o);li.querySelector('time').textContent=(x.getMonth()+1)+'.'+x.getDate()+' ('+W[x.getDay()]+')';li.classList.toggle('today',+x===+t)})};
+I.addEventListener('change',up);up()})();
+</script>
 </body>
 </html>

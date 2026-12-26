@@ -16,10 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
-<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-bookshop/">
+<style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-bookshop/">
 <link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.en.html">
 <link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.ja.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.zh.html">
@@ -37,7 +37,7 @@
 :lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
 @media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media print{.oa-lang{display:none}}</style>
-<style>.ft .logo img{filter:brightness(0) invert(1)}</style></head>
+</head>
 <body class="pg-index "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>JA</span><span class="oa-sr"> 言語</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
 <a class="skip" href="#top">本文へスキップ</a>
 <div class="sample"><span class="s-t">オアンナニの</span><b>STARTER プラン<span class="s-t">(90,000ウォン〜)</span></b><span class="s-t">で制作した1ページの町の本屋のサンプルサイトです(架空の店舗)。</span><span class="s-m" style="display:none"> サンプル</span><a href="../">ほかの<span class="s-t">サンプル</span></a><a href="../../pricing.html">オアンナニ<span class="s-t">へ戻る</span></a></div>
@@ -64,6 +64,13 @@
  <div class="shd "><p class="eye">今月の本</p><h2 class="h2">店主が選んだ8冊</h2><p class="lead2">ジャンルを選んでください。注文書に入れると、下の注文フォームにすぐ反映されます。</p></div>
  <div class="chips" id="gF" role="group" aria-label="ジャンル"><button class="chip" type="button" data-f="all" aria-pressed="true">すべて</button><button class="chip" type="button" data-f="lit" aria-pressed="false">小説</button><button class="chip" type="button" data-f="ess" aria-pressed="false">エッセイ</button><button class="chip" type="button" data-f="pic" aria-pressed="false">絵本</button><button class="chip" type="button" data-f="sci" aria-pressed="false">教養</button></div>
  <ul class="bks" id="bks"><li data-g="lit"><div class="cv" style="--c:#a54a2a"><b>ゆっくり郵便の季節</b><small>ハン○○ 小説</small></div><h3>ゆっくり郵便の季節</h3><p class="au">ハン○○ 小説 · 16,800ウォン</p><p class="cm">「手紙だけでつながった二人の12か月。冬の夜に一枚ずつ大切に読みたい本。」</p><button type="button" class="btn b-ln sm" data-add="ゆっくり郵便の季節">注文書に入れる</button></li><li data-g="lit"><div class="cv" style="--c:#2f5d7c"><b>波の下の図書館</b><small>ユン○○ 小説</small></div><h3>波の下の図書館</h3><p class="au">ユン○○ 小説 · 15,000ウォン</p><p class="cm">「水に沈んだ村の最後の司書の物語。店主が今年いちばん多くすすめた本。」</p><button type="button" class="btn b-ln sm" data-add="波の下の図書館">注文書に入れる</button></li><li data-g="ess"><div class="cv" style="--c:#86651a"><b>ひとりで食べる夕食の技術</b><small>ソ○○ エッセイ</small></div><h3>ひとりで食べる夕食の技術</h3><p class="au">ソ○○ エッセイ · 14,000ウォン</p><p class="cm">「一人分の料理と日々の小さな儀式。短い文章なので通勤中にぴったり。」</p><button type="button" class="btn b-ln sm" data-add="ひとりで食べる夕食の技術">注文書に入れる</button></li><li data-g="ess"><div class="cv" style="--c:#4a6339"><b>歩く人の地図</b><small>パク○○ エッセイ</small></div><h3>歩く人の地図</h3><p class="au">パク○○ エッセイ · 17,500ウォン</p><p class="cm">「町を歩きながら描いた手描きの地図とメモ。散歩が好きな方に。」</p><button type="button" class="btn b-ln sm" data-add="歩く人の地図">注文書に入れる</button></li><li data-g="pic"><div class="cv" style="--c:#6e4582"><b>ねこのひっこし</b><small>キム○○ 絵本</small></div><h3>ねこのひっこし</h3><p class="au">キム○○ 絵本 · 13,500ウォン</p><p class="cm">「新しい家になれるまでのねこの一週間。子どもと大人が一緒に楽しめる絵本。」</p><button type="button" class="btn b-ln sm" data-add="ねこのひっこし">注文書に入れる</button></li><li data-g="pic"><div class="cv" style="--c:#22314f"><b>夜のいろ</b><small>イ○○ 絵本</small></div><h3>夜のいろ</h3><p class="au">イ○○ 絵本 · 18,000ウォン</p><p class="cm">「文字がなく、色だけで流れていく夜。贈り物として人気です。」</p><button type="button" class="btn b-ln sm" data-add="夜のいろ">注文書に入れる</button></li><li data-g="sci"><div class="cv" style="--c:#2d6b66"><b>小さなものの科学</b><small>チョン○○ 教養</small></div><h3>小さなものの科学</h3><p class="au">チョン○○ 教養 · 19,800ウォン</p><p class="cm">「ほこり・コケ・塩の結晶のような小さなものにひそむ科学の話。」</p><button type="button" class="btn b-ln sm" data-add="小さなものの科学">注文書に入れる</button></li><li data-g="sci"><div class="cv" style="--c:#47407a"><b>星をかぞえる方法</b><small>チェ○○ 教養</small></div><h3>星をかぞえる方法</h3><p class="au">チェ○○ 教養 · 16,500ウォン</p><p class="cm">「都会で星を見る方法から宇宙の大きさまで。入門書としておすすめ。」</p><button type="button" class="btn b-ln sm" data-add="星をかぞえる方法">注文書に入れる</button></li></ul>
+</div></section>
+<section class="sec alt mp2" id="map"><div class="wrap">
+ <div class="shd"><p class="eye">書棚案内</p><h2 class="h2">書店の中を<br>先に歩いてみましょう</h2><p class="lead2">約50㎡の小さな書店ですが、6つのエリアに分けています。エリアを押すと何があるか分かります。</p></div>
+ <div class="mp">
+  <div class="mp-f" role="group" aria-label="書店の平面図(例)"><button type="button" class="mp-nov" aria-pressed="false" data-k="nov">小説</button><button type="button" class="mp-ess" aria-pressed="false" data-k="ess">エッセイ</button><button type="button" class="mp-poe" aria-pressed="false" data-k="poe">詩</button><button type="button" class="mp-pic" aria-pressed="false" data-k="pic">絵本</button><button type="button" class="mp-tab" aria-pressed="true" data-k="tab">今日のテーブル</button><button type="button" class="mp-ind" aria-pressed="false" data-k="ind">独立出版</button><span class="mp-cnt" aria-hidden="true">レジ</span><span class="mp-dr" aria-hidden="true">入口</span></div>
+  <div class="mp-o" aria-live="polite"><figure><img src="img/shelf.webp" alt="天井まで本が並ぶ木の本棚" width="1400" height="900" loading="lazy"></figure><div class="mp-p" data-k="nov" hidden><p class="mp-w">奥の壁の書棚</p><h3>小説</h3><b class="mp-c">約420冊</b><p>国内・海外の小説を作家名順に並べています。店主のメモが付いた本から見てみてください。</p></div><div class="mp-p" data-k="ess" hidden><p class="mp-w">窓際の書棚</p><h3>エッセイ</h3><b class="mp-c">約260冊</b><p>一日の終わりに一編ずつ読みたい散文。旅・食・仕事の話に分けています。</p></div><div class="mp-p" data-k="poe" hidden><p class="mp-w">右側の細い書棚</p><h3>詩</h3><b class="mp-c">約140冊</b><p>詩集は薄いので表紙が見えるように立てています。朗読用の椅子がすぐ隣にあります。</p></div><div class="mp-p" data-k="pic" hidden><p class="mp-w">左側の低い書棚</p><h3>絵本</h3><b class="mp-c">約180冊</b><p>子どもの目の高さに合わせた低い書棚です。床のクッションに座って読んでも大丈夫。</p></div><div class="mp-p" data-k="tab"><p class="mp-w">中央のテーブル</p><h3>今日のテーブル</h3><b class="mp-c">毎週入れ替わる20冊</b><p>今週の新刊と店主のおすすめを並べる場所です。読書会の本もここにあります。</p></div><div class="mp-p" data-k="ind" hidden><p class="mp-w">入口横の書棚</p><h3>独立出版</h3><b class="mp-c">約150冊</b><p>地元の作家や小さな出版社の本、ZINE・ポストカードを集めました。ここでしか買えない本も多いです。</p></div></div>
+ </div>
 </div></section>
 <section class="sec alt" id="quiz"><div class="wrap two top">
  <div><div class="shd "><p class="eye">好み診断</p><h2 class="h2">3つ答えるだけで<br>一冊選びます。</h2></div><figure class="pic"><img src="img/stack.webp" alt="積み重ねられた本" loading="lazy" width="900" height="1100"></figure></div>
@@ -105,5 +112,9 @@
 <script src="assets/app.ja.js?v=20261225"></script>
 
 <script src="../vendor/mobile.js?v=20261217"></script>
+<script>/* 서가 안내 */
+(()=>{const B=[...document.querySelectorAll('.mp-f button')];if(!B.length)return;const P=[...document.querySelectorAll('.mp-p')];
+B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));P.forEach(p=>p.hidden=p.dataset.k!==b.dataset.k)}))})();
+</script>
 </body>
 </html>

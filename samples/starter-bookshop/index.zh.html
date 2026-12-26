@@ -16,10 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261225">
+<link rel="stylesheet" href="assets/style.css?v=20261226d">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261217">
-<link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-bookshop/">
+<style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/starter-bookshop/">
 <link rel="alternate" hreflang="en" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.en.html">
 <link rel="alternate" hreflang="ja" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.ja.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://dhdkssksl.github.io/samples/starter-bookshop/index.zh.html">
@@ -37,7 +37,7 @@
 :lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
 @media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media print{.oa-lang{display:none}}</style>
-<style>.ft .logo img{filter:brightness(0) invert(1)}</style></head>
+</head>
 <body class="pg-index "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>中文</span><span class="oa-sr"> 语言</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
 <a class="skip" href="#top">跳到正文</a>
 <div class="sample"><span class="s-t">这是用 O ANNANI </span><b>STARTER 方案<span class="s-t">（90,000韩元起）</span></b><span class="s-t">制作的1页社区书店示例网站（虚构商家）。</span><span class="s-m" style="display:none"> 示例</span><a href="../">更多<span class="s-t">示例</span></a><a href="../../pricing.html">返回<span class="s-t"> O ANNANI</span></a></div>
@@ -64,6 +64,13 @@
  <div class="shd "><p class="eye">本月好书</p><h2 class="h2">店主挑选的八本书</h2><p class="lead2">选择分类。加入订书单后，会直接填入下方的订书表。</p></div>
  <div class="chips" id="gF" role="group" aria-label="分类"><button class="chip" type="button" data-f="all" aria-pressed="true">全部</button><button class="chip" type="button" data-f="lit" aria-pressed="false">小说</button><button class="chip" type="button" data-f="ess" aria-pressed="false">散文</button><button class="chip" type="button" data-f="pic" aria-pressed="false">绘本</button><button class="chip" type="button" data-f="sci" aria-pressed="false">科普</button></div>
  <ul class="bks" id="bks"><li data-g="lit"><div class="cv" style="--c:#a54a2a"><b>慢邮件的季节</b><small>韩○○ 小说</small></div><h3>慢邮件的季节</h3><p class="au">韩○○ 小说 · 16,800韩元</p><p class="cm">“只靠书信相连的两个人的十二个月。适合冬夜里一页一页慢慢读。”</p><button type="button" class="btn b-ln sm" data-add="慢邮件的季节">加入订书单</button></li><li data-g="lit"><div class="cv" style="--c:#2f5d7c"><b>海浪下的图书馆</b><small>尹○○ 小说</small></div><h3>海浪下的图书馆</h3><p class="au">尹○○ 小说 · 15,000韩元</p><p class="cm">“被水淹没的村庄里最后一位图书管理员的故事。店主今年推荐最多的书。”</p><button type="button" class="btn b-ln sm" data-add="海浪下的图书馆">加入订书单</button></li><li data-g="ess"><div class="cv" style="--c:#86651a"><b>一个人吃晚饭的技术</b><small>徐○○ 散文</small></div><h3>一个人吃晚饭的技术</h3><p class="au">徐○○ 散文 · 14,000韩元</p><p class="cm">“一人份料理和日常小仪式。篇幅短，适合通勤路上读。”</p><button type="button" class="btn b-ln sm" data-add="一个人吃晚饭的技术">加入订书单</button></li><li data-g="ess"><div class="cv" style="--c:#4a6339"><b>行走者的地图</b><small>朴○○ 散文</small></div><h3>行走者的地图</h3><p class="au">朴○○ 散文 · 17,500韩元</p><p class="cm">“边走边画的手绘社区地图和笔记。喜欢散步的人一定会爱上。”</p><button type="button" class="btn b-ln sm" data-add="行走者的地图">加入订书单</button></li><li data-g="pic"><div class="cv" style="--c:#6e4582"><b>猫咪搬家</b><small>金○○ 绘本</small></div><h3>猫咪搬家</h3><p class="au">金○○ 绘本 · 13,500韩元</p><p class="cm">“猫咪适应新家的一周。孩子和大人可以一起看的绘本。”</p><button type="button" class="btn b-ln sm" data-add="猫咪搬家">加入订书单</button></li><li data-g="pic"><div class="cv" style="--c:#22314f"><b>夜晚的颜色</b><small>李○○ 绘本</small></div><h3>夜晚的颜色</h3><p class="au">李○○ 绘本 · 18,000韩元</p><p class="cm">“没有文字，只用色彩流淌的夜晚。很多人买来送礼。”</p><button type="button" class="btn b-ln sm" data-add="夜晚的颜色">加入订书单</button></li><li data-g="sci"><div class="cv" style="--c:#2d6b66"><b>微小事物的科学</b><small>郑○○ 科普</small></div><h3>微小事物的科学</h3><p class="au">郑○○ 科普 · 19,800韩元</p><p class="cm">“藏在灰尘、苔藓、盐晶这些微小事物里的科学故事。”</p><button type="button" class="btn b-ln sm" data-add="微小事物的科学">加入订书单</button></li><li data-g="sci"><div class="cv" style="--c:#47407a"><b>数星星的方法</b><small>崔○○ 科普</small></div><h3>数星星的方法</h3><p class="au">崔○○ 科普 · 16,500韩元</p><p class="cm">“从在城市里看星星到宇宙有多大。推荐作为入门书。”</p><button type="button" class="btn b-ln sm" data-add="数星星的方法">加入订书单</button></li></ul>
+</div></section>
+<section class="sec alt mp2" id="map"><div class="wrap">
+ <div class="shd"><p class="eye">书架导览</p><h2 class="h2">先在书店里<br>走一走吧</h2><p class="lead2">虽然是约50平方米的小书店，也分成了六个区域。点击区域即可查看内容。</p></div>
+ <div class="mp">
+  <div class="mp-f" role="group" aria-label="书店平面图(示例)"><button type="button" class="mp-nov" aria-pressed="false" data-k="nov">小说</button><button type="button" class="mp-ess" aria-pressed="false" data-k="ess">随笔</button><button type="button" class="mp-poe" aria-pressed="false" data-k="poe">诗歌</button><button type="button" class="mp-pic" aria-pressed="false" data-k="pic">绘本</button><button type="button" class="mp-tab" aria-pressed="true" data-k="tab">今日推荐桌</button><button type="button" class="mp-ind" aria-pressed="false" data-k="ind">独立出版</button><span class="mp-cnt" aria-hidden="true">收银台</span><span class="mp-dr" aria-hidden="true">入口</span></div>
+  <div class="mp-o" aria-live="polite"><figure><img src="img/shelf.webp" alt="书一直摆到天花板的木书架" width="1400" height="900" loading="lazy"></figure><div class="mp-p" data-k="nov" hidden><p class="mp-w">里侧墙面书架</p><h3>小说</h3><b class="mp-c">约420本</b><p>国内外小说按作者姓名排列。不妨先看看贴着店主便签的书。</p></div><div class="mp-p" data-k="ess" hidden><p class="mp-w">窗边书架</p><h3>随笔</h3><b class="mp-c">约260本</b><p>适合在一天结束时读上一篇的散文，按旅行、饮食、工作分类。</p></div><div class="mp-p" data-k="poe" hidden><p class="mp-w">右侧窄书架</p><h3>诗歌</h3><b class="mp-c">约140本</b><p>诗集很薄，所以封面朝外摆放。旁边就有朗读用的椅子。</p></div><div class="mp-p" data-k="pic" hidden><p class="mp-w">左侧矮书架</p><h3>绘本</h3><b class="mp-c">约180本</b><p>配合孩子视线高度的矮书架，可以坐在地垫上阅读。</p></div><div class="mp-p" data-k="tab"><p class="mp-w">中间的桌子</p><h3>今日推荐桌</h3><b class="mp-c">每周更换20本</b><p>摆放本周新书和店主推荐的地方，读书会的书也在这里。</p></div><div class="mp-p" data-k="ind" hidden><p class="mp-w">入口旁书架</p><h3>独立出版</h3><b class="mp-c">约150本</b><p>汇集了本地作家和小出版社的书、zine和明信片，很多只在这里有售。</p></div></div>
+ </div>
 </div></section>
 <section class="sec alt" id="quiz"><div class="wrap two top">
  <div><div class="shd "><p class="eye">口味测试</p><h2 class="h2">回答三个问题，<br>我们帮你挑一本。</h2></div><figure class="pic"><img src="img/stack.webp" alt="叠放的书" loading="lazy" width="900" height="1100"></figure></div>
@@ -105,5 +112,9 @@
 <script src="assets/app.zh.js?v=20261225"></script>
 
 <script src="../vendor/mobile.js?v=20261217"></script>
+<script>/* 서가 안내 */
+(()=>{const B=[...document.querySelectorAll('.mp-f button')];if(!B.length)return;const P=[...document.querySelectorAll('.mp-p')];
+B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));P.forEach(p=>p.hidden=p.dataset.k!==b.dataset.k)}))})();
+</script>
 </body>
 </html>
