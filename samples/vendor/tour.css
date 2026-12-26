@@ -64,3 +64,13 @@ html[data-oa-theme="pro-bio"] #tick button{white-space:normal;font-size:14px;lin
 html .sample.oa-strip:has(#oaLocale) .s-m{display:none!important}
 @media(max-width:800px){html .sample.oa-strip>a{flex:none}html .sample.oa-strip .s-t{display:none!important}}
 @media(max-width:800px){html[data-site] p.sample.oa-strip{display:block!important;font-size:12px;white-space:normal;line-height:1.55;padding:6px 12px!important}}
+
+/* Allow translated labels and currency values to keep their own line. */
+html[data-oa-theme="shop-ink"] .hd,
+html[data-oa-theme="starter-shoe"] :is(.sum,.price li,.bill li),
+html[data-oa-theme="pro-observatory"] .objs{flex-wrap:wrap}
+html[data-oa-theme="shop-ink"] :is(.now,.more),
+html[data-oa-theme="starter-shoe"] .price li em,
+html[data-oa-theme="pro-observatory"] .objs button{flex:none;max-width:100%}
+html[data-oa-theme="starter-shoe"] .sum b{font-size:clamp(23px,7.2vw,42px)}
+html[data-oa-theme="business-surf"]:not(:lang(ko)) .hero h1{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
