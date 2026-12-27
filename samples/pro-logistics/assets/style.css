@@ -243,3 +243,10 @@ h1,.h1,.h2,.logo b,.price,.stats b{font-family:"Inter Tight","Pretendard Variabl
 .fq details[open] summary::after{transform:rotate(45deg)}
 .fq p{margin-top:10px;color:var(--mut)}
 .dark{--mut:#a8a8a8;--sub:#b4b4b4}
+
+/* Use the complete Korean signature or the symbol beside translated names. */
+a.logo>svg,a.logo>img{display:none!important}
+a.logo::before{content:"";display:block;flex:none;width:clamp(40px,5vw,54px);background:url("../../vendor/identity-ten.webp") no-repeat;aspect-ratio:192/165;background-size:800.00000% auto;background-position:61.30952% 97.55530%;filter:contrast(1.08);mix-blend-mode:multiply}
+html:lang(ko) a.logo::before{width:clamp(114px,37vw,180px);aspect-ratio:680/165;background-size:225.88235% auto;background-position:96.26168% 97.55530%}
+html:lang(ko) a.logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ft a.logo::before{filter:grayscale(1) contrast(1.15) invert(1);mix-blend-mode:screen}
