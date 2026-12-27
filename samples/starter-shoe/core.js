@@ -45,13 +45,13 @@ function trNode(n) {
   o.out = m[1] + t(m[2].replace(/\s+/g, ' ')) + m[3];
   if (n.data !== o.out) n.data = o.out;
 }
-const ATTR = ['placeholder', 'aria-label', 'alt'];
+const ATTR = ['placeholder', 'aria-label', 'alt', 'title'];
 function trTree(root) {
   if (!window.DICT) return;
   if (root.nodeType === 3) return trNode(root);
   if (root.nodeType !== 1) return;
   const w = document.createTreeWalker(root, 4); while (w.nextNode()) trNode(w.currentNode);
-  for (const el of [root, ...$$('[placeholder],[aria-label],[alt]', root)]) {
+  for (const el of [root, ...$$('[placeholder],[aria-label],[alt],[title]', root)]) {
     if (el.closest('[data-ko]')) continue;
     for (const a of ATTR) {
       const v = el.getAttribute(a); if (!v) continue;

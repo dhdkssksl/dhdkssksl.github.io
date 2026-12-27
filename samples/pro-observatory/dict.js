@@ -116,6 +116,7 @@ window.DICT = {
 "옷은 한 겹 더": ["Bring one more layer", "服はもう一枚", "多穿一层"],
 "산 위는 아래 마을보다 5도쯤 낮아요. 겨울에는 핫팩과 두꺼운 양말을 챙겨 주세요.": ["It is about 5 degrees colder up here than in the village. In winter, bring hand warmers and thick socks.", "山の上はふもとより5度ほど低いです。冬はカイロと厚い靴下をお持ちください。", "山上比山下村子低约5度。冬天请带暖宝宝和厚袜子。"],
 "빛은 붉은색만": ["Red light only", "灯りは赤だけ", "只用红光"],
+"어두운 곳에서 눈이 부시지 않게 해요": ["Keeps your eyes from being dazzled in the dark", "暗い場所でまぶしくないようにします", "在黑暗中不刺眼"],
 "흰 불빛을 보면 어둠에 익은 눈이 다시 돌아오는 데 20분 넘게 걸려요. 휴대폰은 위쪽 붉은빛 버튼을 눌러 봐 주세요.": ["After white light, eyes need more than 20 minutes to adapt to the dark again. Use the red light button above on your phone.", "白い光を見ると、暗さに慣れた目が戻るまで20分以上かかります。スマートフォンは上の赤色光ボタンを押してご覧ください。", "看过白光后，眼睛要20多分钟才能重新适应黑暗。用手机时请按上方的红光按钮。"],
 "예약하기": ["Book", "予約する", "预约"],
 "그믐 무렵": ["New moon", "新月のころ", "新月前后"],

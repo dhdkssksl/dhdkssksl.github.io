@@ -71,7 +71,7 @@
 const up=()=>{const on=C.filter(c=>c.checked),n=g=>on.filter(c=>c.dataset.g===g).length;const tops=n('top')+n('knit'),bt=n('bottom'),ou=n('outer');
 const combo=tops*bt*(ou+1),sum=on.reduce((a,c)=>a+ +c.dataset.p,0);$('cpN').textContent=combo;$('cpC').textContent=on.length+'벌';$('cpS').textContent=sum.toLocaleString()+'원';
 $('cpD').textContent=on.length?Math.round(sum/365).toLocaleString()+'원':'-';
-$('cpF').textContent=!tops||!bt?'상의 또는 니트와 하의를 하나씩 골라 보세요.':combo>=12?'2주 동안 같은 조합 없이 입을 수 있어요.':combo>=6?'일주일을 겹치지 않게 입을 수 있어요.':'한 벌씩 더하면 조합이 빠르게 늘어나요.'};
+$('cpF').textContent=!tops||!bt?'상의 또는 니트와 하의를 하나씩 골라 보세요.':combo>=14?'2주 동안 같은 조합 없이 입을 수 있어요.':combo>=7?'일주일을 겹치지 않게 입을 수 있어요.':'한 벌씩 더하면 조합이 빠르게 늘어나요.'};
 C.forEach(c=>c.addEventListener('change',up));up()})();
 </script>
 </body>
