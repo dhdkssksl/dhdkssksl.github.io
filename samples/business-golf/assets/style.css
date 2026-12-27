@@ -267,3 +267,10 @@ h1,.h1,.h2,.logo b,.rd b,.price,.pk h3{font-family:"Archivo","Pretendard Variabl
  html:lang(ja) body header .wrap.nav a.logo span{min-width:0!important;white-space:normal!important}
  html:lang(ja) body header .wrap.nav a.logo span b{font-size:14px!important;white-space:normal!important;display:block;max-width:145px}
 }
+
+/* Use the complete Korean signature or the symbol beside translated names. */
+a.logo>svg,a.logo>img{display:none!important}
+a.logo::before{content:"";display:block;flex:none;width:clamp(40px,5vw,54px);background:url("../../vendor/identity-ten.webp") no-repeat;aspect-ratio:240/164;background-size:640.00000% auto;background-position:62.50000% 4.88372%;filter:contrast(1.08);mix-blend-mode:multiply}
+html:lang(ko) a.logo::before{width:clamp(114px,37vw,180px);aspect-ratio:690/164;background-size:222.60870% auto;background-position:95.74468% 4.88372%}
+html:lang(ko) a.logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ft a.logo::before{filter:grayscale(1) contrast(1.15) invert(1);mix-blend-mode:screen}
