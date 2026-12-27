@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko" data-site="shop-speaker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>떨림 (E-COMMERCE 샘플)</title>
+<meta name="description" content="주파수를 바꾸면 모래가 무늬를 그리는 수제 스피커 브랜드 사이트. 나무 소리를 듣고 청음을 예약해요. (가상 브랜드 샘플)">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="떨림 (E-COMMERCE 샘플)">
+<meta property="og:title" content="떨림 (E-COMMERCE 샘플)">
+<meta property="og:description" content="주파수를 바꾸면 모래가 무늬를 그리는 수제 스피커 브랜드 사이트. 나무 소리를 듣고 청음을 예약해요. (가상 브랜드 샘플)">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/shop-speaker/thumb.jpg">
+<meta name="theme-color" content="#c9281c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23c9281c'/%3E%3Ccircle cx='20' cy='20' r='12' fill='%23f3e7d3'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23111111'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="kit.css?v=20261228"><link rel="stylesheet" href="style.css?v=20261228">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<p class="sample">오안나니 <b>E-COMMERCE 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
+<header class="top"><a class="logo" href="#main">떨림</a><nav id="nav" aria-label="주 메뉴"><a href="#wood">나무 소리</a><a href="#inside">속 보기</a><a href="#shop">스피커</a><a href="#hear">청음 예약</a></nav><button class="snd" id="snd" aria-pressed="false">소리 켜기</button><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<main id="main">
+<section class="hero"><h1>소리에는<br>모양이 있습니다</h1>
+ <div class="plate" id="plate"><div class="disc"><canvas id="sand" width="720" height="720" role="img" aria-label="떨리는 철판 위에서 모래가 모여 만든 무늬"></canvas></div></div>
+ <div class="ctl"><p class="hz"><output id="hz">528</output><span>Hz</span></p><label><span class="sr">주파수</span><input id="fr" type="range" min="80" max="1600" value="60"></label><p id="mode" aria-live="polite"></p></div>
+ <p class="hint">다이얼을 돌리면 모래가 떨리지 않는 자리를 찾아 모입니다. 판을 누르면 흩어져요.</p></section>
+
+<section class="wood" id="wood"><h2>통을 두드려 보세요</h2><p class="lead">같은 유닛도 어떤 나무에 앉히느냐에 따라 다르게 웁니다. 눌러서 들어 보세요.</p><div class="bars"></div><p class="fine">실제 녹음이 아니라 나무마다의 특징을 흉내 내 만든 소리예요.</p></section>
+
+<section class="inside" id="inside"><div class="iv"><canvas id="ex" role="img" aria-label="스피커 유닛을 앞뒤로 펼친 3D 그림. 끌면 돌아가요."></canvas><label class="ex"><span>붙이기</span><input id="gap" type="range" min="0" max="100" value="72" aria-label="부품 펼치기"><span>펼치기</span></label></div>
+ <div class="it"><h2>종이 한 장이<br>앞뒤로 0.8mm</h2><ol id="parts"></ol></div></section>
+
+<section class="shop" id="shop"><div class="sh"><figure><img src="img/speaker.webp" alt="나무 통에 담긴 북셸프 스피커의 진동판" loading="lazy"></figure><div class="list"><h2>세 가지 크기</h2><div id="goods"></div></div></div></section>
+
+<section class="hear" id="hear"><img src="img/room.webp" alt="창가에 기타 세 대가 놓인 방" width="1380" height="1200" loading="lazy"><div><h2>좋아하는 음반을<br>들고 오세요</h2><p>한 팀씩 50분, 세 스피커를 바꿔 가며 들어요. 사라고 하지 않아요.</p><form id="hf"><label class="fd"><span>날짜</span><input type="date" id="hd" name="d" required data-n="날짜"></label><label class="fd"><span>가져올 음반</span><input type="text" id="ha" name="a" placeholder="듣고 싶은 곡이나 음반"></label><label class="fd"><span>이름</span><input type="text" id="hn" name="n" required data-n="이름"></label><label class="fd"><span>연락처</span><input type="tel" id="ht" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><button class="btn">청음 예약</button><p class="err" role="status"></p></form></div></section>
+</main>
+<div class="cart" id="cart" hidden><p id="ct" data-ko aria-live="polite"></p><button class="btn" id="cbuy">주문서 쓰기</button></div>
+<footer><p class="logo">떨림</p><canvas id="wave" aria-hidden="true"></canvas><p class="fine">청음실 서울 문래동 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash</p></footer>
+<script src="dict.js?v=20261228"></script><script src="i18n.js?v=20261228"></script><script src="kit.js?v=20261228"></script><script src="app.js?v=20261228"></script><script type="module" src="unit.js?v=20261228"></script>
+<script src="../vendor/tour.js?v=26a"></script></body></html>
