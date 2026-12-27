@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" data-site="business-fan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바람골 (BUSINESS 샘플)</title>
+<meta name="description" content="화면을 가득 채운 합죽선을 손으로 펴고 접는 부채 공방 사이트. 부채에 글을 써 넣어 주문해요. (가상 브랜드 샘플)">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바람골 (BUSINESS 샘플)">
+<meta property="og:title" content="바람골 (BUSINESS 샘플)">
+<meta property="og:description" content="화면을 가득 채운 합죽선을 손으로 펴고 접는 부채 공방 사이트. 부채에 글을 써 넣어 주문해요. (가상 브랜드 샘플)">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/business-fan/thumb.jpg">
+<meta name="theme-color" content="#e4ebe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231d3a4a'/%3E%3Ccircle cx='20' cy='28' r='5' fill='%23e4ebe6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="kit.css?v=20261228"><link rel="stylesheet" href="style.css?v=20261228">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<p class="sample">오안나니 <b>BUSINESS 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
+<header class="top"><a class="logo" href="#main">바람골</a><nav id="nav" aria-label="주 메뉴"><a href="#bones">부챗살</a><a href="#faces">그림</a><a href="#write">글 넣기</a><a href="#visit">공방</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<main id="main">
+<section class="hero"><h1 data-ko><span>접으면 한 뼘</span><span>펴면 한 폭</span></h1><canvas id="fan" role="img" aria-label="풍경 사진을 입힌 합죽선. 좌우로 끌면 펴지고 접혀요."></canvas><div class="fc"><label><span class="sr">부채 펴기</span><input id="op" type="range" min="0" max="100" value="0"></label><p><span>끌어서 펴고, 빨리 흔들면 바람이 불어요</span><b id="ws" aria-live="off">0.0 m/s</b></p></div></section>
+
+<section class="bones" id="bones"><h2>서른여덟 번<br>접히는 까닭</h2><div class="bl"><svg id="bsv" viewBox="0 0 900 560" role="img" aria-label="겉대, 속살, 선면, 사북으로 나눈 부채 그림"></svg><ol><li><b>겉대</b>맹종죽을 얇게 떠 두 겹으로 붙여요. 손에 쥐는 곳이라 가장 단단한 마디를 골라요.</li><li><b>속살</b>종이 한 장 두께까지 깎은 대나무 서른여덟 개. 짝이 맞아야 소리 없이 접혀요.</li><li><b>선면</b>닥종이를 살과 살 사이에 끼워 붙입니다. 풀이 마르는 동안은 창을 열지 않아요.</li><li><b>사북</b>모든 살을 꿰는 못 하나. 너무 조이면 안 펴지고 헐거우면 흘러내려요.</li></ol></div></section>
+
+<section class="faces" id="faces"><h2>어느 바람을 드릴까요</h2><div id="fg"></div></section>
+
+<section class="write" id="write"><div class="wv"><canvas id="fan2" role="img" aria-label="적은 글이 들어간 부채 미리보기"></canvas></div><form id="wf"><h2>한 줄 써 드려요</h2><label class="fd"><span>부채에 넣을 글 (10자까지)</span><input type="text" id="tx" name="x" maxlength="10" value="더위 조심"></label><fieldset class="fd"><legend>먹색</legend><div class="seg" id="ik"></div></fieldset><label class="fd"><span>받는 분</span><input type="text" id="wn" name="n" required data-n="받는 분"></label><label class="fd"><span>연락처</span><input type="tel" id="wt" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><p class="pr"><span id="wl"></span><b id="wp"></b></p><button class="btn">이대로 주문하기</button><p class="err" role="status"></p></form></section>
+
+<section class="visit" id="visit"><img src="img/hanok.webp" alt="노을 진 한옥 마을의 기와지붕" width="1800" height="1200" loading="lazy"><div><h2>공방에 오시면</h2><p>대나무 깎는 소리가 나면 문이 열려 있는 거예요. 만든 지 오래된 부채도 가져오세요. 살이 부러진 건 갈아 끼울 수 있어요.</p><dl><div><dt>여는 날</dt><dd>목~일, 10:00~17:00</dd></div><div><dt>살 갈기</dt><dd>한 개 4,000원부터</dd></div><div><dt>만들기 수업</dt><dd>토요일 14:00, 여섯 명까지</dd></div></dl></div></section>
+</main>
+<footer><p class="logo">바람골</p><p class="fine">공방 담양 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash</p></footer>
+<script src="dict.js?v=20261228"></script><script src="i18n.js?v=20261228"></script><script src="kit.js?v=20261228"></script><script src="app.js?v=20261228"></script>
+<script src="../vendor/tour.js?v=26a"></script></body></html>

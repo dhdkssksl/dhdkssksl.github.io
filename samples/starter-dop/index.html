@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko" data-site="starter-dop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서이든 촬영감독 (STARTER 샘플)</title>
+<meta name="description" content="화면에서 직접 초점을 맞추는 촬영감독 포트폴리오 사이트. 조리개를 열고 장면을 골라 봐요. (가상 브랜드 샘플)">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="서이든 촬영감독 (STARTER 샘플)">
+<meta property="og:title" content="서이든 촬영감독 (STARTER 샘플)">
+<meta property="og:description" content="화면에서 직접 초점을 맞추는 촬영감독 포트폴리오 사이트. 조리개를 열고 장면을 골라 봐요. (가상 브랜드 샘플)">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/starter-dop/thumb.jpg">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2317181a'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23e9ff5c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="kit.css?v=20261228"><link rel="stylesheet" href="style.css?v=20261228">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<p class="sample">오안나니 <b>STARTER 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
+<main id="main">
+<section class="finder"><h1 class="sr">서이든, 촬영감독</h1><canvas id="view" tabindex="0" role="img" aria-label="카메라 화면. 누른 곳에 초점이 맞아요."></canvas>
+ <div class="hud"><header class="top"><a class="logo" href="#main">서이든 <span>촬영감독</span></a><p class="rec"><i></i><span id="tc">00:00:00:00</span></p><nav id="nav" aria-label="주 메뉴"><a href="#work">장면</a><a href="#lens">렌즈</a><a href="#me">사람</a><a href="#sheet">같이 찍기</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+ <i class="c a"></i><i class="c b"></i><i class="c d"></i><i class="c e"></i>
+ <div class="ret" id="ret" aria-hidden="true"></div>
+ <p class="pen p1"><span>여기를<br>눌러 봐요</span><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M6 14C40 6 84 16 104 62M104 62l-22-12M104 62l4-26"/></svg></p>
+ <div class="ap"><label><span>조리개</span><output id="fo"></output><input id="fs" type="range" min="0" max="6" step="0.01" value="0.2"></label></div>
+ <div class="dist" aria-hidden="true"><div id="tape"></div><b id="dm"></b></div>
+ <p class="slate" id="slate" aria-live="polite"></p>
+ <div class="film" role="group" aria-label="장면 고르기"></div></div></section>
+
+<section class="say"><p>초점을 맞추는 건 <br>무엇을 <span class="ring">흐리게 둘지<svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M24 50C20 14 120 2 190 8s104 30 88 54-120 28-190 18S4 60 40 28"/></svg></span> 정하는 일이에요.</p></section>
+
+<section class="work" id="work"><h2>장면</h2><div class="wl"></div></section>
+
+<section class="lens" id="lens"><div class="lw"><img src="img/desert.webp" id="lz" alt="붉은 바위 기둥이 늘어선 사막" width="1800" height="1192" loading="lazy"><p class="mm"><b id="mm">24</b>mm</p><p class="pen lp" id="ln"></p></div><label class="lr"><span>렌즈를 바꿔 보세요</span><input id="lf" type="range" min="24" max="135" value="24" aria-label="초점거리"></label></section>
+
+<section class="me" id="me"><div><h2>서이든</h2><p class="pen">(가상 인물이에요)</p></div><div><p>해 뜨기 40분 전과 해 진 뒤 20분에 일을 가장 많이 합니다. 광고, 뮤직비디오, 짧은 다큐멘터리를 찍어요. 조명은 적게 쓰고, 기다리는 시간을 길게 씁니다.</p><dl><div><dt>장비</dt><dd>직접 가진 카메라 2대, 단렌즈 6개. 나머지는 빌려요.</dd></div><div><dt>팀</dt><dd>포커스풀러 1명, 조명 2명과 주로 움직여요.</dd></div><div><dt>안 하는 일</dt><dd>동의 없이 사람을 찍는 일.</dd></div></dl></div></section>
+
+<section class="sheet" id="sheet"><form id="sf"><header><h2>콜시트</h2><p>촬영 제안서를 겸해요. 아직 모르는 칸은 비워 두세요.</p></header><div class="gr"><label class="fd w2"><span>작품 제목(가제)</span><input type="text" id="s1" name="p" required data-n="작품 제목"></label><label class="fd"><span>촬영일</span><input type="date" id="s2" name="d"></label><label class="fd"><span>며칠</span><select id="s3" name="l"><option>하루</option><option>이틀</option><option>사흘 이상</option><option>아직 몰라요</option></select></label><label class="fd"><span>종류</span><select id="s4" name="k"><option>광고</option><option>뮤직비디오</option><option>다큐멘터리</option><option>단편영화</option><option>그 밖</option></select></label><label class="fd"><span>부르는 시각</span><select id="s5" name="c"><option>해 뜨기 전</option><option>오전</option><option>오후</option><option>해 질 무렵</option><option>밤</option></select></label><label class="fd"><span>보내는 분</span><input type="text" id="s6" name="n" required data-n="보내는 분"></label><label class="fd"><span>연락처</span><input type="tel" id="s7" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><label class="fd w4"><span>한 줄로 말하면 어떤 장면인가요</span><textarea id="s8" name="m"></textarea></label></div><div class="sb"><button class="btn">딱, 보내기</button><p class="err" role="status"></p></div></form></section>
+</main>
+<footer><p>000-0000-0000 (가상) · hello@example.com</p><p>가상 인물·브랜드 샘플 · 제작 오안나니 · 사진 Unsplash</p></footer>
+<script src="dict.js?v=20261228"></script><script src="i18n.js?v=20261228"></script><script src="kit.js?v=20261228"></script><script src="app.js?v=20261228"></script>
+<script src="../vendor/tour.js?v=26a"></script></body></html>
