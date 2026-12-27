@@ -234,9 +234,10 @@ html:not(.has-cursor) .cursor{display:none}
 .st-on{background:var(--y);color:#111}.st-soon{background:#fff;color:#111}
 /* news + quick */
 .nv-g{display:grid;grid-template-columns:1.1fr 1fr;gap:60px}
-.nv-tabs{display:flex;align-items:center;gap:24px;margin-bottom:20px}
+.nv-h{display:flex;align-items:center;gap:24px;margin-bottom:20px}
+.nv-tabs{display:flex;align-items:center;gap:24px}
 .nv-tabs button{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.05em;color:#757575}.nv-tabs button.on{color:#111}
-.nv-plus{margin-left:auto;width:40px;height:40px;border:1px solid #111;display:grid;place-items:center}
+.nv-plus{margin-left:auto;flex:none;width:40px;height:40px;border:1px solid #111;display:grid;place-items:center}
 .nv-list{border-top:2px solid #111}.nv-list a{display:flex;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .nv-list a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nv-list time{flex:none;color:var(--mut);font:500 14px var(--en)}.nv-list a:hover span{text-decoration:underline}
 .nv-r h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.05em;margin-bottom:20px}

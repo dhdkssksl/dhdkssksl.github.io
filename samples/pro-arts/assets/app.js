@@ -45,7 +45,8 @@ if($('#cal')){let y=T0.getFullYear(),m=T0.getMonth(),sel=ymd(T0);
 /* home: now on sale + news */
 if($('#nowT')){$('#nowT').innerHTML=P.filter(p=>status(p)!=='종료').sort((a,b)=>a.s-b.s).slice(0,8).map(card).join('')}
 if($('#nvList')){const draw=c=>{$('#nvList').innerHTML=NEWS.filter(n=>n.c===c||(c==='공지'&&n.c!=='대관')).slice(0,4).map(n=>`<li><a href="news.html?id=${n.id}"><span>[${n.c}] ${esc(n.t)}</span><time>${n.date}</time></a></li>`).join('')};
- $$('#nvTabs button').forEach(b=>b.onclick=()=>{$$('#nvTabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});draw(b.dataset.c)});draw('공지')}
+ const tabs=$$('#nvTabs button'),pick=b=>{tabs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});$('#nvPanel').setAttribute('aria-labelledby',b.id);draw(b.dataset.c)};
+ tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(tabs[n]);tabs[n].focus()}});draw('공지')}
 
 /* performances list */
 if($('#pGrid')){const qs=new URLSearchParams(location.search);let g=qs.get('g')||'',v='',st='',q='';
