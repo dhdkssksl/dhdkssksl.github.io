@@ -13,7 +13,7 @@ const CS = ['신규', '상담 중', '견적 발송', '계약', '보류', '종료
 const PS = ['계약', '제작 중', '검수 중', '고객 검수', '납품 완료', '유지보수', '중단'], PS_ACTIVE = PS.slice(0, 4);
 const PLANS = ['미정', 'STARTER', 'BUSINESS', 'PROFESSIONAL', 'E-COMMERCE', 'ENTERPRISE'];
 const CHANNELS = ['문자', '전화', '소개', '홈페이지', '기타'];
-const PAYS = [['계약금 50%', 0.5], ['중도금 30%', 0.3], ['잔금 20%', 0.2]];
+const PAYS = [['계약금 50%', 0.5], ['잔금 50%', 0.5]]; // 전 플랜 공통
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -198,7 +198,7 @@ function newConsult() {
 function newProject(from) {
  const now = new Date().toISOString();
  const p = { id: uid(), created: now, updated: now, name: from ? (from.name || '고객') + ' 홈페이지' : '', client: from ? from.name : '', phone: from ? from.phone : '', plan: from && from.plan !== '미정' ? from.plan : 'STARTER', amount: 0,
-  pays: (from?.plan==='STARTER' ? [['계약금 50%'],['잔금 50%']] : PAYS).map(([label]) => ({ label, amount: 0, due: '', paid: '' })), status: '계약', start: ymd(), due: '', preview: '', care: 0, memo: '', consultId: from ? from.id : '' };
+  pays: PAYS.map(([label]) => ({ label, amount: 0, due: '', paid: '' })), status: '계약', start: ymd(), due: '', preview: '', care: 0, memo: '', consultId: from ? from.id : '' };
  db.projects.unshift(p); touch(p);
  if (from) { from.projectId = p.id; if (from.status !== '계약') from.status = '계약'; touch(from); }
  return p;
@@ -396,16 +396,13 @@ function projectForm(p) {
    field(p, 'memo', '메모', { multi: true, rows: 5, hint: '요구 사항, 수정 요청, 납품물 등' })),
   tracking(p),el('div', { class: 'item' }, el('h3', { text: '금액 · 입금 (계좌이체)' }),
    field(p, 'amount', '총 계약 금액 (원)', { money: true, after: updSum }),
-   btn('플랜 기준 분납액 계산', () => {
+   btn('계약금 · 잔금 50 / 50 계산', () => {
     if (!p.amount) return alert('총 계약 금액을 먼저 넣어 주세요.');
-    const starter = p.plan === 'STARTER';
-    const parts = starter ? [['계약금 50%',.5],['잔금 50%',.5]] : PAYS;
-    if (p.plan === 'ENTERPRISE' || p.plan === '미정') return alert('분납 조건을 협의한 뒤 금액을 직접 입력해 주세요.');
     if (p.pays.some(x=>x.paid)) return alert('입금 내역이 있어 자동 재계산할 수 없어요.');
-    if (p.pays.length !== parts.length && p.pays.some(x=>x.due)) return alert('예정일을 확인하고 기존 일정을 비운 뒤 계산해 주세요.');
-    if (!confirm((starter?'50 / 50':'50 / 30 / 20')+'으로 금액을 다시 계산할까요?')) return;
-    p.pays = parts.map(([label],i)=>({label,amount:0,due:p.pays[i]?.due||'',paid:''}));
-    let rest = p.amount; p.pays.forEach((x, i) => { x.amount = i === p.pays.length - 1 ? rest : Math.round(p.amount * parts[i][1]); rest -= x.amount; });
+    if (p.pays.length !== PAYS.length && p.pays.some(x=>x.due)) return alert('예정일을 확인하고 기존 일정을 비운 뒤 계산해 주세요.');
+    if (!confirm('50 / 50으로 금액을 다시 계산할까요?')) return;
+    p.pays = PAYS.map(([label],i)=>({label,amount:0,due:p.pays[i]?.due||'',paid:''}));
+    let rest = p.amount; p.pays.forEach((x, i) => { x.amount = i === p.pays.length - 1 ? rest : Math.round(p.amount * PAYS[i][1]); rest -= x.amount; });
     touch(p); drawPays();
    }), payBox, sumLine),
   el('div', { class: 'row3' },
