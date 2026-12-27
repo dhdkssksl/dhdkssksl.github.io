@@ -250,3 +250,42 @@ a.logo::before{content:"";display:block;flex:none;width:clamp(40px,5vw,54px);bac
 html:lang(ko) a.logo::before{width:clamp(114px,37vw,180px);aspect-ratio:1024/285;background-size:100.000000% auto;background-position:0 99.920064%}
 html:lang(ko) a.logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ft a.logo::before{filter:grayscale(1) invert(1) brightness(1.6)}
+
+/* Keep the truck in view beyond the tracking form. */
+html .hero.freight{position:relative;isolation:isolate;background:#0a1019;padding:clamp(65px,7.5vw,112px) 0}
+.freight .hg{position:relative;display:block}
+.freight .lead{color:#e3e7ec;max-width:540px}
+.freight .note{color:#b8c0cb;margin-top:8px}
+.freight .tq input{background:#121820ed;border-color:#65717e}
+.freight .tq input::placeholder{color:#b8c0cb}
+.freight .road-scene,.freight::after{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.freight .road-scene{width:94%;max-width:none;left:34%;height:100%;object-fit:cover;object-position:30% 64%}
+.freight::after{content:"";background:linear-gradient(90deg,#0a1019 34%,rgba(10,16,25,.91) 41%,rgba(10,16,25,.10) 58%,transparent 80%)}
+.freight .hg>div{width:calc(50% - 20px)}
+:lang(en) .freight h1{font-size:clamp(38px,4.25vw,58px)}
+:lang(zh) .freight h1{line-height:1.22}
+@media (max-width:960px){
+ .freight .hg>div{width:55%}
+ .freight .road-scene{left:41%;width:100%;object-position:12% 65%}
+ .freight::after{background:linear-gradient(90deg,#0a1019 41%,rgba(10,16,25,.78) 50%,transparent 68%)}
+}
+@media (max-width:760px){
+ html .hero.freight{padding:38px 0 clamp(200px,55vw,345px)}
+ .freight .hg>div{width:100%}
+ .freight .road-scene,.freight::after{top:auto;width:100%;height:clamp(254px,69vw,424px);left:0;object-position:4% 68%}
+ .freight::after{background:linear-gradient(#0a1019,transparent 42%)}
+ .freight h1{font-size:clamp(38px,9.6vw,54px)}
+ :lang(en) .freight h1{font-size:clamp(25px,8vw,46px)}
+ .freight .lead{font-size:16px}
+ .freight .tq input::placeholder{font-family:sans-serif;font-size:14px}
+ .freight .tq{flex-direction:row;gap:6px;margin-top:20px}
+ .freight .tq input{width:0;padding-inline:10px;text-overflow:ellipsis}
+ .freight .tq .btn{width:auto;padding-inline:17px}
+ .freight .tq input,.freight .tq .btn{height:50px}
+}
+.ship-modes li{padding:0 0 22px;overflow:hidden}
+.ship-modes img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:20px}
+.ship-modes h3,.ship-modes p{padding-inline:20px}
+.dark .nw{width:min(100%,475px);margin:auto}
+@media(max-width:600px){.ship-modes img{aspect-ratio:2/1}}
+
