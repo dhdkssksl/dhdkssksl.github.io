@@ -14,13 +14,13 @@
 <meta name="theme-color" content="#b9d3e2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230c2a3f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23dff2fb'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="kit.css?v=20261228"><link rel="stylesheet" href="style.css?v=20261228">
+<link rel="stylesheet" href="kit.css?v=20261228"><link rel="stylesheet" href="style.css?v=20261229">
 <link rel="stylesheet" href="../vendor/brand-28.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="sample">오안나니 <b>ENTERPRISE 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
-<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-28.webp" alt=""><span class="brand-name">투명각</span></a><nav id="nav" aria-label="주 메뉴"><a href="#clear">투명한 까닭</a><a href="#cuts">얼음 네 가지</a><a href="#melt">녹는 시간</a><a href="#plan">주간 납품</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-28.webp" alt=""><span class="brand-name">투명각</span></a><nav id="nav" aria-label="주 메뉴"><a href="#clear">투명한 까닭</a><a href="#cuts">얼음 네 가지</a><a href="#melt">녹는 시간</a><a href="#plan">주간 납품</a><a href="#desk">납품 장부</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
 <main id="main">
 <section class="hero"><canvas id="frost" role="img" aria-label="성에 낀 유리 너머의 차가운 음료. 문지르면 닦여요."></canvas><h1 class="sr">투명각, 투명 얼음 제조소</h1><div class="ht"><p>유리창을 문질러 보세요.<br>가만두면 다시 얼어요.</p><div class="row"><button class="btn" id="wipe">한 번에 닦기</button><button class="btn ln" id="frz">다시 얼리기</button></div></div><p class="tp" aria-hidden="true"><b id="tc">-8.0</b>°C</p></section>
 
@@ -32,7 +32,11 @@
 
 <section class="plan" id="plan"><h2>이번 주 얼음</h2><p class="lead">가게마다 바쁜 요일이 달라요. 요일별로 상자 수를 정하면 새벽 5시 전에 냉동고까지 넣어 드려요.</p><div class="wk scroll"><table id="wt"></table></div><div class="pt"><p id="ps" aria-live="polite"></p><b id="pp"></b></div>
  <form id="pf"><label class="fd"><span>가게 이름</span><input type="text" id="p1" name="n" required data-n="가게 이름"></label><label class="fd"><span>연락처</span><input type="tel" id="p2" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><label class="fd"><span>냉동고 크기</span><select id="p3" name="f"><option>100L 아래</option><option>100~300L</option><option>300L 위</option><option>아직 없어요</option></select></label><button class="btn">납품 상담 받기</button><p class="err" role="status"></p></form></section>
+
+<section class="desk" id="desk"><div class="dh"><h2>한 장부,<br>세 사람</h2><p class="lead">가게, 배송 기사, 제조소가 같은 장부를 봐요. 보이는 것과 고칠 수 있는 것은 맡은 일마다 달라요. 한쪽에서 바꾸고 다른 탭을 열어 보세요.</p></div>
+ <div class="dt" id="dt" role="tablist" aria-label="맡은 일 고르기"><button type="button" role="tab" id="d0" aria-controls="dp">가게</button><button type="button" role="tab" id="d1" aria-controls="dp">배송 기사</button><button type="button" role="tab" id="d2" aria-controls="dp">제조소<i id="dn" data-ko></i></button></div>
+ <div class="dp" id="dp" role="tabpanel" tabindex="0"></div><div class="df"><p id="ds" role="status"></p><button type="button" class="dk-u" id="dr">처음 상태로</button></div><p class="fine">샘플이라 이 브라우저에만 저장돼요. 가게 이름과 숫자는 모두 예시예요.</p></section>
 </main>
 <footer><p class="logo">투명각</p><p class="fine">제조소 인천 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash</p></footer>
-<script src="dict.js?v=20261228"></script><script src="i18n.js?v=20261228"></script><script src="kit.js?v=20261228"></script><script src="app.js?v=20261228"></script>
+<script src="dict.js?v=20261229"></script><script src="i18n.js?v=20261228"></script><script src="kit.js?v=20261228"></script><script src="app.js?v=20261229"></script><script src="desk.js?v=20261229"></script>
 <script src="../vendor/tour.js?v=26a"></script></body></html>
