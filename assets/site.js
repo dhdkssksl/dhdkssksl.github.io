@@ -279,6 +279,7 @@ if($('#form'))$('#form').addEventListener('submit',async e=>{
  e.preventDefault();const ok=$('#ok'),btn=$('#f-send');ok.classList.add('show');
  const n=$('#f-name').value.trim(),t=$('#f-tel').value.trim();
  if(!n||!t){ok.textContent='이름과 연락처를 입력해 주세요.';return;}
+ if(!/^[\d\s()+.-]+$/.test(t)||!/^\d{8,15}$/.test(t.replace(/\D/g,''))){ok.textContent='연락처를 숫자로 정확히 입력해 주세요. 예) 010-0000-0000';$('#f-tel').focus();return;}
  if(!$('#f-agree').checked){ok.textContent='개인정보 수집 및 이용에 동의해 주세요.';return;}
  const typ=document.querySelector('input[name=type]:checked').value,bud=document.querySelector('input[name=bud]:checked').value,when=$('#f-when').value.trim()||'-',ref=$('#f-ref').value.trim()||'-',opt=$('#f-opt').value,msg=[attachedNote,$('#f-msg').value.trim()].filter(Boolean).join('\n')||'-';
 
