@@ -168,3 +168,42 @@ button:enabled:hover{filter:brightness(.94)}
 .track progress{width:100%;height:12px;accent-color:var(--accent)}
 .shareTools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 #crm .grid+h3{margin-top:24px}
+
+/* 사이트 편집 도우미 */
+.oa-assist{background:#fff;border:1px solid #d6dee9;border-radius:16px;margin:14px 0 20px;overflow-wrap:anywhere}
+.oa-assist>summary{font-weight:750;padding:15px 18px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.oa-assist>summary span{color:var(--accent);font-size:21px}
+.oa-assist>summary small{margin-left:auto;color:#44634d;background:#edf5ee;border-radius:20px;padding:4px 9px;font-size:12px}
+.oa-assist>summary:after{content:'＋'}
+.oa-assist[open]>summary:after{content:'−'}
+.oa-inner{padding:0 18px 14px}
+.oa-inner p,.oa-guide{font-size:14px;color:var(--sub);margin:0 0 10px}
+#oaAsk{padding:10px;border:1px solid #a7b6ca;border-radius:12px}
+#oaAsk:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px #d4e6ff}
+#oaPrompt{padding:4px 6px;border:0;outline:none;min-height:60px;display:block;line-height:1.5}
+.oa-actions,#oaExamples,#oaMore{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.oa-actions{justify-content:flex-end}
+.oa-assist button{font-size:14px;padding:8px 13px}
+.oa-assist button[type=submit],.oa-assist .oa-accept{background:var(--accent);color:white}
+.oa-assist button[type=button]:not(.oa-accept){background:#f6f4f0;color:#423c36;border-color:#e6e2db}
+.oa-assist button:hover{filter:brightness(.92)}
+#oaExamples,#oaMore{margin:10px 0}
+#oaExamples button,#oaMore button{font-size:13px;min-height:38px;font-weight:500;text-align:left}
+#oaReply{background:#faf8f5;border-radius:10px;padding:14px;margin:12px 0;font-size:15px;scroll-margin-block:80px 112px;white-space:pre-wrap}
+#oaReply strong{display:block;margin:4px 0}
+#oaReply del,#oaReply ins{display:block;padding:6px 10px;border-radius:6px;margin-bottom:5px;text-decoration:none}
+#oaReply del{color:#714631;background:#f9ebe5}
+#oaReply ins{color:#16502e;background:#e6f2e8}
+#oaReply .oa-actions{margin-top:12px}
+.oa-guide{margin:0}.oa-guide summary{cursor:pointer;padding:6px 0}
+@media(max-width:540px){
+ .oa-inner{padding:0 10px 10px}.oa-assist>summary{padding:12px 10px;font-size:15px;gap:5px}
+ .oa-assist>summary small{font-size:11px;padding:3px 6px}
+ #oaExamples{display:grid;grid-template-columns:1fr 1fr}
+ #oaExamples button{text-align:center;min-height:44px}
+ .oa-assist button{padding:8px 10px}
+ #oaReply{padding:10px}
+}
+.oa-match{padding:12px 0;border-top:1px solid var(--line);margin-top:8px}
+.oa-match p{max-height:9em;overflow:auto}
+#oaReply .oa-match button{background:#e6efff;color:#124ea8;border-color:#bad2fc}
