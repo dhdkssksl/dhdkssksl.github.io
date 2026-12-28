@@ -62,7 +62,8 @@ if($('#hT'))tabs($('#hT'),k=>$$('#hP .cc').forEach(c=>c.hidden=c.dataset.g!==k))
 if($('#fP')){let g='all';const h=location.hash.slice(1);if(['kids','teen','adult','jp'].includes(h))g=h;
  const run=()=>{const lv=$('#fL').value,s=$('#fS').checked;let n=0;$$('#fP .cc').forEach(c=>{const ok=(g==='all'||c.dataset.g===g)&&(!lv||c.dataset.lv===lv)&&(!s||!c.querySelector('.full'));c.hidden=!ok;if(ok)n++});
   $('#fC').textContent=`${n}개 반`;$('#fE').hidden=n>0;$$('#fG .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))};
- $('#fG').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){g=b.dataset.g;run()}});$('#fL').onchange=run;$('#fS').onchange=run;run()}
+ $('#fG').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){g=b.dataset.g;run()}});$('#fL').onchange=run;$('#fS').onchange=run;run();
+ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['kids','teen','adult','jp'].includes(h)){g=h;run()}})}
 /* 레벨 테스트 */
 if($('#qz')){const Q=[
  ['빈칸에 알맞은 말은? — "She ___ a student."',['is','are','am'],0],
