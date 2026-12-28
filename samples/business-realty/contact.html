@@ -89,6 +89,6 @@ $('#cf').addEventListener('submit',e=>{e.preventDefault();const n=$('#c-name'),t
  if(!ok){$('.bad').scrollIntoView({behavior:'smooth',block:'center'});return}if(!$('#c-ag').checked){say('동의가 필요해요','개인정보 수집 · 이용에 동의해 주세요.');return}
  say('상담 신청이 접수되었어요 (예시)',`${n.value.trim()}님, ${m==='sell'?'매물 의뢰':'집 구하기'} 상담을 신청하셨어요.<br>오늘 안에 ${t.value}로 연락드릴게요.<br><small>샘플 사이트라 실제로 전송되지는 않아요.</small>`);e.target.reset();setM(m);$('#pick').hidden=true})})();
 </script>
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 </body>
 </html>

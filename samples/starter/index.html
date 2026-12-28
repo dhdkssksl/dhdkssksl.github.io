@@ -252,7 +252,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('open')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('open')});
 }
 </script>
-<script src="../vendor/mobile.js?v=20261217" defer></script>
+<script src="../vendor/mobile.js?v=20261229a" defer></script>
 <script>/* 원데이 클래스 자리 (예시) */
 (()=>{const d=document.getElementById('ocD');if(!d)return;const W='일월화수목금토';const t=new Date();
 const days=[];for(let k=1;days.length<4&&k<14;k++){const x=new Date(t);x.setDate(t.getDate()+k);if([2,4,6,0].includes(x.getDay()))days.push(x)}
