@@ -289,3 +289,15 @@ html .hero.freight{position:relative;isolation:isolate;background:#0a1019;paddin
 .dark .nw{width:min(100%,475px);margin:auto}
 @media(max-width:600px){.ship-modes img{aspect-ratio:2/1}}
 
+
+/* Operations photos on the four network metrics */
+.dark .two > div > .stats > li {
+  background: linear-gradient(90deg,rgba(10,10,10,.94),rgba(10,10,10,.76) 55%,rgba(10,10,10,.23)),
+    linear-gradient(0deg,rgba(10,10,10,.72),transparent 65%),
+    var(--metric-photo) center / cover no-repeat #1d1d1d;
+}
+.dark .two .stats li:nth-child(1){--metric-photo:url("../img/pack.webp")}
+.dark .two .stats li:nth-child(2){--metric-photo:url("../img/wh.webp")}
+.dark .two .stats li:nth-child(3){--metric-photo:url("../img/box.webp")}
+.dark .two .stats li:nth-child(4){--metric-photo:url("../img/truck.webp")}
+.dark .two .stats li p{color:#eee}
