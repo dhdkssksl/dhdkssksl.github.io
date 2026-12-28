@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="../images/favicon-oannani.png?v=2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:dark;--bg:#121110;--paper:#1b1a18;--ink:#f2eee7;--mut:#a6a095;--mut2:#77726a;--line:#2e2b27;--or:#ff4d1f;--or2:rgba(255,77,31,.22);--kk:#fee500}
+:root{color-scheme:dark;--bg:#121110;--paper:#1b1a18;--ink:#f2eee7;--mut:#a6a095;--mut2:#a49c92;--line:#2e2b27;--or:#ff4d1f;--or2:rgba(255,77,31,.22);--kk:#fee500}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.6;letter-spacing:-.015em;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .wrap{width:min(1280px,100% - 48px);margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:10px;font-weight:700;font-size:15px;transition:transform .2s,background .2s,color .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.b-or{background:var(--or);color:#fff}.b-or:hover{background:#e83f12}
+.b-or{background:var(--or);color:#121110}.b-or:hover{background:#ff7957}
 .b-ink{background:#121110;color:#fff}.b-ink:hover{background:#000}
 .b-ln{border:1.5px solid var(--ink)}.b-ln:hover{background:var(--ink);color:#121110}
 .b-phone{background:#fafafa;color:#191600}
@@ -80,11 +80,11 @@ header.on{border-color:var(--line)}
 .item .go i{font-style:normal;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
 .item:hover .go i{background:var(--or);border-color:var(--or);color:#fff;transform:rotate(-45deg)}
 /* cta */
-.cta{margin:130px 0 0;background:var(--or);color:#fff;border-radius:22px;padding:clamp(34px,5vw,64px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.cta{margin:130px 0 0;background:var(--or);color:#121110;border-radius:22px;padding:clamp(34px,5vw,64px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
 .cta h2{font-size:clamp(30px,4.4vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.05em}
-.cta p{margin-top:14px;font-size:15.5px;color:rgba(255,255,255,.86)}
+.cta p{margin-top:14px;font-size:15.5px;color:inherit}
 .cta .bt{display:flex;gap:10px;flex-wrap:wrap}
-.cta .b-ln{border-color:#fff}.cta .b-ln:hover{background:#fff;color:var(--or)}
+.cta .b-ln{border-color:#121110;color:#121110}.cta .b-ln:hover{background:#fff;color:#121110}
 /* footer */
 footer{padding:100px 0 40px;font-size:13.5px;color:var(--mut)}
 footer .big{font-size:clamp(60px,15vw,230px);font-weight:900;letter-spacing:-.07em;line-height:.85;color:var(--ink);margin-bottom:50px;white-space:nowrap}
@@ -142,7 +142,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <body>
 <header id="hd">
  <div class="wrap nav">
-  <a class="logo" href="../" aria-label="오안나니 홈"><img src="../images/logo-oannani.png" alt="" width="32" height="32"><span>오안나니<small>O ANNANI</small></span></a>
+  <a class="logo" href="../"><img src="../images/logo-oannani.png" alt="" width="32" height="32"><span>오안나니<small>O ANNANI</small></span></a>
   <nav class="links" aria-label="플랜별 샘플"><a href="#starter">STARTER</a><a href="#business">BUSINESS</a><a href="#professional">PROFESSIONAL</a><a href="#e-commerce">E-COMMERCE</a><a href="#enterprise">ENTERPRISE</a><a href="../pricing.html">가격 안내</a></nav>
   <a class="btn b-or" href="../contact.html">상담 신청</a>
   <details id="sampleMenu">

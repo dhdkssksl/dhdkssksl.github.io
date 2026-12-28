@@ -25,7 +25,7 @@
 <div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(190,000원~)</span></b><span class="s-t">으로 만든 5페이지 부동산 중개 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
 <header>
  <div class="wrap nav">
-  <a class="logo" href="index.html" aria-label="채움 부동산 홈"><img class="mk" src="img/logo.png" alt="" width="160" height="160"><span><b>채움 부동산</b><small>REAL ESTATE OFFICE</small></span></a>
+  <a class="logo" href="index.html"><img class="mk" src="img/logo.png" alt="" width="160" height="160"><span><b>채움 부동산</b><small>REAL ESTATE OFFICE</small></span></a>
   <nav class="gnb" aria-label="주 메뉴"><a href="listings.html">매물 찾기</a><a href="area.html" aria-current="page">동네 정보</a><a href="service.html">중개 서비스</a><a href="contact.html">상담 · 의뢰</a></nav>
   <div class="hact"><a class="tel" href="tel:020000000"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>02-000-0000</a><a class="btn b-ac" href="contact.html">집 내놓기 · 구하기</a></div>
   <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
@@ -53,7 +53,7 @@
   </div>
   <div class="ar-t rv d1">
    <div class="atabs" role="tablist" aria-label="생활 정보 분류"><button type="button" role="tab" id="at-traffic" aria-controls="ap" aria-selected="true" data-k="traffic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M8 16l-1 4h10l-1-4"/></svg>교통</button><button type="button" role="tab" id="at-school" aria-controls="ap" aria-selected="false" data-k="school"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c2.5 2 7.5 2 10 0v-5"/></svg>학교</button><button type="button" role="tab" id="at-life" aria-controls="ap" aria-selected="false" data-k="life"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>생활</button><button type="button" role="tab" id="at-park" aria-controls="ap" aria-selected="false" data-k="park"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l-6 8h4l-4 6h12l-4-6h4z"/><path d="M12 17v4"/></svg>공원</button></div>
-   <div id="ap" role="tabpanel" aria-labelledby="at-traffic" aria-live="polite"><ol class="al"></ol></div>
+   <div id="ap" role="tabpanel" tabindex="0" aria-labelledby="at-traffic" aria-live="polite"><ol class="al"></ol></div>
   </div>
  </div>
 </section>
@@ -87,11 +87,11 @@
 
 <script src="assets/app.js?v=1"></script>
 <script>window.AREA={"traffic": {"n": "교통", "items": [["○○역 (2호선)", "도보 5분"], ["○○역 (신분당선)", "도보 9분"], ["광역버스 정류장", "도보 2분"], ["○○IC", "차로 7분"]], "pins": [[120, 180], [400, 120], [230, 300], [520, 300]]}, "school": {"n": "학교", "items": [["○○초등학교", "도보 6분 · 배정 예시"], ["○○중학교", "도보 10분"], ["○○고등학교", "도보 12분"], ["○○동 학원가", "도보 8분"]], "pins": [[200, 120], [360, 200], [460, 90], [250, 300]]}, "life": {"n": "생활", "items": [["대형마트", "도보 7분"], ["○○전통시장", "도보 5분"], ["○○병원 (종합)", "차로 6분"], ["주민센터 · 도서관", "도보 4분"]], "pins": [[160, 250], [330, 150], [480, 230], [420, 320]]}, "park": {"n": "공원", "items": [["○○근린공원", "도보 3분"], ["○○천 산책로", "도보 6분 · 4km"], ["어린이 놀이터 6곳", "단지 내 · 주변"], ["○○산 둘레길", "도보 15분"]], "pins": [[90, 110], [300, 330], [450, 170], [540, 80]]}};
-(()=>{const bs=$$('.atabs button');const show=k=>{const a=AREA[k];bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+(()=>{const bs=$$('.atabs button');const show=k=>{const a=AREA[k];bs.forEach(b=>{const active=b.dataset.k===k;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1});
 $('#ap').setAttribute('aria-labelledby','at-'+k);$('#ap ol').innerHTML=a.items.map(([n,d],i)=>`<li data-i="${i}"><span class="pn num">${i+1}</span><div><b>${n}</b><small>${d}</small></div></li>`).join('');
 $('#pins').innerHTML=a.pins.map(([x,y],i)=>`<g class="pin" data-i="${i}" transform="translate(${x} ${y})"><path d="M0 0c-9-11-14-18-14-25a14 14 0 0 1 28 0c0 7-5 14-14 25z" fill="#14161b"/><text y="-21" text-anchor="middle" font-size="13" font-weight="700" fill="#c9ff5c">${i+1}</text></g>`).join('');
 $$('#ap li').forEach(li=>{const p=$(`.pin[data-i="${li.dataset.i}"]`);const on=v=>{p.classList.toggle('on',v);li.classList.toggle('on',v)};li.addEventListener('mouseenter',()=>on(true));li.addEventListener('mouseleave',()=>on(false))})};
-bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));$('.atabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.click();n.focus()});show('traffic')})();
+bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));$('.atabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.click();n.focus()});show('traffic')})();
 </script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 </body>
