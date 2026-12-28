@@ -1,0 +1,37 @@
+@font-face{font-family:Gasoek;src:url(fonts/gasoek-one-400-korean.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+3131-D7A3}
+@font-face{font-family:Gasoek;src:url(fonts/gasoek-one-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+20-2193}
+:root{--bg:#ffd45e;--ink:#2a120a;--acc:#2a120a;--line:#2a120a55;--p1:#ffe9a3;--p2:#7a3410;--field:#fff8;--r:14px;color-scheme:light}
+body{transition:background .7s}
+h1,h2,h3,.logo{font-family:Gasoek,"Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:-.03em}h2{font-size:clamp(36px,5.6vw,80px)}
+.top{position:absolute;z-index:12;left:0;right:0;display:flex;align-items:center;padding:14px max(4vw,16px)}.logo{font-size:30px}#nav{margin-left:auto;display:flex;font-weight:700}#nav a{padding:10px 14px}#nav a:hover{text-decoration:underline wavy 2px;text-underline-offset:6px}
+.hero{position:relative;height:calc(100svh - 34px);min-height:640px;max-height:1080px;overflow:hidden}
+.hero h1{position:absolute;left:0;right:0;top:2%;text-align:center;font-size:min(43vw,68svh);line-height:1;color:#fff;opacity:.94;white-space:nowrap}
+#pud{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hs{position:absolute;left:max(4vw,16px);bottom:44px;font-weight:800;font-size:clamp(19px,1.9vw,27px);line-height:1.4}
+.firm{position:absolute;right:max(4vw,16px);bottom:36px;width:min(300px,42vw);display:grid;gap:8px;--th:8px;--track:#fff;--thumb:var(--ink);--ts:34px}.firm span{display:flex;justify-content:space-between;font-weight:700}
+.btn{min-height:54px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800;font-size:17px}.btn:active{scale:.95 .9}
+.dial{padding:clamp(70px,9vw,140px) 0 0;text-align:center;overflow:hidden}.wheel{position:relative;width:min(1180px,190vw);aspect-ratio:2/1.06;left:50%;translate:-50% 0;margin-top:10px;padding-top:90px;overflow:hidden}
+.ring{position:absolute;inset:80px 0 auto;aspect-ratio:1;border-radius:50%;background:#fff;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.ring button{position:absolute;left:50%;top:50%;width:17%;height:17%;margin:-8.5%;display:grid;place-items:center;transition:scale .3s}.ring button:hover{scale:1.08}.ring svg{width:80%}.ring button[aria-pressed=true]{scale:1.25}
+.face{position:absolute;left:50%;top:41%;translate:-50% 0;width:min(400px,78vw)}.face h3{font-size:clamp(40px,5vw,66px)}.face p{margin-top:10px}.face .fp{font-weight:800;font-size:24px}.ar{display:flex;justify-content:center;gap:10px;margin-top:14px}.ar button{width:56px;height:56px;border-radius:50%;background:var(--bg);font-size:22px;font-weight:800}
+.how{background:#170d0a;color:#ffe7c4;display:grid;grid-template-columns:1fr 1.15fr;align-items:center}.how img{width:100%;height:100%;max-height:900px;object-fit:cover}.how>div{padding:clamp(56px,7vw,120px) clamp(18px,6vw,110px)}.how ol{margin-top:34px;display:grid;gap:20px;font-size:18px}.how b{display:block;font-size:21px;color:#fff}
+.box{padding:clamp(80px,10vw,150px) max(4vw,16px)}.bh{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px}.seg{display:flex;gap:6px;background:#fff7;padding:5px;border-radius:99px}.seg button{min-height:48px;padding:0 22px;border-radius:99px;font-weight:800}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.bx{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,70px);margin-top:40px;align-items:start}.tray{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:22px;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}.tray.six{grid-template-columns:repeat(3,1fr)}
+.tray button{aspect-ratio:1.1;border-radius:18px;background:#0000000d;display:grid;place-items:center;font-weight:700}.tray svg{width:74%;animation:pop .45s cubic-bezier(.3,1.9,.5,1)}@keyframes pop{from{transform:translateY(-40px) scale(.7,1.3)}}.tray button:disabled{cursor:default;color:var(--ink);opacity:.75}
+.bt{font-weight:600}.pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}.pick button{min-height:46px;padding:0 16px;border-radius:99px;background:#fff;font-weight:700;display:flex;align-items:center;gap:8px}.pick i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0003}.bsum{font-weight:800;font-size:22px;margin-bottom:20px}
+.shop{display:grid;grid-template-columns:1.15fr 1fr;background:#fff}.shop img{width:100%;height:100%;max-height:820px;object-fit:cover}.shop>div{padding:clamp(56px,6vw,100px) clamp(18px,5vw,90px)}dl{margin-top:30px}dl div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:16px 0;border-top:2px solid var(--ink)}dt{font-weight:800}
+footer{background:#fff;padding:40px max(4vw,16px) 110px}.fine{font-size:14px;margin-top:6px}
+.bud{position:fixed;z-index:20;left:max(1.6vw,10px);bottom:14px;display:flex;align-items:end;gap:4px;pointer-events:none;max-width:calc(100vw - 20px)}.bud button{pointer-events:auto}#bb{width:78px;transform-origin:50% 100%}#bb.go{animation:bo .7s}@keyframes bo{20%{transform:scale(1.25,.7)}45%{transform:scale(.85,1.2) skewX(6deg)}70%{transform:scale(1.08,.93) skewX(-4deg)}}#eye{transition:transform .15s}
+#bsay{background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:18px 18px 18px 4px;margin-bottom:34px}#bx{width:44px;height:44px;border-radius:50%;margin-bottom:32px;font-size:22px;background:#fff}
+@media(max-width:860px){#nav{display:none;position:absolute;top:62px;left:16px;right:16px;background:#fff;border-radius:22px;padding:12px;font-size:20px}#nav.on{display:grid}.menu{margin-left:auto}.hero h1{top:9%;font-size:52vw}
+.hs{bottom:150px;left:0;right:0;text-align:center}.firm{left:16px;right:16px;width:auto;bottom:18px;grid-template-columns:1fr auto;align-items:end}.how,.bx,.shop{grid-template-columns:minmax(0,1fr)}.how img,.shop img{height:74vw}.wheel{margin-top:0}.bud{max-width:78vw}#bb{width:62px}.face{top:42%;width:62vw}.face p{font-size:15px}.ring button{width:15%;height:15%;margin:-7.5%}.tray{padding:14px;gap:10px}}
+.lang{width:auto;min-height:44px;padding:4px 8px;font-size:14px;font-weight:600;border:0;background:transparent;color:inherit;cursor:pointer}.lang option{color:#111;background:#fff}
+@media(max-width:860px){.top .lang{margin-left:auto}.top .cartb,.top .menu{margin-left:0}}
+:lang(ja),:lang(zh){word-break:normal;line-break:strict}
+/* 언어별 제목 글꼴과 크기 */
+.logo{white-space:nowrap;flex:none}
+:is(h1,h2,h3,.logo):lang(ja){font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;font-weight:900;letter-spacing:-.02em}
+:is(h1,h2,h3,.logo):lang(zh){font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-weight:900;letter-spacing:-.02em}
+.hero h1{white-space:nowrap!important}.hero h1:lang(en){font-size:min(23.5vw,62svh);top:12%}.hero h1:lang(ja){font-size:min(30vw,62svh);top:8%}@media(max-width:860px){.hero h1:lang(en){font-size:24vw;top:18%}.hero h1:lang(ja){font-size:32vw;top:15%}}
+@media(max-width:360px){.top{gap:2px}.top .logo{font-size:18px}.top .lang{font-size:13px;padding:4px 0;flex:none}.top .cartb{font-size:14px;padding:0 4px}}
+@media(max-width:360px){.firm{font-size:13px}}
