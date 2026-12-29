@@ -1,0 +1,32 @@
+/* 물류 네트워크: 실제 표고 자료로 만든 입체 지형도와 간선 */
+.nmap{background:#0f1113;color:#ecebe6;padding:clamp(36px,5vw,72px) 0;overflow:hidden}
+.nm-g{display:grid;grid-template-columns:minmax(0,590px) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:center;justify-content:space-between}
+.nw{position:relative;width:auto}.nw>img,.nw>svg{display:block;width:100%;height:auto}.nw>svg{position:absolute;inset:0;overflow:visible}
+.rt path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .35s}
+.ra{stroke:#07080a;stroke-width:15;opacity:.6}.rb{stroke:#ff6a2c;stroke-width:5;opacity:.72}
+.rc{stroke:#ff6a2c;stroke-width:16;opacity:.34;stroke-dasharray:70 930}.rd{stroke:#ffe9d6;stroke-width:6.5;stroke-dasharray:46 954}
+.rc,.rd{stroke-dashoffset:1000;animation:run var(--t) linear infinite}.rv2{animation-direction:reverse;animation-delay:calc(var(--t)*-.45)}
+@keyframes run{to{stroke-dashoffset:0}}
+.nw.pick .rt:not(.on) .rb{opacity:.42}.nw.pick .rt:not(.on) :is(.rc,.rd){opacity:0}.nw.pick .rt.on .rb{opacity:1;stroke-width:7}
+.nw.off .rt path{animation-play-state:paused}
+.hb{position:absolute;width:48px;height:48px;margin:-24px;padding:0;border:0;background:none;color:#fff;cursor:pointer;z-index:1}
+.hb i{position:absolute;inset:15px;border-radius:50%;background:#0f1113;border:4px solid #ff6a2c;box-shadow:0 0 0 3px #0f1113b0,0 4px 14px #000;transition:inset .25s,background .25s}
+.hb span{position:absolute;width:max-content;top:50%;translate:0 -50%;display:grid;gap:1px;padding:6px 10px;border-radius:4px;background:#0f1113d9;white-space:nowrap;text-align:left;line-height:1.25;transition:background .25s,color .25s}
+.hb.r span{left:40px}.hb.l span{right:40px;text-align:right}.hb.b span{top:42px;left:50%;translate:-50% 0;text-align:center}.hb b{font-size:15px;letter-spacing:.02em}.hb em{font-style:normal;font-size:13px;color:#c9c7c0}
+.hb:hover i,.hb.on i{inset:11px;background:#ff6a2c}.hb.on{z-index:2}.hb.on span{background:#ff6a2c;color:#111}.hb.on em{color:#111}
+.hb:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:50%}
+.isl{position:absolute;z-index:0;margin:0;border:1px solid #ffffff3d;border-radius:4px;display:flex;align-items:end;justify-content:center;padding:0 2px 6px;font-size:12.5px;color:#c9c7c0;line-height:1.2;text-align:center}
+.nl{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff2e}.nl>li{border-bottom:1px solid #ffffff2e}
+.nl button{width:100%;min-height:64px;display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;padding:10px 4px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.nl button>span{color:#ff8a57;font-weight:600}.nl button b{font-size:19px;line-height:1.2}.nl button i{font-style:normal;color:#a9a8a2;font-size:14px}
+.nl button:hover b{color:#ff8a57}.nl button:focus-visible{outline:3px solid #ff8a57;outline-offset:-3px}
+.nl .on>button b{font-size:26px;letter-spacing:-.02em}.nl .on>button i{display:none}
+.nl div{padding:0 4px 20px 74px}.nl div p{margin:0 0 6px;font-size:14px;color:#a9a8a2}.nl ul{list-style:none;margin:0;padding:0}
+.nl ul li{display:grid;grid-template-columns:50px 1fr auto;gap:8px;padding:8px 0;border-top:1px solid #ffffff1c;font-size:15.5px}.nl ul li span:first-child{color:#ff8a57}
+.nf{margin:18px 0 0;font-size:13px;line-height:1.6;color:#a9a8a2}
+.isl:lang(en){padding:0}.isl:lang(en) span{position:absolute;top:calc(100% + 5px);right:0;white-space:nowrap}
+@media(max-width:960px){.nm-g{grid-template-columns:minmax(0,1fr)}.nw{max-width:640px;margin:0 auto;width:100%}}
+@media(max-width:600px){.nmap{padding-top:20px}.nw{width:auto;margin:0 -14px}.ra{stroke-width:20}.rb{stroke-width:8}.nw.pick .rt.on .rb{stroke-width:11}.rc{stroke-width:26}.rd{stroke-width:11}
+.hb i{inset:16px;border-width:3px}.hb:hover i,.hb.on i{inset:13px}.hb b{font-size:13px}.hb em{display:none}.hb span{padding:4px 7px}.hb.on em{display:block;font-size:12.5px}.hb.r span{left:36px}.hb.l span{right:36px}.hb.b span{top:38px}.hb.on em:lang(en){display:none}.isl{font-size:11px;padding:0}.isl span{position:absolute;top:calc(100% + 4px);right:0;text-align:right}.nl div{padding-left:4px}}
+@media(prefers-reduced-motion:reduce){.rc,.rd{display:none}.rt path,.hb *{transition:none}}
+@media(max-width:600px){.isl:lang(en) span{white-space:normal;left:0;font-size:10.5px}}
