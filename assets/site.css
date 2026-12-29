@@ -19,7 +19,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:10px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:transform .2s,background .2s,color .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.b-or{background:var(--or);color:#fff}.b-or:hover{background:#f05420}
+.b-or{background:var(--or);color:#15110e}.b-or:hover{background:#ff8559}
+.costNote a{text-decoration:underline;text-underline-offset:.2em}
+#telError:not(:empty){display:block;margin-top:8px;color:#ffb69d;font-size:14px;line-height:1.55}
+#f-tel[aria-invalid=true]{border-color:#ffb69d;outline:2px solid #ffb69d;outline-offset:2px}
+.fm :is(input,button){scroll-margin-block:100px}
 .b-ink{background:var(--ink);color:#121110}.b-ink:hover{background:#fff}
 .b-ln{border:1.5px solid var(--ink);background:transparent}.b-ln:hover{background:var(--ink);color:#121110}
 .b-phone{background:#fafafa;color:#191600}

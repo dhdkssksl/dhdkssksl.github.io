@@ -1,0 +1,39 @@
+/* 재넘이: 고도(h)와 계절로 기온을 어림하고, 능선 풍경과 옷차림을 함께 바꿉니다. 100m마다 0.65도 내려갑니다. */
+{const {$,$$,clamp,mix,won}=K;
+const SN=[['봄',12],['여름',27],['가을',15],['겨울',-1]],S={h:620,s:2,ch:620,cs:[0,0,1,0]};
+const c=$('#mt'),G=K.gl(c,`uniform vec2 R;uniform float t,h,cold;uniform vec4 S;
+float hs(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hs(i),hs(i+1.),f);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return ns(p)*.5+ns(p*2.1+3.)*.27+ns(p*4.3+9.)*.15+ns(p*8.7)*.08;}
+float rg(float x,float k){float a=0.,w=.5,f=1.;for(int i=0;i<6;i++){float q=n1(x*f+k*17.3+float(i)*3.1);a+=w*(1.-abs(q*2.-1.));w*=.48;f*=2.07;}return a;}
+void main(){float as=R.x/R.y;vec2 p=vec2(v.x*as,v.y);float up=(h-100.)/1800.;
+ vec3 top=S.x*vec3(.45,.68,.86)+S.y*vec3(.27,.6,.87)+S.z*vec3(.42,.63,.84)+S.w*vec3(.56,.66,.78),bot=S.x*vec3(.98,.88,.84)+S.y*vec3(.86,.95,.95)+S.z*vec3(1.,.83,.62)+S.w*vec3(.92,.92,.96);top=mix(top,top*.72,up*.6);
+ vec3 c=mix(bot,top,smoothstep(.3,1.,v.y+up*.12));vec2 sp=vec2(as*.68,.7+up*.08);float sd=length(p-sp);c+=vec3(1.,.8,.55)*(exp(-sd*5.)*.35+smoothstep(.052,.047,sd)*.6);
+ float cl=fb(vec2(p.x*1.5+t*.012,p.y*4.));c=mix(c,vec3(1.),smoothstep(.52,.8,cl)*.55*smoothstep(.45,.7,v.y));
+ vec3 near=S.x*vec3(.2,.34,.2)+S.y*vec3(.07,.27,.18)+S.z*vec3(.42,.19,.08)+S.w*vec3(.2,.25,.31),far=mix(bot,top,.45);
+ for(float i=0.;i<7.;i++){float d=i/6.;float sc=mix(.75,2.1,d*d);float amp=mix(.23,.17,d);float base=mix(.44,-.02,pow(d,.85))-up*mix(.05,.46,d*d)+(1.-d)*.02;float x=p.x*sc+i*5.7+up*.12*(1.+d);float r=rg(x,i)*amp*(1.+.25*(1.-d));float y=base+r;float a=v.y-y;float aa=1.5/R.y;
+  if(a<aa){float dep=-a;float s=(rg(x+.012,i)-rg(x-.012,i))*exp(-dep*22.);vec2 gp=vec2(x*5.+dep*3.,v.y*7.*sc);s+=(fb(gp+vec2(.10,.05))-fb(gp-vec2(.10,.05)))*.28*(1.-exp(-dep*16.));vec3 m=mix(far*.86,near,pow(d,1.25));float tx=ns(vec2(p.x*sc*26.,v.y*52.+i*9.));float tr=fb(vec2(x*7.,v.y*11.*sc));m*=.86+.3*tx*d+.25*tr*d;m*=1.+clamp(s*6.,-.3,.35)*(.4+.6*(1.-d*.5));
+   if(S.z>.1)m=mix(m,vec3(.8,.42,.12),S.z*d*.5*smoothstep(.45,.75,ns(vec2(x*16.,v.y*34.))));
+   float alt=h+(1.-d)*500.+r*1500.-dep*1900.;float sl=smoothstep(-2.,-9.,cold)*1.;float line=mix(2600.,250.,sl);float sn=smoothstep(line-220.,line+260.,alt+tr*420.-tx*160.)*smoothstep(-.5,.5,.4+s*5.+tr*.3);m=mix(m,mix(vec3(.93,.95,.99),far,.28*(1.-d)),sn*.95);m*=1.-sn*clamp(-s*3.4+.10+.22*(1.-tr),0.,.5)*vec3(1.,.86,.66)*(.45+.55*d);
+   float fg=exp(-dep*mix(6.,11.,d))*.0+smoothstep(.0,.3,dep)*mix(.62,.12,d);fg*=.65+.7*fb(vec2(p.x*1.7-t*.02*(1.+d),v.y*3.+i));m=mix(m,mix(bot,vec3(1.),.35),clamp(fg,0.,.9));c=mix(c,m,smoothstep(aa,-aa,a));}}
+ float fog=smoothstep(.35,.95,fb(vec2(p.x*1.1-t*.05,v.y*2.2+t*.01)))*smoothstep(.45,1.,up)*.3;c=mix(c,vec3(.95,.96,.98),fog);
+ float k=smoothstep(0.,-5.,cold);if(k>.01)for(float i=0.;i<4.;i++){float z=9.+i*8.;vec2 q=vec2(p.x+t*(.05+.03*up)+sin(t*.4+i)*.02,v.y+t*(.09+.02*i)/(1.+i*.35))*z;vec2 g=floor(q);float r=h2(g+i*31.);vec2 f=fract(q)-.5-vec2(r-.5,h2(g+7.)-.5)*.6;c=mix(c,vec3(1.),smoothstep(.09,.03,length(f))*step(.45,r)*k*.9);}
+ o=vec4(c,1.);}`);
+const wind=h=>1.5+h/1900*9,temp=()=>SN[S.s][1]-(S.h-100)*.0065,feel=(T,w)=>{const k=w*3.6;return T<=10&&k>4.8?13.12+.6215*T-11.37*k**.16+.3965*T*k**.16:T};
+let go=()=>{};if(G)go=K.loop(c,(t,dt)=>{K.size(c,1.25);const k=K.rm?1:1-Math.exp(-dt*4);S.ch=mix(S.ch,S.h,k);S.cs=S.cs.map((v,i)=>mix(v,i===S.s?1:0,k));G.f('R',c.width,c.height);G.f('t',K.rm?20:t);G.f('h',S.ch);G.f('S',...S.cs);G.f('cold',S.cs.reduce((a,v,i)=>a+v*SN[i][1],0)-(S.ch-100)*.0065);G.draw()});else c.style.background='url(img/peak.webp) center/cover';
+const P=[['jacket','바람막이 재킷','겉옷','접으면 주먹만 해요. 살구색 한 가지.',89000,.21,[-3,14]],['boot','능선 등산화','신발','발목을 잡아 주는 중등산화.',178000,1.12,[-9,18]],['boot2','비탈 작업화','신발','두꺼운 밑창, 돌길에 좋아요.',156000,1.34,[-30,6]],['pack','당일 배낭 18리터','배낭','도시락과 겉옷 한 벌이 들어가요.',74000,.48,[8,40]],['pack2','덮개 배낭 32리터','배낭','비덮개가 붙어 있어요.',139000,1.05,[-30,12]],['bottle','보온 물병 750ml','소품','여섯 시간 뒤에도 따뜻해요.',36000,.39,[-30,9]],['tent2','2인 텐트 주황','야영','앞뒤로 문이 나요.',328000,2.3,[4,40]],['tent','바람 텐트 1인','야영','낮고 길어서 바람에 강해요.',274000,1.6,[-30,16]]];
+let ft='전체';$('#ft').innerHTML=['전체','겉옷','신발','배낭','소품','야영'].map(x=>`<button data-k="${x}">${x}</button>`).join('');$('#sn').innerHTML=SN.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('');
+function goods(){const f=feel(temp(),wind(S.h));$$('#ft button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ft));const el=$('#gl');if(el.dataset.f!==ft){el.dataset.f=ft;el.innerHTML=P.filter(p=>ft==='전체'||p[2]===ft).map(p=>`<article data-i="${p[0]}"><img src="img/${p[0]}.webp" alt="${p[1]}" loading="lazy"><h3>${p[1]}</h3><p>${p[3]} ${p[5].toFixed(2)}kg</p><p class="m"></p><div class="r"><b>${won(p[4])}</b><button aria-label="${p[1]} 담기">담기</button></div></article>`).join('')}
+ $$('#gl article').forEach(a=>{const p=P.find(q=>q[0]===a.dataset.i),on=f>=p[6][0]&&f<=p[6][1];a.classList.toggle('now',on);$('.m',a).textContent=on?`${S.h}m ${SN[S.s][0]}에 맞아요`:''})}
+$('#ft').onclick=e=>{const b=e.target.closest('button');if(b){ft=b.dataset.k;goods()}};$('#gl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=P.find(q=>q[0]===b.closest('article').dataset.i);C.add({id:p[0],n:p[1],o:p[5].toFixed(2)+'kg',p:p[4]})};
+function ui(){const T=temp(),w=wind(S.h),f=feel(T,w);$('#ho').textContent=S.h;$('#wx').textContent=`${SN[S.s][0]} ${Math.round(T)}도, 바람 초속 ${w.toFixed(0)}m${Math.round(f)<Math.round(T)?`, 느낌은 ${Math.round(f)}도`:''}`;
+ const L=f>20?[['속옷','땀 마르는 반팔'],['겉옷','얇은 바람막이는 배낭에'],['손·머리','챙 넓은 모자, 자외선 차단제']]:f>9?[['속옷','긴팔 속옷'],['중간','얇은 플리스'],['겉옷','바람막이'],['손·머리','모자']]:f>-3?[['속옷','울 긴팔 속옷'],['중간','두꺼운 플리스'],['겉옷','방수 재킷'],['손·머리','얇은 장갑, 귀 덮는 모자']]:[['속옷','울 상하의'],['중간','플리스와 얇은 패딩'],['겉옷','방수 재킷, 쉴 땐 두꺼운 패딩'],['손·머리','두 겹 장갑, 얼굴 가리개, 아이젠']];
+ $('#wl').innerHTML=L.map(x=>`<li><span>${x[0]}</span>${x[1]}</li>`).join('');$$('#sn button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.s));goods();go()}
+$('#hv').oninput=e=>{S.h=+e.target.value;ui()};$('#sn').onclick=e=>{const b=e.target.closest('button');if(b){S.s=+b.dataset.i;ui()}};ui();
+/* 배낭 */
+const IT=[['배낭',1.1],['물 2리터',2],['침낭',1.3],['텐트',1.6],['옷 한 벌',.9],['버너와 코펠',.8],['먹을거리',1.5],['구급약',.3],['카메라',1.2],['의자',.9],['헤드랜턴',.1],['책 한 권',.4]],on=new Set([0,1,2,3,4,6]);$('#its').innerHTML=IT.map((x,i)=>`<button data-i="${i}">${x[0]}<small>${x[1]}kg</small></button>`).join('');
+function pack(){const k=+$('#kv').value,m=k/5,w=[...on].reduce((a,i)=>a+IT[i][1],0),r=clamp(w/m,0,1.5),a=-90+r/1.5*180,A=d=>[210+150*Math.cos((d-90)*Math.PI/180),230+150*Math.sin((d-90)*Math.PI/180)],arc=(x,y,s)=>{const p=A(x),q=A(y);return`<path d="M${p}A150 150 0 0 1 ${q}" fill="none" stroke="${s}" stroke-width="40"/>`};$('#ko').textContent=k+'kg';$$('#its button').forEach((b,i)=>b.setAttribute('aria-pressed',on.has(i)));
+ $('#sv').innerHTML=arc(-90,6,'#ffd9c9')+arc(6,30,'#ffb08c')+arc(30,90,'#7c1c00')+`<g style="transform:rotate(${a}deg);transform-origin:210px 230px;transition:transform .6s cubic-bezier(.3,1.7,.5,1)"><path d="M202 230 210 92 218 230Z" fill="#200800"/></g><circle cx="210" cy="230" r="17" fill="#200800"/><text x="210" y="288" text-anchor="middle" font-size="38" font-weight="800" fill="#200800">${w.toFixed(1)}kg</text>`;
+ $('#sr').textContent=w<=m*.8?`여유 있어요. ${(m-w).toFixed(1)}kg 더 넣어도 돼요.`:w<=m?`딱 좋아요. 한계는 ${m.toFixed(1)}kg예요.`:`${(w-m).toFixed(1)}kg 넘었어요. ${on.has(9)?'의자부터 빼 볼까요?':on.has(8)?'카메라는 두고 갈까요?':'나눠 드는 게 좋아요.'}`}
+$('#kv').oninput=pack;$('#its').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);pack()};pack()}

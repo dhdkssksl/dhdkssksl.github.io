@@ -132,7 +132,7 @@
 (()=>{const s=[...LIST].sort((a,b)=>a.d-b.d).slice(0,6);$('#feat').innerHTML=s.map(card).join('');$('#new-n').textContent=LIST.filter(x=>x.d===0).length;
 $$('[data-cnt]').forEach(e=>{const n=LIST.filter(x=>x.type===e.dataset.cnt).length;e.textContent=n+'건'});})();
 </script>
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 <script>/* 전세·월세 비교 · 체크리스트 */
 (()=>{const $=id=>document.getElementById(id);if(!$('mcJ'))return;
 const man=v=>{v=Math.round(v);return v>=10000?(Math.floor(v/10000)+'억'+(v%10000?' '+(v%10000).toLocaleString()+'만':'')):v.toLocaleString()+'만'};

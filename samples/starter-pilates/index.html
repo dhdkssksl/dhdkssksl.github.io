@@ -337,7 +337,7 @@ if('IntersectionObserver' in window){
 }else els.forEach(el=>el.classList.add('in'));
 }
 </script>
-<script src="../vendor/mobile.js?v=20261217" defer></script>
+<script src="../vendor/mobile.js?v=20261229a" defer></script>
 <script>/* 주간 시간표 */
 (()=>{const F=[...document.querySelectorAll('.tt-f button')];if(!F.length)return;const d=new Date().getDay();const c=document.querySelector('.tt-c[data-d="'+d+'"]');if(c)c.classList.add('today');
 F.forEach(b=>b.addEventListener('click',()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('.tt-c li').forEach(li=>li.classList.toggle('off',f!=='all'&&li.dataset.lv!==f))}))})();

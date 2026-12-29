@@ -59,11 +59,18 @@ if($('#hot')){$('#hot').textContent='비즈니스 회화 (평일 07:00) · 잔�
 /* 홈 탭 */
 if($('#hT'))tabs($('#hT'),k=>$$('#hP .cc').forEach(c=>c.hidden=c.dataset.g!==k));
 /* 과정 필터 */
-if($('#fP')){let g='all';const h=location.hash.slice(1);if(['kids','teen','adult','jp'].includes(h))g=h;
+if($('#fP')){let g='all';const groups=['kids','teen','adult','jp'];
  const run=()=>{const lv=$('#fL').value,s=$('#fS').checked;let n=0;$$('#fP .cc').forEach(c=>{const ok=(g==='all'||c.dataset.g===g)&&(!lv||c.dataset.lv===lv)&&(!s||!c.querySelector('.full'));c.hidden=!ok;if(ok)n++});
   $('#fC').textContent=`${n}개 반`;$('#fE').hidden=n>0;$$('#fG .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g))};
- $('#fG').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){g=b.dataset.g;run()}});$('#fL').onchange=run;$('#fS').onchange=run;run();
- addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['kids','teen','adult','jp'].includes(h)){g=h;run()}})}
+ $('#fG').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){g=b.dataset.g;history.replaceState(null,'',location.pathname+location.search+(g==='all'?'':'#'+g));run()}});
+ const syncGroup=()=>{
+  const hash=location.hash.slice(1);
+  g=groups.includes(hash)?hash:'all';run();
+  if(g!=='all')$('#fG').scrollIntoView({block:'center'});
+ };
+ window.addEventListener('hashchange',syncGroup);
+ document.querySelectorAll('a[href^="courses.html#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)syncGroup()}));
+ $('#fL').onchange=run;$('#fS').onchange=run;syncGroup()}
 /* 레벨 테스트 */
 if($('#qz')){const Q=[
  ['빈칸에 알맞은 말은? — "She ___ a student."',['is','are','am'],0],

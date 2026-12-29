@@ -14,14 +14,14 @@
 <meta name="theme-color" content="#cfd9f7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2327348b'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23fff4d6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="kit.css?v=20261228"><link rel="stylesheet" href="style.css?v=20261228b">
+<link rel="stylesheet" href="kit.css?v=20261229b"><link rel="stylesheet" href="style.css?v=20261229b">
 <link rel="stylesheet" href="../vendor/brand-28.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="sample">오안나니 <b>PROFESSIONAL 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
 <div class="cord"><svg viewBox="0 0 120 420" aria-hidden="true"><path id="cp" /></svg><button id="cb" aria-pressed="false" aria-label="전등 끈 당기기: 불 끄기와 켜기"><i></i></button></div>
-<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-28.webp" alt=""><span class="brand-name">오분만</span></a><nav id="nav" aria-label="주 메뉴"><a href="#len">낮잠 길이</a><a href="#seat">자리</a><a href="#rule">누울 때 약속</a><a href="#book">예약</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-28.webp" alt=""><span class="brand-name">오분만</span></a><nav id="nav" aria-label="주 메뉴"><a href="#len">낮잠 길이</a><a href="#seat">자리</a><a href="#rule">누울 때 약속</a><a href="#book">예약</a><a href="#mine">내 자리</a><a href="#dream">잠꼬대</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
 <main id="main">
 <section class="hero"><h1 class="sr">오분만, 도심 낮잠 라운지</h1><canvas id="bed" role="img" aria-label="이불 위에 놓인 베개 글자 ‘오분만’. 누르면 푹 들어갔다가 천천히 돌아와요."></canvas>
  <div class="ht"><p class="q">회의실 말고,<br>누울 데 찾으셨죠.</p><div class="acts"><button class="btn" id="nap5">지금 5분만 눈 감기</button><a class="btn ln" href="#book">자리 예약</a></div></div>
@@ -39,9 +39,13 @@
 
 <section class="rule" id="rule"><h2>누울 때 약속</h2><ol><li><b>신발은 벗고,</b> 양말은 자유예요. 발이 찬 분께는 수면 양말을 빌려드려요.</li><li><b>전화는 복도에서.</b> 진동도 이불 밖에 두면 크게 들려요.</li><li><b>코골이는 괜찮아요.</b> 대신 코골이 존에 누워 주세요. 서로 마음이 편해요.</li><li><b>깨워 드려요.</b> 정한 시간이 되면 조명이 밝아지고, 그래도 주무시면 어깨를 두 번 톡톡.</li><li><b>베갯잇은 한 분마다 새것.</b> 쓰신 건 바로 빨래통으로 가요.</li></ol><img src="img/clock.webp" alt="손에 든 하얀 탁상시계" width="1400" height="927" loading="lazy"></section>
 
-<section class="book" id="book"><div><h2>이따가,<br>누울게요</h2><p id="bsum" aria-live="polite"></p></div><form id="bf"><label class="fd"><span>날짜</span><input type="date" id="bd" name="d" required data-n="날짜"></label><fieldset class="fd"><span class="lb" id="tl">시작 시간</span><div class="slots" id="slots" role="group" aria-labelledby="tl"></div></fieldset><label class="fd"><span>이름</span><input type="text" id="bn" name="n" required data-n="이름"></label><label class="fd"><span>연락처</span><input type="tel" id="bt" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><button class="btn">자리 맡아 두기</button><p class="err" role="status"></p></form></section>
+<section class="book" id="book"><div><h2>이따가,<br>누울게요</h2><p id="bsum" aria-live="polite"></p></div><form id="bf"><label class="fd"><span>날짜</span><input type="date" id="bd" name="d" required data-n="날짜"></label><fieldset class="fd"><span class="lb" id="tl">시작 시간</span><div class="slots" id="slots" role="group" aria-labelledby="tl"></div></fieldset><label class="fd"><span>이름</span><input type="text" id="bn" name="n" required data-n="이름"></label><label class="fd"><span>연락처</span><input type="tel" id="bt" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><button class="btn">자리 맡아 두기</button><p class="err" role="status"></p><a class="bk" href="#mine">맡아 둔 자리 보기</a></form></section>
+
+<section class="mine" id="mine"><div id="mc" tabindex="-1" aria-label="내 이름표"></div><div><h2>내 자리</h2><div id="mb" tabindex="-1"></div><p id="ms-s" class="err" role="status"></p><p class="fine">샘플이라 이 브라우저에만 저장돼요. 연락처는 저장하지 않아요.</p></div></section>
+
+<section class="dream" id="dream"><div class="dh"><h2>잠꼬대<br>게시판</h2><form id="df"><label class="fd"><span>방금 꾼 꿈</span><textarea id="dt" name="t" maxlength="80" required data-n="방금 꾼 꿈" placeholder="다 잊기 전에 한 줄만"></textarea></label><div><button class="btn">붙이기</button><span id="dn" aria-hidden="true"></span></div><p class="err" role="status"></p></form></div><ul id="pl"></ul><button type="button" class="btn ln" id="pm">꿈 더 보기</button><p class="fine">처음부터 있던 글은 화면 예시예요. 쓰신 글은 이 브라우저에서만 보여요.</p></section>
 </main>
 <footer><p class="logo">오분만</p><p>평일 11:00~19:00, 을지로 골목 3층 (가상)<br>문의 000-0000-0000 (가상)</p><p class="fine">가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash</p></footer>
 <div class="lids" id="lids" hidden role="dialog" aria-modal="true" aria-label="5분 눈 감기"><i></i><i></i><div class="in"><p class="br" id="br">숨을 들이쉬어요</p><p class="tm" id="tm">5:00</p><button class="btn ln" id="wake">일어날래요</button></div></div>
-<script src="dict.js?v=20261228"></script><script src="i18n.js?v=20261228"></script><script src="kit.js?v=20261228"></script><script src="app.js?v=20261228"></script>
+<script src="dict.js?v=20261229b"></script><script src="i18n.js?v=20261229b"></script><script src="kit.js?v=20261229b"></script><script src="app.js?v=20261229b"></script><script src="mine.js?v=20261229b"></script>
 <script src="../vendor/tour.js?v=26a"></script></body></html>

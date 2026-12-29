@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko" data-site="pro-orgel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태엽집 (PROFESSIONAL 샘플)</title>
+<meta name="description" content="태엽을 감으면 소리가 나고 핀을 옮겨 노래를 짓는 오르골 박물관. (가상 브랜드 샘플)">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="태엽집 (PROFESSIONAL 샘플)">
+<meta property="og:title" content="태엽집 (PROFESSIONAL 샘플)">
+<meta property="og:description" content="태엽을 감으면 소리가 나고 핀을 옮겨 노래를 짓는 오르골 박물관. (가상 브랜드 샘플)">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/pro-orgel/thumb.jpg">
+<meta name="theme-color" content="#dfe6f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23b5832f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="kit.css?v=20261229"><link rel="stylesheet" href="style.css?v=20261229">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<p class="sample">오안나니 <b>PROFESSIONAL 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
+<header class="top"><a class="logo" href="#main">태엽집</a><nav id="nav" aria-label="주 메뉴"><a href="#pins">노래 짓기</a><a href="#hall">전시</a><a href="#visit">관람 예약</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<main id="main">
+<section class="hero"><h1>감아 주면<br>노래해요</h1><canvas id="box" role="img" aria-label="눈 속에 놓인 황동 오르골. 태엽을 감으면 원통이 돌고 빗이 튕겨요."></canvas>
+ <div class="wind"><button id="wind"><span>태엽 감기</span><i id="sp"></i></button><p id="ws">버튼을 꾹 누르고 있으면 태엽이 감겨요. 소리가 나요.</p></div></section>
+<section class="pins" id="pins"><div class="ph"><h2>핀 하나에 음 하나</h2><p>칸을 누르면 원통에 핀이 박혀요. 위에서 돌고 있는 오르골도 바로 그 노래로 바뀌어요.</p></div><div class="tb"><div class="seg" id="tunes" role="group" aria-label="노래 고르기"></div><button class="btn" id="play">들어 보기</button></div><div class="sheet" tabindex="0" aria-label="핀 판. 옆으로 넘길 수 있어요"><div class="grid" id="grid"></div></div></section>
+<section class="hall" id="hall"><img src="img/flake.webp" alt="파란 빛 속 눈 결정 하나" loading="lazy"><div><h2>방 세 개,<br>소리 마흔두 점</h2><ol><li><h3>손바닥 방</h3><p>주머니에 넣고 다니던 작은 오르골. 직접 감아 볼 수 있는 것이 열두 점이에요.</p></li><li><h3>원판 방</h3><p>구멍 뚫린 쇠판을 갈아 끼우는 기계. 매시 정각에 한 장씩 틀어요.</p></li><li><h3>고치는 방</h3><p>부러진 빗살을 때우고 태엽을 가는 곳. 유리창 너머로 구경하세요.</p></li></ol></div></section>
+<section class="old"><img src="img/score.webp" alt="악보가 펼쳐진 낡은 피아노" loading="lazy"><p>멈춘 오르골도 가져오세요.<br>대부분은 기름 한 방울이면 다시 돌아요.</p></section>
+<section class="visit" id="visit"><div><h2>한 번에<br>열두 명만</h2><p>소리가 섞이지 않게 나눠서 들어가요. 관람은 50분쯤 걸려요.</p><p class="sumv" id="vs" aria-live="polite"></p></div><form id="vf"><label class="fd"><span>날짜</span><input type="date" id="vd" name="d" required data-n="날짜"></label><fieldset><legend>시각</legend><div class="seg" id="vt"></div></fieldset><div class="ppl"><p>어른 <small>12,000원</small></p><div><button type="button" data-a="-1" aria-label="어른 한 명 빼기">−</button><b id="va">2</b><button type="button" data-a="1" aria-label="어른 한 명 더">+</button></div><p>어린이 <small>7,000원</small></p><div><button type="button" data-c="-1" aria-label="어린이 한 명 빼기">−</button><b id="vc">0</b><button type="button" data-c="1" aria-label="어린이 한 명 더">+</button></div></div><label class="fd"><span>이름</span><input type="text" id="vn" name="n" required data-n="이름"></label><label class="fd"><span>연락처</span><input type="tel" id="vp" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><button class="btn">관람 예약</button><p class="err" role="status"></p></form></section>
+</main>
+<footer><p class="logo">태엽집</p><p>강원 평창 눈길 끝 (가상) · 화~일 10:00~18:00<br>000-0000-0000 (가상)</p><p class="fine">가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash · 3D three.js</p></footer>
+<script src="dict.js?v=20261229"></script><script src="i18n.js?v=20261229"></script><script src="kit.js?v=20261229"></script><script type=module src="app.js?v=20261229"></script>
+<script src="../vendor/tour.js?v=26a"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* 장바구니 서랍. 색은 각 style.css의 변수(--bg, --ink, --acc, --acck)를 씁니다. */
+.cartb{position:relative;min-height:44px;padding:8px 14px;font-weight:700;white-space:nowrap}.cartb b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--acc);color:var(--acck);font-size:14px}
+dialog.cart{margin:0 0 0 auto;width:min(460px,100%);max-width:none;height:100dvh;max-height:none;border:0;padding:26px clamp(18px,5vw,32px);background:var(--cbg,var(--bg));color:var(--cink,var(--ink));overflow:auto}
+dialog.cart::backdrop{background:#0009}dialog.cart[open]{animation:cin .35s cubic-bezier(.2,.8,.2,1)}@keyframes cin{from{transform:translateX(60px);opacity:0}}
+.cart header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.cart h2{font-size:30px}.cart .x{width:44px;height:44px;font-size:28px;line-height:1}
+.cart li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}.cart li b{font-size:17px}.cart li small{font-size:14px;opacity:.8}
+.cart li .q{display:flex;align-items:center;gap:2px}.cart li .q button{width:44px;height:44px;border:1px solid var(--line);font-size:18px}.cart li .q span{min-width:34px;text-align:center}.cart li em{font-style:normal;font-weight:700;text-align:right}
+.cart .sum{display:flex;justify-content:space-between;font-size:20px;font-weight:800;border-top:2px solid currentColor;padding:16px 0 22px}.cart .none{padding:30px 0}
+.cart form button{width:100%;min-height:54px;background:var(--acc);color:var(--acck);font-weight:800}.cart .fine{font-size:14px;margin-top:10px;opacity:.8}
+.toast{position:fixed;z-index:60;left:50%;bottom:26px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:14px 22px;font-weight:700;border-radius:var(--r,0);width:max-content;max-width:92vw;transition:opacity .3s}.toast:empty{opacity:0}

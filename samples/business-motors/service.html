@@ -90,6 +90,6 @@ bs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.id,true);if(innerWi
 $('.sv-nav').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(/Down|Right/.test(e.key)?1:-1)+bs.length)%bs.length];n.click();n.focus()});
 show(location.hash.slice(1));addEventListener('hashchange',()=>show(location.hash.slice(1)))})();
 </script>
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 </body>
 </html>

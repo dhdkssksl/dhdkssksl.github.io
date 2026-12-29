@@ -102,7 +102,7 @@ html:not(.has-cursor) .cursor{display:none}
 .clients p{text-align:center;color:var(--mut);font-size:14.5px;margin-bottom:28px}.clients p b{color:#fff}.clients small{font-size:12px}
 .mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq-track{display:flex;width:max-content;align-items:center}
-.clients .mq-track span{padding:0 44px;font:600 24px var(--en);color:#8a94b4;white-space:nowrap;letter-spacing:-.01em;opacity:.8;transition:opacity .3s,color .3s}
+.clients .mq-track span{padding:0 44px;font:600 24px var(--en);color:#8a94b4;white-space:nowrap;letter-spacing:-.01em;opacity:.9;transition:opacity .3s,color .3s}
 .clients .mq-track span:hover{opacity:1;color:#fff}
 .lg1{font-style:italic;font-weight:500!important}.lg2{letter-spacing:.16em!important;font-size:19px!important}.lg3{font-family:Georgia,serif!important;font-weight:400!important}
 /* statement */

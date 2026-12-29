@@ -98,7 +98,7 @@
 
 <script src="assets/app.js?v=20261224"></script>
 
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 <script>/* 이달의 여행지 · 스타일 추천 */
 (()=>{const B=[...document.querySelectorAll('.mz-m button')],C=[...document.querySelectorAll('.mz-c')],S=document.getElementById('mzS');if(!B.length)return;
 const set=m=>{B.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));let n=0;C.forEach(c=>{const ok=c.dataset.m.split(',').map(Number).includes(m);c.classList.toggle('ok',ok);c.classList.toggle('dim',!ok);if(ok)n++});S.textContent=`${m}월 출발이라면 ${n}곳을 추천해요`};

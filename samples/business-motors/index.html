@@ -150,7 +150,7 @@ const set=v=>{v=Math.max(0,Math.min(999999,v));inp.value=won(v);r.value=Math.min
 inp.addEventListener('input',()=>{const v=+inp.value.replace(/\D/g,'')||0;inp.value=won(v);r.value=Math.min(200000,v);draw(v)});
 r.addEventListener('input',()=>set(+r.value));set(47200);})();
 </script>
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 <script>/* 경고등 안내 */
 (()=>{const B=[...document.querySelectorAll('.wl-b')];if(!B.length)return;const P=[...document.querySelectorAll('.wl-p')];
 B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));P.forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)}))})();
