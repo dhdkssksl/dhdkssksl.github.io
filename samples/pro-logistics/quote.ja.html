@@ -55,8 +55,8 @@
 <section class="sec"><div class="wrap two top"><div class="calc">
  <div class="row2"><div class="f"><label for="qF">出発</label><select id="qF"><option value="0">仁川ハブ</option><option value="1">平沢メガハブ</option><option value="2">大田ハブ</option><option value="3">大邱ハブ</option><option value="4">釜山港湾ハブ</option><option value="5">光州ハブ</option></select></div><div class="f"><label for="qT">到着</label><select id="qT"><option value="0">仁川ハブ</option><option value="1">平沢メガハブ</option><option value="2">大田ハブ</option><option value="3">大邱ハブ</option><option value="4">釜山港湾ハブ</option><option value="5">光州ハブ</option></select></div></div>
  <fieldset class="f"><legend>種類</legend><div class="seg" id="qK"><button type="button" data-v="box" aria-pressed="true">箱</button><button type="button" data-v="plt" aria-pressed="false">パレット</button></div></fieldset>
- <div class="row2"><div class="f"><label for="qW">重さ(kg)</label><input id="qW" type="number" min="1" max="1000" value="12" inputmode="decimal"></div><div class="f"><label for="qN">個数</label><input id="qN" type="number" min="1" max="500" value="10" inputmode="numeric"></div></div>
- <div class="f"><span class="l">サイズ(cm) 横 × 縦 × 高さ</span><div class="dim"><input id="d1" type="number" value="40" min="1" aria-label="横"><input id="d2" type="number" value="30" min="1" aria-label="縦"><input id="d3" type="number" value="30" min="1" aria-label="高さ"></div></div>
+ <div class="row2"><div class="f"><label for="qW">重さ(kg)</label><input id="qW" type="number" step="any" min="1" max="1000" value="12" inputmode="decimal"></div><div class="f"><label for="qN">個数</label><input id="qN" type="number" min="1" max="500" value="10" inputmode="numeric"></div></div>
+ <div class="f"><span class="l">サイズ(cm) 横 × 縦 × 高さ</span><div class="dim"><input id="d1" type="number" step="any" value="40" min="1" aria-label="横"><input id="d2" type="number" step="any" value="30" min="1" aria-label="縦"><input id="d3" type="number" step="any" value="30" min="1" aria-label="高さ"></div></div>
  <label class="agree"><input type="checkbox" id="qX"> ワレモノ注意(+10%)</label></div>
  <div class="res" aria-live="polite" id="qR"></div></div></section>
 </main>
@@ -71,10 +71,21 @@
 <script src="assets/app.ja.js?v=20261225"></script>
 <script>const HB=[["ICN", "仁川ハブ", 150, 150], ["PYT", "平沢メガハブ", 175, 230], ["DJN", "大田ハブ", 265, 330], ["DGU", "大邱ハブ", 400, 380], ["BSN", "釜山港湾ハブ", 470, 470], ["GWJ", "光州ハブ", 195, 470]];let kind='box';$('#qT').selectedIndex=4;
 $('#qK').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;kind=b.dataset.v;$$('#qK button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(kind==='plt'){$('#d1').value=110;$('#d2').value=110;$('#d3').value=120;$('#qW').value=300;$('#qN').value=2}else{$('#d1').value=40;$('#d2').value=30;$('#d3').value=30;$('#qW').value=12;$('#qN').value=10}q()});
-function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=Math.round(Math.hypot(a[2]-b[2],a[3]-b[3])*1.15)+15;const n=Math.max(1,+$('#qN').value||1),w=Math.max(.1,+$('#qW').value||0);
- const vol=(+$('#d1').value||0)*(+$('#d2').value||0)*(+$('#d3').value||0)/6000;const cw=Math.max(w,vol);let unit;
+function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=Math.round(Math.hypot(a[2]-b[2],a[3]-b[3])*1.15)+15;const n=$('#qN').valueAsNumber,w=$('#qW').valueAsNumber;
+ const dims=['#d1','#d2','#d3'].map(id=>$(id));
+ const fields=[$('#qN'),$('#qW'),...dims];
+ const invalid=fields.filter(el=>!Number.isFinite(el.valueAsNumber)||!el.validity.valid);
+ fields.forEach(el=>el.setAttribute('aria-invalid',String(invalid.includes(el))));
+ const messages=["個数は1〜500の整数で入力してください。","重さは1〜1000kgで入力してください。","各辺は1cm以上で入力してください。","計算範囲を超えています。入力値をご確認ください。"];
+ if(invalid.length){
+   $('#qR').textContent=messages[Math.min(2,fields.indexOf(invalid[0]))];
+   return;
+ }
+ const vol=dims.reduce((v,el)=>v*el.valueAsNumber,1)/6000;
+ const cw=Math.max(w,vol);let unit;
  if(kind==='box')unit=cw<=5?3200:cw<=10?4300:cw<=20?6200:cw<=30?8900:8900+Math.ceil((cw-30)/10)*2500;else unit=45000+cw*25;
  const dist=1+km/600;let tot=unit*n*dist;if(n>=50)tot*=.88;if($('#qX').checked)tot*=1.1;
+ if(!Number.isSafeInteger(Math.round(tot))){$('#qR').textContent=messages[3];return;}
  $('#qR').innerHTML=`<p class="eye mono">ESTIMATE</p><div class="rt mono">${a[0]} <i></i> ${b[0]}</div><dl><div><dt>予想距離</dt><dd>${km} km</dd></div><div><dt>容積重量</dt><dd>${vol.toFixed(1)} kg</dd></div><div><dt>計算重量</dt><dd>${cw.toFixed(1)} kg ${vol>w?'(容積基準)':'(実重量基準)'}</dd></div><div><dt>1個あたり</dt><dd>${won(Math.round(tot/n/10)*10)} ウォン</dd></div></dl><b class="price">${won(Math.round(tot/100)*100)} ウォン</b><p class="note">${n>=50?'50個以上で12%割引適用 · ':''}${a[0]===b[0]?'同じハブ圏内 · ':''}到着予定: 翌日(例示)</p><a class="btn b-ac" href="contact.ja.html">この条件で契約を相談する →</a>`}
 ['#qF','#qT','#qW','#qN','#d1','#d2','#d3','#qX'].forEach(s=>$(s).addEventListener('input',q));q();</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
