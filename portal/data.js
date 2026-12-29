@@ -1,12 +1,10 @@
 /* 오안나니 고객 · 관리 시제품 — 가상 데이터만 사용합니다. 실제 고객 정보를 넣지 마세요.
    실제 운영 전에는 서버 인증과 접근 권한(고객은 자기 프로젝트만, 관리자는 전체)을 따로 만들어야 합니다. */
 window.OA_DEMO = {
- version: 3,
- steps: ['계약 완료', '자료 수집', '디자인 시안 확정', '메인 페이지 제작', '하위 페이지 제작', '최종 검수', '홈페이지 공개'],
- // 단계별 비중(합 100). 진행 중인 단계는 절반만 반영
- weights: [10, 10, 15, 25, 20, 15, 5],
+ version: 4,
+ steps: window.oaSteps, // 진행 현황, 관리자 화면과 같은 8단계 (../progress/stages.js 한 곳에서 관리)
  projects: [
-  { id: 'p1', client: '온유필라테스', who: '원장님', plan: 'BUSINESS', step: 4, start: '2026-12-02', due: '2027-01-08',
+  { id: 'p1', client: '온유필라테스', who: '원장님', plan: 'BUSINESS', step: 2, start: '2026-12-02', due: '2027-01-08',
     revTotal: 3, revLeft: 2, maint: true, health: 'ok', preview: '../preview/onyu/index.html',
     pages: ['메인', '수업 안내', '강사 소개', '공간 소개', '체험 신청'],
     domain: { name: 'onyu-pilates.example', exp: '2027-12-20' },
@@ -14,18 +12,18 @@ window.OA_DEMO = {
     pays: [['2026-12-02', 95000, '계약금 50%']],
     proofs: [['v1', '2026-12-10', '첫 시안: 밝은 우드 톤'], ['v2', '2026-12-18', '메인 사진 교체 · 버튼 색 조정']], approved: 'v2',
     notes: [['2026-12-20', '하위 페이지 사진 3장 추가로 받기로 함']] },
-  { id: 'p2', client: '솔빛 로스터리', who: '대표님', plan: 'STARTER', step: 2, start: '2026-12-15', due: '2026-12-30',
+  { id: 'p2', client: '솔빛 로스터리', who: '대표님', plan: 'STARTER', step: 1, start: '2026-12-15', due: '2026-12-30',
     revTotal: 2, revLeft: 2, maint: false, health: 'none', preview: '../samples/starter-cafe/index.html',
     pages: ['메인 (1페이지)'], domain: null,
     items: [['STARTER 플랜 (1페이지)', 1, 90000], ['지도 · 영업시간 표시', 1, 0]],
     pays: [['2026-12-15', 45000, '계약금 50%']], proofs: [['v1', '2026-12-22', '첫 시안']], approved: '', notes: [] },
-  { id: 'p3', client: '바른셈 세무회계', who: '세무사님', plan: 'BUSINESS', step: 5, start: '2026-11-18', due: '2026-12-26',
+  { id: 'p3', client: '바른셈 세무회계', who: '세무사님', plan: 'BUSINESS', step: 6, start: '2026-11-18', due: '2026-12-26',
     revTotal: 3, revLeft: 0, maint: true, health: 'ok', preview: '../samples/business-tax/index.html',
     pages: ['메인', '사무소 소개', '서비스', '세무 안내', '상담 신청'], domain: { name: 'bareunsem.example', exp: '2027-01-12' },
     items: [['BUSINESS 플랜 (최대 5페이지)', 1, 190000], ['기장료 계산기', 1, 40000]],
     pays: [['2026-11-18', 115000, '계약금 50%']],
     proofs: [['v1', '2026-11-28', '첫 시안'], ['v2', '2026-12-03', '색상 블루로 변경']], approved: 'v2', notes: [['2026-12-21', '공개 전 최종 확인 통화 예정']] },
-  { id: 'p4', client: '채움 부동산', who: '대표님', plan: 'PROFESSIONAL', step: 7, start: '2026-10-20', due: '2026-12-05',
+  { id: 'p4', client: '채움 부동산', who: '대표님', plan: 'PROFESSIONAL', step: 8, start: '2026-10-20', due: '2026-12-05',
     revTotal: 5, revLeft: 1, maint: true, health: 'warn', preview: '../samples/business-realty/index.html',
     pages: ['메인', '매물 찾기', '동네 정보', '중개 서비스', '상담'], domain: { name: 'chaeum-realty.example', exp: '2027-02-03' },
     items: [['PROFESSIONAL 플랜 (최대 10페이지)', 1, 390000], ['매물 관리 화면', 1, 60000]],
@@ -43,7 +41,7 @@ window.OA_DEMO = {
  ],
  events: [
   { d: '2026-12-26', pid: 'p3', t: '공개 (납품 예정)' }, { d: '2026-12-28', pid: 'p2', t: '시안 확정 회의' },
-  { d: '2026-12-30', pid: 'p2', t: '납품 예정' }, { d: '2027-01-05', pid: 'p1', t: '최종 검수' },
+  { d: '2026-12-30', pid: 'p2', t: '납품 예정' }, { d: '2027-01-05', pid: 'p1', t: '고객 최종 검수' },
   { d: '2027-01-08', pid: 'p1', t: '납품 예정' }, { d: '2027-01-10', pid: 'p5', t: '납품 예정' }
  ],
  outages: [

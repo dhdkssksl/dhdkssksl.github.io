@@ -13,7 +13,8 @@
  else { $('#ifr').src = p.preview; drawVer(); }
  $('#approve').addEventListener('click', async () => {
   if (!confirm(pick + ' 시안으로 확정할까요? 확정 후 큰 디자인 변경은 수정 횟수를 사용해요.')) return;
-  p.approved = pick; if (p.step === 2) p.step = 3; if (!await OAP.save(p.id)) return; drawVer(); OAP.toast(pick + ' 시안을 확정했어요. (데모)');
+  p.approved = pick; if (p.step === 1) p.step = 2; // 디자인 시안 → 홈페이지 제작
+  if (!await OAP.save(p.id)) return; drawVer(); OAP.toast(pick + ' 시안을 확정했어요. (데모)');
  });
  $$('.seg button').forEach(b => b.addEventListener('click', () => {
   $$('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#frame').classList.toggle('m', b.dataset.w === 'm');

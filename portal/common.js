@@ -7,6 +7,11 @@
   const raw = localStorage.getItem(KEY);
   if (raw === null) return clone(D);
   const data = JSON.parse(raw);
+  // 예전 7단계(version 3)로 저장된 데모 내용을 8단계로 옮김. 다음 저장 때 새 형식으로 기록됨
+  if (data.version === 3 && Array.isArray(data.projects)) {
+   data.projects.forEach(p => { p.step = [0, 0, 1, 2, 2, 6, 7, 8][p.step] ?? 0; });
+   data.steps = clone(D.steps); delete data.weights; data.version = D.version;
+  }
   if (data.version !== D.version || !['projects','requests','outages'].every(k => Array.isArray(data[k]))) throw Error('invalid data');
   return data;
  }
@@ -92,11 +97,7 @@
   proj: id => db.projects.find(p => p.id === id),
   total: p => p.items.reduce((s, [, q, u]) => s + q * u, 0),
   paid: p => p.pays.reduce((s, x) => s + x[1], 0),
-  pct(p) {
-   const w = db.weights; let s = 0;
-   for (let i = 0; i < w.length; i++) s += i < p.step ? w[i] : i === p.step ? w[i] / 2 : 0;
-   return Math.round(s);
-  },
+  pct: p => Math.round(p.step * 100 / db.steps.length), // 완료한 단계 수 기준 (진행 현황과 같은 계산)
   stepName: p => p.step >= db.steps.length ? '공개 완료' : db.steps[p.step],
   ST: { wait: '접수', doing: '진행 중', done: '완료' },
   uid: pre => pre + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
