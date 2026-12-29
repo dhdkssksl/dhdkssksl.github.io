@@ -207,3 +207,11 @@ button:enabled:hover{filter:brightness(.94)}
 .oa-match{padding:12px 0;border-top:1px solid var(--line);margin-top:8px}
 .oa-match p{max-height:9em;overflow:auto}
 #oaReply .oa-match button{background:#e6efff;color:#124ea8;border-color:#bad2fc}
+.oa-pick{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0;cursor:pointer}
+.oa-pick input{width:21px;height:21px;flex:none;accent-color:var(--accent)}
+.oa-pick:has(input:not(:checked))+del,.oa-pick:has(input:not(:checked))+del+ins{background:#ebeef2;color:#465267}
+.oa-assist :is(button,summary,textarea,input){scroll-margin-block:84px 116px}
+.oa-assist summary{min-height:44px}
+#oaPrompt{max-height:35dvh}
+#oaMore button{min-height:44px}
+@media(max-width:480px){.oa-actions button{flex:auto}.oa-actions{align-items:stretch}.oa-pick{font-size:15px}}

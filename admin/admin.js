@@ -312,7 +312,14 @@ async function save(picks) {
   status(err.conflict ? '다른 곳에서 같은 파일이 먼저 바뀌었어요. 고친 내용은 저장하지 않았어요. 바뀐 내용을 메모해 두고 새로고침한 뒤 다시 고쳐 주세요.'
    : err.status === 401 ? '로그인이 만료됐어요. 로그아웃 후 다시 로그인해 주세요. (저장 안 됨)'
    : err.status === 403 || err.status === 404 ? '저장 권한이 없어요. 키의 Contents 권한이 "Read and write"인지 확인해 주세요. (저장 안 됨)'
-   : '저장하지 못했어요. 잠시 후 다시 시도해 주세요. (' + (err.message || err) + ')', 'err');
+   : '저장하지 못했어요. 편집 내용은 남아 있어요. 잠시 후 다시 시도해 주세요. (' + (err.message || err) + ')', 'err');
+  const backup=el('button',{type:'button',class:'ghost small',text:'수정 내용 백업',onclick:()=>{
+   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+   const link=el('a',{href:url,download:'oannani-draft-'+Date.now()+'.json'});
+   link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }});
+  $('#statusBox').append(' ',backup);
+  $('#statusBox').scrollIntoView({block:'center'});
  } finally { $('#editor').inert=false; $('#logout').disabled=false; btn.textContent = '저장하기'; dirty(); }
 }
 
@@ -383,17 +390,23 @@ const assistantReset = (() => {
   return esc(s);
  };
  function money(t,old){
-  if(/[+%/억백조]|할인|인상|인하|줄여|늘려|추가로|마이너스|-\s*[0-9]|\d\s*원?\s*(?:씩|만큼|더)|\d(?:만|천)?원?\s*(?:올려|내려|올리|내리)/.test(t))fail('증감액 대신 최종 가격을 원 단위로 적어 주세요.');
-  t=t.replace(/(\d+)\s*만\s*(\d)\s*천(?=\s*원)/g,(_,a,b)=>String(Number(a)*10000+Number(b)*1000));
-  const values=[...t.matchAll(/(\d[\d,.]*)\s*(만|천)?\s*(?:원)?/g)];
-  if(!values.length)return null;
-  if(/\d\s*(달러|엔|위안|퍼센트|프로|배|개월|회|주|일|개|년|페이지)|[~$€¥]/.test(t))fail('원 단위의 최종 가격만 입력해 주세요.');
-  if(values.length>2||values.length===2&&!/(에서|→|->)/.test(t))fail('한 줄에는 항목 하나와 최종 금액 하나만 적어 주세요.');
-  const amounts=values.map(([,v,u])=>{
-   if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(v))fail('금액 표기를 확인해 주세요.');
-   const n=Number(v.replace(/,/g,''))*(u==='만'?10000:u==='천'?1000:1);
-   if(!Number.isSafeInteger(n)||n<1||n>999999999)fail('1원에서 999,999,999원 사이의 금액을 적어 주세요.');
-   return n;
+  const invalid=()=>fail('최종 가격을 원 단위로 적어 주세요. 예시 12만원, 12만 5천원, 125,000원');
+  if(/[+%/억백조~$€¥₩]|할인|인상|인하|줄여|늘려|추가로|마이너스|[-−]\s*\d|씩|만큼|더\s*(?:올|내)|달러|퍼센트|엔화|위안|개월|[0-9]\s*(?:배|회|주|일|개|년|페이지)|(?:올려|내려|올리|내리)/.test(t.replace(/(?:으로|로)\s*(?:올려|내려|올리|내리)/g,'')))invalid();
+  const tokens=[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(만|천)?\s*(?:원)?/g)];
+  if(!tokens.length)return null;
+  const parts=t.split(/에서|→|->/);
+  if(parts.length>2)invalid();
+  const amounts=parts.map(part=>{
+   const start=part.search(/\d/);
+   if(start<0||/[.,-]\s*$/.test(part.slice(0,start)))invalid();
+   const match=part.slice(start).match(/^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d+))?\s*(?:(만)(?:\s*([1-9])\s*천)?|(천))?\s*(?:원)?\s*(?:(?:으로|로|에|부터)\s*)?(?:(?:변경|수정|설정|조정|바꿔|바꾸어|올려|내려|맞춰|해)\s*(?:해\s*)?(?:줘요?|주세요|주세요\.)?)?[.! ]*$/);
+   if(!match)invalid();
+   const [,whole,fraction,man,extra,thousand]=match;
+   const places=man?4:thousand?3:0;
+   if(fraction&&(!places||fraction.length>places||extra))invalid();
+   const amount=Number(whole.replace(/,/g,'')+(fraction||'').padEnd(places,'0'))+Number(extra||0)*1000;
+   if(!Number.isSafeInteger(amount)||amount<1||amount>999999999)invalid();
+   return amount;
   });
   if(amounts.length===2&&amounts[0]!==num(old))fail('현재 금액은 '+old+'입니다. 시작 금액을 확인해 주세요.');
   return fmt(amounts.at(-1));
@@ -456,6 +469,7 @@ const assistantReset = (() => {
   const kind=classify(rest.replace(/\d+.*$/,'').replace(/(으로|으로좀|을|를|좀|더|보여줘|찾아줘|알려줘)$/,''));
   const period=head.match(/(\d{1,3})\s*(?:[~～-]\s*(\d{1,3}))?\s*(영업일|일|주)/);
   if(plan&&(kind==='period'||period)){
+   if(period&&(/(?:[-−.]\s*\d+)(?:영업일|일|주)/.test(head.replace(/\d+\s*-\s*\d+/,'1'))||/늘려|줄여|단축|연장|추가로|더\s*길게|가격|요금/.test(head)))fail('증감 기간이 아닌 최종 기간을 적어 주세요.');
    if(period&&head.replace(period[0],'').match(/\d/))fail('최종 제작 기간 하나만 입력해 주세요.');
    if(period&&(+period[1]<1||+period[1]>+(period[2]||period[1])||/원/.test(head)))fail('제작 기간을 하나만 정확히 입력해 주세요.');
    return result(key+'days',label+' 제작 기간',d.days[label],period?period[0].replace(/\s/g,''):null,tab,v=>{d.days[label]=v});
@@ -479,6 +493,18 @@ const assistantReset = (() => {
   fail('수정할 항목과 값을 적어 주세요. 예시 버튼을 누르면 입력 방법을 볼 수 있어요.');
  }
  const tell=(...nodes)=>{reply.hidden=false;reply.replaceChildren(...nodes)};
+ function problem(message,index){
+  const edit=el('button',{type:'button',text:'입력한 줄 수정',onclick:()=>{
+   const lines=box.value.split('\n');
+   let start=0,remaining=index;
+   for(const line of lines){
+    if(line.trim()&&remaining--===0){box.focus();box.setSelectionRange(start,start+line.length);break}
+    start+=line.length+1;
+   }
+  }});
+  tell(el('p',{text:message}),edit);
+  reply.scrollIntoView({block:'nearest'});
+ }
  const snapshot=()=>JSON.stringify(data);
  // Index editable copy only. Never index credentials, free-form HTML, or CRM records.
  function lookup(term){
@@ -535,7 +561,7 @@ const assistantReset = (() => {
   const request=box.value.trim(),rows=request.split(/\n/).map(x=>x.trim()).filter(Boolean);
   if(!rows.length||rows.length>8)return tell('한 번에 1~8줄까지 요청할 수 있어요.');
   const search=request.match(/^(?:검색|찾기)\s*[:：]?\s*(.+)$/i)||request.match(/^(.+?)\s*(?:문구를? )?찾아줘$/);
-  if(search)return lookup(search[1].replace(/^FAQ\s+/i,''));
+  if(rows.length===1&&search)return lookup(search[1].replace(/^FAQ\s+/i,''));
   const before=snapshot(),draft=clone(data),list=[];
   for(const line of rows){
    try{
@@ -543,22 +569,36 @@ const assistantReset = (() => {
     if(list.some(other=>other.key===item.key))fail('같은 항목은 한 번만 적어 주세요.');
     if(rows.length>1&&item.after==null)fail('변경할 값이 빠졌어요.');
     list.push(item);
-   }catch(error){return tell((rows.length>1?(list.length+1)+'번째 줄 · ':'')+error.message)}
+   }catch(error){return problem((rows.length>1?(list.length+1)+'번째 줄 · ':'')+error.message,list.length)}
   }
   if(list[0].after==null){
    const a=list[0];
    return tell(el('strong',{text:a.label}),a.before,el('p',{text:'조회만 했어요. 문구 변경은 새 내용을 따옴표로 감싸 주세요.'}));
   }
+  const checks=list.map(item=>el('input',{type:'checkbox',checked:true,'aria-label':item.label+' 적용'}));
   const accept=el('button',{type:'button',class:'oa-accept',text:'편집기에 적용',onclick:()=>{
    if(snapshot()!==before||box.value.trim()!==request)return tell('편집 내용이 달라졌어요. 변경안 보기를 다시 눌러 주세요.');
-   historyEntry={before:data,after:JSON.stringify(draft)};
-   data=draft;tab=list[0].tab;render();dirty();box.value='';undo.hidden=false;
-   tell(list.length+'건을 편집기에 적용했어요. 하단 저장하기에서 최종 확인하면 공개 사이트에 반영돼요.');
+   const chosen=rows.filter((_,i)=>checks[i].checked);
+   if(!chosen.length)return;
+   const next=clone(data);
+   let applied;
+   try { applied=chosen.map(line=>parse(line,next)); }
+   catch {return tell('선택한 항목이 서로 연결되어 있어요. 한 건씩 다시 검토해 주세요.')}
+   historyEntry={before:data,after:JSON.stringify(next)};
+   data=next;tab=applied[0].tab;render();dirty();
+   box.value=rows.filter((_,i)=>!checks[i].checked).join('\n');undo.hidden=false;
+   tell(applied.length+'건을 편집기에 적용했어요.'+(box.value?' 선택하지 않은 요청은 입력란에 남겼어요.':'')+' 하단 저장하기에서 최종 확인하면 공개 사이트에 반영돼요.');
    undo.focus({preventScroll:true});
   }});
+  function count(){
+   const n=checks.filter(c=>c.checked).length;
+   accept.disabled=!n;
+   accept.textContent=n?'선택 '+n+'건 적용':'항목을 선택해 주세요';
+  }
+  checks.forEach(c=>c.onchange=count);count();
   tell(el('p',{text:'변경안 '+list.length+'건 · 아직 저장되지 않았어요.'}),
-   ...list.flatMap(a=>[el('strong',{text:a.label}),el('del',{text:'현재  '+a.before}),el('ins',{text:'변경  '+a.after})]),
-   el('div',{class:'oa-actions'},el('button',{type:'button',text:'취소',onclick:()=>{reply.hidden=true;box.focus()}}),accept));
+   ...list.flatMap((a,i)=>[el('label',{class:'oa-pick'},checks[i],a.label),el('del',{text:'현재  '+a.before}),el('ins',{text:'변경  '+a.after})]),
+   el('div',{class:'oa-actions'},el('button',{type:'button',text:'취소',onclick:()=>{reply.hidden=true;reply.replaceChildren();box.focus()}}),accept));
   reply.scrollIntoView({block:'nearest'});
  };
  return reset;
