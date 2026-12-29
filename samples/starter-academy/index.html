@@ -334,21 +334,22 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
   <span class="num rv"><i>07</i>LEVEL TEST</span>
   <h2 class="h2 rv">무료 레벨 테스트,<br><span class="hl">부담 없이</span> 신청하세요</h2>
   <ol class="steps">
-   <li class="rv"><div><b>신청</b><p>오른쪽 양식을 남기면 하루 안에 연락드려요.</p></div></li>
+   <li class="rv"><div><b>신청</b><p>예시 정보로 신청 과정을 체험해 보세요.</p></div></li>
    <li class="rv"><div><b>레벨 테스트 (40분)</b><p>학년별 진단지로 단원별 이해도를 확인해요.</p></div></li>
    <li class="rv"><div><b>결과 상담 (20분)</b><p>결과지를 보며 맞는 반과 학습 계획을 안내해요.</p></div></li>
   </ol>
  </div>
- <form class="form rv" id="cf" novalidate>
+ <form class="form rv" id="cf" novalidate autocomplete="off" aria-describedby="demo-guide">
+  <p id="demo-guide" style="padding:14px;background:#f3f4ef;color:#263630;font-size:14px;line-height:1.65;border-radius:10px;margin:0 0 16px;overflow-wrap:anywhere">가상 체험용입니다. 실제 개인정보를 입력하지 마세요. 내용은 전송되지 않습니다. STARTER 기본은 문의 버튼 연결입니다.</p>
   <h3>레벨 테스트 · 상담 신청</h3>
   <div class="fr" style="margin-top:20px">
-   <div class="fl"><label for="c-name">학생 이름 *</label><input id="c-name" name="name" autocomplete="off" placeholder="홍길동"><p class="err" id="e-name"></p></div>
+   <div class="fl"><label for="c-name">학생 이름 *</label><input id="c-name" name="name" readonly value="Demo"><p class="err" id="e-name"></p></div>
    <div class="fl"><label for="c-grade">학년 *</label><select id="c-grade" name="grade"><option value="">선택해 주세요</option><option>초등 4학년</option><option>초등 5학년</option><option>초등 6학년</option><option>중학교 1학년</option><option>중학교 2학년</option><option>중학교 3학년</option><option>고등학교 1학년</option><option>고등학교 2학년</option><option>고등학교 3학년</option></select><p class="err" id="e-grade"></p></div>
   </div>
-  <div class="fl"><label for="c-tel">보호자 연락처 *</label><input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"><p class="err" id="e-tel"></p></div>
+  <div class="fl"><label for="c-tel">보호자 연락처 *</label><input id="c-tel" name="tel" readonly value="010-0000-0000"><p class="err" id="e-tel"></p></div>
   <div class="fl"><span class="lb" id="l-when">희망 상담 시간</span><div class="pills" role="radiogroup" aria-labelledby="l-when"><label><input type="radio" name="when" value="평일 오후" checked><span>평일 오후</span></label><label><input type="radio" name="when" value="평일 저녁"><span>평일 저녁</span></label><label><input type="radio" name="when" value="토요일"><span>토요일</span></label></div></div>
-  <div class="fl"><label for="c-memo">궁금한 점</label><textarea id="c-memo" name="memo" placeholder="예) 중2인데 함수 부분을 특히 어려워해요."></textarea></div>
-  <label class="agree"><input type="checkbox" name="agree" id="c-agree"><span>[필수] 상담 연락을 위한 개인정보(학생 이름, 학년, 보호자 연락처) 수집 · 이용에 동의합니다. 상담 목적 달성 후 파기합니다.</span></label><p class="err" id="e-agree"></p>
+  <div class="fl"><label for="c-memo">궁금한 점</label><select id="c-memo" name="memo"><option>수업 시간표</option><option>레벨 테스트</option></select></div>
+  <label class="agree"><input type="checkbox" name="agree" id="c-agree"><span>실제 신청이 아닌 체험임을 확인했습니다.</span></label><p class="err" id="e-agree"></p>
   <button class="btn b-k" type="submit">무료 레벨 테스트 신청하기</button>
  </form>
 </div></section>
@@ -400,10 +401,11 @@ const f=$('#cf');
 const rules={name:v=>v.trim()?'':'학생 이름을 입력해 주세요.',grade:v=>v?'':'학년을 선택해 주세요.',tel:v=>/^01\d-?\d{3,4}-?\d{4}$/.test(v.trim())?'':'연락처를 정확히 입력해 주세요. (예: 010-1234-5678)'};
 const chk=n=>{const el=f.elements[n],m=rules[n](el.value);el.classList.toggle('bad',!!m);el.setAttribute('aria-invalid',!!m);$('#e-'+n).textContent=m;return !m};
 Object.keys(rules).forEach(n=>f.elements[n].addEventListener('blur',()=>chk(n)));
-f.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(rules).filter(n=>!chk(n));const ag=f.elements.agree.checked;$('#e-agree').textContent=ag?'':'개인정보 수집 · 이용에 동의해 주세요.';
+f.addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(rules).filter(n=>!chk(n));const ag=f.elements.agree.checked;$('#e-agree').textContent=ag?'':'체험 안내를 확인해 주세요.';
  if(bad.length||!ag){(bad.length?f.elements[bad[0]]:f.elements.agree).focus();return}
  const nm=f.elements.name.value.trim().replace(/[<>&"']/g,'');
- f.innerHTML=`<div class="done" role="status" tabindex="-1" id="done"><span class="hand">참 잘했어요!</span><b>${nm} 학생 레벨 테스트 신청 완료 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않아요.<br>실제 제작 시에는 원장님 문자나 이메일로 바로 받아보실 수 있어요.</p><a class="btn b-y" href="../../contact.html" style="margin-top:20px;width:auto">오안나니에 제작 문의</a></div>`;$('#done').focus()});
+ f.removeAttribute('aria-describedby');
+ f.innerHTML=`<div class="done" role="status" tabindex="-1" id="done"><span class="hand">참 잘했어요!</span><b>${nm} 학생 레벨 테스트 신청 완료 (예시)</b><p>샘플 사이트라 실제로 전송되지는 않아요.</p><a class="btn b-y" href="../../contact.html" style="margin-top:20px;width:auto">오안나니에 제작 문의</a></div>`;$('#done').focus()});
 // reveal
 const els=$$('.rv');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
  els.forEach(el=>{const p=el.parentElement;if(p&&p.dataset.stagger!==undefined)el.style.transitionDelay=([...p.children].indexOf(el)%3)*.08+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'));
