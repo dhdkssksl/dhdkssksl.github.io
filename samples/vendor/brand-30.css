@@ -1,0 +1,6 @@
+.top .brand-art{display:none}
+html:lang(ko) .top .logo{display:flex;align-items:center;min-width:0;min-height:44px;flex:0 1 auto}
+html:lang(ko) .top .brand-art{display:block;width:clamp(100px,31vw,152px);height:clamp(42px,6vw,54px);object-fit:contain;object-position:left center;min-width:0}
+html:lang(ko) .top .brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-site="shop-lens"]:lang(ko) .top .brand-art{background:#fffffff2;border-radius:6px;object-position:center}
+html[data-site="business-press"]:lang(ko) .top .brand-art{width:clamp(86px,26vw,116px)}
