@@ -69,9 +69,9 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">サンプルサイトのご案内</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>OK</button></div></div>
 
 <script src="assets/app.ja.js?v=20261225"></script>
-<script>const HB=[["ICN", "仁川ハブ", 150, 150], ["PYT", "平沢メガハブ", 175, 230], ["DJN", "大田ハブ", 265, 330], ["DGU", "大邱ハブ", 400, 380], ["BSN", "釜山港湾ハブ", 470, 470], ["GWJ", "光州ハブ", 195, 470]];let kind='box';$('#qT').selectedIndex=4;
+<script>const HB=[["ICN", "仁川ハブ"], ["PYT", "平沢メガハブ"], ["DJN", "大田ハブ"], ["DGU", "大邱ハブ"], ["BSN", "釜山港湾ハブ"], ["GWJ", "光州ハブ"]];/* 노선도의 간선을 따라 이은 거리(예시) */const KM=[[15,70,160,290,390,290],[70,15,90,220,320,220],[160,90,15,130,230,160],[290,220,130,15,100,290],[390,320,230,100,15,240],[290,220,160,290,240,15]];let kind='box';$('#qT').selectedIndex=4;
 $('#qK').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;kind=b.dataset.v;$$('#qK button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(kind==='plt'){$('#d1').value=110;$('#d2').value=110;$('#d3').value=120;$('#qW').value=300;$('#qN').value=2}else{$('#d1').value=40;$('#d2').value=30;$('#d3').value=30;$('#qW').value=12;$('#qN').value=10}q()});
-function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=Math.round(Math.hypot(a[2]-b[2],a[3]-b[3])*1.15)+15;const n=$('#qN').valueAsNumber,w=$('#qW').valueAsNumber;
+function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=KM[$('#qF').value][$('#qT').value];const n=$('#qN').valueAsNumber,w=$('#qW').valueAsNumber;
  const dims=['#d1','#d2','#d3'].map(id=>$(id));
  const fields=[$('#qN'),$('#qW'),...dims];
  const invalid=fields.filter(el=>!Number.isFinite(el.valueAsNumber)||!el.validity.valid);
