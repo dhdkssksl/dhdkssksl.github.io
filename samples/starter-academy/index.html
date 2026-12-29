@@ -409,7 +409,7 @@ const els=$$('.rv');if('IntersectionObserver' in window){const io=new Intersecti
  els.forEach(el=>{const p=el.parentElement;if(p&&p.dataset.stagger!==undefined)el.style.transitionDelay=([...p.children].indexOf(el)%3)*.08+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'));
 })();
 </script>
-<script src="../vendor/mobile.js?v=20261217" defer></script>
+<script src="../vendor/mobile.js?v=20261229a" defer></script>
 <script>/* 수학 맛보기 */
 (()=>{const Q=[...document.querySelectorAll('.qz-q')];if(!Q.length)return;const R=document.getElementById('qzR'),B=document.getElementById('qzB'),tx=document.getElementById('qzTx').content.children;let i=0,sc=0;
 const show=()=>{Q.forEach((q,j)=>q.hidden=j!==i);B.style.width=(i/Q.length*100)+'%';if(i>=Q.length){R.hidden=false;document.getElementById('qzS').textContent=sc;const k=sc<=2?0:sc<=4?1:2;document.getElementById('qzC').textContent=tx[k].dataset.c;document.getElementById('qzD').textContent=tx[k].textContent}};

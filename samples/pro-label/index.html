@@ -79,10 +79,10 @@
 <script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="../vendor/SplitText.min.js"></script>
 <script src="assets/data.js?v=20261219"></script>
-<script src="../vendor/pro-motion.js?v=20261216b"></script>
+<script src="../vendor/pro-motion.js?v=20261229a"></script>
 <script src="assets/app.js?v=20261219"></script>
 
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 <script>/* 밤의 라디오 */
 (()=>{const T=[...document.querySelectorAll('.nr-t [role=tab]')];if(!T.length)return;const P=[...document.querySelectorAll('.nr-p')],box=document.getElementById('nrP'),B=document.getElementById('nrBox');
 const go=(k,f)=>{T.forEach((t,j)=>{t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1});P.forEach((p,j)=>p.hidden=j!==k);box.setAttribute('aria-labelledby',T[k].id);B.style.setProperty('--sky',T[k].dataset.bg);if(f)T[k].focus()};

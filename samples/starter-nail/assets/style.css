@@ -191,7 +191,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:800;font-size:14px;margi
 
 /* Use the complete Korean signature or the symbol beside translated names. */
 a.logo>svg,a.logo>img{display:none!important}
-a.logo::before{content:"";display:block;flex:none;width:clamp(40px,5vw,54px);background:url("../../vendor/illustrated-1.webp") no-repeat;aspect-ratio:400/257;background-size:256.000000% auto;background-position:0 74.511337%}
-html:lang(ko) a.logo::before{width:clamp(114px,37vw,180px);aspect-ratio:1024/257;background-size:100.000000% auto;background-position:0 74.511337%}
+a.logo::before{content:"";display:block;flex:none;width:clamp(40px,5vw,54px);background:url("../img/brand.webp") 0 0/256.000000% auto no-repeat;aspect-ratio:400/257}
+html:lang(ko) a.logo::before{width:clamp(114px,37vw,180px);aspect-ratio:1024/257;background-size:100% auto}
 html:lang(ko) a.logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ft a.logo::before{filter:grayscale(1) invert(1) brightness(1.6)}

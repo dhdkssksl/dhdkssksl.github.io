@@ -93,6 +93,6 @@ $('#pins').innerHTML=a.pins.map(([x,y],i)=>`<g class="pin" data-i="${i}" transfo
 $$('#ap li').forEach(li=>{const p=$(`.pin[data-i="${li.dataset.i}"]`);const on=v=>{p.classList.toggle('on',v);li.classList.toggle('on',v)};li.addEventListener('mouseenter',()=>on(true));li.addEventListener('mouseleave',()=>on(false))})};
 bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));$('.atabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;e.preventDefault();const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.click();n.focus()});show('traffic')})();
 </script>
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 </body>
 </html>

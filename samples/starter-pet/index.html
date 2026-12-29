@@ -333,7 +333,7 @@ $('#gtabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includ
 const els=$$('.rv');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
 })();
 </script>
-<script src="../vendor/mobile.js?v=20261217" defer></script>
+<script src="../vendor/mobile.js?v=20261229a" defer></script>
 <script>/* 미용 주기 */
 (()=>{const L=document.getElementById('cyLast');if(!L)return;const R=[...document.querySelectorAll('input[name=cyc]')],T=[...document.querySelectorAll('.cy-tip')],O=document.getElementById('cyOut'),B=document.getElementById('cyBar');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');

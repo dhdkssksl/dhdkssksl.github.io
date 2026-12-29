@@ -84,7 +84,7 @@
 
 <script src="assets/app.js?v=20261224"></script>
 
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261229a"></script>
 <script>/* 스타일 무드보드 */
 (()=>{const T=[...document.querySelectorAll('.md-t [role=tab]')];if(!T.length)return;const P=[...document.querySelectorAll('.md-p')],box=document.getElementById('mp');
 const go=(k,f)=>{T.forEach((t,j)=>{t.setAttribute('aria-selected',j===k);t.tabIndex=j===k?0:-1});P.forEach((p,j)=>p.hidden=j!==k);box.setAttribute('aria-labelledby',T[k].id);if(f)T[k].focus()};

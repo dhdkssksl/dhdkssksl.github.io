@@ -64,7 +64,7 @@ const start=()=>{
  $$('[data-split]').forEach(el=>{
   if(oaForeign)return;const mode=el.dataset.split||'lines';
   if(RM)return;
-  const st=SplitText.create(el,{type:mode==='chars'?'words,chars':'lines',mask:mode==='chars'?'words':'lines',linesClass:'sl',wordsClass:'sw',charsClass:'sc',aria:'auto'});
+  const st=SplitText.create(el,{type:mode==='chars'?'words,chars':'lines',mask:mode==='chars'?'words':'lines',linesClass:'sl',wordsClass:'sw',charsClass:'sc',aria:/^H[1-6]$/.test(el.tagName)?'auto':'none'});
   const tg=mode==='chars'?st.chars:st.lines;
   const fromV={yPercent:110,rotate:mode==='chars'?6:0};
   const anim={yPercent:0,rotate:0,duration:mode==='chars'?1:1.1,ease:'expo.out',stagger:mode==='chars'?.025:.09,delay:+(el.dataset.delay||0)};
@@ -93,7 +93,7 @@ const start=()=>{
   const img=el.querySelector('img');if(img)G.fromTo(img,{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:el,start:'top 85%',end:'top 15%',scrub:true}})});
  // word fill text
  $$('[data-fill]').forEach(el=>{
-  if(oaForeign)return;const st=SplitText.create(el,{type:'words',wordsClass:'fw'});
+  if(oaForeign)return;const st=SplitText.create(el,{type:'words',wordsClass:'fw',aria:'none'});
   if(RM)return;
   G.fromTo(st.words,{opacity:.16},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}})});
  // counters
@@ -172,7 +172,7 @@ if(dlg){let last;const close=()=>{dlg.classList.remove('open');lenis&&lenis.star
  if(!["market","skin"].includes(site)||document.querySelector('link[hreflang="en"]')||window.oaLangLoading)return;
  window.oaLangLoading=true;
  const script=document.createElement('script');
- script.src='../vendor/locale.js?v=1';document.head.append(script)
+ script.src='../vendor/locale.js?v=20261229a';document.head.append(script)
 })();
 
 // Shared sample controls. Some themes also load pro-motion.
