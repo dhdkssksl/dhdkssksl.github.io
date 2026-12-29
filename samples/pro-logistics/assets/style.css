@@ -289,3 +289,9 @@ html .hero.freight{position:relative;isolation:isolate;background:#0a1019;paddin
 .dark .nw{width:min(100%,475px);margin:auto}
 @media(max-width:600px){.ship-modes img{aspect-ratio:2/1}}
 
+
+.dark .hub-photo{display:block;position:relative;border-radius:var(--r);overflow:hidden}
+.hub-photo img{width:100%;display:block;aspect-ratio:6/5;object-fit:cover}
+.hub-photo span{position:absolute;bottom:16px;left:16px;background:#121212ed;color:white;padding:10px 16px;border-radius:var(--r);font-weight:700}
+.hub-photo span::after{content:" ↗";color:#ff783d}
+@media(max-width:768px){.hub-photo img{aspect-ratio:16/10}}
