@@ -1,0 +1,40 @@
+/* 바른셈 세무회계: 마감까지 남은 날을 가장 크게. 열두 달 자, 영수증, 가는 줄 */
+:root{--r:2px;--soft:#f1f0ea;--bg:#fff;--ink:#14161a}
+.wrap{width:min(1320px,100% - 64px)}
+.btn{border-radius:2px}.eyebrow{display:none}
+.h-l{font-size:clamp(32px,4.5vw,64px);line-height:1.16;letter-spacing:-.055em}
+html .hero.lk{padding:clamp(44px,5vw,80px) 0 0;text-align:left}
+.lk-t{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+html .hero.lk h1{font-size:clamp(40px,6vw,92px);line-height:1.1;letter-spacing:-.06em}
+html .hero.lk .lead{margin:0;font-size:18px}.hero.lk .cta{justify-content:flex-start;margin-top:24px}
+html .hero.lk .tcal{box-shadow:none;background:none;border-radius:0;padding:0;margin-top:clamp(40px,5vw,72px);border-top:2px solid var(--ink)}
+.tc-top{background:none;color:var(--ink);border-radius:0;padding:26px 0 30px;display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(24px,4vw,70px);align-items:end}
+.hero.lk .tc-d{font-size:clamp(110px,20vw,310px);line-height:.78;letter-spacing:-.075em;color:var(--ac);font-weight:800;margin-left:-.04em}
+.tc-k{color:var(--mut);font-size:16px}.tc-n{display:block;font-size:clamp(24px,2.4vw,36px);line-height:1.2;margin-top:4px}.tc-dt{color:var(--mut);font-size:16px}
+.tc-h{margin:0 0 6px;font-size:16px;color:var(--mut)}.tc-l{margin:0;gap:0;border-top:1px solid var(--ink)}.tc-l li{background:none;border-radius:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
+.tc-m{grid-template-columns:repeat(12,1fr);gap:0;margin:0;border-top:1px solid var(--ink)}
+.hero.lk .tc-m button{border-radius:0;background:repeating-linear-gradient(90deg,#c9ccd1 0 1px,transparent 1px 25%) 0 0/100% 12px no-repeat;height:92px;border-left:1px solid var(--ink);text-align:left;padding:18px 0 0 10px;font-size:20px;font-weight:700;letter-spacing:-.04em;display:block}
+.hero.lk .tc-m button.now{box-shadow:none;color:var(--ac)}.hero.lk .tc-m button:hover{background-color:var(--soft)}
+.hero.lk .tc-m button[aria-pressed="true"]{background:var(--ac);color:#fff}
+.tc-m button i{left:10px;bottom:16px;transform:none;gap:4px}.tc-m button i b{width:8px;height:8px}
+.tc-note{padding:14px 0 0}
+.hero.lk .bign{gap:0;margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--line)}
+.bign div{background:none;border-radius:0;padding:34px 28px 34px 0}.bign div+div{border-left:1px solid var(--line);padding-left:28px}
+.row{gap:clamp(40px,8vw,130px)}
+.mock{background:none;border-radius:0;padding:0;min-height:0}
+.li{background:none;border-radius:0;padding:18px 0;border-bottom:1px solid var(--line)}.mock:not([data-rc]){border-top:2px solid var(--ink)}#up{display:grid}.li p{font-size:18px}
+.li .dd{border-radius:0;background:none;width:58px;color:var(--ink);text-align:left;place-items:center start}.li .dd b{font-size:26px}.li .tg{border-radius:2px;font-size:14px}
+.mock[data-rc]{background:var(--soft);padding:clamp(30px,5vw,64px) 24px;align-items:center}
+.mock[data-rc] .card{width:min(360px,100%);background:#fff;border-radius:0;box-shadow:none;padding:16px 26px;margin:-12px 0 0;border-bottom:1px dashed #b9bcc2}
+.mock[data-rc] .card:first-child{margin:0;padding-top:34px}.mock[data-rc] .card .v{text-align:right;font-size:28px}
+.mock[data-rc] .card.hl{background:#fff;color:var(--ink);border:0;padding-bottom:44px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.mock[data-rc] .card.hl .k{color:var(--sub)}.mock[data-rc] .card.hl .v{font-size:40px;color:var(--ac)}
+.ex-c,.qbox,.out{border-radius:2px;box-shadow:none}.ex-t button,.seg button{border-radius:2px}.xp ul{gap:0}.xp label{border-radius:0;border-bottom:1px solid var(--line);padding:17px 4px}.xp input{border-radius:2px}
+.cen:not(#quote-sec){text-align:left}.cen .h-l{margin-left:0}
+.steps{gap:0;border-top:2px solid var(--ink);margin-top:44px}.steps li{border:0;border-radius:0;padding:24px 28px 0 0}.steps li+li{border-left:1px solid var(--line);padding-left:28px}.steps li::before{background:none;color:var(--ac);width:auto;height:auto;display:block;font-size:44px;line-height:1;margin-bottom:18px;letter-spacing:-.05em}.steps b{font-size:22px;letter-spacing:-.04em}.steps p{font-size:16px}
+.wk figure,.wk img{border-radius:0!important}
+section.wrap:has(>.cta-band){width:100%;padding:0!important}.cta-band{border-radius:0;padding:clamp(60px,8vw,120px) max(32px,calc(50vw - 660px))}.cta-band h2{font-size:clamp(32px,4.8vw,70px);line-height:1.14}
+.sv,.mo,.dday,.doc,.prin div,.tm,.photo,.form,.info .card,.map,.f input,.f select,.f textarea{border-radius:2px}
+@media (max-width:960px){.lk-t{grid-template-columns:1fr;align-items:start;gap:22px}.tc-top{grid-template-columns:1fr 1fr;align-items:start}.tc-top .tc-d{grid-column:1/-1}.tc-m{grid-template-columns:repeat(6,1fr)}.hero.lk .bign{grid-template-columns:repeat(3,1fr)}.steps{row-gap:30px}.steps li:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:600px){.wrap{width:calc(100% - 40px)}.hero.lk .tc-d{font-size:34vw}.tc-top{grid-template-columns:1fr;gap:22px}.hero.lk .tc-m button{height:68px;padding:16px 0 0 6px;font-size:15px}.tc-m button i{left:6px;bottom:10px}.tc-m button i b{width:6px;height:6px}.hero.lk .bign{grid-template-columns:1fr}.bign div,.bign div+div{border-left:0;padding:22px 0;border-bottom:1px solid var(--line)}.steps li,.steps li+li{border-left:0;padding:22px 0;border-bottom:1px solid var(--line)}.steps{row-gap:0}}
+html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}

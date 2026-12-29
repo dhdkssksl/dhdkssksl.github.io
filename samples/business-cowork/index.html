@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <style>.logo .oa-mark,.pt-mk .oa-mark,.lg .oa-mark{display:block;flex:none;object-fit:contain;background:transparent;width:var(--mark-size);height:var(--mark-size)}.logo{--mark-size:54px}.logo .mk{width:var(--mark-size);height:var(--mark-size)}.pt-mk{--mark-size:58px}.lg{--mark-size:38px}header .logo>img.oa-mark:not(.mk){width:var(--mark-size)!important;height:var(--mark-size)!important}@media(max-width:900px){.logo{--mark-size:46px;gap:7px}}@media(max-width:360px){.logo{--mark-size:42px;gap:5px}}.ft .logo .oa-mark{filter:brightness(0) invert(1)}</style>
 <link rel="stylesheet" href="logo-size.css?v=2">
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="pg-index">
 <div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(190,000원~)</span></b><span class="s-t">으로 만든 5페이지 공유오피스 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
@@ -35,19 +36,13 @@
 </header>
 <main id="top">
 
-<section class="hero"><div class="wrap">
- <span class="live"><i></i>지금 라운지에 <b id="live">20</b>명이 일하고 있어요 (예시)</span>
- <h1 class="h1">혼자 일해도,<br><mark>같이 일해도</mark> 편한 곳</h1>
- <p class="lead">책상 하나부터 10인 사무실까지. 필요한 만큼 쓰고, 회의실은 앱처럼 바로 예약하세요.</p>
- <div class="cta"><a class="btn b-ac" href="contact.html">무료 투어 신청</a><a class="btn b-ln" href="spaces.html">멤버십 보기</a></div>
-</div>
-<div class="wrap stage">
- <figure class="l"><img src="img/w6.webp" alt="" width="1200" height="800" loading="lazy"></figure>
- <figure class="c"><img src="img/hero.webp" alt="긴 테이블과 조명이 있는 오프닝 라운지 메인 공간" width="1600" height="1000" fetchpriority="high"></figure>
- <figure class="r"><img src="img/w4.webp" alt="" width="1200" height="800" loading="lazy"></figure>
- <span class="chipf a" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg>기가 인터넷 · 무료 프린트</span>
- <span class="chipf b" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg>원두 커피 무제한</span>
-</div></section>
+<section class="hero lk">
+ <div class="lk-y"><h1 class="h1">혼자 일해도,<br>같이 일해도 편한 곳</h1>
+  <p class="lead">책상 하나부터 10인 사무실까지. 필요한 만큼 쓰고, 회의실은 앱처럼 바로 예약하세요.</p>
+  <div class="cta"><a class="btn b-dk" href="contact.html">무료 투어 신청</a><a class="btn b-ln" href="spaces.html">멤버십 보기</a></div>
+  <div class="seat"><p>지금 라운지에 <b id="live">20</b>명이 일하고 있어요 (예시)</p><div id="seats" aria-hidden="true"></div></div></div>
+ <div class="lk-p"><figure class="c"><img src="img/hero.webp" alt="긴 테이블과 조명이 있는 오프닝 라운지 메인 공간" width="1600" height="1000" fetchpriority="high"></figure><figure><img src="img/w6.webp" alt="" width="1200" height="800" loading="lazy"></figure><figure><img src="img/w4.webp" alt="" width="1200" height="800" loading="lazy"></figure></div>
+</section>
 <section class="sec"><div class="wrap">
  <span class="kick">WHY OPENING</span><h2 class="h2">일하는 데 필요한 건<br>다 갖춰 뒀어요</h2>
  <div class="bento">
@@ -95,12 +90,16 @@
 
 <script src="assets/app.js?v=1"></script>
 
-<script src="../vendor/mobile.js?v=20261229a"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 <script>/* 회의실 현황 */
 (()=>{const B=[...document.querySelectorAll('.rb .sl:not(.bk)')];if(!B.length)return;const S=[...document.querySelectorAll('.rb-o [data-s]')];
 B.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{B.forEach(x=>{x.classList.remove('pk');x.setAttribute('aria-pressed','false')});b.classList.add('pk');b.setAttribute('aria-pressed','true');
 document.getElementById('rbR').textContent=b.dataset.r;document.getElementById('rbT').textContent=b.dataset.t;S.forEach(e=>e.hidden=e.dataset.s!=='1')})});
 const h=new Date().getHours();document.querySelectorAll('.rb-s').forEach(r=>[...r.children].forEach((c,i)=>{if(i+9<h){c.classList.add('past');c.disabled=true}}))})();
+</script>
+<script>/* 라운지 자리 60개: 지금 인원만큼 채워짐 */
+(()=>{const B=document.getElementById('seats'),L=document.getElementById('live');if(!B)return;B.innerHTML='<i></i>'.repeat(60);
+const up=()=>{const n=parseInt(L.textContent)||0;[...B.children].forEach((e,i)=>e.classList.toggle('on',(i*37)%60<n))};up();new MutationObserver(up).observe(L,{childList:true,characterData:true,subtree:true})})();
 </script>
 </body>
 </html>

@@ -87,7 +87,9 @@ const cx=150,cy=140,rx=128,ry=118;const els=[];
 T.forEach((t,i)=>{const a=Math.PI*(0.98-i*(0.96/13));const x=cx+rx*Math.cos(a),y=cy-ry*Math.sin(a);const w=t==='M'?26:t==='P'?20:t==='C'?17:18,h=t==='M'?24:t==='P'?21:t==='C'?22:24;
  const g=document.createElementNS(NS,'g');g.setAttribute('class','th');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed','false');g.setAttribute('aria-label',INFO[t][0]+' ('+(i<7?'오른쪽':'왼쪽')+')');
  const rot=90-a*180/Math.PI;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
- const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${-w/2} ${-h/2+6}q0-6 6-6h${w-12}q6 0 6 6v${h-10}q0 4-4 4h${-(w-8)}q-4 0-4-4z`);g.appendChild(p);svg.appendChild(g);els.push([g,t])});
+ // 씹는 면에서 본 모양: 큰 어금니, 작은 어금니, 송곳니, 앞니
+ const D={M:['M-11-9C-9-13-3-12 0-11C3-12 9-13 11-9C13-5 12 4 11 8C9 12 3 11 0 10C-3 11-9 12-11 8C-12 4-13-5-11-9Z','M-7-1C-4-3-2 1 0 0C2-1 4 2 7 0M0-7C1-4-1-2 0 0C1 3-1 5 0 7'],P:['M-8-8C-6-11 6-11 8-8C10-3 9 5 7 8C4 11-4 11-7 8C-9 5-10-3-8-8Z','M-5 0C-2 2 2-2 5 0'],C:['M0-12C6-10 8.5-3 7 3C5 9 3 10 0 10C-3 10-5 9-7 3C-8.5-3-6-10 0-12Z','M0-7V3'],I:['M-9.5-7C-6-11 6-11 9.5-7C10-2 6 7 0 8C-6 7-10-2-9.5-7Z','M-5-4C-2-2 2-2 5-4']}[t];
+ D.forEach((d,k)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class',k?'gv':'bd');g.appendChild(p)});svg.appendChild(g);els.push([g,t])});
 const show=k=>{els.forEach(([g],j)=>g.setAttribute('aria-pressed',String(j===k)));const d=INFO[els[k][1]];
  document.getElementById('tmN').textContent=d[0]+' ('+(k<7?'오른쪽':'왼쪽')+')';document.getElementById('tmD').textContent=d[1];
  document.getElementById('tmT').innerHTML=d[2].map(x=>`<span>${x}</span>`).join('')+d[3].map(x=>`<span class="w">${x}</span>`).join('')};

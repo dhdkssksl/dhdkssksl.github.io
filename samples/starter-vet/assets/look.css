@@ -1,0 +1,26 @@
+/* 온담 동물병원: 화면 아래에서 고개를 내민 비글 한 마리가 첫 화면 전부 */
+:root{--r:12px}
+.wrap{width:min(1360px,100% - 64px)}
+.eye{display:none}
+.h2{font-size:clamp(36px,5vw,76px);line-height:1.08;letter-spacing:-.06em}
+html .hero.lk{position:relative;background:#f2b84b;color:#1d2b29;padding:0;overflow:hidden;height:min(880px,calc(100vh - 116px));min-height:640px}
+html .hero.lk h1{position:absolute;left:max(32px,calc(50vw - 680px));right:32px;top:clamp(26px,3.2vw,52px);margin:0;font-size:clamp(46px,8.4vw,134px);line-height:1;letter-spacing:-.075em;font-weight:900;color:#1d2b29}
+.dog{position:absolute;right:clamp(-20px,1vw,60px);bottom:-2px;height:91%;width:auto;max-width:none;z-index:1}
+.lk-s{position:absolute;z-index:2;left:max(32px,calc(50vw - 680px));bottom:clamp(30px,3.4vw,52px);width:min(430px,40vw)}
+.lk-s .pill{background:none;border:0;padding:0;font-size:16px}.lk-s .pill i{background:#a2352b}
+html .hero.lk .lead{color:#1d2b29;font-size:17px;margin:12px 0 0}.lk-s .cta{margin-top:22px}.lk-s .b-ln{border-color:#1d2b29;color:#1d2b29}
+.hero.lk .btn{border-radius:12px}
+.lk-n{position:absolute;z-index:2;left:46%;bottom:clamp(30px,3.4vw,52px);display:none}
+.emg{background:#a2352b}
+.cg{gap:0 48px;border-top:2px solid var(--ink);margin-top:44px}.cg li{background:none;border:0;border-bottom:1px solid #1d2b2933;border-radius:0;padding:28px 0}.ci{display:none}.cg h3{font-size:26px;letter-spacing:-.05em}.cg p{font-size:16px}
+.cream{background:#f2b84b}.cream .lead2,.cream .note{color:#1d2b29}.vc{border:0;border-radius:12px}
+.fp img,.ag-f{border-radius:12px}.fp img{aspect-ratio:4/5}
+.ck{gap:0;border-top:2px solid var(--ink)}.ck label{background:none!important;border:0;border-bottom:1px solid #1d2b2933;border-radius:0;padding:18px 0;font-size:18px}
+.tm{gap:0 48px}.tm li{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:24px 0}.av{display:none}.tm b{font-size:28px;letter-spacing:-.05em}
+.cream .tm p,.cream .tm small{color:#1d2b29}
+.pics{gap:4px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.pics img{border-radius:0;height:clamp(240px,32vw,480px)}
+.frm{border-radius:12px;box-shadow:none}
+html .hero.lk h1,.h2{font-family:"Pretendard Variable",Pretendard,sans-serif}
+html.oaIntl .hero.lk h1{font-size:clamp(38px,5.4vw,86px);line-height:1.04;right:auto;max-width:56%}
+@media (max-width:900px){html.oaIntl .hero.lk h1{max-width:none;font-size:clamp(36px,10.4vw,80px)}.wrap{width:calc(100% - 40px)}html .hero.lk{height:auto;min-height:0;display:flex;flex-direction:column}html .hero.lk h1{position:static;padding:26px 20px 0;font-size:clamp(44px,13.2vw,96px)}.dog{position:static;height:auto;width:min(112%,560px);margin:-4px auto 0;align-self:center;order:2}.lk-s{position:static;order:3;width:auto;background:#fffcf6;padding:26px 20px 34px}.lk-s .cta .btn{flex:1;padding:0 10px}.pics{grid-template-columns:1fr 1fr}}
+html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}

@@ -1,0 +1,24 @@
+/* 수학학원: 틀린 풀이를 함께 고쳐 맞히는 노트 한 장이 첫 화면 */
+.wrap{width:min(1360px,100% - 64px)}
+.h2{font-size:clamp(34px,5vw,76px);line-height:1.1;margin-top:0}.num{display:none}
+html .hero.lk{padding:clamp(30px,3.6vw,60px) 0 0;border:0;background-color:#fbfaf6}
+.hero.lk>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(20px,2.6vw,44px) 50px;align-items:end}
+html .hero.lk h1{grid-column:1/-1;font-size:clamp(42px,8.2vw,134px);line-height:1.03;letter-spacing:-.075em;margin:0;font-weight:900}
+.nb{font-family:var(--hand);font-weight:700;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px clamp(20px,3vw,50px);font-size:clamp(30px,4.3vw,70px);line-height:1;padding-bottom:clamp(60px,6.4vw,100px);color:#15171c}
+.nb i{font-style:normal}.nb small{display:block;font-size:.4em;line-height:1.2;white-space:nowrap}
+.nb .q,.nb li{display:flex;align-items:center;gap:.28em;position:relative;white-space:nowrap}
+.frc{display:inline-flex;flex-direction:column;align-items:center}.frc em{font-style:normal;padding:.06em .14em 0;min-width:1.05em;text-align:center}.frc em:first-child{border-bottom:.055em solid;padding:0 .14em .06em}
+.nb small{position:absolute;left:0;top:calc(100% + .7em)}
+.nb .q{font-size:1.28em}
+.nb .w{margin-right:.55em;position:relative;color:#3b5bdb}.nb .w svg{position:absolute;left:-.35em;top:-.1em;width:2.1em;height:2.3em;overflow:visible}.nb .w small{color:#d0363b}
+.nb path{fill:none;stroke:#e5484d;stroke-width:6;stroke-linecap:round;stroke-dasharray:700;animation:pen 1s .7s both}@keyframes pen{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+.nb ol{list-style:none;display:flex;flex-wrap:wrap;gap:14px .7em;color:#3b5bdb}.nb li{animation:wr .6s 1.6s both}.nb li small{color:#15171c}.nb li.a{animation-delay:2.4s}.nb li.a small{color:#d0363b;left:1.9em}.nb li.a svg{position:absolute;left:.62em;top:-.5em;width:2.3em;height:2.9em;overflow:visible}.nb li.a path{animation-delay:3s}
+@keyframes wr{from{opacity:0;transform:translateX(-12px)}}
+html .hero.lk .sub{margin:0;color:#15171c;font-size:17px}.lk-r{padding-bottom:clamp(34px,4vw,64px)}.lk-r .cta{margin-top:20px;display:grid}.lk-r .btn{width:100%}.who{font-weight:800;margin-top:16px;font-size:15px}
+.lk-ph{height:clamp(280px,42vw,620px);overflow:hidden;margin:0}.lk-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.md{border:0;border-top:2px solid var(--ink);border-radius:0;background:none;padding:22px 0}.md:hover{transform:none;box-shadow:none}.md .pic{margin:0 0 20px;height:auto;aspect-ratio:4/3;border:0;border-radius:0}.md h3{font-size:27px}
+.tc{border:0;border-top:2px solid var(--ink);border-radius:0;background:none;padding:26px 0}
+html.oaIntl .nb small{white-space:normal;width:7.5em;font-size:.32em}
+@media (max-width:900px){html.oaIntl .nb .w small{left:auto;right:-.4em;text-align:right}.wrap{width:calc(100% - 40px)}.hero.lk>.wrap{grid-template-columns:1fr}.lk-r .cta{grid-template-columns:1fr 1fr;gap:8px}.lk-r .btn{padding:0 8px}.nb{font-size:clamp(36px,11vw,70px);grid-template-columns:auto auto;justify-content:start;padding:10px 0 44px;gap:62px 9vw}.nb ol{grid-column:1/-1;flex-wrap:nowrap}.nb .q{font-size:1.15em}}
+@media (prefers-reduced-motion:reduce){.nb path,.nb li{animation:none}}
+html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}

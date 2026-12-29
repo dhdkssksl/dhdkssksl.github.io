@@ -1,0 +1,52 @@
+/* 오륜 모터스: 차 사진 위에 정비 부위와 금액을 표시한 점검 사진이 첫 화면 */
+:root{--r:0px}
+.wrap{width:min(1360px,100% - 64px)}
+.tag{display:none}.hl{background:none;padding:0}
+.btn{border-radius:0;height:58px;font-size:16px}
+.sh h2,.km h2,.prm h2,h2{letter-spacing:-.055em}.sh h2,.km h2{font-size:clamp(34px,4.6vw,66px);line-height:1.14}
+html .hero.lk{padding:0;background:#0a0b0e;overflow:hidden}.hero.lk::after{display:none!important}
+.lk-car{position:relative;width:100%;aspect-ratio:1800/1063;max-width:1900px;margin:0 auto}
+.lk-car img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(1.45) contrast(1.03)}
+.lk-car::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0b0ef2 0,#0a0b0ea6 34%,transparent 58%),linear-gradient(0deg,#0a0b0e,transparent 16%);pointer-events:none}
+.lk-car ol{list-style:none}
+.lk-car li{position:absolute;left:var(--x);top:var(--y);z-index:2}
+.lk-car li a{display:block;width:44px;height:44px;margin:-22px;color:#fff}
+.lk-car li i{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#111;font:800 13px/24px var(--mono);text-align:center;box-shadow:0 0 0 6px #ffc72c3d}
+.lk-car li a:hover i{box-shadow:0 0 0 12px #ffc72c4d}
+.lk-car li span{position:absolute;left:22px;bottom:calc(50% + var(--h,70px));white-space:nowrap;border-left:1.5px solid var(--ac);padding:0 0 12px 12px;line-height:1.35}
+.lk-car li span::after{content:"";position:absolute;left:-1.5px;top:100%;height:calc(var(--h,70px) - 12px);border-left:1.5px solid var(--ac)}
+.lk-car li b{display:block;font-size:17px;letter-spacing:-.03em}.lk-car li em{font:700 17px var(--mono);color:var(--ac)}
+.lk-car .oil{--h:12vw}.lk-car .bat{--h:21vw}.lk-car .ac{--h:23vw}.lk-car .ac span{left:auto;right:22px;border:0;border-right:1.5px solid var(--ac);padding:0 12px 12px 0;text-align:right}.lk-car .ac span::after{left:auto;right:-1.5px}
+.lk-car .brk span,.lk-car .tire span{left:auto;right:22px;border:0;border-right:1.5px solid var(--ac);padding:0 12px 12px 0;text-align:right}.lk-car .brk span::after,.lk-car .tire span::after{left:auto;right:-1.5px}
+.lk-car .brk{--h:33vw}.lk-car .tire span{bottom:auto;top:calc(50% + 18px);border:0;padding:0}.lk-car .tire span::after{display:none}
+.lk-t{position:absolute;left:0;right:0;top:clamp(130px,11.5vw,210px);z-index:3;pointer-events:none}.lk-t>*{pointer-events:auto}
+.hero.lk{position:relative}
+html .hero.lk h1{font-size:clamp(44px,6.5vw,108px);line-height:1.04;margin:0 0 26px;letter-spacing:-.065em;width:max-content;max-width:100%}
+html .hero.lk .lead{color:#fff;font-size:18px;margin-bottom:30px}
+.board{background:var(--ac);color:#111;border:0;border-radius:0;padding:0;font-family:inherit;position:relative;z-index:3}
+.board ul{display:flex;align-items:center;gap:0 clamp(26px,4vw,64px);flex-wrap:wrap;min-height:86px}
+.board li,.board li:last-child{border:0;padding:8px 0;color:#111;font-size:16px;font-weight:700;gap:12px;display:flex;align-items:baseline}
+.board li b,.board li:last-child b{color:#111;font-size:32px}.board li.o b{font-size:19px}.board li.n{margin-left:auto;font-size:13px;font-weight:500}
+.pr5{list-style:none;display:flex;flex-wrap:wrap;gap:8px 34px;padding:28px 0;font-weight:700;font-size:16.5px;border-bottom:2px solid #111}
+.tiles{background:none;border:0;gap:0;grid-template-columns:1fr 1fr;column-gap:64px;border-top:2px solid #111}
+.tile{background:none!important;min-height:0;display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:0 18px;padding:26px 0;border-bottom:1px solid #1111112e}
+.tile .no,.tile .go,.tile .en{display:none}.tile>.ic{margin:0;width:44px;height:44px}.tile h3{margin:0;font-size:26px;letter-spacing:-.05em}.tile .pr{margin:0;text-align:right;font-size:14px}.tile .pr b{display:block;font:700 26px var(--mono);letter-spacing:-.05em}
+.tile:hover h3{text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:6px;text-underline-offset:6px}
+.km-in input{font-size:clamp(56px,9vw,136px)!important;line-height:1}
+.wl-g,.wl-b,.wl-o,.wl-c{border-radius:0}
+.steps{gap:0;border-top:2px solid #111}.steps li{border:0;border-radius:0;background:none;padding:26px 28px 0 0}.steps li:not(:last-child)::after{display:none}.steps li span{color:#111;-webkit-text-stroke:0;font-size:84px;letter-spacing:-.04em}.steps li:hover span{color:#111}.steps b{font-size:23px;letter-spacing:-.04em}.steps p{font-size:16px}
+html.oaIntl .hero.lk h1{font-size:clamp(38px,4.3vw,72px)}html.oaIntl .lk-car li b,html.oaIntl .lk-car li em{font-size:14px}html.oaIntl .lk-t .lead{max-width:26em}
+@media (max-width:900px){.wrap{width:calc(100% - 40px)}
+.lk-car{aspect-ratio:auto;height:auto;padding-top:0;overflow:hidden}.lk-car img{width:172%;max-width:none;margin-left:-72%;aspect-ratio:1800/1063;height:auto}
+.lk-car::after{background:linear-gradient(0deg,#0a0b0e,transparent 18%)}
+.lk-car ol{display:grid;padding:4px 20px 0}
+.lk-car li{position:static;border-bottom:1px solid #ffffff2b}.lk-car li a{width:auto;height:auto;margin:0;display:flex;align-items:center;gap:14px;padding:13px 0;position:relative;z-index:3}
+.lk-car li i{position:static;box-shadow:none;flex:none}
+.lk-car li span,.lk-car .ac span,.lk-car .brk span,.lk-car .tire span{position:static;display:flex;justify-content:space-between;flex:1;border:0!important;padding:0;text-align:left;white-space:normal}.lk-car li span::after{display:none!important}
+.lk-car{display:flex;flex-direction:column}.lk-car::after{bottom:auto;height:97vw;top:0}
+.hero.lk{display:flex;flex-direction:column}.lk-t{position:relative;top:0;order:-1;padding:34px 0 0}.board{order:3}
+html .hero.lk h1{font-size:clamp(42px,12.6vw,72px)}.lk-t .hero-b .btn{flex:1}
+.lk-car li a::before{content:attr(data-n)}.tiles{grid-template-columns:1fr}.board ul{padding:14px 0;gap:4px 26px}.board li.n{margin:0;width:100%}.board li b,.board li:last-child b{font-size:26px}
+.steps li{padding:22px 0;border-bottom:1px solid #1111112e}.steps li span{font-size:60px;margin-bottom:12px}}
+@media (max-width:560px){.tile{grid-template-columns:40px 1fr auto;gap:0 12px}.tile>.ic{width:32px;height:32px}.tile h3{font-size:19px}.tile .pr b{font-size:19px}.pr5{gap:6px 20px;font-size:15px}}
+html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}

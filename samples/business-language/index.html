@@ -20,6 +20,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <link rel="stylesheet" href="logo-size.css?v=2">
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="pg-index ">
 <a class="skip" href="#top">본문 바로가기</a>
@@ -35,14 +36,13 @@
 </header>
 <main id="top">
 
-<section class="hero"><div class="wrap hg">
- <div><p class="tag">2027 봄학기 상담 중 · 예시</p>
-  <h1>교과서 영어 말고,<br><span class="u">입에서 나오는</span> 영어.</h1>
+<section class="hero lk"><div class="wrap">
+ <div class="say" aria-hidden="true"><p class="say-k" id="sayK">카페에서</p><p class="say-t" id="sayT" lang="en">Excuse me, I think my order might have been missed.</p></div>
+ <div class="lk-g"><div>
+  <h1>교과서 영어 말고,<br>입에서 나오는 영어.</h1>
   <p class="lead">한 반 최대 8명. 수업 시간의 절반 이상을 학생이 말하도록 설계했어요. 10분 레벨 테스트로 지금 내 반을 찾아보세요.</p>
-  <div class="cta"><a class="btn b-ac" href="level.html">10분 레벨 테스트 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ln" href="courses.html">전체 과정 보기</a></div>
-  <ul class="kp"><li><b>8명</b><span>반 최대 정원</span></li><li><b>50%+</b><span>학생 발화 목표</span></li><li><b>4주</b><span>단위 레벨 점검</span></li></ul>
- </div>
- <figure class="hv"><img src="img/hero.webp" alt="노트북을 펴고 웃으며 대화하는 수강생들" width="1600" height="1100" fetchpriority="high"><figcaption><b>지금 신청이 많은 반</b><span id="hot"></span></figcaption></figure>
+  <div class="cta"><a class="btn b-wh" href="level.html">10분 레벨 테스트</a><a class="btn b-ln" href="courses.html">전체 과정 보기</a></div></div>
+  <figure class="lk-ph"><img src="img/hero.webp" alt="노트북을 펴고 웃으며 대화하는 수강생들" width="1600" height="1100" fetchpriority="high"></figure></div>
 </div></section>
 <section class="tabs-sec"><div class="wrap">
  <div class="qt" role="tablist" aria-label="대상별 과정" id="hT">
@@ -100,7 +100,7 @@
 
 <script src="assets/app.js?v=20261228"></script>
 
-<script src="../vendor/mobile.js?v=20261229a"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 <script>/* 오늘의 한 문장 · 레벨 사다리 */
 (()=>{const L=[...document.querySelectorAll('.ph-list li')];if(!L.length)return;let i=0;const sh=document.getElementById('phShow'),sy=document.getElementById('phSay');
 const go=k=>{i=(k+L.length)%L.length;L.forEach((li,j)=>{li.hidden=j!==i;li.querySelector('.ph-a').hidden=true});sh.hidden=false;sy.hidden=true;document.getElementById('phI').textContent=i+1};
@@ -110,6 +110,12 @@ document.getElementById('phNext').addEventListener('click',()=>go(i+1));go(new D
 const B=[...document.querySelectorAll('.ld-s button')],D=[...document.querySelectorAll('.ld-d')];
 const pick=k=>{B.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===k));b.classList.toggle('past',j<k)});D.forEach((d,j)=>d.hidden=j!==k)};
 B.forEach((b,j)=>b.addEventListener('click',()=>pick(j)));pick(2)})();
+</script>
+<script>/* 첫 화면: 상황마다 쓰는 문장이 한 단어씩 나타남 */
+(()=>{const T=document.getElementById('sayT'),K=document.getElementById('sayK'),L=[...document.querySelectorAll('.ph-list li')];if(!T||!L.length)return;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let i=0;
+const put=()=>{const li=L[i];K.textContent=li.querySelector('.ph-k').textContent;T.replaceChildren(...li.dataset.en.split(' ').flatMap((w,n)=>{const s=document.createElement('span');s.textContent=w;s.style.animationDelay=n*70+'ms';return[s,' ']}))};
+put();if(!calm)setInterval(()=>{if(document.hidden||scrollY>innerHeight)return;i=(i+1)%L.length;put()},4600)})();
 </script>
 </body>
 </html>

@@ -20,6 +20,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <link rel="stylesheet" href="logo-size.css?v=2">
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="pg-contact">
 <div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(190,000원~)</span></b><span class="s-t">으로 만든 5페이지 부동산 중개 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
@@ -89,6 +90,6 @@ $('#cf').addEventListener('submit',e=>{e.preventDefault();const n=$('#c-name'),t
  if(!ok){$('.bad').scrollIntoView({behavior:'smooth',block:'center'});return}if(!$('#c-ag').checked){say('동의가 필요해요','개인정보 수집 · 이용에 동의해 주세요.');return}
  say('상담 신청이 접수되었어요 (예시)',`${n.value.trim()}님, ${m==='sell'?'매물 의뢰':'집 구하기'} 상담을 신청하셨어요.<br>오늘 안에 ${t.value}로 연락드릴게요.<br><small>샘플 사이트라 실제로 전송되지는 않아요.</small>`);e.target.reset();setM(m);$('#pick').hidden=true})})();
 </script>
-<script src="../vendor/mobile.js?v=20261229a"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 </body>
 </html>

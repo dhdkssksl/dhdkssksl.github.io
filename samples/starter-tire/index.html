@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="assets/style.css?v=20261226a">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="pg-index ">
 <a class="skip" href="#top">본문 바로가기</a>
@@ -34,16 +35,12 @@
 </header>
 <main id="top">
 
-<section class="hero">
- <div class="wrap hg">
-  <div class="ht">
-   <p class="tag" data-open><i></i><b>영업 시간 확인 중</b></p>
-   <h1>타이어 교체,<br><span>40분이면</span><br>끝납니다.</h1>
-   <p class="lead">국산 · 수입차 타이어와 소모품 정비. 작업 전에 견적을 확정하고, 그 금액 그대로 받습니다.</p>
-   <div class="cta"><a class="btn b-ac" href="#tire">내 타이어 견적 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ln" href="#menu">정비 가격표</a></div>
-  </div>
-  <figure class="hf"><img src="img/hero.webp" alt="보닛을 열고 엔진룸을 점검하는 정비사" width="2000" height="1200" fetchpriority="high"><figcaption><b class="n">4</b><span>리프트 4대<br>동시 작업</span></figcaption></figure>
+<section class="hero lk"><div class="wrap">
+ <div class="lk-h"><h1>타이어 교체, 40분이면 끝납니다.</h1><p class="tag" data-open><i></i><b>영업 시간 확인 중</b></p></div>
+ <div class="big" role="group" aria-label="타이어 규격 고르기"><label class="w"><span>단면 폭 (mm)</span><select id="bW"></select></label><i aria-hidden="true">/</i><label><span>편평비 (%)</span><select id="bR"></select></label><i aria-hidden="true">R</i><label><span>휠 크기 (인치)</span><select id="bI"></select></label></div>
  </div>
+ <div class="lk-g"><img src="img/hero.webp" alt="보닛을 열고 엔진룸을 점검하는 정비사" width="2000" height="1200" fetchpriority="high">
+ <div class="lk-p"><p>타이어 옆면의 숫자를 고르면 바로 견적이 나와요.</p><output id="bP"></output><small>균형형 4본, 공임 포함 (예시 가격)</small><a class="btn b-ink" href="#tire">등급별 견적 보기</a><a class="btn b-ln" href="#menu">정비 가격표</a></div></div>
  <ul class="kpi wrap"><li><b class="n">40<small>분</small></b><span>타이어 4본 교체 평균 (예시)</span></li><li><b class="n">0<small>원</small></b><span>견적 외 추가 비용</span></li><li><b class="n">6<small>개월</small></b><span>공임 보증 (예시 정책)</span></li><li><b class="n">20<small>대</small></b><span>무료 주차 · 대기 라운지</span></li></ul>
 </section>
 
@@ -141,7 +138,7 @@
 
 <script src="assets/app.js?v=20261224"></script>
 
-<script src="../vendor/mobile.js?v=20261229a"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 <script>/* 타이어 홈 셀프 체크 */
 (()=>{const R=document.getElementById('twR');if(!R)return;const G=document.getElementById('twG');
 const M=[[3.1,'good','넉넉해요','아직 여유가 있어요. 공기압과 한쪽만 닳는지 한 달에 한 번 봐 주세요.'],[1.7,'warn','교체 준비','빗길 제동 거리가 길어지기 시작해요. 다음 계절 전에 교체를 계획해 보세요.'],[0,'bad','지금 교체','법정 한계(1.6mm)에 가깝거나 지났어요. 장거리 운행 전에 점검받으세요.']];
@@ -149,6 +146,13 @@ const up=()=>{const v=+R.value;document.getElementById('twO').textContent=v.toFi
 const h=v/8*110;let g='';for(let i=0;i<5;i++){const x=56+i*48;g+=`<rect x="${x}" y="${(150-h).toFixed(1)}" width="38" height="${(h+6).toFixed(1)}" rx="4"/>`}G.innerHTML=g;
 const m=M.find(x=>v>x[0]);const b=document.getElementById('twB');b.className='tw-b '+m[1];b.textContent=m[2];document.getElementById('twT').textContent=m[3]};
 R.addEventListener('input',up);up()})();
+</script>
+<script>/* 첫 화면의 큰 규격 숫자를 아래 견적 계산과 같은 값으로 묶음 */
+addEventListener('DOMContentLoaded',()=>{const P=[['bW','tW'],['bR','tR'],['bI','tI']].map(a=>a.map(i=>document.getElementById(i)));if(!P[0][0])return;const O=document.getElementById('bP'),Q=document.getElementById('tQ'),G=document.getElementById('tG');
+const price=()=>{const b=G.querySelector('.gr.best strong')||G.querySelector('strong');if(b)O.textContent=b.textContent};
+P.forEach(([b,t])=>{b.innerHTML=[...t.options].map(o=>`<option value="${o.value}">${o.value}</option>`).join('');b.value=t.value;
+b.addEventListener('change',()=>{t.value=b.value;Q.value='4';t.dispatchEvent(new Event('change'));price()});t.addEventListener('change',()=>{b.value=t.value})});
+new MutationObserver(()=>{if(Q.value==='4')price()}).observe(G,{childList:true});price()});
 </script>
 </body>
 </html>

@@ -20,6 +20,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <link rel="stylesheet" href="logo-size.css?v=2">
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="pg-index">
 <div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(190,000원~)</span></b><span class="s-t">으로 만든 5페이지 자동차 정비 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
@@ -34,28 +35,14 @@
 </header>
 <main id="top">
 
-<section class="hero">
- <img class="hero-bg" src="img/hero.webp" alt="정비소 안에 세워진 자동차" width="1800" height="1100" fetchpriority="high">
- <div class="wrap hero-g">
-  <div class="hero-t">
-   <p class="tag"><span class="dot" data-open><b>영업 시간 확인 중</b></span></p>
-   <h1>고치기 전에<br><span class="hl">먼저 보여 드리는</span><br>정비소</h1>
-   <p class="lead">점검 사진과 예상 비용을 문자로 먼저 보내 드려요.<br>승인한 작업만 진행하고, 교체한 부품은 돌려 드립니다.</p>
-   <div class="hero-b"><a class="btn b-ac" href="booking.html">정비 예약하기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ln" href="estimate.html">예상 견적 계산</a></div>
-  </div>
-  <aside class="board rv" aria-label="오늘 작업 현황 (예시)">
-   <div class="bd-h"><b>TODAY</b><span id="bd-date"></span></div>
-   <ul>
-    <li><span>작업 중</span><b class="mono" id="bd-work">4</b></li>
-    <li><span>대기</span><b class="mono" id="bd-wait">2</b></li>
-    <li><span>다음 빈 시간</span><b class="mono" id="bd-next">--:--</b></li>
-   </ul>
-   <p>* 현황은 샘플용 예시예요</p>
-  </aside>
- </div>
+<section class="hero lk">
+ <div class="lk-car"><img src="img/hero.webp" alt="정비소 안에 세워진 자동차" width="1800" height="1063" fetchpriority="high"><ol><li style="--x:68%;--y:45%" class="oil"><a href="service.html"><i>1</i><span><b>엔진오일 교환</b><em>54,000원~</em></span></a></li><li style="--x:77.5%;--y:59%" class="bat"><a href="service.html"><i>2</i><span><b>배터리 · 전기</b><em>117,000원~</em></span></a></li><li style="--x:58%;--y:70%" class="ac"><a href="service.html"><i>3</i><span><b>에어컨 · 냉각</b><em>45,000원~</em></span></a></li><li style="--x:88.6%;--y:71%" class="brk"><a href="service.html"><i>4</i><span><b>브레이크 패드 · 디스크</b><em>72,000원~</em></span></a></li><li style="--x:89.5%;--y:84%" class="tire"><a href="service.html"><i>5</i><span><b>타이어 · 얼라인먼트</b><em>108,000원~</em></span></a></li></ol></div>
+ <div class="wrap lk-t"><h1>고치기 전에<br>먼저 보여 드리는<br>정비소</h1>
+  <p class="lead">점검 사진과 예상 비용을 문자로 먼저 보내 드려요.<br>승인한 작업만 진행하고, 교체한 부품은 돌려 드립니다.</p>
+  <div class="hero-b"><a class="btn b-ac" href="booking.html">정비 예약하기</a><a class="btn b-ln" href="estimate.html">예상 견적 계산</a></div></div>
+ <aside class="board" aria-label="오늘 작업 현황 (예시)"><ul class="wrap"><li class="o" data-open><b>영업 시간 확인 중</b></li><li><span>작업 중</span><b class="mono" id="bd-work">4</b></li><li><span>대기</span><b class="mono" id="bd-wait">2</b></li><li><span>다음 빈 시간</span><b class="mono" id="bd-next">--:--</b></li><li class="n">* 현황은 샘플용 예시예요<span id="bd-date" hidden></span></li></ul></aside>
 </section>
-<div class="ticker" aria-hidden="true"><div><span>국산 · 수입 전 차종</span><i></i><span>점검 사진 문자 발송</span><i></i><span>승인 후 작업</span><i></i><span>교체 부품 반환</span><i></i><span>정비 후 3개월 무상 재점검</span><i></i><span>국산 · 수입 전 차종</span><i></i><span>점검 사진 문자 발송</span><i></i><span>승인 후 작업</span><i></i><span>교체 부품 반환</span><i></i><span>정비 후 3개월 무상 재점검</span><i></i><span>국산 · 수입 전 차종</span><i></i><span>점검 사진 문자 발송</span><i></i><span>승인 후 작업</span><i></i><span>교체 부품 반환</span><i></i><span>정비 후 3개월 무상 재점검</span><i></i></div></div>
-
+<ul class="wrap pr5"><li>국산 · 수입 전 차종</li><li>점검 사진 문자 발송</li><li>승인 후 작업</li><li>교체 부품 반환</li><li>정비 후 3개월 무상 재점검</li></ul>
 <section class="sec svc">
  <div class="wrap">
   <div class="sh rv"><p class="tag">SERVICE</p><h2>자주 맡기시는 <span class="hl">정비 6가지</span></h2><a class="more" href="service.html">전체 정비 항목 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
@@ -150,7 +137,7 @@ const set=v=>{v=Math.max(0,Math.min(999999,v));inp.value=won(v);r.value=Math.min
 inp.addEventListener('input',()=>{const v=+inp.value.replace(/\D/g,'')||0;inp.value=won(v);r.value=Math.min(200000,v);draw(v)});
 r.addEventListener('input',()=>set(+r.value));set(47200);})();
 </script>
-<script src="../vendor/mobile.js?v=20261229a"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 <script>/* 경고등 안내 */
 (()=>{const B=[...document.querySelectorAll('.wl-b')];if(!B.length)return;const P=[...document.querySelectorAll('.wl-p')];
 B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));P.forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)}))})();

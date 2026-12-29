@@ -178,6 +178,7 @@ footer b{color:#fff}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"숨결 필라테스 (샘플)","logo":"https://dhdkssksl.github.io/samples/starter-pilates/img/logo-full.png","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 업체입니다.","image":"https://dhdkssksl.github.io/samples/starter-pilates/img/hero.jpg"}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <link rel="stylesheet" href="logo-size.css?v=2">
+<!-- look --><link rel="stylesheet" href="look.css?v=20261230a"><!-- /look -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -200,20 +201,15 @@ footer b{color:#fff}
 </header>
 
 <main>
-<section class="hero" id="top">
- <div class="wrap">
-  <div class="rv">
-   <span class="chip">100% 사전 예약제 · 1:1 프라이빗 기구 필라테스</span>
-   <h1>오직 나에게 집중하는<br><em>건강한 움직임</em>의 흐름</h1>
-   <p class="lead">동작을 따라 하는 운동이 아니라, 나의 체형과 생활 습관을 살펴 몸의 균형을 되찾는 시간. 조용하고 프라이빗한 공간에서 온전한 쉼과 변화를 경험하세요.</p>
-   <div class="cta"><a class="btn b-tr" href="#book">첫 방문 체험 레슨 신청</a><a class="btn b-ln" href="#programs">프로그램 보기</a></div>
-  </div>
-  <div class="ph rv">
-   <img src="img/hero.webp" alt="따뜻한 햇살이 드는 실내에서 스트레칭하는 여성" width="1000" height="1250" fetchpriority="high">
-   <div class="float"><div><b>1:1</b><span>전담 강사</span></div><div><b>50분</b><span>맞춤 레슨</span></div><div><b>4명↓</b><span>소그룹 정원</span></div></div>
-  </div>
- </div>
+<section class="hero lk" id="top">
+ <figure><img src="img/studio.webp" alt="흰 아치 복도에서 한 다리를 들어 올린 여성" width="1000" height="625" fetchpriority="high"></figure>
+ <div class="ring" aria-hidden="true"><i></i></div>
+ <div class="wrap"><h1>오직 나에게 집중하는<br>건강한 움직임의 흐름</h1>
+  <p class="br" aria-hidden="true"><span>들이마시고 4초</span><span>내쉬고 6초</span></p>
+  <div class="lk-b"><p class="lead">동작을 따라 하는 운동이 아니라, 나의 체형과 생활 습관을 살펴 몸의 균형을 되찾는 시간. 조용하고 프라이빗한 공간에서 온전한 쉼과 변화를 경험하세요.</p>
+  <div class="cta"><a class="btn b-tr" href="#book">첫 방문 체험 레슨 신청</a><a class="btn b-ln" href="#programs">프로그램 보기</a></div></div></div>
 </section>
+<ul class="lk-f"><li><b>1:1</b><span>전담 강사</span></li><li><b>50분</b><span>맞춤 레슨</span></li><li><b>4명↓</b><span>소그룹 정원</span></li></ul>
 
 <section class="band phil" id="philosophy">
  <div class="wrap">
@@ -249,7 +245,7 @@ footer b{color:#fff}
  <div class="wrap">
   <div class="rv"><span class="kick">STUDIO SPACE</span><h2>머무는 것만으로<br>쉼이 되는 공간</h2><p class="lead">원목 마루와 은은한 아로마, 쾌적한 공기까지. 운동 전후로도 기분 좋은 휴식을 드립니다.</p></div>
   <div class="sp">
-   <figure class="rv"><img src="img/studio.webp" alt="흰 아치 복도가 이어진 넓고 밝은 공간" width="1000" height="625" loading="lazy"><figcaption><b>1:1 프라이빗 레슨 룸</b>1인 1실, 타인의 시선 없이 호흡에 집중</figcaption></figure>
+   <figure class="rv"><img src="img/hero.webp" alt="따뜻한 햇살이 드는 실내에서 스트레칭하는 여성" width="1000" height="1250" loading="lazy"><figcaption><b>1:1 프라이빗 레슨 룸</b>1인 1실, 타인의 시선 없이 호흡에 집중</figcaption></figure>
    <figure class="rv"><img src="img/lounge.webp" alt="원형 거울과 소파가 놓인 아늑한 라운지" width="800" height="600" loading="lazy"><figcaption><b>웜업 라운지</b>수업 전후 이완과 티 타임</figcaption></figure>
   </div>
   <div class="am rv"><span>운동복 · 수건 제공</span><span>개인 락커</span><span>파우더룸 · 샤워실</span><span>건물 내 주차 2시간</span><span>공기청정 시스템</span><span>허브티 라운지</span></div>
@@ -337,7 +333,7 @@ if('IntersectionObserver' in window){
 }else els.forEach(el=>el.classList.add('in'));
 }
 </script>
-<script src="../vendor/mobile.js?v=20261229a" defer></script>
+<script src="../vendor/mobile.js?v=20261230a" defer></script>
 <script>/* 주간 시간표 */
 (()=>{const F=[...document.querySelectorAll('.tt-f button')];if(!F.length)return;const d=new Date().getDay();const c=document.querySelector('.tt-c[data-d="'+d+'"]');if(c)c.classList.add('today');
 F.forEach(b=>b.addEventListener('click',()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('.tt-c li').forEach(li=>li.classList.toggle('off',f!=='all'&&li.dataset.lv!==f))}))})();

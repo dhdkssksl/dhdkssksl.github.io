@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <style>.logo .oa-mark,.pt-mk .oa-mark,.lg .oa-mark{display:block;flex:none;object-fit:contain;background:transparent;width:var(--mark-size);height:var(--mark-size)}.logo{--mark-size:54px}.logo .mk{width:var(--mark-size);height:var(--mark-size)}.pt-mk{--mark-size:58px}.lg{--mark-size:38px}header .logo>img.oa-mark:not(.mk){width:var(--mark-size)!important;height:var(--mark-size)!important}@media(max-width:900px){.logo{--mark-size:46px;gap:7px}}@media(max-width:360px){.logo{--mark-size:42px;gap:5px}}</style>
 <link rel="stylesheet" href="logo-size.css?v=2">
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="pg-index">
 <div class="sample"><span class="s-t">오안나니 </span><b>BUSINESS 플랜<span class="s-t">(190,000원~)</span></b><span class="s-t">으로 만든 5페이지 세무회계 사무소 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../#price">오안나니로<span class="s-t"> 돌아가기</span></a></div>
@@ -35,23 +36,17 @@
 </header>
 <main id="top">
 
-<section class="hero hx wrap">
- <div class="hx-g">
- <div class="hx-t">
- <span class="eyebrow">개인 · 법인 사업자 세무 기장</span>
- <h1 class="h-xl">사장님 세금,<br>이제 숫자로 쉽게</h1>
- <p class="lead">매달 무엇을 내야 하는지, 얼마가 드는지 미리 알려 드려요. 장부 정리부터 신고까지 바른셈이 대신합니다.</p>
- <div class="cta"><a class="btn b-ac" href="#quote-sec">월 기장료 알아보기</a><a class="btn b-soft" href="guide.html">이번 달 세무 일정</a></div>
- </div>
- <aside class="tcal" aria-label="세무 달력 (예시)">
-  <div class="tc-top"><span class="tc-k">다음 신고 마감</span><div class="tc-row"><b class="tc-n" id="tcName">—</b><b class="tc-d" id="tcD">D-0</b></div><small class="tc-dt" id="tcDate"></small></div>
+<section class="hero lk">
+ <div class="wrap lk-t"><h1 class="h-xl">사장님 세금,<br>이제 숫자로 쉽게</h1>
+ <div><p class="lead">매달 무엇을 내야 하는지, 얼마가 드는지 미리 알려 드려요. 장부 정리부터 신고까지 바른셈이 대신합니다.</p>
+ <div class="cta"><a class="btn b-ac" href="#quote-sec">월 기장료 알아보기</a><a class="btn b-soft" href="guide.html">이번 달 세무 일정</a></div></div></div>
+ <aside class="tcal wrap" aria-label="세무 달력 (예시)">
+  <div class="tc-top"><b class="tc-d" id="tcD">D-0</b><div><span class="tc-k">다음 신고 마감</span><b class="tc-n" id="tcName">—</b><small class="tc-dt" id="tcDate"></small></div>
+   <div class="tc-r"><p class="tc-h" id="tcHead">이번 달 일정</p><ul class="tc-l" id="tcList" aria-live="polite"></ul></div></div>
   <div class="tc-m" id="tcMonths" role="group" aria-label="월 선택"></div>
-  <p class="tc-h" id="tcHead">이번 달 일정</p>
-  <ul class="tc-l" id="tcList" aria-live="polite"></ul>
   <p class="tc-note">일반적인 신고 기한 예시예요. 주말 · 공휴일이면 다음 영업일로 미뤄지며, 실제 일정은 국세청 안내를 확인해 주세요.</p>
  </aside>
- </div>
- <div class="bign">
+ <div class="wrap bign">
   <div class="rv"><b class="num"><span data-count="50000">50,000</span><small>원~</small></b><span>개인사업자 월 기장료 (예시)</span></div>
   <div class="rv d1"><b class="num">1<small>일</small></b><span>상담 신청 후 담당 세무사 연락까지</span></div>
   <div class="rv d2"><b class="num">24<small>시간</small></b><span>앱처럼 보는 월별 매출 · 비용 리포트</span></div>
@@ -66,7 +61,7 @@
   </div>
   <div class="row rev">
    <div class="tx rv"><span class="eyebrow">월간 리포트</span><h2 class="h-l">이번 달 얼마 벌고<br>얼마 썼는지 한눈에</h2><p class="lead">카드 · 통장 내역을 정리해 매달 매출, 비용, 예상 부가세를 숫자 몇 개로 보여 드려요.</p></div>
-   <div class="mock rv" aria-label="월간 리포트 예시"><div class="card"><span class="k">이번 달 매출 (예시)</span><div class="v">32,480,000원</div></div><div class="card"><span class="k">비용</span><div class="v">18,920,000원</div></div><div class="card hl"><span class="k">예상 부가세 (참고용)</span><div class="v">1,356,000원</div></div></div>
+   <div class="mock rv" aria-label="월간 리포트 예시" data-rc><div class="card"><span class="k">이번 달 매출 (예시)</span><div class="v">32,480,000원</div></div><div class="card"><span class="k">비용</span><div class="v">18,920,000원</div></div><div class="card hl"><span class="k">예상 부가세 (참고용)</span><div class="v">1,356,000원</div></div></div>
   </div>
  </div>
 </section>
@@ -112,7 +107,7 @@
 
 <script src="assets/app.js?v=2"></script>
 
-<script src="../vendor/mobile.js?v=20261229a"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 <script>/* 경비 체크 */
 (()=>{const T=[...document.querySelectorAll('.ex-t [role=tab]')];if(!T.length)return;const f=document.querySelector('.ex-f'),S=[...document.querySelectorAll('.ex-m [data-s]')];let cur=0;
 const up=()=>{const P=document.getElementById(T[cur].getAttribute('aria-controls')),n=P.querySelectorAll('input:checked').length,t=P.querySelectorAll('input').length;

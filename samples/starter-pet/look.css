@@ -1,0 +1,22 @@
+/* 몽글 펫살롱: 색이 다른 증명사진 8장이 벽 한 면을 채움 */
+:root{--r:0px;--acd:#b84709}
+.wrap{width:min(1360px,100% - 64px)}
+.tag{display:none}.btn{border-radius:12px}
+.sec h2{font-size:clamp(34px,5vw,76px);line-height:1.08;letter-spacing:-.065em;margin-top:0}
+html .hero.lk{display:grid;width:100%;max-width:none;margin:0;padding:0;gap:0;grid-template-columns:repeat(5,1fr);grid-template-areas:"t t a b c" "t t d e f" "g h x x i";align-items:stretch}
+.hero.lk img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform .5s;transform-origin:50% 100%}
+html .hero.lk{grid-template-areas:"t t a b c" "k k d e f";grid-template-columns:repeat(5,1fr)}
+.p1{grid-area:a}.p2{grid-area:b}.p3{grid-area:c}.p4{grid-area:d}.p5{grid-area:e}.p6{grid-area:f}.p7,.p8{display:none}
+.lk-t{grid-area:t;background:#e5511a;background:#212124;color:#fff;padding:clamp(24px,2.6vw,44px) clamp(20px,2.4vw,40px) 0 max(32px,calc(50vw - 680px));display:flex;align-items:flex-start}
+html .hero.lk h1{font-size:clamp(42px,6.5vw,112px);line-height:1.02;letter-spacing:-.075em;font-weight:900;margin:0;color:#fff}
+.lk-c{grid-area:k;background:#212124;color:#fff;padding:0 clamp(20px,2.6vw,44px) clamp(26px,2.6vw,44px) max(32px,calc(50vw - 680px));display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+html .hero.lk .lead{color:#fff;font-size:17px;max-width:27em;margin-top:14px}.lk-c .badge{border-radius:0;padding:0;background:none!important;color:#8fe0b6;font-size:16px}.lk-c .badge.off{color:#d6d6da}.lk-c .hb{margin-top:22px}.lk-c .btn{background:#ffd23c;color:#212124}.lk-c .btn.sub{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.wrap.facts{margin-top:0;padding:26px 0;gap:16px 60px;border-bottom:2px solid #212124}.wrap.facts div{display:flex;align-items:baseline;gap:12px;font-size:16px}.wrap.facts b{font-size:30px;letter-spacing:-.05em}
+.qs,.res,.gc,.prom .pic,.pl li,.card,.sv,.opt span{border-radius:0}.qs{border:0;background:none;padding:0;gap:34px}.opt span{background:#fff;border-radius:12px}.res{border-radius:12px}
+.svc{gap:0;border-top:2px solid #212124}.sv{background:none;border:0;padding:26px 26px 26px 0}.sv:hover{transform:none;box-shadow:none}.sv .e{display:none}.sv b{font-size:25px;letter-spacing:-.05em}.sv p{font-size:16px}.sv em{font-size:19px}
+.gal{gap:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.gc{border:0;background:none}.gc .tx{padding:16px 20px 30px}.gc b{font-size:20px}
+.pl{gap:0;border-top:2px solid #212124}.pl li{background:none;border:0;border-bottom:1px solid #21212433;padding:22px 0}.pl li .n{background:none;width:auto;font-size:26px;min-width:34px;place-items:start}.pl b{font-size:21px;letter-spacing:-.04em}
+.prom,.visit{gap:30px clamp(30px,4.6vw,70px)}.card{border:0;background:none;border-top:2px solid #212124;padding:24px 0}
+html.oaIntl .hero.lk h1{font-size:clamp(38px,5vw,84px)}
+@media (max-width:900px){.wrap{width:calc(100% - 40px)}html .hero.lk{grid-template-columns:repeat(3,1fr);grid-template-areas:"t t t" "a b c" "d e f" "k k k"}.lk-t{padding:26px 20px 24px}html .hero.lk h1{font-size:clamp(46px,14vw,110px)}.lk-c{padding:24px 20px 28px}.lk-c .hb{width:100%}.lk-c .btn{flex:1 1 150px;padding:0 10px}.wrap.facts{gap:6px 30px}.wrap.facts b{font-size:24px}.sv{padding:20px 14px 20px 0}}
+html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}

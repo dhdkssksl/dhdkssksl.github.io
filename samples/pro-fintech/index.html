@@ -18,6 +18,7 @@
 <script>document.documentElement.classList.add('js-pm')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <style>.logo .oa-mark,.pt-mk .oa-mark,.lg .oa-mark{display:block;flex:none;object-fit:contain;background:transparent;width:var(--mark-size);height:var(--mark-size)}.logo{--mark-size:54px}.logo .mk{width:var(--mark-size);height:var(--mark-size)}.pt-mk{--mark-size:58px}.lg{--mark-size:38px}header .logo>img.oa-mark:not(.mk){width:var(--mark-size)!important;height:var(--mark-size)!important}@media(max-width:900px){.logo{--mark-size:46px;gap:7px}}@media(max-width:360px){.logo{--mark-size:42px;gap:5px}}.menu-open .logo .oa-mark,.pt-mk .oa-mark{filter:brightness(0) invert(1)}</style>
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="home">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -36,9 +37,9 @@
 <div class="mmenu" id="mmenu"><div class="wrap mmw"><ul><li><a class="mi" href="index.html" aria-current="page"><em>01</em><b>Home</b><small>홈</small></a></li><li><a class="mi" href="product.html"><em>02</em><b>Product</b><small>제품</small></a></li><li><a class="mi" href="business.html"><em>03</em><b>Business</b><small>비즈니스</small></a></li><li><a class="mi" href="security.html"><em>04</em><b>Security</b><small>보안</small></a></li><li><a class="mi" href="company.html"><em>05</em><b>Company</b><small>회사</small></a></li><li><a class="mi" href="newsroom.html"><em>06</em><b>Newsroom</b><small>뉴스룸</small></a></li><li><a class="mi" href="careers.html"><em>07</em><b>Careers</b><small>채용</small></a></li></ul><a class="btn b-ac mm-cta" href="support.html#ask">앱 다운로드</a></div></div>
 <main id="main">
 
-<section class="hero"><div class="wrap">
+<section class="hero lk"><div class="wrap">
  <div class="hx">
- <h1 data-split data-now>흩어진 돈을<br><em>하나로 모아</em> 보세요</h1>
+ <h1 data-split data-now>흩어진 돈을<br>하나로 모아<br>보세요</h1>
  <p class="lead" data-up data-now data-delay=".4">송금, 계좌 · 카드 조회, 소비 리포트까지. 모아 하나면 충분해요. (가상의 서비스)</p>
  <div class="btns" data-up data-now data-delay=".5"><a class="btn b-ac" href="#" data-demo>앱 다운로드</a><a class="btn b-ln" href="product.html">기능 둘러보기</a></div>
  <ul class="trust" data-up data-now data-delay=".6"><li><b>3분</b>비대면 가입</li><li><b>24시간</b>이상 거래 감지</li><li><b>0원</b>모아 계좌 간 송금</li></ul>
@@ -52,11 +53,10 @@
   <div class="pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="00">00</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="지우기">←</button></div><button type="button" class="send">보내기</button></div>
  <div class="done" aria-live="polite"><span class="ck"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><b id="p-done-t">보냈어요</b><small style="color:var(--mut)">샘플이라 실제로 송금되지 않아요</small></div>
 </div></div>
-  <div class="float l" data-up data-delay=".6"><small style="color:var(--mut)">이번 달 소비</small><b>1,284,000원</b><div class="bar"><i></i></div><small style="color:var(--mut)">예산의 68% (예시)</small></div>
-  <div class="float r" data-up data-delay=".8"><small style="color:var(--mut)">자동 모으기</small><b>+30,000원</b><small style="color:#15803d">매주 월요일 (예시)</small></div>
- </div>
+  </div>
  <p class="hint">↑ 휴대폰 화면의 <b>보내기</b>를 눌러 직접 체험해 보세요</p>
-</div></section>
+</div>
+<div class="mrg" role="group" aria-label="네 통장이 하나로 모이는 그림 (예시)"><ul><li style="--w:1000000"><b>월급 통장</b><span>1,000,000원</span></li><li style="--w:680000"><b>생활비 통장</b><span>680,000원</span></li><li style="--w:480000"><b>비상금</b><span>480,000원</span></li><li style="--w:320000"><b>모임 통장</b><span>320,000원</span></li></ul><p><span>모아에서 한 번에 보는 잔액 (예시)</span><strong>2,480,000원</strong></p></div></section>
 <section class="band" style="margin-top:100px"><div class="wrap"><div class="g">
  <div data-up><b><span data-count="300">300</span>만<em>+</em></b><span>가입자</span></div>
  <div data-up data-delay=".1"><b><span data-count="12">12</span>초</b><span>평균 송금 완료 시간</span></div>
@@ -64,8 +64,8 @@
 </div><small>모든 수치는 샘플 사이트를 위한 가상의 예시입니다.</small></div></section>
 <div class="wrap">
  <section class="feat"><div class="tx"><span class="eyebrow">소비 리포트</span><h2 data-split>어디에 얼마나 썼는지<br>자동으로 정리해요</h2><p data-up>카드와 계좌 내역을 카테고리별로 나눠 한눈에 보여 드려요. 예산을 넘기 전에 알림도 보내요.</p></div>
-  <div class="vis" data-reveal><div class="card"><h4>12월 소비 (예시)</h4><div class="big">1,284,000원</div><div class="donut"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef2ff" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#4338ca" stroke-width="6" stroke-dasharray="38 62"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#22c55e" stroke-width="6" stroke-dasharray="24 76" stroke-dashoffset="-38"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="-62"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#ec4899" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-80"/></svg>
-   <ul class="legend"><li><i style="background:#4338ca"></i>식비 38%</li><li><i style="background:#22c55e"></i>교통 24%</li><li><i style="background:#f59e0b"></i>쇼핑 18%</li><li><i style="background:#ec4899"></i>기타 20%</li></ul></div></div></div></section>
+  <div class="vis" data-reveal><div class="card"><h4>12월 소비 (예시)</h4><div class="big">1,284,000원</div><div class="donut"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef2ff" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#0a6b43" stroke-width="6" stroke-dasharray="38 62"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#2fd07f" stroke-width="6" stroke-dasharray="24 76" stroke-dashoffset="-38"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#ffd84a" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="-62"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#ff8f6b" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-80"/></svg>
+   <ul class="legend"><li><i style="background:#0a6b43"></i>식비 38%</li><li><i style="background:#2fd07f"></i>교통 24%</li><li><i style="background:#ffd84a"></i>쇼핑 18%</li><li><i style="background:#ff8f6b"></i>기타 20%</li></ul></div></div></div></section>
  <section class="feat rev"><div class="tx"><span class="eyebrow">해외 송금</span><h2 data-split>해외 송금도<br>국내처럼 간단하게</h2><p data-up>받는 사람의 이름과 계좌만 있으면 돼요. 보내기 전에 받을 금액을 정확히 알려 드려요.</p></div>
   <div class="vis" data-reveal><div class="card fx" id="fx"><h4>얼마를 보낼까요?</h4><div class="row"><label class="sr" for="fx-a">보낼 금액(원)</label><input id="fx-a" inputmode="numeric" value="1000000"><span style="font-weight:700;white-space:nowrap">KRW</span></div>
    <div class="row"><output id="fx-o" style="font:800 24px var(--en);flex:1;letter-spacing:-.02em" aria-live="polite"></output><label class="sr" for="fx-c">받을 통화</label><select id="fx-c"><option>USD</option><option>JPY</option><option>EUR</option><option>VND</option></select></div><p class="rate" id="fx-r"></p></div></div></section>
@@ -108,10 +108,10 @@
 <script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="../vendor/SplitText.min.js"></script>
 <script src="assets/data.js?v=20261223"></script>
-<script src="../vendor/pro-motion.js?v=20261229a"></script>
+<script src="../vendor/pro-motion.js?v=20261230a"></script>
 <script src="assets/app.js?v=20261223"></script>
 
-<script src="../vendor/mobile.js?v=20261229a"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 <script>/* 자동 모으기 목표 */
 (()=>{const w=document.getElementById('glW');if(!w)return;const B=[...document.querySelectorAll('.gl-g button')],arc=document.getElementById('glArc'),L=2*Math.PI*52;arc.style.strokeDasharray=L;
 let goal=+B[0].dataset.g;const won=v=>v.toLocaleString()+'원';
