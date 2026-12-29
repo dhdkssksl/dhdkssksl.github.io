@@ -138,6 +138,9 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <style>#industry{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid #ffffff30}#sector{background:#242421;color:white;border:1px solid #ffffff45;border-radius:12px;font:inherit;font-size:16px;padding:12px 16px;max-width:100%;min-width:0}#found{color:#ff8357;font-weight:700}#groups [hidden]{display:none!important}#groups .sampleMeta{display:block;color:#ddd;margin:12px 0;font-size:14px}@media(max-width:600px){#industry{gap:10px;justify-content:space-between}#sector{order:3;width:100%}}</style><style>#categories{display:flex;gap:8px;flex-wrap:wrap;margin-top:38px}#categories button{font:inherit;font-size:15px;cursor:pointer;border-radius:30px;padding:10px 16px;background:#222;color:#eee;border:1px solid #444}#categories button[aria-pressed=true]{color:#141414;background:#ff773f;border-color:#ff773f;font-weight:750}#categories button:hover{border-color:#ff773f}#industry{padding-top:18px}@media(max-width:480px){#categories button{font-size:14px;padding:9px 12px}}</style><link rel="stylesheet" media="screen and (max-width: 767px)" href="../assets/mobile.css?v=2">
 <link rel="stylesheet" href="browse.css?v=26nomore"><meta property="og:url" content="https://dhdkssksl.github.io/samples/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","inLanguage":"ko","name":"업종별 홈페이지 제작 샘플","url":"https://dhdkssksl.github.io/samples/","isPartOf":{"@type":"WebSite","name":"홈페이지 제작 오안나니","url":"https://dhdkssksl.github.io/"}}</script>
+<!-- 본문은 스크립트가 채운 뒤 한 번에 보여줘 화면 밀림을 막음. 스크립트가 늦거나 실패해도 2초 뒤 표시 -->
+<style>.wait main,.wait main .rv,.wait body>footer{visibility:hidden!important}</style>
+<script>document.documentElement.classList.add('wait');setTimeout(()=>document.documentElement.classList.remove('wait'),2000)</script>
 </head>
 <body>
 <header id="hd">
@@ -256,6 +259,7 @@ document.addEventListener('click',e=>{
 </script>
 <script src="../assets/mobile-bar.js" data-avoid="#gallery .gtools"></script>
 <script src="../assets/mobile.js?v=2"></script>
+<script>document.documentElement.classList.remove('wait')</script>
 <script src="../assets/stats.js?v=2" defer></script>
 </body>
 </html>
