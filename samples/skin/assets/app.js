@@ -506,7 +506,7 @@ if(page==='admin'){
  const allOrders=()=>[...LS.get('orders',[]).map(o=>({...o,mine:1})),...sample];
  const stOf=o=>LS.get('ostat',{})[o.no]||(o.fixed||ordStatus(o));
  const titles={dash:'대시보드',orders:'주문 관리',products:'상품 관리',members:'회원 관리'};
- const go=a=>{$$('.anav button').forEach(b=>b.classList.toggle('on',b.dataset.a===a));$$('.apane').forEach(p=>p.hidden=p.dataset.pane!==a);$('#aTitle').textContent=titles[a];
+ const go=a=>{$$('.anav button').forEach(b=>{const on=b.dataset.a===a;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$$('.apane').forEach(p=>p.hidden=p.dataset.pane!==a);$('#aTitle').textContent=titles[a];
   if(G&&!RM)G.from($$(`.apane[data-pane="${a}"] .card, .apane[data-pane="${a}"] .kpis li`),{y:24,autoAlpha:0,stagger:.06,duration:.7,ease:'expo.out'});if(a==='dash')drawChart()};
  $('.anav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.a)});$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
  // KPIs

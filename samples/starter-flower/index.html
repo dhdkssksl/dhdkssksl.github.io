@@ -358,7 +358,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
 const els=$$('.rv');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
 })();
 </script>
-<script src="../vendor/mobile.js?v=20261217" defer></script>
+<script src="../vendor/mobile.js?v=20261229a" defer></script>
 <script>/* 제철 꽃 */
 (()=>{const B=[...document.querySelectorAll('.ss-t button')];if(!B.length)return;const P=[...document.querySelectorAll('.ss-p')];
 const go=k=>{B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));P.forEach(p=>p.hidden=p.dataset.s!==k)};

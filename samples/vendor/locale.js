@@ -70,7 +70,7 @@
  select.onchange=()=>{try{sessionStorage.setItem(key,select.value)}catch{}let u=new URL(location.href);u.searchParams.set('lang',select.value);location.assign(u)};
  if(lang==='ko'){window.oaReady=true;return}
  const hits=/[가-힣]/, attrs=['alt','placeholder','aria-label','title','aria-description'];
- fetch('../vendor/locales/'+site+'.json').then(r=>r.json()).then(table=>{
+ fetch('../vendor/locales/'+site+'.json?v=20261229a').then(r=>r.json()).then(table=>{
   const j=allowed.indexOf(lang)-1;
   const dict=new Map(Object.entries(table).map(([k,v])=>[k,v[j]]));
   const common={
@@ -93,9 +93,56 @@
    '장바구니에 담았어요':['Added to cart','カートに追加しました','已加入购物车'],
    '주문 취소':['Cancel order','注文をキャンセル','取消订单'],
    '로그인 상태가 바뀌었어요':['Sign-in status changed','ログイン状態が変わりました','登录状态已更改'],
-   '삭제':['Remove','削除','删除'],'건':[' entries','件','条'],'명':[' people','名','人']
+   '삭제':['Remove','削除','删除'],'건':[' items','件','条'],'명':[' people','名','人']
   };
   for(const [k,v] of Object.entries(common))dict.set(k,v[j]);
+  /* 여러 샘플이 함께 쓰는 짧은 말. 샘플 사전에 있으면 그쪽을 먼저 써요 */
+  const base={'#개':['#','#個','#个'],'#분':['# min','#分','#分钟'],'#시간':['# h','#時間','#小时'],'#시간 #분':['# h # min','#時間#分','#小时#分'],'#일':['# days','#日','#天'],'#명':['# people','#人','#人'],
+   '#평':['# pyeong','#坪','#坪'],'#층':['Floor #','#階','#层'],'#년':['#','#年','#年'],'#월':['Month #','#月','#月'],'#년 #월':['#-#','#年#月','#年#月'],'#년 #월 #일':['#-#-#','#年#月#日','#年#月#日'],
+   '메뉴 닫기':['Close menu','メニューを閉じる','关闭菜单'],'메뉴 열기':['Open menu','メニューを開く','打开菜单']};
+  for(const [k,v] of Object.entries(base))if(!dict.has(k))dict.set(k,v[j]);
+  /* 숫자만 다른 문장은 '#' 자리로 한 번만 번역해요: '남은 자리 #석' → '# seats left'. 순서를 바꿀 때는 #1, #2. '#만'처럼 단위가 붙으면 영어는 '#0,000'으로 적어요 */
+  const NUM=/\d+(?:[.,:]\d+)*/g, W='월화수목금토일';
+  const units=v=>v
+   .replace(/(약 )?([\d,.]+)억(?: ?([\d,]+)만?)? ?(?:원|\(만원\))/g,(_,a,x,y)=>(a?['about ','約','约'][j]:'')+Math.round(parseFloat(x.replaceAll(',',''))*1e8+(y?+y.replaceAll(',','')*1e4:0)).toLocaleString('en')+[' KRW','ウォン','韩元'][j])
+   .replace(/(약 )?([\d,.]+)만 ?원/g,(_,a,n)=>(a?['about ','約','约'][j]:'')+Math.round(+n.replaceAll(',','')*1e4).toLocaleString('en')+[' KRW','ウォン','韩元'][j])
+   .replace(/([\d,]+)원/g,(_,n)=>n+[' KRW','ウォン','韩元'][j])
+   .replace(/(\d+)월 (\d+)일/g,(_,m,d)=>j?m+'月'+d+'日':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+d)
+   .replace(/([월화수목금토일])요일/g,(_,d)=>[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],[...'月火水木金土日'].map(v=>v+'曜日'),[...'一二三四五六日'].map(v=>'星期'+v)][j][W.indexOf(d)])
+   .replace(/\(([월화수목금토일])\)/g,(_,d)=>'('+[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],[...'月火水木金土日'],[...'一二三四五六日']][j][W.indexOf(d)]+')');
+  const UNIT={'0,000':1e4,'00M':100,',000':1e3};
+  const fill=(v,n,i=0)=>v.replace(/#([1-9])?(0,000|00M|,000)?/g,(_,x,u)=>{
+   const d=n[x?x-1:i++]??'';
+   return u?Math.round(parseFloat(d.replaceAll(',',''))*UNIT[u]).toLocaleString('en')+(u==='00M'?'M':''):d;
+  });
+  const one=k=>{
+   if(!hits.test(k))return k;
+   let v=dict.get(k);if(v!==undefined)return v;
+   const n=k.match(NUM);
+   if(n){v=dict.get(k.replace(NUM,'#'));if(v!==undefined)return fill(v,n)}
+   v=units(k);
+   return hits.test(v)?(v!==k?dict.get(v):undefined):v;
+  };
+  const seen=new Map();
+  const find=k=>{if(!seen.has(k))seen.set(k,seek(k));return seen.get(k)};
+  const seek=k=>{
+   const v=one(k);if(v!==undefined)return v;
+   for(const sep of [' | ',' — ',' · ',' / ',': ',', ',' (']){
+    if(!k.includes(sep))continue;
+    const parts=k.split(sep).map((p,i)=>find(sep===' ('&&i&&p.endsWith(')')?p.slice(0,-1):p));
+    if(parts.every(p=>p!==undefined))return sep===' ('?parts[0]+parts.slice(1).map(p=>' ('+p+')').join(''):parts.join(sep);
+   }
+   return form(k);
+  };
+  /* '{x} 대표 이미지'처럼 이름이 끼는 문장. {x}는 번역이 있어야 바꾸고, {n}(손님 이름, 검색어)은 적은 그대로 둬요 */
+  const forms=[...dict].filter(([k])=>/\{[xn]\}/.test(k)).map(([k,v])=>[new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{([xn])\}/g,'(?<$1>.+)').replaceAll('#','('+NUM.source+')')+'$'),v]);
+  const form=k=>{
+   for(const [re,v] of forms){
+    const m=k.match(re);if(!m)continue;
+    const g=m.groups,x=g.x&&find(g.x);if(g.x&&x===undefined)continue;
+    return fill(v,m.slice(1).filter(p=>p!==g.x&&p!==g.n)).replace('{x}',()=>x).replace('{n}',()=>g.n);
+   }
+  };
   const tr=s=>{
    if(!s||!hits.test(s))return s;
    const k=s.trim().replace(/\s+/g,' ');
@@ -103,28 +150,31 @@
     const today=k.startsWith('오늘');
     return [(today?'Ships today':'Ships next business day')+' · Free shipping from KRW 50,000 (demo)',(today?'本日':'翌営業日')+'発送予定 · 50,000ウォン以上で送料無料（例）',(today?'今天':'下一工作日')+'发货 · 满50,000韩元免运费（示例）'][j]
    }
-   const text=dict.get(k)||k
-    .replace(/아침 7시 전/g,['before 7 AM','朝7時まで','早上7点前'][j])
-    .replace(/(\d+)년 이상/g,(_,n)=>n+['+ years','年以上','年以上'][j])
-    .replace(/([월화수목금토일])요일/g,(_,day)=>[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],'月火水木金土日'.split('').map(v=>v+'曜日'),'一二三四五六日'.split('').map(v=>'星期'+v)][j]['월화수목금토일'.indexOf(day)])
-    .replace(/([\d,]+)만원/g,(_,n)=>(+n.replaceAll(',','')*10000).toLocaleString('en')+[' KRW','ウォン','韩元'][j])
-    .replace(/([\d,]+)원/g,(_,n)=>n+[' KRW','ウォン','韩元'][j]).replace(/[가-힣]+(?: [가-힣]+)*/g,t=>dict.get(t)||t.split(' ').map(w=>dict.get(w)||w).join(' '));
+   const text=find(k);
+   if(text===undefined){(window.oaMiss||=new Set()).add(k);return s} // 낱말만 바꾸면 한국어와 섞이므로 문장 전체를 그대로 둬요
    return s.replace(s.trim(),()=>text);
   };
   const skip='script,style,noscript,textarea,[translate=no],[contenteditable=true]';
+  /* 한국어는 숫자나 굵은 글자 뒤에 조사를 붙여 쓰지만 영어는 띄어 써야 해서, 같은 줄 바로 앞 글자를 확인해요 */
+  const inline=e=>e.nodeType===3||e.nodeType===1&&getComputedStyle(e).display==='inline';
+  const before=n=>{
+   while(!n.previousSibling&&n.parentElement&&inline(n.parentElement))n=n.parentElement;
+   const p=n.previousSibling;return p&&inline(p)?p.textContent:'';
+  };
   const text=n=>{
    const e=n.parentElement;
    if(!e||!hits.test(n.data)||e.closest(skip))return;
+   if(n.data.trim()==='보기'&&e.closest('.sample'))return void(n.data=''); // '다른 샘플 보기'는 앞말 번역에 이미 들어 있어요
    if(e.tagName==='OPTION'&&!e.hasAttribute('value'))e.value=e.value;
    const v=tr(n.data);
-   if(v!==n.data)n.data=v;
+   if(v!==n.data)n.data=((!j&&/^[a-z(]/i.test(v)||/^·/.test(v))&&/[^\s·]$/.test(before(n))?' ':'')+v;
   };
   function attr(e,k){const v=e.getAttribute(k),t=tr(v);if(t!==v)e.setAttribute(k,t)}
   function scan(e){
    if(e.nodeType===3)return text(e);
    if(e.nodeType!==1||e.closest(skip))return;
    const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(w.nextNode())text(w.currentNode);
-   for(const a of [e,...e.querySelectorAll('[alt],[placeholder],[aria-label],[title],[aria-description]')])for(const k of attrs)if(a.hasAttribute(k))attr(a,k)
+   for(const a of [e,...e.querySelectorAll('[alt],[placeholder],[aria-label],[title],[aria-description]')])if(!a.closest(skip))for(const k of attrs)if(a.hasAttribute(k))attr(a,k)
   }
   root.lang=lang==='zh'?'zh-Hans':lang;root.classList.add('oaIntl');
   document.title=tr(document.title);

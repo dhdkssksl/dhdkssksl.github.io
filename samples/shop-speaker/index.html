@@ -14,13 +14,13 @@
 <meta name="theme-color" content="#c9281c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23c9281c'/%3E%3Ccircle cx='20' cy='20' r='12' fill='%23f3e7d3'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23111111'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="kit.css?v=20261228"><link rel="stylesheet" href="style.css?v=20261228">
+<link rel="stylesheet" href="kit.css?v=20261229b"><link rel="stylesheet" href="shop.css?v=20261229b"><link rel="stylesheet" href="style.css?v=20261229b">
 <link rel="stylesheet" href="../vendor/brand-28.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="sample">오안나니 <b>E-COMMERCE 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
-<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-28.webp" alt=""><span class="brand-name">떨림</span></a><nav id="nav" aria-label="주 메뉴"><a href="#wood">나무 소리</a><a href="#inside">속 보기</a><a href="#shop">스피커</a><a href="#hear">청음 예약</a></nav><button class="snd" id="snd" aria-pressed="false">소리 켜기</button><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-28.webp" alt=""><span class="brand-name">떨림</span></a><nav id="nav" aria-label="주 메뉴"><a href="#wood">나무 소리</a><a href="#inside">속 보기</a><a href="#shop">스피커</a><a href="#extra">곁에 두는 것</a><a href="#hear">청음 예약</a></nav><button class="snd" id="snd" aria-pressed="false">소리 켜기</button><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
 <main id="main">
 <section class="hero"><h1>소리에는<br>모양이 있습니다</h1>
  <div class="plate" id="plate"><div class="disc"><canvas id="sand" width="720" height="720" role="img" aria-label="떨리는 철판 위에서 모래가 모여 만든 무늬"></canvas></div></div>
@@ -34,9 +34,10 @@
 
 <section class="shop" id="shop"><div class="sh"><figure><img src="img/speaker.webp" alt="나무 통에 담긴 북셸프 스피커의 진동판" loading="lazy"></figure><div class="list"><h2>세 가지 크기</h2><div id="goods"></div></div></div></section>
 
+<section class="extra" id="extra"><h2>곁에 두는 것</h2><ul id="el"></ul></section>
+
 <section class="hear" id="hear"><img src="img/room.webp" alt="창가에 기타 세 대가 놓인 방" width="1380" height="1200" loading="lazy"><div><h2>좋아하는 음반을<br>들고 오세요</h2><p>한 팀씩 50분, 세 스피커를 바꿔 가며 들어요. 사라고 하지 않아요.</p><form id="hf"><label class="fd"><span>날짜</span><input type="date" id="hd" name="d" required data-n="날짜"></label><label class="fd"><span>가져올 음반</span><input type="text" id="ha" name="a" placeholder="듣고 싶은 곡이나 음반"></label><label class="fd"><span>이름</span><input type="text" id="hn" name="n" required data-n="이름"></label><label class="fd"><span>연락처</span><input type="tel" id="ht" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><button class="btn">청음 예약</button><p class="err" role="status"></p></form></div></section>
 </main>
-<div class="cart" id="cart" hidden><p id="ct" data-ko aria-live="polite"></p><button class="btn" id="cbuy">주문서 쓰기</button></div>
 <footer><p class="logo">떨림</p><canvas id="wave" aria-hidden="true"></canvas><p class="fine">청음실 서울 문래동 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash</p></footer>
-<script src="dict.js?v=20261228"></script><script src="i18n.js?v=20261228"></script><script src="kit.js?v=20261228"></script><script src="app.js?v=20261228"></script><script type="module" src="unit.js?v=20261228"></script>
+<script src="dict.js?v=20261229b"></script><script src="shop-dict.js?v=20261229b"></script><script src="i18n.js?v=20261229b"></script><script src="kit.js?v=20261229b"></script><script src="shop.js?v=20261229b"></script><script src="app.js?v=20261229b"></script><script type="module" src="unit.js?v=20261228"></script>
 <script src="../vendor/tour.js?v=26a"></script></body></html>

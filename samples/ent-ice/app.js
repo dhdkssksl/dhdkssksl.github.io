@@ -53,7 +53,7 @@ $('#ms').oninput=$('#mt').oninput=melt;melt();
 /* ── 주간 납품 ── */
 const D=['월','화','수','목','금','토','일'],Wk=[[1,0,1,1,3,3,0],[0,1,0,1,2,2,0],[0,0,1,0,1,1,0],[2,2,2,2,2,3,3]];
 $('#wt').innerHTML=`<thead><tr><th>얼음</th>${D.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${IT.map((x,i)=>`<tr><th scope="row">${x[0]}<small>${K.won(x[5])}</small></th>${D.map((d,j)=>`<td><span class="st" data-c="${i},${j}"><button type="button" aria-label="${d}요일 ${x[0]} 줄이기">−</button><b></b><button type="button" aria-label="${d}요일 ${x[0]} 늘리기">+</button></span></td>`).join('')}</tr>`).join('')}</tbody>`;
-function plan(){let n=0,p=0,dy=new Set;$$('.st').forEach(s=>{const[i,j]=s.dataset.c.split(',').map(Number),v=Wk[i][j];$('b',s).textContent=v;s.classList.toggle('z',!v);n+=v;p+=v*IT[i][5];if(v)dy.add(j)});const off=n>=40?.12:n>=20?.07:0;$('#ps').textContent=`일주일 ${n}상자, ${dy.size}번 배송${off?`, 묶음 할인 ${Math.round(off*100)}%`:''}`;$('#pp').textContent=K.won(p*(1-off))}
+function plan(){let n=0,p=0,dy=new Set;$$('#wt .st').forEach(s=>{const[i,j]=s.dataset.c.split(',').map(Number),v=Wk[i][j];$('b',s).textContent=v;s.classList.toggle('z',!v);n+=v;p+=v*IT[i][5];if(v)dy.add(j)});const off=n>=40?.12:n>=20?.07:0;$('#ps').textContent=`일주일 ${n}상자, ${dy.size}번 배송${off?`, 묶음 할인 ${Math.round(off*100)}%`:''}`;$('#pp').textContent=K.won(p*(1-off))}
 $('#wt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[i,j]=b.parentNode.dataset.c.split(',').map(Number);Wk[i][j]=clamp(Wk[i][j]+(b===b.parentNode.firstChild?-1:1),0,9);plan()});plan();
 K.form($('#pf'),f=>`${f.get('n')}, 상담 신청을 적어 두었어요. (샘플이라 실제로 접수되지는 않아요)`);
 }
