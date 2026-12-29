@@ -40,12 +40,12 @@ html:not(.has-cursor) .cursor{display:none}
 .progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acc);transform-origin:left;transform:scaleX(0)}
 .nav{display:flex;align-items:center;gap:30px;height:88px}
 .logo{display:inline-flex;align-items:center;gap:12px}.mk{width:30px;height:30px;flex:none}
-.wm{display:flex;align-items:center;gap:11px;font-family:var(--en);line-height:1}.wm b{font-size:15px;font-weight:600;letter-spacing:.3em;margin-right:-.3em}.wm i{font-style:normal;font-size:13px;font-weight:300;letter-spacing:.01em;opacity:.7;padding-left:11px;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 30%,transparent)}
+.wm{display:flex;align-items:center;gap:11px;font-family:var(--en);line-height:1}.wm b{font-size:15px;font-weight:600;letter-spacing:.3em;margin-right:-.3em}.wm i{font-style:normal;font-size:13px;font-weight:300;letter-spacing:.01em;opacity:.85;padding-left:11px;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 30%,transparent)}
 .gnb{display:flex;gap:34px;margin-left:auto}
 .gnb a{display:flex;flex-direction:column;align-items:flex-start;font:500 15px var(--en);position:relative}
 .gt{display:block;overflow:hidden;height:1.5em;line-height:1.5}.gt i{display:block;font-style:normal;text-shadow:0 1.5em 0 currentColor;transition:transform .5s var(--ease)}
 .gnb a:hover .gt i{transform:translateY(-1.5em)}
-.gnb small{font-size:11px;opacity:.55;margin-top:-2px}
+.gnb small{font-size:11px;opacity:.75;margin-top:-2px}
 .gnb a[aria-current]::before{content:'';position:absolute;left:-12px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .hcta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:99px;border:1px solid currentColor;font-weight:600;font-size:14px;transition:background .4s,color .4s}
 .hcta .ic{width:16px;height:16px;transition:transform .4s var(--ease)}.hcta:hover .ic{transform:rotate(45deg)}
@@ -367,4 +367,4 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .vol-f figcaption{margin-top:12px;font-size:13px;color:var(--mut)}
 @media(max-width:900px){.vol{grid-template-columns:1fr}}
 .vol2 .lab,.vol-o dt,.vol-l,.vol-f figcaption{color:#55534d}
-footer .wm i{color:#918f8a}
+footer .wm i{color:#918f8a;opacity:1}
