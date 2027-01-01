@@ -220,10 +220,15 @@ if($('#form')){
 document.getElementById('f-ref').addEventListener('invalid',()=>document.getElementById('moreFields').open=true);
 function attach(note){
  attachedNote=note;const box=$('#attached');box.textContent=note;
- if(note){const btn=document.createElement('button');btn.type='button';btn.textContent='선택 내역 삭제';btn.onclick=()=>attach('');box.append(btn)}
+ if(note){const btn=document.createElement('button');btn.type='button';btn.textContent='선택 내역 삭제';btn.onclick=()=>{clearSelection();attach('')};box.append(btn)}
 }
-formPlan.addEventListener('change',()=>attach(''));
-$('#form').addEventListener('reset',()=>attach(''));
+function clearSelection(){
+ const url=new URL(location.href);
+ for(const key of ['sample','plan','extras','pages','quote','interest'])url.searchParams.delete(key);
+ history.replaceState(history.state,'',url);
+ try{sessionStorage.removeItem('oa-quote')}catch{}
+}
+$('#form').addEventListener('reset',()=>{clearSelection();attach('')});
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-plan]');if(!a)return;
  formPlan.value=a.dataset.plan;
@@ -243,24 +248,39 @@ if($('#form')){
 const radios=(id,name,l)=>{$(id).innerHTML=l.map((k,i)=>`<label><input type="radio" name="${name}" value="${k}"${i===l.length-1?' checked':''}><span>${k}</span></label>`).join('');};
 radios('#type-opt','type',['기업 홈페이지','랜딩페이지','쇼핑몰','기타 · 상담 후 결정']);
 const refs=[...new Set(new URLSearchParams(location.search).getAll('sample'))].map(key=>samples.find(s=>s[0]===key)).filter(Boolean).slice(0,3);
-const requestedSample=refs[0];
-if(requestedSample){
- formPlan.value=requestedSample[1];document.querySelector('#moreFields').open=true;
- attach('참고 샘플 · '+refs.map(([key,plan,name])=>name+' ('+plan+') '+new URL('samples/'+key+'/',document.baseURI).href).join(' / '));
- document.querySelectorAll('input[name=type]')[({STARTER:1,BUSINESS:0,PROFESSIONAL:0,'E-COMMERCE':2,ENTERPRISE:3})[requestedSample[1]]].checked=true;
-}
-try{
- const params=new URLSearchParams(location.search);
- let q=null;
- if(!requestedSample&&params.get('quote')==='1'){
-  const i=Number(params.get('plan'))-1,count=Number(params.get('pages'));
-  const options=[...new Set((params.get('extras')||'').split(',').map(Number).filter(k=>Number.isInteger(k)&&k>0&&k<addons.length))];
-  if(Number.isInteger(i)&&plans[i]&&Number.isSafeInteger(count)&&count>=0&&Number.isSafeInteger(count*asNum(addons[0][2])+10000000))
-   q={plan:plans[i][1],note:quoteText(i,count,options)};
-  else if(!params.has('plan'))q=JSON.parse(sessionStorage.getItem('oa-quote')||'null');
+const params=new URLSearchParams(location.search);
+const quote=params.get('quote')==='1';
+const options=[...new Set((params.get('extras')||'').split(',').map(Number).filter(k=>Number.isInteger(k)&&k>0&&k<addons.length))];
+const count=Number(params.get('pages'));
+const validCount=Number.isSafeInteger(count)&&count>=0&&Number.isSafeInteger(count*asNum(addons[0][2])+10000000);
+const sampleNote=refs.length?'참고 샘플 · '+refs.map(([key,plan,name])=>name+' ('+plan+') '+new URL('samples/'+key+'/',document.baseURI).href).join(' / '):'';
+function choosePlan(i,changed=false){
+ const valid=!!plans[i];
+ formPlan.selectedIndex=valid?i+1:0;
+ const kind=document.querySelectorAll('input[name=type]')[valid?[1,0,0,2,3][i]:3];
+ if(kind)kind.checked=true;
+ const url=new URL(location.href);
+ if(changed){
+  if(quote&&url.searchParams.has('quote')&&valid)url.searchParams.set('plan',i+1);
+  else if(!valid)url.searchParams.delete('quote');
+  url.searchParams.set('interest',valid?i+1:0);
+  history.replaceState(history.state,'',url);
  }
- if(q&&q.note){formPlan.value=q.plan;document.querySelector('#moreFields').open=true;attach(q.note);const k=document.querySelectorAll('input[name=type]')[[1,0,0,2,3][plans.findIndex(p=>p[1]===q.plan)]];if(k)k.checked=true}}catch(e){}
-radios('#bud-opt','bud',['50만원 이하','50~100만원','100~200만원','200~300만원','300~500만원','500만원 이상','상담 후 결정']);
+ const hasSamples=url.searchParams.has('sample')&&refs.length;
+ const hasQuote=url.searchParams.has('quote')&&quote&&validCount;
+ const note=valid&&(hasQuote||hasSamples&&options.length)?quoteText(i,hasQuote?count:0,options):'';
+ attach([hasSamples?sampleNote:'',note].filter(Boolean).join('\n'));
+}
+formPlan.addEventListener('change',()=>choosePlan(formPlan.selectedIndex-1,true));
+if(params.has('interest')||refs.length||quote){
+ $('#moreFields').open=true;
+ const id=params.has('interest')?Number(params.get('interest'))-1:refs.length?plans.findIndex(p=>p[1]===refs[0][1]):Number(params.get('plan'))-1;
+ choosePlan(id);
+ if(quote&&!params.has('plan')&&!refs.length&&!params.has('interest')){
+  try{const q=JSON.parse(sessionStorage.getItem('oa-quote'));if(q?.note){choosePlan(plans.findIndex(p=>p[1]===q.plan));attach(q.note)}}catch{}
+ }
+}
+radios('#bud-opt','bud',['10만원 미만','10만~20만원 미만','20만~50만원 미만','50만~100만원 미만','100만~200만원 미만','200만~300만원 미만','300만~500만원 미만','500만원 이상','상담 후 결정']);
 }
 
 /* reveal + count */
@@ -286,6 +306,31 @@ function clearPhoneError(){
  $('#telError').textContent='';
 }
 $('#f-tel')?.addEventListener('input',clearPhoneError);
+if($('#keepText')){
+ const keep=$('#keepText'),msg=$('#f-msg'),status=$('#draftState'),discard=$('#discardText'),key='oa-contact-text';
+ function draft(){
+  try{
+   if(keep.checked&&msg.value)sessionStorage.setItem(key,msg.value);
+   else sessionStorage.removeItem(key);
+   discard.hidden=!keep.checked;
+   status.textContent=keep.checked?'문의 내용만 이 탭에 저장해요. 개인정보는 적지 마세요.':'임시 저장을 껐어요. 저장본은 남지 않아요.';
+  }catch{status.textContent='이 브라우저에서 저장 상태를 확인할 수 없어요.'}
+ }
+ try{
+  const text=sessionStorage.getItem(key);
+  if(text&&!msg.value){msg.value=text;keep.checked=true;discard.hidden=false;status.textContent='이 탭에서 작성한 문의 내용을 복원했어요.'}
+ }catch{}
+ keep.onchange=draft;
+ msg.addEventListener('input',()=>{if(keep.checked)draft()});
+ discard.onclick=()=>{keep.checked=false;draft();keep.focus()};
+ function progress(){
+  const pending=[!$('#f-name').value.trim()&&'이름 또는 상호',!mobileNumber($('#f-tel').value)&&'연락처',$('#f-agree').checked?false:'개인정보 동의'].filter(Boolean);
+  $('#formProgress').textContent=pending.length?'필수 '+(3-pending.length)+'/3 · 남은 항목 '+pending.join(', '):'필수 3/3 · 문의를 보낼 준비가 됐어요.';
+ }
+ $('#form').addEventListener('input',progress);
+ $('#form').addEventListener('reset',()=>{keep.checked=false;draft();setTimeout(progress,0)});
+ progress();
+}
 if($('#form'))$('#form').addEventListener('submit',async e=>{
  e.preventDefault();const ok=$('#ok'),btn=$('#f-send');ok.classList.add('show');
  if(btn.disabled)return;
