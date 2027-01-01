@@ -274,3 +274,63 @@ a.logo::before{content:"";display:block;flex:none;width:clamp(40px,5vw,54px);bac
 html:lang(ko) a.logo::before{width:clamp(114px,37vw,180px);aspect-ratio:1024/260;background-size:100% auto}
 html:lang(ko) a.logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ft a.logo::before{filter:grayscale(1) invert(1) brightness(1.6)}
+
+/* 비거리 체험 (2027-01-01): 입체 코스 화면 + 측정기 모양 조작판 */
+.sim{background:#06241d;border:0;border-radius:14px;padding:0;overflow:hidden;color:#eaf3ec;box-shadow:0 30px 70px -20px #06241d8c}
+.stage{position:relative;aspect-ratio:40/19;min-height:420px;width:100%;overflow:hidden;background:#3d5140}
+.stage canvas,.stage .poster{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.stage{scroll-margin-top:84px}.stage canvas{z-index:1;opacity:0;transition:opacity .7s}.stage .fl,.tags,.views{z-index:2}.sim.ready .stage canvas{opacity:1}
+.stage .fl{display:none}.sim.flat .stage .fl{display:block;position:absolute;inset:0;width:100%;height:100%;background:#06241d99;border-radius:0}
+.sim.flat .stage canvas,.sim.flat .views{display:none}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-family:"Archivo","Pretendard Variable",Pretendard,sans-serif;font-variant-numeric:tabular-nums}
+.tags span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .25s;font-weight:700;font-size:13px;line-height:1;color:#fff;text-shadow:0 1px 3px #06241dcc,0 0 10px #06241d80}
+.tags .mk{font-size:12px;color:#f3f6e9}
+.tags .ap,.tags .ca{font-size:14px}.tags .ca{color:var(--lime);font-size:17px;font-weight:800}
+.tags .fg{background:#fff;color:#0a2c23;text-shadow:none;padding:6px 9px;border-radius:4px}
+.sim.fly .tags .mk{transition:none}
+.views{position:absolute;right:16px;top:16px;display:flex;background:#06241ddb;border-radius:8px;padding:4px}
+.views button{min-height:40px;padding:0 14px;border:0;border-radius:5px;background:none;color:#e4eee7;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s}
+.views button:hover{color:#fff}.views [aria-pressed=true]{background:#f4f7ee;color:#0a2c23}
+.sim .rd{margin:0;gap:0;grid-template-columns:1.15fr 1fr 1fr 1.15fr;border-bottom:1px solid #ffffff1f}
+.sim .rd div{background:none;border-radius:0;padding:20px clamp(16px,2.2vw,30px) 18px;border-left:1px solid #ffffff1f;min-width:0}
+.sim .rd div:first-child{border-left:0}
+.sim .rd span{font-size:14px;font-weight:500;color:#b9cfc3}
+.sim .rd b{font-size:clamp(25px,3vw,42px);line-height:1.15;margin-top:4px;white-space:nowrap;letter-spacing:-.02em}
+.sim .rd div:last-child b{font-size:clamp(21px,2.4vw,32px);line-height:1.5}
+.sim.on .rd div:last-child b{color:var(--lime)}
+.sim .ctl{margin:0;padding:26px clamp(16px,2.2vw,30px) 6px;grid-template-columns:1fr 1fr 1fr auto;gap:26px clamp(20px,2.6vw,40px);align-items:center}
+.clubs{grid-column:1/-1;border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.clubs legend{padding:0;margin-bottom:10px;font-size:14px;font-weight:700}
+.sim .clubs label{display:block;position:relative;cursor:pointer}
+.clubs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.clubs span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-height:52px;padding:15px 14px;border-radius:6px;background:#ffffff12;transition:background .2s,color .2s}
+.sim .clubs b{float:none;font:700 15px/1.3 "Pretendard Variable",Pretendard,inherit;font-family:inherit}
+.clubs small{font:600 14px/1.3 Archivo,sans-serif;color:#b9cfc3;font-variant-numeric:tabular-nums}
+.clubs label:hover span{background:#ffffff21}
+.clubs input:checked+span{background:var(--lime);color:#06241d}.clubs input:checked+span small{color:#2c4a14}
+.clubs input:focus-visible+span,.views button:focus-visible,.sim .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sim .f label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600}
+.sim .f label b{float:none;font-size:19px;font-variant-numeric:tabular-nums}
+.sim .ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;min-height:32px;margin:0;background:none;padding:0;border:0;cursor:grab;--p:50%}
+.sim input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--lime) var(--p),#ffffff38 var(--p))}
+.sim input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--lime) var(--p),#ffffff38 var(--p))}
+.sim input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0008}
+.sim input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0008}
+.sim input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.sim .ctl .btn{height:60px;min-width:132px;padding:0 30px;background:var(--lime);color:#06241d;font-size:18px;font-weight:800;border-radius:8px}
+.sim .ctl .btn:hover{background:#fff}
+.sim .note{color:#c3d5ca;font-size:15px;line-height:1.55;min-height:3.1em;padding:12px clamp(16px,2.2vw,30px) 22px;margin:0}
+@media(max-width:960px){
+ .clubs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sim .ctl{grid-template-columns:1fr 1fr 1fr}.sim .ctl .btn{grid-column:1/-1;width:100%}
+}
+@media(max-width:600px){
+ .stage{aspect-ratio:4/5;min-height:0}
+ .views{right:10px;top:10px}.views button{min-height:44px;padding:0 12px;font-size:13px}
+ .sim .rd{grid-template-columns:1fr 1fr}.sim .rd div{padding:14px 16px 12px}.sim .rd div:nth-child(3){border-left:0}.sim .rd div:nth-child(n+3){border-top:1px solid #ffffff1f}
+ .sim .rd b,.sim .rd div:last-child b{font-size:25px;line-height:1.3}
+ .sim .ctl{grid-template-columns:1fr;gap:16px;padding-top:20px}
+ .clubs span{flex-direction:column;align-items:flex-start;gap:2px;padding:9px 11px;min-height:58px}.sim .clubs b{font-size:14px}.clubs small{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.stage canvas{transition:none}}
+@media(max-width:360px){.sim .rd div{padding-inline:12px}.sim .rd b,.sim .rd div:last-child b{font-size:21px}.sim .rd div:last-child b{font-size:18px}}
