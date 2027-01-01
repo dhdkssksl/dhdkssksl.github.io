@@ -18,10 +18,22 @@ const get=k=>all.find(a=>a.key===k);
 function read(k){try{return JSON.parse(localStorage.getItem('oa-'+k)||'[]').filter(get)}catch{return []}}
 function write(k,v){try{localStorage.setItem('oa-'+k,JSON.stringify(v))}catch{$('found').textContent='이 브라우저에서는 목록이 임시로만 저장돼요.'}}
 let saved=read('saved'), recent=read('recent'), chosen=read('compare').slice(0,3), mobile=false, view='전체';
-const ask=keys=>'../contact.html?'+keys.map(k=>'sample='+encodeURIComponent(k)).join('&');
-const controls=['search','sector','tier','feature','budget'];
+let suggesting=false;
+const help=$('fitHelp').textContent;
+function requested(){
+ const text=$('feature').value+' '+$('search').value;
+ return [/다국어|4개\s*국어/.test(text)&&2,/예약/.test(text)&&3].filter(Boolean);
+}
+const selectedLabels=()=>requested().map(k=>k===2?'4개 국어':'예약').join(' + ');
+const extra=k=>Number(window.OA_CONTENT.addons[k][2].replace(/\D/g,''));
+const cost=a=>base(a)+(a.i===0?requested().reduce((sum,k)=>sum+extra(k),0):0);
+const format=v=>v.toLocaleString('ko-KR')+'원';
+const display=a=>Number.isFinite(cost(a))?format(cost(a))+'~':a.price;
+const breakdown=a=>!requested().length?'':a.i===4?'기능 별도 협의':a.i===0?'기본 '+format(base(a))+' + '+selectedLabels()+' '+format(cost(a)-base(a)):selectedLabels()+' 포함';
+const ask=keys=>'../contact.html?'+keys.map(k=>'sample='+encodeURIComponent(k)).join('&')+(requested().length?'&extras='+requested().join(','):'');
+const controls=['search','sector','tier','feature','budget','pageNeed'];
 const base=a=>parseInt(a.price.replaceAll(',',''),10)||Infinity; // 별도 견적은 예산 이하 검색에서 제외
-for(const fee of [...new Set(all.map(base))].filter(isFinite).sort((a,b)=>a-b)){
+for(const fee of [...new Set([...all.map(base),...[2,3].map(k=>base(all[0])+extra(k)),base(all[0])+extra(2)+extra(3)])].filter(isFinite).sort((a,b)=>a-b)){
  $('budget').add(new Option(fee/10000+'만원 이하',fee));
 }
 let shown=history.state?.shown||8;
@@ -40,10 +52,15 @@ const planInfo=a=>['1페이지','최대 5페이지','최대 10페이지','페이
 function remember(k){recent=[k,...recent.filter(x=>x!==k)].slice(0,all.length);write('recent',recent)}
 function storeState(){
  const data=Object.fromEntries(controls.map(k=>[k,$(k).value]));
- history.replaceState({...data,view,mobile,shown,filterKey},'',location.pathname+location.search);
+ const url=new URL(location.href);url.hash='';
+ for(const [k,v] of Object.entries({...data,view:view==='추천'?view:'',mobile:mobile?'1':'',fit:suggesting?'1':''})){
+  if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
+ }
+ history.replaceState({...data,view,mobile,shown,filterKey,suggesting},'',url);
+
 }
 function reset(plan=''){
- controls.forEach(k=>$(k).value='');$('tier').value=plan;view='전체';render()
+ suggesting=false;controls.forEach(k=>$(k).value='');$('tier').value=plan;view='전체';render()
 }
 function sync(){
  $('compare').textContent='비교하기 ('+chosen.length+'/3)';
@@ -63,22 +80,27 @@ function render(){
    return ' ';
   });
  const budget=a=>{
-  const price=base(a);
+  const price=cost(a);
   if($('budget').value && price>Number($('budget').value))return false;
   if(!limits.length)return true;
   return Number.isFinite(price)&&limits.every(([v,op])=>({
    이하:price<=v,미만:price<v,이상:price>=v,초과:price>v
   })[op]);
  };
- const q=words.trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
+ const q=words.replace(/4개\s*국어/g,'4개국어').trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
  let list=(view==='최근 본'?recent.map(get):view==='저장'?saved.map(get):view==='추천'?picks.map(get).filter(Boolean):all);
- list=list.filter(a=>budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||a.tags.includes(f))&&q.every(x=>[a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰','엔터프라이즈'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,isFinite(base(a))?base(a)/10000+'만원':''].join(' ').toLowerCase().includes(x)));
+ list=list.filter(a=>budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||f.split(' + ').every(tag=>a.tags.includes(tag)))&&(!$('pageNeed').value||[1,5,10,Infinity,Infinity][a.i]>=Number($('pageNeed').value))&&q.every(x=>[a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰','엔터프라이즈'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,isFinite(base(a))?base(a)/10000+'만원':''].join(' ').toLowerCase().includes(x)));
  $('pc').setAttribute('aria-pressed',String(!mobile));$('phone').setAttribute('aria-pressed',String(mobile));
  for(const b of $('views').children)b.setAttribute('aria-pressed',String(b.textContent===view));
  const key=JSON.stringify([view,...controls.map(k=>$(k).value)]);
  if(filterKey!==key){shown=8;filterKey=key}
- const match=view==='전체' && !!(s||raw||t||f||$('budget').value);
- const rec=match||view==='추천';
+ const match=view==='전체' && !!(s||raw||t||f||$('budget').value||$('pageNeed').value);
+ $('suggest').setAttribute('aria-pressed',String(suggesting));
+ $('suggest').textContent=suggesting?'추천 해제':'맞춤 추천';
+ $('copyState').textContent='';
+ $('linkFilters').disabled=['저장','최근 본'].includes(view);
+
+ const rec=suggesting||match||view==='추천';
  if(view==='전체'){
   const priority=a=>picks.includes(a.key)?picks.indexOf(a.key):picks.length;
   list.sort((a,b)=>priority(a)-priority(b));
@@ -87,6 +109,13 @@ function render(){
    list=[...first.map(get).filter(Boolean),...list.filter(a=>!first.includes(a.key))];
   }
  }
+ if(suggesting){
+  const target=f==='쇼핑몰'||raw.includes('쇼핑몰')?3:({'5':1,'10':2,'11':4})[$('pageNeed').value]??0;
+  const rank=a=>a.i===target?0:a.i===3&&target!==3?9:1;
+  list.sort((a,b)=>rank(a)-rank(b)||cost(a)-cost(b));
+  list=list.slice(0,3);
+ }
+ $('fitHelp').textContent=(suggesting?(list.length?list[0].plan+' 우선 추천 · 선택 조건과 기본 제공 페이지 수, 시작가를 기준으로 골랐어요.':'조건에 맞는 추천이 없어요. 예산이나 업종을 넓혀 보세요.'):help)+(requested().length?' 선택한 기능을 포함한 시작가예요.':'');
  const count=list.length;
  const size=count;
  list=list.slice(0,size);
@@ -97,15 +126,16 @@ function render(){
  <div class="copy"><div class="planline">${rec&&index<3?'<strong>추천</strong> · ':''}${a.plan}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
  <div class="tags">${a.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
  <div class="sub timing">${planInfo(a)}</div>
- <div class="priceLine"><b>${a.price}</b><button data-add="${a.key}" aria-label="${a.name} 비교"></button></div></div>
+ ${breakdown(a)?'<p class="fitCost">'+breakdown(a)+'</p>':''}<div class="priceLine"><b>${display(a)}</b><button data-add="${a.key}" aria-label="${a.name} 비교"></button></div></div>
  <div class="actions"><button data-detail="${a.key}">상세 보기</button><a href="${ask([a.key])}" data-visit="${a.key}">제작 문의</a></div></article>`).join('')||'<div class="empty">조건에 맞는 샘플이 없어요. <button id="again">전체 보기</button></div>';
  sync();
 }
 function popup(keys,compare){
  const rows=keys.map(get);
+ const min=Math.min(...rows.map(cost));
  $('gtitle').textContent=compare?'샘플 비교':rows[0].name;
- $('detail').innerHTML=rows.map(a=>`<section class="review"><img src="${preview(a)}" alt="${a.name}"><div><b>${a.name} · ${a.price}</b><p>${a.plan} · ${planInfo(a)}</p>
- <p>${compare?a.industry:a.desc}</p><p>${a.i===0?'4개 국어 추가 3만원 · 예약 추가 5만원':a.i===4?'4개 국어 · 예약은 별도 협의':'4개 국어 · 예약 기본 포함'}</p>
+ $('detail').innerHTML=rows.map(a=>`<section class="review"><img src="${preview(a)}" alt="${a.name}"><div><b>${a.name} · ${display(a)}</b><p>${breakdown(a)} ${compare&&Number.isFinite(cost(a))?(cost(a)===min?'최저 시작가':'최저가보다 '+format(cost(a)-min)+' 높음'):''}</p><p>${a.plan} · ${planInfo(a)}</p>
+ <p>${compare?a.industry:a.desc}</p><p>${a.i===0?'4개 국어 추가 '+format(extra(2))+' · 예약 추가 '+format(extra(3)):a.i===4?'4개 국어 · 예약은 별도 협의':'4개 국어 · 예약 기본 포함'}</p>
  <a data-visit="${a.key}" href="${a.key}/">사이트 열기 ↗</a> <button data-share="${a.key}">링크 복사</button>
  ${compare?'<button data-remove="'+a.key+'">제외</button>':''}</div></section>`).join('')+
  '<p class="notice">표시 가격은 플랜 시작가예요. 샘플의 일부 기능은 추가 옵션이며 외부 서비스 이용료는 별도예요.</p>'+
@@ -126,8 +156,15 @@ $('gallery').addEventListener('click',async e=>{
  if(add){if(chosen.length===3&&!chosen.includes(add)){popup(chosen,true);return}
  chosen=chosen.includes(add)?chosen.filter(x=>x!==add):[...chosen,add];write('compare',chosen);sync();return}
  if(b.id==='compare'){if(chosen.length)popup(chosen,true);else $('found').textContent='카드에서 + 비교를 눌러 주세요';return}
- if(b.id==='clearAll'||b.id==='again')reset();
- else if(b.parentElement.id==='views'){view=b.textContent;render()}
+ if(b.id==='linkFilters'){
+  storeState();
+  try{await navigator.clipboard.writeText(location.href);$('copyState').textContent='검색 조건 링크를 복사했어요.'}
+  catch{prompt('검색 조건 링크 복사',location.href)}
+  return
+ }
+ if(b.id==='suggest'){suggesting=!suggesting;view='전체';render()}
+ else if(b.id==='clearAll'||b.id==='again')reset();
+ else if(b.parentElement.id==='views'){suggesting=false;view=b.textContent;render()}
  else if(['pc','phone'].includes(b.id)){mobile=b.id==='phone';render()}
  else return;
  storeState()
@@ -144,7 +181,11 @@ function hashPlan(){
 }
 window.addEventListener('hashchange',hashPlan);
 document.querySelectorAll('#hd a[href^="#"]').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)hashPlan()});
-if(history.state?.view){const v=history.state;controls.forEach(k=>$(k).value=v[k]||'');view=v.view;mobile=v.mobile}
+const query=new URLSearchParams(location.search);
+for(const k of controls){$(k).value=query.get(k)||'';if($(k).selectedIndex===-1)$(k).value=''}
+view=history.state?.view||(query.get('view')==='추천'?'추천':'전체');
+mobile=query.get('mobile')==='1';
+suggesting=query.get('fit')==='1';
 function refreshLists(key){
  if(!key||key==='oa-compare'){
   chosen=read('compare').slice(0,3);

@@ -89,3 +89,12 @@
 #gallery .tile{scroll-margin-top:calc(var(--navH,72px) + 126px);scroll-margin-bottom:80px}
 @media(max-width:600px){#gallery .timing{display:block;font-size:12px;line-height:1.55;margin:5px 0}.findbar{gap:5px;margin-top:7px}#gallery #budget{font-size:13px;padding:0 3px}#gallery #search::placeholder{font-size:13px}}
 @media(max-height:500px){.findbar,#gallery .counts{position:static}}
+
+#gallery .fitBar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin:10px 0}
+#gallery .fitBar>*{min-width:0;border:1px solid #625e59;border-radius:10px;background:#211f1d;color:#fff;padding:0 14px;font-size:15px;min-height:46px}
+#gallery #suggest{background:#ff6b36;color:#171412;font-weight:750;border-color:transparent}
+#gallery #suggest[aria-pressed=true]{background:#fff}
+#gallery .fitHelp,#copyState,#gallery .fitCost{color:#dedad4;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+#gallery .fitCost{margin-top:8px}
+#gallery .fitBar :focus-visible{outline:3px solid #ffaa70;outline-offset:2px}
+@media(max-width:540px){#gallery .fitBar{gap:5px}#gallery .fitBar>*{padding:0 6px;font-size:13px}#gallery .fitHelp{font-size:13px}}
