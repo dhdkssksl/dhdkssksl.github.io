@@ -224,7 +224,9 @@ function attach(note){
 }
 function clearSelection(){
  const url=new URL(location.href);
- for(const key of ['sample','plan','extras','pages','quote','interest'])url.searchParams.delete(key);
+ for(const key of [...url.searchParams.keys()]){
+  if(['sample','plan','extras','pages','quote','interest','need'].includes(key)||/^(need|opt)_/.test(key))url.searchParams.delete(key);
+ }
  history.replaceState(history.state,'',url);
  try{sessionStorage.removeItem('oa-quote')}catch{}
 }
@@ -253,7 +255,14 @@ const quote=params.get('quote')==='1';
 const options=[...new Set((params.get('extras')||'').split(',').map(Number).filter(k=>Number.isInteger(k)&&k>0&&k<addons.length))];
 const count=Number(params.get('pages'));
 const validCount=Number.isSafeInteger(count)&&count>=0&&Number.isSafeInteger(count*asNum(addons[0][2])+10000000);
-const sampleNote=refs.length?'참고 샘플 · '+refs.map(([key,plan,name])=>name+' ('+plan+') '+new URL('samples/'+key+'/',document.baseURI).href).join(' / '):'';
+const pageLabel=v=>({'1':'1페이지','5':'2~5페이지','10':'6~10페이지','11':'11페이지 이상'})[Number(v)]||'';
+const perSample=refs.map(([key,plan,name])=>{
+ const extras=params.has('opt_'+key)?[2,3].filter(k=>params.get('opt_'+key).split(',').includes(String(k))):options;
+ const need=pageLabel(params.get('need_'+key));
+ const price=quoteText(plans.findIndex(p=>p[1]===plan),0,extras);
+ return {extras,need,text:[name,need?'희망 '+need:'',price,new URL('samples/'+key+'/',document.baseURI).href].filter(Boolean).join(' · ')};
+});
+const sampleNote=perSample.map((row,j)=>(j?'참고 샘플 ':'기준 샘플 ')+row.text).join('\n');
 function choosePlan(i,changed=false){
  const valid=!!plans[i];
  formPlan.selectedIndex=valid?i+1:0;
@@ -262,14 +271,22 @@ function choosePlan(i,changed=false){
  const url=new URL(location.href);
  if(changed){
   if(quote&&url.searchParams.has('quote')&&valid)url.searchParams.set('plan',i+1);
-  else if(!valid)url.searchParams.delete('quote');
+
   url.searchParams.set('interest',valid?i+1:0);
   history.replaceState(history.state,'',url);
  }
  const hasSamples=url.searchParams.has('sample')&&refs.length;
  const hasQuote=url.searchParams.has('quote')&&quote&&validCount;
- const note=valid&&(hasQuote||hasSamples&&options.length)?quoteText(i,hasQuote?count:0,options):'';
- attach([hasSamples?sampleNote:'',note].filter(Boolean).join('\n'));
+ const selected=hasSamples?perSample[0].extras:options;
+ const need=pageLabel(url.searchParams.get('need'));
+ let note='';
+ if(hasQuote||hasSamples){
+  const index=valid?i:hasQuote?Number(url.searchParams.get('plan'))-1:plans.findIndex(p=>p[1]===refs[0][1]);
+  if(plans[index]&&(hasQuote||!valid||plans[index][1]!==refs[0][1])){
+   note=(valid?'선택 플랜 견적 · ':'상담 후 결정 · 이전 견적 참고 · ')+quoteText(index,hasQuote?count:0,selected);
+  }
+ }
+ attach([hasSamples?sampleNote:'',need?'희망 '+need:'',note].filter(Boolean).join('\n'));
 }
 formPlan.addEventListener('change',()=>choosePlan(formPlan.selectedIndex-1,true));
 if(params.has('interest')||refs.length||quote){
