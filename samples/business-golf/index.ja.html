@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,600..900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261229a">
+<link rel="stylesheet" href="assets/style.css?v=20270101a">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <style>.ft .logo img{filter:brightness(0) invert(1)}</style><link rel="alternate" hreflang="ko" href="https://dhdkssksl.github.io/samples/business-golf/">
@@ -64,15 +64,15 @@
 <section class="hero" id="practice"><div class="wrap">
  <p class="eye">SWING SIMULATOR</p>
  <h2 class="h2">飛距離を試してみよう</h2>
- <div class="sim"><svg viewBox="0 0 1000 380" class="fl" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe8ff"/><stop offset="1" stop-color="#eef7ff"/></linearGradient></defs>
-<rect width="1000" height="380" fill="url(#sky)"/><rect y="320" width="1000" height="60" fill="#6fae5a"/><g id="yd" class="yd"></g><path id="tr" class="tr" d=""/><path id="ghost" class="gh" d=""/><circle id="ball" r="7" cx="40" cy="320" class="bl"/><g id="flag" class="flag"><path d="M0 0v-60"/><path d="M0-60l26 9-26 9z"/></g></svg>
- <div class="ctl"><div class="f"><label for="club">クラブ</label><select id="club"><option value="0">ドライバー</option><option value="1">3番ウッド</option><option value="2">5番アイアン</option><option value="3">7番アイアン</option><option value="4">9番アイアン</option><option value="5">ウェッジ</option></select></div>
- <div class="f"><label for="spd">クラブスピード <b id="spdv"></b></label><input type="range" id="spd" min="50" max="120" step="1"></div>
- <div class="f"><label for="ang">打ち出し角 <b id="angv"></b></label><input type="range" id="ang" min="4" max="40" step="0.5"></div>
+ <div class="sim"><div class="stage"><img class="poster" src="img/range-3d.webp" width="1600" height="760" alt="" decoding="async"><svg viewBox="0 0 1000 380" class="fl" aria-hidden="true"><rect width="1000" height="380" fill="none"/><rect y="320" width="1000" height="60"/><g id="yd" class="yd"></g><path id="tr" class="tr" d=""/><circle id="ball" r="7" cx="40" cy="320" class="bl"/><g id="flag" class="flag"><path d="M0 0v-60"/><path d="M0-60l26 9-26 9z"/></g></svg>
+  <div class="views" role="group" aria-label="視点"><button type="button" data-view="follow" aria-pressed="true">ボールを追う</button><button type="button" data-view="side" aria-pressed="false">横から見る</button></div></div>
+ <div class="rd"><div><span>キャリー</span><b id="rC">—</b></div><div><span>最高到達点</span><b id="rH">—</b></div><div><span>ボールスピード</span><b id="rB">—</b></div><div><span>目標まで</span><b id="rT">—</b></div></div>
+ <div class="ctl"><fieldset class="clubs"><legend>クラブ</legend><label><input type="radio" name="club" value="0"><span><b>ドライバー</b><small>210m</small></span></label><label><input type="radio" name="club" value="1"><span><b>3番ウッド</b><small>185m</small></span></label><label><input type="radio" name="club" value="2"><span><b>5番アイアン</b><small>150m</small></span></label><label><input type="radio" name="club" value="3" checked><span><b>7番アイアン</b><small>135m</small></span></label><label><input type="radio" name="club" value="4"><span><b>9番アイアン</b><small>115m</small></span></label><label><input type="radio" name="club" value="5"><span><b>ウェッジ</b><small>90m</small></span></label></fieldset>
+ <div class="f"><label for="spd">クラブスピード <b id="spdv"></b></label><input type="range" id="spd" min="50" max="120" step="1" value="76"></div>
+ <div class="f"><label for="ang">打ち出し角 <b id="angv"></b></label><input type="range" id="ang" min="4" max="40" step="0.5" value="19"></div>
  <div class="f"><label for="tgt">目標距離 <b id="tgtv"></b></label><input type="range" id="tgt" min="60" max="280" step="5" value="150"></div>
  <button type="button" class="btn b-ac" id="hit">打つ</button></div>
- <div class="rd" aria-live="polite"><div><span>キャリー</span><b id="rC">—</b></div><div><span>最高到達点</span><b id="rH">—</b></div><div><span>ボールスピード</span><b id="rB">—</b></div><div><span>目標まで</span><b id="rT">—</b></div></div>
- <p class="note" id="tip"></p></div>
+ <p class="note" id="tip"></p><p class="oa-sr" id="simsay" aria-live="polite"></p></div>
  <div class="cta"><a class="btn b-ac" href="book.ja.html">体験レッスンを申し込む <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-ln" href="lab.ja.html">スイングラボをもっと見る</a></div>
 </div></section>
 <section class="sec alt"><div class="wrap two"><figure class="pic"><img src="img/swing.webp" alt="スイングするゴルファー" loading="lazy" width="1200" height="900"></figure>
@@ -105,24 +105,7 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">サンプルサイトのご案内</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>OK</button></div></div>
 
 <script src="assets/app.ja.js?v=20261225"></script>
-<script>const CL=[["ドライバー", 95, 12, 2.6], ["3番ウッド", 90, 13, 3.4], ["5番アイアン", 82, 16, 5.0], ["7番アイアン", 76, 19, 6.8], ["9番アイアン", 70, 25, 8.6], ["ウェッジ", 64, 32, 10.0]];const svg=$('.fl');const X0=40,Y0=320,SC=3.2;
-const yd=$('#yd');let h='';for(let m=50;m<=300;m+=50)h+=`<path d="M${X0+m*SC} 320v8"/><text x="${X0+m*SC}" y="345">${m}m</text>`;yd.innerHTML=h;
-function fly(){const c=CL[+$('#club').value],v=+$('#spd').value,a=+$('#ang').value;const smash=1.5-(+$('#club').value)*.05,bs=v*smash*.44704;// m/s
- const rad=a*Math.PI/180;let x=0,y=0,vx=bs*Math.cos(rad),vy=bs*Math.sin(rad);const pts=[[0,0]];const k=.0048*(1+c[3]*.1),L=.004*(1+c[3]/10);let H=0;
- for(let i=0;i<3000&&y>=0;i++){const sp=Math.hypot(vx,vy),dt=.01;vx+=-k*sp*vx*dt;vy+=(-9.81+L*sp*sp-k*sp*vy)*dt;x+=vx*dt;y+=vy*dt;H=Math.max(H,y);if(i%4===0)pts.push([x,Math.max(0,y)])}pts.push([x,0])
- return{pts,carry:x,H,bs:bs*3.6,ideal:c}}
-function path(p){return'M'+p.map(([x,y])=>`${(X0+x*SC).toFixed(1)} ${(Y0-y*SC*1.6).toFixed(1)}`).join('L')}
-function upd(anim){const r=fly(),t=+$('#tgt').value;$('#spdv').textContent=$('#spd').value+' mph';$('#angv').textContent=$('#ang').value+'°';$('#tgtv').textContent=t+'m';
- $('#flag').setAttribute('transform',`translate(${X0+t*SC} 320)`);$('#ghost').setAttribute('d',$('#tr').getAttribute('d')||'');
- const d=path(r.pts);$('#tr').setAttribute('d',d);const L=$('#tr').getTotalLength();$('#tr').style.strokeDasharray=L;
- if(anim){$('#tr').style.transition='none';$('#tr').style.strokeDashoffset=L;requestAnimationFrame(()=>{$('#tr').style.transition='stroke-dashoffset 1.4s cubic-bezier(.3,.6,.4,1)';$('#tr').style.strokeDashoffset=0});
-  const b=$('#ball'),st=performance.now();const step=n=>{const p=Math.min(1,(n-st)/1400),e=1-Math.pow(1-p,2.2),pt=$('#tr').getPointAtLength(L*e);b.setAttribute('cx',pt.x);b.setAttribute('cy',pt.y);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
- else{$('#tr').style.strokeDashoffset=0;const pt=$('#tr').getPointAtLength(L);$('#ball').setAttribute('cx',pt.x);$('#ball').setAttribute('cy',pt.y)}
- const diff=Math.round(r.carry-t);$('#rC').textContent=Math.round(r.carry)+'m';$('#rH').textContent=Math.round(r.H)+'m';$('#rB').textContent=Math.round(r.bs)+'km/h';$('#rT').textContent=Math.abs(diff)<=5?'オングリーン!':(diff>0?diff+'mオーバー':(-diff)+'mショート');
- const c=r.ideal,a=+$('#ang').value;$('#tip').textContent=a>c[2]+6?`${c[0]}にしては打ち出し角が高いです。ボールが上がるだけで遠くへ飛びません — レッスンでは手首の角度から見ます。`:a<c[2]-5?`${c[0]}にしては打ち出し角が低いです。弾道を上げるとキャリーが伸びます。`:Math.abs(diff)<=5?'いいですね! この組み合わせなら目標に落ちます。':`${c[0]}の平均打ち出し角(${c[2]}°)付近です。目標に合わせるにはクラブかスピードを変えてみてください。`}
-$('#club').addEventListener('change',()=>{const c=CL[+$('#club').value];$('#spd').value=c[1];$('#ang').value=c[2];upd(true)});
-['#spd','#ang','#tgt'].forEach(s=>$(s).addEventListener('input',()=>upd(false)));$('#hit').onclick=()=>upd(true);
-$('#club').value=3;$('#spd').value=CL[3][1];$('#ang').value=CL[3][2];upd(false);</script>
+<script src="assets/sim.js?v=20270101a"></script>
 <script src="../vendor/mobile.js?v=20261217"></script>
 <script>/* 12주 변화 차트 */
 (()=>{const T=[...document.querySelectorAll('.gr-t [role=tab]')];if(!T.length)return;const P=document.getElementById('gP'),sv=P.querySelector('svg'),W=600,H=340,pad=28;

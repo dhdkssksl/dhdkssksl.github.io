@@ -11,26 +11,40 @@
 <meta property="og:title" content="태엽집 (PROFESSIONAL 샘플)">
 <meta property="og:description" content="태엽을 감으면 소리가 나고 핀을 옮겨 노래를 짓는 오르골 박물관. (가상 브랜드 샘플)">
 <meta property="og:image" content="https://dhdkssksl.github.io/samples/pro-orgel/thumb.jpg">
-<meta name="theme-color" content="#dfe6f1">
+<meta name="theme-color" content="#080c1c">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-27.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="kit.css?v=20261229"><link rel="stylesheet" href="style.css?v=20261229">
+<link rel="stylesheet" href="kit.css?v=20270101"><link rel="stylesheet" href="style.css?v=20270101">
 <link rel="stylesheet" href="../vendor/brand-30.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="sample">오안나니 <b>PROFESSIONAL 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
-<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-30.webp" alt=""><span class="brand-name">태엽집</span></a><nav id="nav" aria-label="주 메뉴"><a href="#pins">노래 짓기</a><a href="#hall">전시</a><a href="#visit">관람 예약</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<header class="top"><a class="logo" href="#main"><img class="brand-art" src="brand-light.webp" alt=""><span class="brand-name">태엽집</span></a><nav id="nav" aria-label="주 메뉴"><a href="#inside">태엽 속</a><a href="#pins">노래 짓기</a><a href="#hall">전시</a><a href="#visit">관람 예약</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
 <main id="main">
-<section class="hero"><h1>감아 주면<br>노래해요</h1><canvas id="box" role="img" aria-label="눈 속에 놓인 황동 오르골. 태엽을 감으면 원통이 돌고 빗이 튕겨요."></canvas>
- <div class="wind"><button id="wind"><span>태엽 감기</span><i id="sp"></i></button><p id="ws">버튼을 꾹 누르고 있으면 태엽이 감겨요. 소리가 나요.</p></div></section>
-<section class="pins" id="pins"><div class="ph"><h2>핀 하나에 음 하나</h2><p>칸을 누르면 원통에 핀이 박혀요. 위에서 돌고 있는 오르골도 바로 그 노래로 바뀌어요.</p></div><div class="tb"><div class="seg" id="tunes" role="group" aria-label="노래 고르기"></div><button class="btn" id="play">들어 보기</button></div><div class="sheet" tabindex="0" aria-label="핀 판. 옆으로 넘길 수 있어요"><div class="grid" id="grid"></div></div></section>
-<section class="hall" id="hall"><img src="img/flake.webp" alt="파란 빛 속 눈 결정 하나" loading="lazy"><div><h2>방 세 개,<br>소리 마흔두 점</h2><ol><li><h3>손바닥 방</h3><p>주머니에 넣고 다니던 작은 오르골. 직접 감아 볼 수 있는 것이 열두 점이에요.</p></li><li><h3>원판 방</h3><p>구멍 뚫린 쇠판을 갈아 끼우는 기계. 매시 정각에 한 장씩 틀어요.</p></li><li><h3>고치는 방</h3><p>부러진 빗살을 때우고 태엽을 가는 곳. 유리창 너머로 구경하세요.</p></li></ol></div></section>
-<section class="old"><img src="img/score.webp" alt="악보가 펼쳐진 낡은 피아노" loading="lazy"><p>멈춘 오르골도 가져오세요.<br>대부분은 기름 한 방울이면 다시 돌아요.</p></section>
-<section class="visit" id="visit"><div><h2>한 번에<br>열두 명만</h2><p>소리가 섞이지 않게 나눠서 들어가요. 관람은 50분쯤 걸려요.</p><p class="sumv" id="vs" aria-live="polite"></p></div><form id="vf"><label class="fd"><span>날짜</span><input type="date" id="vd" name="d" required data-n="날짜"></label><fieldset><legend>시각</legend><div class="seg" id="vt"></div></fieldset><div class="ppl"><p>어른 <small>12,000원</small></p><div><button type="button" data-a="-1" aria-label="어른 한 명 빼기">−</button><b id="va">2</b><button type="button" data-a="1" aria-label="어른 한 명 더">+</button></div><p>어린이 <small>7,000원</small></p><div><button type="button" data-c="-1" aria-label="어린이 한 명 빼기">−</button><b id="vc">0</b><button type="button" data-c="1" aria-label="어린이 한 명 더">+</button></div></div><label class="fd"><span>이름</span><input type="text" id="vn" name="n" required data-n="이름"></label><label class="fd"><span>연락처</span><input type="tel" id="vp" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><button class="btn">관람 예약</button><p class="err" role="status"></p></form></section>
+<section class="hero">
+ <canvas id="box" role="img" aria-label="눈 내리는 밤, 탁자 위의 황동 오르골. 태엽을 감으면 원통이 돌고 빗이 튕겨요."></canvas>
+ <div class="ht"><h1>감아 주면<br>노래해요</h1><p>눈길 끝, 오래된 소리를<br>손으로 감아 보는 오르골 박물관</p></div>
+ <div class="wind"><button id="wind"><svg viewBox="0 0 64 64" aria-hidden="true"><g id="kn" fill="none" stroke="currentColor" stroke-width="5"><circle cx="18.5" cy="24" r="10.5"/><circle cx="45.5" cy="24" r="10.5"/><path d="M32 27v29M26 50h12"/><circle cx="32" cy="31" r="5" fill="currentColor" stroke="none"/></g></svg><span>태엽 감기</span></button><p id="ws">버튼을 꾹 누르고 있으면 태엽이 감겨요. 소리가 나요.</p></div>
+ <div class="views" id="views" role="group" aria-label="보는 자리"><button data-v="all" aria-pressed="true">전체</button><button data-v="spring" aria-pressed="false">태엽</button><button data-v="comb" aria-pressed="false">빗과 핀</button></div>
+</section>
+<section class="inside" id="inside"><h2>태엽 하나가<br>노래가 되기까지</h2>
+ <figure class="p1"><img src="img/part-spring.webp" width="1400" height="1400" alt="황동 통 안에 겹겹이 말린 강철 태엽과 열쇠" loading="lazy"><figcaption><h3>힘을 모으는 태엽</h3><p>열쇠를 세 바퀴 돌리면 강철 띠가 축에 단단히 감겨요. 풀리려는 힘이 노래의 시작이에요.</p></figcaption></figure>
+ <figure class="p2"><img src="img/part-fan.webp" width="1400" height="1000" alt="톱니바퀴 옆에서 도는 작은 황동 바람개비" loading="lazy"><figcaption><h3>서두르지 않게 하는 바람개비</h3><p>작은 날개가 공기를 밀며 속도를 늦춰요. 그래서 박자가 고르게 흘러요.</p></figcaption></figure>
+ <figure class="p3"><img src="img/part-pins.webp" width="1400" height="1000" alt="원통에 박힌 핀과 강철 빗살" loading="lazy"><figcaption><h3>소리를 내는 빗</h3><p>원통의 핀이 빗살을 들었다 놓으면 한 음이 울려요. 긴 빗살일수록 낮은 소리가 나요.</p></figcaption></figure>
+</section>
+<section class="pins" id="pins"><div class="ph"><h2>핀 하나에 음 하나</h2><p>칸을 누르면 원통에 핀이 박혀요. 위에서 돌고 있는 오르골도 바로 그 노래로 바뀌어요.</p></div><div class="tb"><div class="seg" id="tunes" role="group" aria-label="노래 고르기"></div><button class="btn" id="play">들어 보기</button></div><div class="sheet" tabindex="0" role="group" aria-label="핀 판. 옆으로 넘길 수 있어요"><div class="grid" id="grid"></div></div></section>
+<section class="hall" id="hall"><h2>방 세 개,<br>소리 마흔두 점</h2><ol>
+ <li><img src="img/room-palm.webp" width="1500" height="1100" alt="검은 탁자 위에 놓인 작은 황동 오르골" loading="lazy"><div><h3>손바닥 방</h3><p>주머니에 넣고 다니던 작은 오르골. 직접 감아 볼 수 있는 것이 열두 점이에요.</p></div></li>
+ <li><img src="img/room-barrel.webp" width="1500" height="813" alt="검은 핀이 촘촘히 박힌 커다란 나무 원통" loading="lazy"><div><h3>원통 방</h3><p>핀을 빼곡히 박은 나무 원통이 도는 큰 기계. 매시 정각에 한 곡씩 틀어요.</p></div></li>
+ <li><img src="img/room-repair.webp" width="1400" height="1157" alt="작은 선반에 부품을 물리고 다듬는 손" loading="lazy"><div><h3>고치는 방</h3><p>부러진 빗살을 때우고 태엽을 가는 곳. 유리창 너머로 구경하세요.</p></div></li></ol></section>
+<section class="old"><img src="img/repair-table.webp" width="1800" height="1013" alt="검은 작업대 위의 태엽 기계와 집게" loading="lazy"><p>멈춘 오르골도 가져오세요.<br>대부분은 기름 한 방울이면 다시 돌아요.</p></section>
+<section class="visit" id="visit"><div class="vl"><h2>한 번에<br>열두 명만</h2><p>소리가 섞이지 않게 나눠서 들어가요. 관람은 50분쯤 걸려요.</p>
+ <div class="ticket"><div class="tk"><img src="brand-30.webp" alt="" width="540" height="270"><p>관람권</p></div><dl><div><dt>날짜</dt><dd id="kd">날짜를 골라 주세요</dd></div><div><dt>시각</dt><dd id="kt"></dd></div><div><dt>인원</dt><dd id="kn2"></dd></div><div class="sum"><dt>합계</dt><dd id="vs" aria-live="polite"></dd></div></dl></div></div>
+ <form id="vf"><label class="fd"><span>날짜</span><input type="date" id="vd" name="d" required data-n="날짜"></label><fieldset><legend>시각</legend><div class="seg" id="vt"></div></fieldset><div class="ppl"><p>어른 <small>12,000원</small></p><div><button type="button" data-a="-1" aria-label="어른 한 명 빼기">−</button><b id="va">2</b><button type="button" data-a="1" aria-label="어른 한 명 더">+</button></div><p>어린이 <small>7,000원</small></p><div><button type="button" data-c="-1" aria-label="어린이 한 명 빼기">−</button><b id="vc">0</b><button type="button" data-c="1" aria-label="어린이 한 명 더">+</button></div></div><label class="fd"><span>이름</span><input type="text" id="vn" name="n" required data-n="이름" autocomplete="name"></label><label class="fd"><span>연락처</span><input type="tel" id="vp" name="t" required data-n="연락처" placeholder="010-0000-0000" autocomplete="tel"></label><button class="btn">관람 예약</button><p class="err" role="status"></p></form></section>
 </main>
 <footer><p class="logo">태엽집</p><p>강원 평창 눈길 끝 (가상) · 화~일 10:00~18:00<br>000-0000-0000 (가상)</p><p class="fine">가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash · 3D three.js</p></footer>
-<script src="dict.js?v=20261229"></script><script src="i18n.js?v=20261229"></script><script src="kit.js?v=20261229"></script><script type=module src="app.js?v=20261229"></script>
+<script src="dict.js?v=20270101"></script><script src="i18n.js?v=20270101"></script><script src="kit.js?v=20270101b"></script><script type=module src="app.js?v=20270101"></script>
 <script src="../vendor/tour.js?v=20270101a"></script>
 </body>
 </html>
