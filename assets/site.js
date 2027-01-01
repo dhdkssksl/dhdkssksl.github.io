@@ -14,7 +14,7 @@ matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)setMe
 const ck=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 
 const samples=(window.oaGroups||[]).flatMap(([plan,,,items])=>items.map(([key,industry,name])=>[key,plan,name,industry]));
-const tk=[OA.plans[0][2]+'원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
+const tk=[OA.plans.find(p=>p[1]==='LITE')[2]+'원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
 if($('#tick'))$('#tick').innerHTML=[...tk,...tk,...tk,...tk].map(x=>`<span>${x}</span><i></i>`).join('');
 
 /* portfolio */
@@ -73,22 +73,28 @@ $('#workl').insertAdjacentHTML('beforeend',`<article class="wk wk-all rv"><a hre
 const steps=[
  ['상담 및 자료 전달',['주요 서비스와 고객층 확인','참고 사이트와 원하는 분위기 공유','필요한 자료와 기능 범위 안내']],
  ['키워드 · 구조 기획',['고객이 검색할 핵심 키워드 선정','페이지 · 정보 구조 기획','문의 전환 동선 설계']],
- ['디자인 · 개발',['PC · 태블릿 · 모바일 반응형','기본 수정 2~4회 · 쇼핑몰과 맞춤 개발은 협의','플랜별 예상 기간 3~30영업일']],
+ ['디자인 · 개발',['PC · 태블릿 · 모바일 반응형','기본 수정 1~4회 · 쇼핑몰과 맞춤 개발은 협의','플랜별 예상 기간 1~30영업일']],
  ['검색엔진 등록',['네이버 · 구글 검색 도구 등록 지원','제목 · 설명 · 메타 정보 설정','사이트맵과 노출 상태 확인']]
 ];
 if($('#steps'))$('#steps').innerHTML=steps.map(([t,l],i)=>`<article class="rv"><div class="dot">${i+1}</div><h3>${t}</h3>${ck(l)}</article>`).join('');
 
 const plans=OA.plans;
+// Keep public plan IDs 1–5 stable for saved quotes and existing sample links.
+const liteIndex=plans.findIndex(p=>p[1]==='LITE');
+const display=[liteIndex,0,1,2,3,4];
+const ordered=items=>display.map(i=>items[i]);
 const includedIn=(i,k)=>k>0 && i<4 && i>=(k<=3?1:2);
-const optionFee=(i,k)=>i===4 && k>0?'협의':includedIn(i,k)?'기본 포함':OA.addons[k][2];
+const optionFee=(i,k)=>i===liteIndex?'제외':i===4 && k>0?'협의':includedIn(i,k)?'기본 포함':OA.addons[k][2];
 
 const days=OA.days;
 const inds=OA.inds;
-if($('#plans'))$('#plans').innerHTML=plans.map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">${no}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p><div class="quickFacts"><b>${["1페이지","최대 5페이지","최대 10페이지","페이지 수 협의","페이지 수 협의"][Number(no)-1]}</b> · ${days[n]}<br>${f[f.length-1]}</div>${ck(f.slice(Number(no)<4?1:0,-1))}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>오픈 후</b>30일 무상 지원</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="${document.getElementById('estimate')?'#quoteStart':'pricing.html?plan='+no+'#quoteStart'}" data-quote="${no}" aria-label="${n} 내 견적 계산하기">내 견적 계산하기</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
+if($('#plans'))$('#plans').innerHTML=ordered(plans).map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">${String(display.indexOf(Number(no)-1)+1).padStart(2,"0")}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p><div class="quickFacts"><b>${["1페이지","최대 5페이지","최대 10페이지","페이지 수 협의","페이지 수 협의","1페이지 · 최대 5개 섹션"][Number(no)-1]}</b> · ${days[n]}<br>${f[f.length-1]}</div>${ck(f.slice(Number(no)<4||n==="LITE"?1:0,-1))}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>오픈 후</b>30일 무상 지원</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="${document.getElementById('estimate')?'#quoteStart':'pricing.html?plan='+no+'#quoteStart'}" data-quote="${no}" aria-label="${n} 내 견적 계산하기">내 견적 계산하기</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
 /* comparison table */
 const cmpRows=[["시작 가격",plans.map(p=>/\d/.test(p[2])?Number(p[2].replace(/\D/g,""))/10000+"만원~":p[2])],["추천 대상",["간단한 홍보","기업 · 매장","전문 · 성장 기업","온라인 판매","대규모 · 맞춤 개발"]],["페이지 수",["1페이지","최대 5페이지","최대 10페이지","협의","협의"]],["모바일 반응형",[1,1,1,1,1]],["검색 등록 지원",[1,1,1,1,1]],["문의 양식",["문의 버튼",1,1,1,1]],["지도 연동",[0,1,1,"선택",1]],["로고 · 컬러 가이드",[1,1,1,1,1]],["관리자 페이지",[1,1,1,1,1]],["QR코드 제작",[1,1,1,1,1]],...OA.addons.slice(1).map(([label],k)=>[k===1?'다국어 지원 (4개 국어)':label,plans.map((_,i)=>optionFee(i,k+1))]),["게시판",["—","—",1,1,"협의"]],["방문자 분석",["—","—",1,1,"협의"]],["상품·재고 관리",["—","—","—",1,"협의"]],["장바구니·주문·결제",["—","—","—",1,"협의"]],["예상 제작 기간",plans.map(p=>days[p[1]])],["기본 수정",["2회","3회","4회","협의","협의"]],["오픈 후 무상 지원",["30일","30일","30일","30일","30일"]],["도메인 · 호스팅",["별도","별도","별도","별도","별도"]]];
+const liteCells={'추천 대상':'템플릿 홍보','페이지 수':'1페이지 · 최대 5섹션','모바일 반응형':1,'검색 등록 지원':1,'문의 양식':'문의 버튼','기본 수정':'1회','오픈 후 무상 지원':'30일','도메인 · 호스팅':'별도'};
+for(const [key,values] of cmpRows)if(values.length===5)values.push(liteCells[key]??'—');
 const cell=v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">추가 가능</td>':`<td>${v}</td>`;
-if($('#cmp'))$('#cmp').innerHTML=`<table><caption style="position:absolute;left:-9999px">플랜별 비교표</caption><thead><tr><th scope="col">항목</th>${plans.map(p=>`<th scope="col"${p[7]==='hot'?' class="hot"':''}>${p[1]}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([k,v])=>`<tr><th scope="row">${k}</th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
+if($('#cmp'))$('#cmp').innerHTML=`<table><caption style="position:absolute;left:-9999px">플랜별 비교표</caption><thead><tr><th scope="col">항목</th>${ordered(plans).map(p=>`<th scope="col"${p[7]==='hot'?' class="hot"':''}>${p[1]}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([k,v])=>`<tr><th scope="row">${k}</th>${ordered(v).map(cell).join('')}</tr>`).join('')}</tbody></table>`;
 const cb=$('#cmpbtn'),cm=$('#cmp');if(cb)cb.addEventListener('click',()=>{const o=cm.hidden;cm.hidden=!o;cb.setAttribute('aria-expanded',o);cb.textContent=o?'비교표 접기 ↑':'전체 플랜 비교표 보기 ↓';});
 const addons=OA.addons;
 if($('#opts'))$('#opts').innerHTML=addons.map(([a,s,b],k)=>`<div><span style="margin:0;color:var(--ink);font-size:14.5px">${a}<span>${s}${k===0?'':k<=3?' · BUSINESS부터 포함':' · PROFESSIONAL부터 포함'}</span></span><b>${b}</b></div>`).join('');
@@ -102,6 +108,7 @@ const selectedExtras=new Set();
 // Only public plan and option numbers travel with the quote. Recompute on arrival.
 function quoteText(i,count,options){
  const [,name,fee]=plans[i],base=asNum(fee);
+ if(name==='LITE')return 'LITE · 템플릿 1페이지 · 최대 5개 섹션 · 수정 1회 · 예상 '+money(base)+'~';
  const labels=count?['추가 페이지 '+count+'개']:[];
  let total=base+count*asNum(addons[0][2]),unknown=false;
  for(const k of options){
@@ -119,13 +126,13 @@ function calculate(){
  const amount=base?money(total)+'~':'별도 견적';
  $('#miniBill').innerHTML=base?'<span>견적 내역 ↓</span><b>'+amount+(unknown?' + 별도 비용':'')+'</b>':'';
  $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적') + chosen.map(item=>line(item[0],item[2])).join('')+`<p>${unknown?'별도 견적 항목 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 확정해요. 계약 시 50%, 최종 검수 후 공개 전 50%입니다.</p>')+line('기본 제작 기간',days[name]);
- const allowance=[1,5,10][i];
+ const allowance=i===liteIndex?1:[1,5,10][i];
  const pageScope=allowance?'최대 '+(allowance+pages)+'페이지':'기본 수량 협의';
  $('#summaryBill').insertAdjacentHTML('beforeend',line('제작 범위',pageScope)+line('제작 중 수정',plans[i][5].at(-1).replace('기본 수정 ','')));
  const info=$('#scopeOptions');
  if(info){
   const included=addons.slice(1).filter((_,k)=>includedIn(i,k+1)).map(a=>a[0]);
-  const hints=[i===4?'맞춤 개발은 페이지 수와 기능별 비용을 상담 후 정해요.':included.length?'추가 제작비 없이 선택 가능 · '+included.join(', ')+'.':'추가 기능은 위 옵션에서 선택하면 제작비에 반영돼요.'];
+  const hints=[i===liteIndex?'기존 템플릿에 고객 제공 문구·사진과 브랜드 색상을 적용합니다. 맞춤 배치, 로고 제작, 관리자 페이지, QR코드, 추가 기능은 제외됩니다.':i===4?'맞춤 개발은 페이지 수와 기능별 비용을 상담 후 정해요.':included.length?'추가 제작비 없이 선택 가능 · '+included.join(', ')+'.':'추가 기능은 위 옵션에서 선택하면 제작비에 반영돼요.'];
   if(selectedExtras.has(2))hints.push('한국어·영어·일본어·중국어 전환을 지원해요. 번역과 감수 범위는 상담 시 정해요.');
   if(selectedExtras.has(3))hints.push('예약 가능 시간과 확정 방식, 알림 발송 비용을 확인해 주세요.');
   if(selectedExtras.has(4))hints.push('회원 등급과 접근 권한, 개인정보 보관 범위를 정해 주세요.');
@@ -171,7 +178,14 @@ $('#quotePrint').onclick=()=>{
 function recommend(){
  const i=goal.selectedIndex, [,name,, ,desc]=plans[i];
  $('#suggest').innerHTML=`<b style="color:var(--or)">${name} 추천</b><p>${desc}</p>`;
- $('#extras').hidden=false;
+ const lite=i===liteIndex;
+ $('#extras').hidden=lite;
+ if(lite){
+  pages=0;selectedExtras.clear();
+  $('#extraList').replaceChildren();
+  $('#suggest').insertAdjacentHTML('beforeend','<p>1페이지 · 최대 5개 섹션 · 문의 버튼 · 기본 SEO · 수정 1회<br>로고 제작, 관리자, 애니메이션, 추가 옵션은 제외됩니다.</p>');
+  calculate();return;
+ }
  $('#extraList').innerHTML=addons.map(([title,,price],k)=>{
  price=optionFee(i,k);
  const checked=(k===0?pages>0:selectedExtras.has(k));
@@ -211,7 +225,7 @@ if ($('#rateGrid')) {
  if(new URLSearchParams(location.search).has('pages')) restore(location.search);
  $('#rateGrid').addEventListener('loadquote',e=>restore(e.detail));
 }
-$('#clearQuote').onclick=()=>{pages=0;selectedExtras.clear();goal.selectedIndex=0;recommend()};
+$('#clearQuote').onclick=()=>{pages=0;selectedExtras.clear();goal.selectedIndex=liteIndex;recommend()};
 document.querySelectorAll('[data-quote]').forEach(a=>a.onclick=()=>{goal.selectedIndex=Number(a.dataset.quote)-1;recommend()});
 {const qp=Number(new URLSearchParams(location.search).get('plan'));if(Number.isInteger(qp)&&qp>=1&&qp<=plans.length)goal.selectedIndex=qp-1;}
 recommend();
@@ -237,7 +251,7 @@ document.addEventListener('click',e=>{
  document.querySelector('#moreFields').open=true;
  const example=a.dataset.example;
  attach(example?'참고 샘플 · '+new URL('samples/'+example+'/',document.baseURI).href:a.id==='useBill'?estimateNote:'');
- const kind=document.querySelectorAll('input[name=type]')[[1,0,0,2,3][plans.findIndex(p=>p[1]===formPlan.value)]];
+ const kind=document.querySelectorAll('input[name=type]')[[1,0,0,2,3,1][plans.findIndex(p=>p[1]===formPlan.value)]];
  if(kind)kind.checked=true;
 });
 
@@ -266,7 +280,7 @@ const sampleNote=perSample.map((row,j)=>(j?'참고 샘플 ':'기준 샘플 ')+ro
 function choosePlan(i,changed=false){
  const valid=!!plans[i];
  formPlan.selectedIndex=valid?i+1:0;
- const kind=document.querySelectorAll('input[name=type]')[valid?[1,0,0,2,3][i]:3];
+ const kind=document.querySelectorAll('input[name=type]')[valid?[1,0,0,2,3,1][i]:3];
  if(kind)kind.checked=true;
  const url=new URL(location.href);
  if(changed){

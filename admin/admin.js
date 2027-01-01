@@ -272,6 +272,7 @@ async function commit(baseSha, files, message) {
 function syncCatalog(files) {
  let text=base.pages[CATALOG],changed=false;
  for(const [i,p] of data.plans.entries()){
+  if(p[1]==='LITE')continue; // 전용 샘플 그룹 없음
   const old=saved.plans[i],price=p[2]+p[3];
   if(price===old[2]+old[3])continue;
   const prefix="['"+old[1]+"','";
@@ -347,7 +348,7 @@ const assistantReset = (() => {
  let historyEntry=null;
  const normalize=s=>s.toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
  const fail=message=>{throw new Error(message)};
- const names=[['스타터','스타터플랜','스타터형'],['비즈니스','비지니스'],['프로페셔널','프로페셔날'],['이커머스','쇼핑몰'],['엔터프라이즈']];
+ const names=[['스타터','스타터플랜','스타터형'],['비즈니스','비지니스'],['프로페셔널','프로페셔날'],['이커머스','쇼핑몰'],['엔터프라이즈'],['라이트','라이트플랜']];
  const copy=[
   ['사업의 핵심 정보를 한 페이지에 담아 방문자를 상담으로 연결합니다.','한 페이지로 가게를 소개하세요.'],
   ['기업 소개와 위치 안내, 상담 접수를 한곳에 구성합니다.','소개부터 상담까지 한곳에서.'],

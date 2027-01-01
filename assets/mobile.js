@@ -75,12 +75,12 @@
   function enter() {
     compactPages();
     if (home) {
-      const labels = ['랜딩페이지', '기업·매장', '콘텐츠 관리형', '쇼핑몰', '맞춤 개발'];
+      const labels = ['템플릿형 LITE', '랜딩페이지', '기업·매장', '콘텐츠 관리형', '쇼핑몰', '맞춤 개발'];
       const list = document.querySelector('#phonePlans');
       list.replaceChildren();
       document.querySelectorAll('#plans .plan').forEach((plan,i) => {
         const row = document.createElement('a');
-        row.href = 'pricing.html?plan=' + (i+1) + '#quoteStart';
+        row.href = 'pricing.html?plan=' + plan.querySelector('[data-quote]').dataset.quote + '#quoteStart';
         const amount = document.createElement('b');
         const fee = plan.querySelector('.amt').textContent.replace(/[^0-9]/g,'');
         amount.textContent = fee ? Number(fee)/10000 + '만원~' : '별도 견적';

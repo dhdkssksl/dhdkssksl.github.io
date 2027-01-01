@@ -5,7 +5,7 @@
 .costNote,#delivery,.rateFold{font-size:15px;line-height:1.65;color:var(--mut)}
 .costNote{margin:12px 0 20px}
 .costNote a,#suggest a,#rateExamples a:last-child,#lastRate,#dateRange{color:#ff9066}
-#rateGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#rateGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #rateGrid article{background:var(--paper);border-radius:16px;border:1px solid var(--line);position:relative}
 #rateGrid article:has([aria-current=true]),#rateGrid article:hover{border-color:var(--or)}
 #rateGrid a:first-child{display:grid;gap:15px;padding:22px;font-size:18px;font-weight:700}
@@ -14,12 +14,8 @@
 #rateGrid a div{font-size:15px;color:#ddd;font-weight:400;line-height:1.85}
 #rateGrid strong{padding:11px 0;text-align:center;background:#30302e;border-radius:9px;font-size:15px}
 #rateGrid [aria-current=true] strong{color:#141414;background:var(--or)}
-#rateGrid article:nth-child(2) span{color:#ff9066}
+#rateGrid article:nth-child(3) span{color:#ff9066}
 #rateGrid .rateSample{display:block;text-align:center;font-size:14px;padding:0 0 16px}
-#rateGrid article:last-child{grid-column:1/-1}
-#rateGrid article:last-child a{grid-template-columns:1fr 1fr 1.4fr 1fr;align-items:center;padding-block:14px}
-#rateGrid article:last-child b{font-size:21px}
-#rateGrid article:last-child div{line-height:1.45}
 .rateFold{border-top:1px solid var(--line);scroll-margin-top:95px}
 .rateFold>summary,#delivery summary,#lastRate{padding:14px 0;cursor:pointer;font-weight:700;color:var(--ink);font-size:16px}
 .rateFold[open]{padding-bottom:20px}
@@ -44,7 +40,7 @@
 @media screen and (max-width:767px){
 #rateGrid{grid-template-columns:100%;gap:6px}
 #rateGrid article{border-radius:10px}
-#rateGrid article a:first-child,#rateGrid article:last-child a{grid-template-columns:1fr auto;align-items:center;padding:9px 13px;font-size:16px;gap:5px}
+#rateGrid article a:first-child{grid-template-columns:1fr auto;align-items:center;padding:9px 13px;font-size:16px;gap:5px}
 #rateGrid article a:first-child b{font-size:20px}
 #rateGrid b:after{content:' ›';color:var(--or)}
 #rateGrid article a div,#rateGrid .rateSample,#rateGrid strong{display:none}

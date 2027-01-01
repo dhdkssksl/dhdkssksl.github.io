@@ -2,11 +2,11 @@
  const $=id=>document.getElementById(id);
  const {plans,days,addons}=window.OA_CONTENT;
  const grid=$('rateGrid'), goal=$('goal');
- const types=['한 페이지 홍보','기업·매장 추천','콘텐츠 운영','온라인 쇼핑몰','맞춤 개발'];
- const limits=['1페이지','최대 5페이지','최대 10페이지','페이지 수 협의','페이지 수 협의'];
- const features=['소개·지도·문의','예약·다국어 포함','회원·외부 API 포함','상품·재고·결제','사내 시스템 연동'];
+ const types=['한 페이지 홍보','기업·매장 추천','콘텐츠 운영','온라인 쇼핑몰','맞춤 개발','템플릿 홍보'];
+ const limits=['1페이지','최대 5페이지','최대 10페이지','페이지 수 협의','페이지 수 협의','1페이지 · 5섹션 이내'];
+ const features=['소개·지도·문의','예약·다국어 포함','회원·외부 API 포함','상품·재고·결제','사내 시스템 연동','자료 제공형 · 문의 버튼'];
  const amount=p=>p[3]?Number(p[2].replace(/,/g,''))/10000+'만원~':p[2];
- grid.innerHTML=plans.map((p,i)=>`<article><a href="#quoteStart" data-p="${i}"><span>${types[i]}<small>${p[1]}</small></span><b>${amount(p)}</b><div>${limits[i]} · ${days[p[1]]}<br>${features[i]}<br>${p[5].at(-1)}</div><strong>견적 계산 →</strong></a>${p[8]?'<a class="rateSample" href="'+p[8]+'">샘플 보기 ↗</a>':''}</article>`).join('');
+ grid.innerHTML=[5,0,1,2,3,4].map(i=>{const p=plans[i];return `<article><a href="#quoteStart" data-p="${i}"><span>${types[i]}<small>${p[1]}</small></span><b>${amount(p)}</b><div>${limits[i]} · ${days[p[1]]}<br>${features[i]}<br>${p[5].at(-1)}</div><strong>견적 계산 →</strong></a>${p[8]?'<a class="rateSample" href="'+p[8]+'">샘플 보기 ↗</a>':''}</article>`}).join('');
  grid.onclick=e=>{
   const a=e.target.closest('[data-p]');
   if(a){goal.selectedIndex=Number(a.dataset.p);goal.onchange()}
@@ -23,7 +23,7 @@
  const key='oa.price.v1', last=$('lastRate');
  let saved;
  try{saved=localStorage.getItem(key)}catch{}
- if(saved && /^\?quote=1&plan=[1-5]&pages=\d+&extras=[0-9%Cc,]*$/.test(saved)){
+ if(saved && /^\?quote=1&plan=[1-6]&pages=\d+&extras=[0-9%Cc,]*$/.test(saved)){
   last.hidden=false;
   last.onclick=()=>{load(saved);location.hash='quoteStart';last.hidden=true};
  }
@@ -44,7 +44,7 @@
   catch{prompt('견적 링크를 복사해 주세요',url)}
  };
  function reflect(){
-  grid.querySelectorAll('article').forEach((el,i)=>el.firstChild.setAttribute('aria-current',String(i===goal.selectedIndex)));
+  grid.querySelectorAll('article').forEach((el,i)=>el.firstChild.setAttribute('aria-current',String(Number(el.firstChild.dataset.p)===goal.selectedIndex)));
   $('shareRate').textContent='견적 링크 복사';
   schedule();
   const sample=plans[goal.selectedIndex][8];
