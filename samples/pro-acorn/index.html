@@ -12,14 +12,15 @@
 <meta property="og:description" content="도토리를 떨어뜨려 나무 저금통을 채우는 어린이 용돈 교실 사이트. (가상 브랜드 샘플)">
 <meta property="og:image" content="https://dhdkssksl.github.io/samples/pro-acorn/thumb.jpg">
 <meta name="theme-color" content="#1d5a3e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%231d5a3e'/%3E%3Ccircle cx='20' cy='21' r='12' fill='%23e08a2c'/%3E%3Ccircle cx='16' cy='20' r='2' fill='%23222'/%3E%3Ccircle cx='24' cy='20' r='2' fill='%23222'/%3E%3C/svg%3E">
+<link rel="icon" href="brand-icon.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="kit.css?v=20270101"><link rel="stylesheet" href="cute.css?v=20270101"><link rel="stylesheet" href="style.css?v=20270101">
+<link rel="stylesheet" href="../vendor/brand-ten.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="sample">오안나니 <b>PROFESSIONAL 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
-<header class="top"><a class="logo" href="#main">차곡</a><nav id="nav" aria-label="주 메뉴"><a href="#split">용돈 나누기</a><a href="#goal">목표</a><a href="#book">용돈 기록장</a><a href="#join">신청</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<header class="top"><a class="logo" href="#main" style="--symbol:url(brand-icon.png)"><img class="brand-art" src="brand.webp" alt=""><span>차곡</span></a><nav id="nav" aria-label="주 메뉴"><a href="#split">용돈 나누기</a><a href="#goal">목표</a><a href="#book">용돈 기록장</a><a href="#join">신청</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
 <main id="main">
 <section class="hero"><canvas id="tree" role="img" aria-label="나무 그루터기 저금통에 도토리가 차곡차곡 쌓여요. 누르면 도토리가 떨어져요."></canvas><h1>차곡<br>차곡</h1><div class="hc"><p class="hf" id="hs" aria-live="polite">0원 모았어요</p><div class="hb"><button type="button" class="btn" data-w="100">100원 톡</button><button type="button" class="btn" data-w="500">500원 쿵</button><button type="button" class="btn ln" id="shk">흔들기</button></div></div></section>
 <section class="split sec" id="split"><h2>한 주 용돈, 셋으로 나눠요</h2><label class="fd al"><span>한 주 용돈 <b class="hf" id="av"></b></span><input type="range" id="al" min="1000" max="20000" step="500" value="6000"></label><div class="jars" id="js"></div></section>
@@ -27,7 +28,7 @@
 <section class="ledger sec" id="book"><div class="lt"><h2>용돈 기록장</h2><div class="seg" id="vw" role="group" aria-label="보는 사람"></div></div><div class="lw"><form id="lf"><fieldset><legend>무슨 일이 있었어요?</legend><div class="seg" id="kd"></div></fieldset><label class="fd"><span>적기</span><input type="text" name="n" maxlength="24" required data-n="무슨 일인지" placeholder="떡볶이 먹었어요"></label><label class="fd"><span>얼마</span><input type="number" name="w" min="10" max="1000000" step="10" required data-n="얼마인지" inputmode="numeric" placeholder="1500"></label><button class="btn">도토리로 적기</button><p class="err" role="status"></p></form><div class="lp"><p class="tot"><span id="ll"></span><b id="lb"></b></p><ul id="li"></ul><div id="pa"></div></div></div><p class="fine">적은 내용은 이 브라우저에만 남아요.</p></section>
 <section class="join sec" id="join"><h2>토요일마다 만나요</h2><ul id="cs"></ul><form id="jf"><p class="hf" id="jt"></p><div class="g2"><label class="fd"><span>아이 이름</span><input type="text" name="n" required data-n="아이 이름"></label><label class="fd"><span>나이</span><select name="a"><option>6~7살</option><option>8~9살</option><option>10~12살</option></select></label></div><label class="fd"><span>보호자 연락처</span><input type="tel" name="t" required data-n="보호자 연락처" placeholder="010-0000-0000"></label><button class="btn">같이 할래요</button><p class="err" role="status"></p></form></section>
 </main>
-<footer><p class="logo">차곡</p><p class="fine">어린이 용돈 교실 · 춘천 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니</p></footer>
+<footer><p class="logo"><img class="brand-art" src="brand.webp" alt=""><span>차곡</span></p><p class="fine">어린이 용돈 교실 · 춘천 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니</p></footer>
 <script src="dict.js?v=20270101"></script><script src="i18n.js?v=20270101"></script><script src="kit.js?v=20270101b"></script><script src="app.js?v=20270101"></script>
 <script src="../vendor/tour.js?v=20270101a"></script>
 </body></html>
