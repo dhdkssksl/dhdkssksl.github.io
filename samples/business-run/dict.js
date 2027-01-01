@@ -67,4 +67,5 @@ const DICT={
 '문어가 올라앉은 냉장고를 온몸으로 미는 심부름꾼 그림':['The runner pushing a fridge with an octopus sitting on top','タコが乗った冷蔵庫を全身で押すお使いさんの絵','跑腿员用全身推着冰箱，冰箱上坐着一只章鱼'],
 '동네마다 심부름꾼들이 모여 있는 작은 도시 그림':['A small city with runners waiting in each neighbourhood','街ごとにお使いさんが集まる小さな都市の絵','每个街区都有跑腿员等候的小城市'],
 '한 손을 번쩍 들고 부름을 기다리는 심부름꾼 그림':['The runner with one hand up, waiting to be called','片手を高く上げて呼ばれるのを待つお使いさんの絵','跑腿员高举一只手等待呼叫'],
+'따르릉!':['RING!','プルルルッ!','丁零零!'],'착!':['GOT IT!','パシッ!','接住!'],'타다다닷!':['DASH!!','ダダダダッ!','哒哒哒哒!'],'헉… 헉…':['HUFF… PUFF…','ゼェ…ハァ…','呼…呼…'],'띵동!':['DING-DONG!','ピンポーン!','叮咚!'],
 };

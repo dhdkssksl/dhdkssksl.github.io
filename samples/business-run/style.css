@@ -101,3 +101,21 @@ canvas.cv{opacity:0;transition:opacity .5s}canvas.cv.ok{opacity:1}
 @media(max-width:374px){.items img{display:none}.items button{justify-content:center;padding:4px;min-height:44px;text-align:center}}
 @media(prefers-reduced-motion:reduce){canvas.cv,#how img,#cuts b{transition:none}}
 .no li{margin-bottom:10px}
+
+/* ── 애니 화면: 하늘, 제목 글자, 효과음, 집중선 ── */
+.hero{background:#8fd0ff url(img/sky.webp) 50% 30%/cover}
+.hero h1{color:#f0371f;font-size:min(20vw,33svh);letter-spacing:.02em;top:.12em;transform:rotate(-2.5deg) skewX(-7deg);-webkit-text-stroke:.05em #fff;paint-order:stroke fill;filter:drop-shadow(.012em .012em 0 #1a1222) drop-shadow(-.012em -.012em 0 #1a1222) drop-shadow(.035em .045em 0 #1a1222)}
+.hero h1,.sfx{paint-order:stroke fill}
+.hb>p{color:#1a1222}
+.order{position:relative;background:#e3301b}.order>*{position:relative}.order::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#8f130855 32%,#0000 34%) 0 0/12px 12px;-webkit-mask:linear-gradient(200deg,#000,#0000 55%);mask:linear-gradient(200deg,#000,#0000 55%)}
+.rt{margin-right:0;gap:0 3vw}.rs{background:#8fd0ff url(img/sky.webp) 30% 20%/cover;border:5px solid #1a1222;top:80px;height:calc(100svh - 168px);overflow:hidden}.rs canvas{-webkit-mask:none;mask:none}
+.sfx{position:absolute;right:4%;top:5%;font:400 clamp(44px,6.4vw,104px)/1 BHS,"Pretendard Variable",sans-serif;color:#ffd83a;-webkit-text-stroke:.1em #1a1222;letter-spacing:-.03em;white-space:nowrap;transform:rotate(-7deg) skewX(-10deg);animation:sfx .45s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
+.sfx[data-n="1"]{color:#fff;right:8%}.sfx[data-n="2"]{color:#ff4a2e}.sfx[data-n="3"]{color:#bfe9ff;right:auto;left:5%;transform:rotate(-4deg);font-size:clamp(34px,4.6vw,76px)}
+:is(:lang(ja),:lang(zh)) .sfx{font-weight:900}
+@keyframes sfx{from{scale:.3;opacity:0}60%{opacity:1}to{scale:1;opacity:1}}
+#heavy{background:repeating-conic-gradient(from 3deg at 50% 52%,#fff3b8 0 4deg,var(--bg) 4deg 12deg);border-radius:50%;border:5px solid #fff;clip-path:none}
+.call{background:#8fd0ff url(img/sky.webp) 60% 60%/cover}
+.area{background:#fff8e3}
+@media(max-width:860px){.hero h1{top:.16em;font-size:22vw}.rt{margin-right:calc(-1*max(5vw,16px))}.rs{border-width:5px 0;top:64px;height:46svh}.sfx{top:6%}}
+:lang(en) .hero h1{font-size:min(15.5vw,27svh);line-height:1.1}:is(:lang(ja),:lang(zh)) .hero h1{font-size:min(18vw,27svh);line-height:1.1}
+@media(prefers-reduced-motion:reduce){.sfx{animation:none}}

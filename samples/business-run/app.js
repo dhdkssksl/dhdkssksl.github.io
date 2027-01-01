@@ -2,7 +2,7 @@
 const ITEMS=[['서류봉투','doc','도장 찍어 올게요!'],['케이크','cake','안 기울게, 안 기울게…'],['꽃다발','flower','꽃잎 하나도 안 흘려요'],['노트북','lap','두고 오셨다면서요!'],['피자','pizza','식기 전에 갑니다']];
 /* ── 입체 그림(run3d.js). 준비되면 D3로 그리고, 입체를 못 쓰는 기기에서는 아래의 평면 그림으로 대신합니다 ── */
 let D3=null,ready=false;const gos=[],loop=(el,fn)=>{el.classList.add('cv');gos.push(K.loop(el,(t,d)=>{if(!ready)return;if(D3&&D3.lost)D3=null;el.dataset.gl=1;K.size(el,1.75);fn(t,d);el.classList.add('ok')}))},redraw=()=>K.rm&&gos.forEach(g=>g());
-let item=0,speed=.55,want=.55,jump=0,vy=0;
+let item=0,speed=.55,want=.55,jump=0,vy=0,cut0=0;
 /* ── 사람 그리기: 엉덩이에서 발, 어깨에서 손까지 두 마디 관절을 계산해 잇습니다 ── */
 const ik=(ax,ay,bx,by,l1,l2,dir)=>{const dx=bx-ax,dy=by-ay,d=Math.min(Math.hypot(dx,dy),l1+l2-.01),a=Math.atan2(dy,dx),c=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));return[ax+Math.cos(a+c*dir)*l1,ay+Math.sin(a+c*dir)*l1,ax+Math.cos(a)*d,ay+Math.sin(a)*d]};
 function limb(c,p,w,col){c.lineCap=c.lineJoin='round';const go=()=>{c.beginPath();c.moveTo(p[0],p[1]);c.quadraticCurveTo(p[2],p[3],(p[2]+p[4])/2*.35+p[4]*.65-(p[4]-p[2])*.18,(p[3]+p[5])/2*.35+p[5]*.65-(p[5]-p[3])*.18);c.lineTo(p[4],p[5]);c.stroke()};c.strokeStyle=INK;c.lineWidth=w+7;go();c.strokeStyle=col;c.lineWidth=w;go()}
@@ -33,6 +33,7 @@ function man(c,t,v,o={}){const run=clamp(v,0,1.4),lean=o.lean??(.05+run*.3),bob=
  /* 땀 */if(run>.6)for(let i=0;i<4;i++){const q=(t*.35+i*.27)%1;c.globalAlpha=1-q;c.fillStyle='#fff';c.beginPath();c.ellipse(-18-q*70,-26+q*30-i*9,7,3.5,.5,0,7);c.fill();c.lineWidth=2.5;c.stroke()}c.restore();
  const hand=o.hand||[sx+52,sy+22+Math.sin(t*2)*4];if(!o.free){c.save();c.translate(hand[0]-8,hand[1]-4);thing(c,ITEMS[o.item??item][1],t);c.restore()}arm(t,'#5b82ff',hand);return[hx,hh]}
 /* ── 첫 화면 ── */
+const leap=()=>{vy=-820;jump=-1;cut0=K.rm?0:performance.now()};
 const S=$('#stage'),bub=$('#bub'),puffs=[];let ph=0,dist=0,stTime=-9;
 const seed=n=>{const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)};
 /* 도로는 아래 안내 글 바로 위에 놓습니다. 글이 두 줄이 되거나 번역이 길어져도 겹치지 않아요. */
@@ -49,7 +50,7 @@ loop(S,(t,d)=>{const c=S.getContext('2d'),dp=S.width/S.clientWidth,W=S.clientWid
  vy+=2300*d;jump=Math.min(0,jump+vy*d);if(jump===0)vy=0;
  $('#kmh').textContent=(3+speed*13.4).toFixed(1);
  if(performance.now()-stTime>3200)say(speed<.3?'살금살금…':speed<.75?'금방 가요!':'비켜 주세요오!');
- if(D3){const h=D3.hero.draw(S,{W:S.width,H:S.height,g:g*dp,cw:W,dist,ph,speed,jump,item,d,t,mouse:clamp(want-.55,-.6,.6)}),top=W<700?W*.25-20:8;bub.style.transform=`translate(${clamp(h[0]/dp+(W<700?34:14),8,W-bub.offsetWidth-8)}px,${Math.max(top,h[1]/dp-bub.offsetHeight-6)}px)`;return}
+ if(D3){const h=D3.hero.draw(S,{W:S.width,H:S.height,g:g*dp,cw:W,dist,ph,speed,jump,item,d,t,mouse:clamp(want-.55,-.6,.6),cut:cut0?(performance.now()-cut0)/1100:0}),top=W<700?W*.25-20:8;bub.style.transform=`translate(${clamp(h[0]/dp+(W<700?34:14),8,W-bub.offsetWidth-8)}px,${Math.max(top,h[1]/dp-bub.offsetHeight-6)}px)`;return}
  c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);city(c,W,H,dist*.28,0);city(c,W,H,dist*.62,1);
  c.fillStyle='#fff8e3';c.fillRect(0,g,W,H-g);c.fillStyle=INK;c.fillRect(0,g-2,W,5);for(let i=0;i<W/150+2;i++){const x=i*150-dist%150;c.fillRect(x,g+16,74,5)}
  /* 휴대폰에서는 속도 숫자 아래에 말풍선까지 들어가도록 키를 맞춥니다 */
@@ -61,7 +62,7 @@ loop(S,(t,d)=>{const c=S.getContext('2d'),dp=S.width/S.clientWidth,W=S.clientWid
  bub.style.transform=`translate(${clamp(x+h[0]*s+22,8,W-bub.offsetWidth-8)}px,${Math.max(8,g+jump+h[1]*s-98*s)}px)`;
 });
 S.addEventListener('pointermove',e=>{want=K.pos(e,S).x*1.15+.02});S.addEventListener('pointerleave',()=>want=.55);
-S.addEventListener('pointerdown',()=>{if(jump===0){vy=-820;jump=-1;talk('으랏차!')}});
+S.addEventListener('pointerdown',()=>{if(jump===0){leap();talk('으랏차!')}});
 $('.items').innerHTML=ITEMS.map((x,i)=>`<button type="button" aria-pressed="${!i}"><img src="img/i-${x[1]}.webp" alt="" width="220" height="180">${x[0]}</button>`).join('');
 $('#fw').innerHTML=ITEMS.map(x=>`<option>${x[0]}</option>`).join('')+'<option>그 밖의 물건</option>';
 const pick=i=>{item=i;$$('.items button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#fw').selectedIndex=i;talk(ITEMS[i][2]);calc();sheet=null;redraw()};
@@ -76,7 +77,9 @@ seg('how',HOW);seg('rush',RUSH);$('#dk').oninput=calc;calc();
 const CUT=[[0,'전화가 옵니다','“저기, 제가 지금 정말 급한데요.” 신발 끈은 이미 묶여 있어요.',{still:1,lean:.02,feet:[[16,-13,0],[-14,-13,0]],free:1,hand:[34,-196],arm2:[-6,-140]}],[4,'물건을 받습니다','사진 한 장 찍어 두고, 받은 시각을 문자로 알려드려요.',{still:1,lean:.12,feet:[[24,-13,0],[-20,-13,0]],hand:[70,-150]}],[11,'골목으로 꺾습니다','큰길이 막히면 시장 안쪽 지름길로 갑니다.',{v:1.3,t:.5}],[22,'계단이 나옵니다','엘리베이터가 7층에 서 있으면 걸어 올라가요. 아니, 뛰어 올라가요.',{v:.9,t:1.2,feet:[[46,-66,-.05],[-30,-13,.5]],lean:.36}],[29,'초인종을 누릅니다','받는 분 얼굴을 보고 드려요. 그다음에야 숨을 쉽니다.',{still:1,lean:.55,eye:'x',feet:[[22,-13,0],[-18,-13,0]],free:1,hand:[36,-86],arm2:[20,-82],head:.5}]];
 $('#cuts').innerHTML=CUT.map(x=>`<li><b>${x[0]}<small>분</small></b><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join('');
 /* 화면 가운데에 온 글의 장소로 심부름꾼이 뛰어가요. 스크롤은 건드리지 않아요 */
-const RD=$('#road'),LI=$$('#cuts li');let cut=0,rq=0;const near=()=>{const y=innerWidth>860?innerHeight*.5:innerHeight*.72;let b=0,m=1e9;LI.forEach((l,i)=>{const r=l.getBoundingClientRect(),q=Math.abs(r.top+r.height/2-y);if(q<m){m=q;b=i}});if(b!==cut||!LI[b].className){cut=b;LI.forEach((l,i)=>l.className=i===b?'on':i<b?'was':'wait');redraw()}};near();addEventListener('scroll',near,{passive:true});addEventListener('resize',near);
+const RD=$('#road'),LI=$$('#cuts li');let cut=0,rq=0;const near=()=>{const y=innerWidth>860?innerHeight*.5:innerHeight*.72;let b=0,m=1e9;LI.forEach((l,i)=>{const r=l.getBoundingClientRect(),q=Math.abs(r.top+r.height/2-y);if(q<m){m=q;b=i}});if(b!==cut||!LI[b].className){cut=b;LI.forEach((l,i)=>l.className=i===b?'on':i<b?'was':'wait');sfx();redraw()}};addEventListener('scroll',near,{passive:true});addEventListener('resize',near);
+/* 만화 효과음 */
+const SFX=['따르릉!','착!','타다다닷!','헉… 헉…','띵동!'],sx=document.createElement('span');sx.className='sfx';sx.setAttribute('aria-hidden','true');RD.after(sx);const sfx=()=>{sx.textContent=SFX[cut];sx.dataset.n=cut;sx.style.animation='none';void sx.offsetWidth;sx.style.animation=''};sfx();near();
 loop(RD,(t,d)=>{const W=RD.width,H=RD.height;if(D3)return D3.route.draw(RD,W,H,cut,t,d,item,K.rm);const c=RD.getContext('2d'),o=CUT[cut][3],s=Math.min(W/300,H/300);rq+=d*(o.still?3:10);c.setTransform(s,0,0,s,W/2-150*s,H/2-150*s);c.clearRect(-2e3,-2e3,4e3,4e3);c.fillStyle=INK;c.fillRect(-2e3,262,4e3,5);c.save();c.translate(135,262);man(c,rq,o.v||0,{...o,dy:o.still?Math.sin(t*3)*2.5:0});c.restore()});
 /* 그 밖의 입체 그림 */
 loop($('#heavy'),t=>{const c=$('#heavy');if(D3)D3.heavy(c,c.width,c.height,t);else flat(c,t,{still:1,lean:.5,feet:[[-30,-13,0],[-70,-13,.4]],free:1,hand:[74,-150],arm2:[74,-120]})});
@@ -114,8 +117,8 @@ function map3(t,d){const o=R0,P=walk(o.q),dp=MP.width/MP.clientWidth,W=MP.client
  for(const[e,p]of[['#ta',RT[0]],['#tb',RT.at(-1)]]){const n=$(e),q=D3.map.proj(p[0],p[1],0,W,H);n.style.transform=`translate(${clamp(q[0]-n.offsetWidth/2,8,W-n.offsetWidth-8)}px,${q[1]+10}px)`;n.style.visibility=q[0]<-20||q[0]>W+20?'hidden':''}}
 loop(MP,map);
 K.form($('#cf'),f=>{call(f.get('a').trim(),f.get('b').trim(),f.get('w'));return`${f.get('a')}에서 ${f.get('b')}까지, ${f.get('w')} 들고 뛸게요! (샘플이라 실제로 접수되지는 않아요)`});
-document.addEventListener('keydown',e=>{if(e.code==='ArrowUp'&&e.altKey&&jump===0){vy=-820;jump=-1}});
+document.addEventListener('keydown',e=>{if(e.code==='ArrowUp'&&e.altKey&&jump===0){leap()}});
 /* 입체 그림 불러오기. 실패하면 평면 그림으로 그대로 보여 줍니다 */
 const start=()=>{ready=true;gos.forEach(g=>g())};
-import('./run3d.js?v=20270101c').then(m=>m.create()).then(x=>{D3=x;start()},start);
+import('./run3d.js?v=20270101d').then(m=>m.create()).then(x=>{D3=x;start()},start);
 }
