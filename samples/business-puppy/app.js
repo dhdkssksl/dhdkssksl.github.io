@@ -1,21 +1,41 @@
 {const {$,$$,clamp,mix}=K,cv=$('#dog');
-/* ── 털 한 올씩 심은 얼굴. 손이 지나가면 눕고, 천천히 일어섭니다 ── */
-const inE=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<1,OR=['#f0933b','#e9822b','#f6a552','#dc7421'],WH=['#fffaf0','#fff','#f6ead6','#fdf3e2'],DK=['#b65b1b','#c4661f'],HR=[];
-const col=(x,y,ear)=>{if(ear)return Math.abs(Math.abs(x)-.62)<.085&&y>-.98?['#ffc9ae','#ffb898']:y<-.98?DK:OR;const a=Math.abs(x);if(inE(x,y,0,.42,.47,.4)||a<.085+Math.max(0,y+.25)*.3&&y>-.62||inE(a,y,.58,.46,.24,.33)||inE(a,y,.29,-.3,.085,.055))return WH;return OR};
-const tri=(x,y)=>{const a=Math.abs(x),k=(y+1.24)/.86;return k>0&&k<1&&Math.abs(a-.66+k*.09)<.05+k*.27};
-{const N=innerWidth<700?5200:9500;let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;while(HR.length<N){const x=r()*2.3-1.15,y=r()*2.4-1.3,e=tri(x,y)&&y<-.42,h=inE(x,y,0,.06,.86,.74)||inE(Math.abs(x),y,.52,.34,.42,.44);if(!e&&!h)continue;const ear=e&&!inE(x,y,0,.06,.84,.72),C=col(x+(r()-.5)*.03,y+(r()-.5)*.03,ear),dx=x,dy=y-.2,l=Math.hypot(dx,dy)||1,a=ear?-1.57+x*.35:Math.atan2(dy,dx)+(r()-.5)*.5;HR.push({x,y,a:Math.cos(a),b:Math.sin(a)+.18,l:(ear?.1:.075+l*.11)*(.75+r()*.5),c:C[Math.floor(r()*C.length)],z:ear?9:l+r()*.12,u:0,v:0})}HR.sort((a,b)=>b.z-a.z)}
-/* 비슷한 깊이의 털을 색별로 묶어 한 번에 그립니다 */const GR=[];for(let i=0;i<HR.length;i+=Math.ceil(HR.length/14)){const m={};for(const h of HR.slice(i,i+Math.ceil(HR.length/14)))(m[h.c]??=[]).push(h);GR.push(...Object.entries(m))}
-let px=9,py=9,vx=0,vy=0,joy=.12,ex=0,ey=0,last=0,wag=0;const MSG=['킁킁, 누구세요?','어, 거기 조금만 더요','꼬리가 저절로 움직여요','배도 만져 줄래요?','오늘부터 가족이에요'];let ms=-1;
-K.loop(cv,(t,d)=>{K.size(cv,1.5);const c=cv.getContext('2d'),dp=cv.width/cv.clientWidth,W=cv.clientWidth,H=cv.clientHeight,m=W<860,R=Math.min(H*.37,W*(m?.43:.3)),X=W*.5,Y=H*(m?.5:.57);const act=performance.now()-last<260&&px<2;joy=clamp(joy+(act?d*.2*Math.min(1,Math.hypot(vx,vy)*30):-d*.018),.05,1);
- const k=Math.min(4,Math.floor(joy*4.6));if(k!==ms){ms=k;$('#hp').textContent=MSG[k]}$('#hb').style.width=joy*100+'%';wag+=d*(2+joy*9);const tilt=K.rm?0:Math.sin(wag)*.03*joy+Math.sin(t*.7)*.015;ex=mix(ex,act?0:clamp(px,-1.4,1.4),.08);ey=mix(ey,act?0:clamp(py,-1,1),.08);
- c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);c.fillStyle='#86bd4b';c.beginPath();c.ellipse(X,H+R*.1,R*1.5,R*.62,0,0,7);c.fill();
- /* 몸 */c.fillStyle='#e9822b';c.beginPath();c.ellipse(X,Y+R*1.32,R*.86,R*.82,0,0,7);c.fill();c.fillStyle='#fff6e6';c.beginPath();c.ellipse(X,Y+R*1.12,R*.52,R*.62,0,0,7);c.fill();c.strokeStyle='#2f6bff';c.lineWidth=R*.1;c.beginPath();c.arc(X,Y+R*.18,R*.86,.75,2.39);c.stroke();
- c.save();c.translate(X,Y);c.rotate(tilt);c.scale(R,R);c.fillStyle='#d9731f';for(const s of[-1,1]){c.beginPath();c.moveTo(s*.32,-.5);c.lineTo(s*.65,-1.18);c.lineTo(s*.86,-.4);c.fill()}c.beginPath();c.ellipse(0,.06,.84,.72,0,0,7);c.fill();for(const s of[-1,1]){c.beginPath();c.ellipse(s*.52,.34,.4,.42,0,0,7);c.fill()}
- c.lineCap='round';c.lineWidth=.021;const lp=Math.exp(-d*2.6);for(const[f,A]of GR){c.strokeStyle=f;c.beginPath();for(const h of A){if(act){const q=(h.x-px)**2+(h.y-py)**2;if(q<.12){const w=(1-q/.12)*9;h.u=clamp(h.u+vx*w,-1.5,1.5);h.v=clamp(h.v+vy*w,-1.5,1.5)}}h.u*=lp;h.v*=lp;let a=h.a+h.u,b=h.b+h.v+(K.rm?0:Math.sin(t*1.6+h.x*3+h.y*2)*.05);const n=h.l/(Math.hypot(a,b)||1);a*=n;b*=n;c.moveTo(h.x,h.y);c.quadraticCurveTo(h.x+a*.5+h.a*h.l*.18,h.y+b*.5+h.b*h.l*.18,h.x+a,h.y+b)}c.stroke()}
- /* 눈, 코, 입 */const shut=act&&joy>.3||Math.sin(t*.9)>.985;for(const s of[-1,1]){if(shut){c.strokeStyle='#2c1a10';c.lineWidth=.045;c.beginPath();c.arc(s*.34,-.06,.115,3.5,5.93);c.stroke()}else{c.fillStyle='#2c1a10';c.beginPath();c.ellipse(s*.34,-.1,.115,.13,0,0,7);c.fill();c.fillStyle='#5b3216';c.beginPath();c.ellipse(s*.34+ex*.02,-.09+ey*.02,.08,.09,0,0,7);c.fill();c.fillStyle='#120a06';c.beginPath();c.arc(s*.34+ex*.028,-.09+ey*.028,.055,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(s*.34+.04,-.145,.034,0,7);c.arc(s*.34-.035,-.06,.015,0,7);c.fill()}}
- const to=clamp((joy-.35)*2.2);c.fillStyle='#7c2a24';c.beginPath();c.moveTo(-.2,.5);c.quadraticCurveTo(0,.56+to*.34,.2,.5);c.quadraticCurveTo(0,.6,-.2,.5);c.fill();if(to>.02){const pn=K.rm?0:Math.sin(t*9)*.012*to;c.fillStyle='#ff8a98';c.beginPath();c.moveTo(-.105,.53);c.quadraticCurveTo(-.13,.56+to*.24+pn,0,.57+to*.26+pn);c.quadraticCurveTo(.13,.56+to*.24+pn,.105,.53);c.closePath();c.fill();c.strokeStyle='#e2606f';c.lineWidth=.014;c.beginPath();c.moveTo(0,.55);c.lineTo(0,.54+to*.17);c.stroke()}
- c.strokeStyle='#4b2a1a';c.lineWidth=.026;c.beginPath();c.moveTo(0,.36);c.lineTo(0,.47);c.moveTo(0,.47);c.quadraticCurveTo(-.09,.57,-.22,.49);c.moveTo(0,.47);c.quadraticCurveTo(.09,.57,.22,.49);c.stroke();const sn=K.rm?0:Math.sin(t*12)*.006*(joy<.3);c.fillStyle='#20140f';c.beginPath();c.moveTo(0,.4+sn);c.bezierCurveTo(-.08,.39,-.17,.31,-.15,.24+sn);c.bezierCurveTo(-.12,.17,.12,.17,.15,.24+sn);c.bezierCurveTo(.17,.31,.08,.39,0,.4+sn);c.fill();c.fillStyle='#ffffff90';c.beginPath();c.ellipse(-.04,.225+sn,.055,.02,-.15,0,7);c.fill();c.restore();vx*=.7;vy*=.7});
-cv.addEventListener('pointermove',e=>{const p=K.pos(e,cv),W=cv.clientWidth,H=cv.clientHeight,m=W<860,R=Math.min(H*.37,W*(m?.43:.3)),x=(p.x*W-W*.5)/R,y=(p.y*H-H*(m?.5:.57))/R;if(px<8){vx=clamp(x-px,-.12,.12);vy=clamp(y-py,-.12,.12)}px=x;py=y;if(Math.hypot(x,y)<1.25)last=performance.now()});cv.addEventListener('pointerleave',()=>{px=9;py=9});
+/* ── 털 강아지: 미리 만든 그림 두 장(눈 뜬 얼굴, 웃는 얼굴)을 손길에 따라 밀고 눕힙니다.
+   손길은 작은 격자(FX, FY)에 쌓였다가 천천히 일어섭니다 ── */
+const GW=40,GH=52,FX=new Float32Array(GW*GH),FY=new Float32Array(GW*GH),FB=new Uint8Array(GW*GH*4),X0=-1.5,X1=1.5,Z0=-2.42,Z1=1.5;
+const fit=()=>{const W=cv.clientWidth,H=cv.clientHeight,m=W<860;return{W,H,R:Math.min(H*.325,W*(m?.4:.3)),X:W*.5,Y:H*(m?.5:.57)}};
+const gl=K.gl(cv,`
+uniform sampler2D a,b,f;uniform vec2 s,oo;uniform float r,t,tilt,shut,tg,br;uniform vec2 eye;
+vec2 flow(vec2 q){return (texture(f,q).rg-.50196)*2.;}
+void main(){
+ vec2 p=(vec2(v.x,1.-v.y)*s-oo)/r;p.y=-p.y;                      // x 오른쪽, y 위쪽. 얼굴 가운데가 0
+ float hd=smoothstep(-1.05,-.35,p.y);
+ float an=tilt*hd;vec2 c=vec2(0,-.75);p=c+mat2(cos(an),sin(an),-sin(an),cos(an))*(p-c);
+ p.y-=br*(1.-hd)*.02*smoothstep(-2.4,-1.2,p.y);p.x*=1.+br*.008*(1.-hd);
+ // 귀 쫑긋
+ float er=smoothstep(.55,1.3,p.y)*sin(t*9.)*max(0.,sin(t*.63)-.93)*1.2;p.x+=er*sign(p.x)*.35;
+ vec2 q=vec2((p.x+1.5)/3.,(p.y+2.42)/3.92),d=flow(q);
+ float n=dot(texture(a,q).rgb,vec3(.3,.59,.11));
+ // 한 올마다 조금씩 다르게 밀리기
+ vec2 pp=p-d*(.1+.07*n);
+ // 눈동자 따라보기
+ for(int i=-1;i<2;i+=2){vec2 e=vec2(.33*float(i),.12);float w=1.-smoothstep(.17,.34,length(p-e));pp-=eye*w*.02;}
+ q=vec2((pp.x+1.5)/3.,(pp.y+2.42)/3.92);
+ vec4 A=texture(a,q),B=texture(b,q);
+ float ew=smoothstep(-.12,-.02,p.y),k=mix(tg,shut,ew);
+ vec4 col=mix(A,B,k);
+ // 눕은 털은 결을 따라 반짝입니다
+ float l=length(d);vec3 g=col.rgb;float lum=dot(g,vec3(.3,.59,.11));g*=1.+l*(.1*d.y-.05);g+=l*.035*col.a*smoothstep(.3,.8,lum);
+ float in_=step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);o=vec4(g,col.a)*in_;
+}`,{alpha:true,premultipliedAlpha:true});
+let px=9,py=9,vx=0,vy=0,joy=.12,ex=0,ey=0,last=0,wag=0,shut=0,tg=0,ready=0;const MSG=['킁킁, 누구세요?','어, 거기 조금만 더요','꼬리가 저절로 움직여요','배도 만져 줄래요?','오늘부터 가족이에요'];let ms=-1;
+if(gl){const{g}=gl;g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);const A=gl.tex(0,'a',1),B=gl.tex(1,'b',1);Promise.all([K.load('img/dog-open.webp'),K.load('img/dog-happy.webp')]).then(([x,y])=>{A.img(x);B.img(y);ready=1;cv.classList.add('on')});const F=g.createTexture();g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,F);for(const[k,v]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);g.uniform1i(gl.u('f'),2);gl.up=()=>{g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,F);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,GW,GH,0,g.RGBA,g.UNSIGNED_BYTE,FB)}}else cv.classList.add('on','flat');
+const kick=K.loop(cv,(t,d)=>{const{W,H,R,X,Y}=fit(),act=performance.now()-last<260&&px<2;joy=clamp(joy+(act?d*.2*Math.min(1,Math.hypot(vx,vy)*30):-d*.018),.05,1);
+ const k=Math.min(4,Math.floor(joy*4.6));if(k!==ms){ms=k;$('#hp').textContent=MSG[k]}$('#hb').style.width=joy*100+'%';wag+=d*(2+joy*9);ex=mix(ex,act||px>8?0:clamp(px,-1.4,1.4),.08);ey=mix(ey,act||px>8?0:clamp(-py,-1,1),.08);
+ const lp=Math.exp(-d*2.2);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const n=j*GW+i;if(act){const x=X0+(i+.5)/GW*(X1-X0),z=Z0+(j+.5)/GH*(Z1-Z0),q=(x-px)**2+(z+py)**2;if(q<.2){const w=(1-q/.2)**2*9;FX[n]=clamp(FX[n]+vx*w,-.95,.95);FY[n]=clamp(FY[n]-vy*w,-.95,.95)}}FX[n]*=lp;FY[n]*=lp;FB[n*4]=128+FX[n]*127;FB[n*4+1]=128+FY[n]*127}
+ const bl=Math.sin(t*.9)>.985;shut=mix(shut,act&&joy>.2||bl?1:0,1-Math.exp(-d*(bl?40:16)));tg=mix(tg,joy>.4?1:0,1-Math.exp(-d*6));vx*=.7;vy*=.7;if(!gl||!ready)return;
+ K.size(cv,1.75);const{g}=gl,tilt=K.rm?0:Math.sin(wag)*.035*joy+Math.sin(t*.7)*.018;gl.up();gl.f('s',W,H);gl.f('oo',X,Y);gl.f('r',R);gl.f('t',K.rm?0:t);gl.f('tilt',tilt);gl.f('shut',shut);gl.f('tg',tg);gl.f('br',K.rm?0:Math.sin(t*1.9));gl.f('eye',ex,ey);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);gl.draw()});
+if(K.rm&&gl){const w=()=>ready?kick():setTimeout(w,120);w()}
+cv.addEventListener('pointermove',e=>{const p=K.pos(e,cv),{W,H,R,X,Y}=fit(),x=(p.x*W-X)/R,y=(p.y*H-Y)/R;if(px<8){vx=clamp(x-px,-.12,.12);vy=clamp(y-py,-.12,.12)}px=x;py=y;if(Math.hypot(x,y)<1.25||Math.abs(x)<1&&y>0)last=performance.now()});cv.addEventListener('pointerleave',()=>{px=9;py=9});
 cv.tabIndex=0;cv.addEventListener('keydown',e=>{if(/^(Arrow|Enter| )/.test(e.key)&&e.key!=='ArrowDown'&&e.key!=='ArrowUp'){e.preventDefault();px=Math.sin(e.timeStamp/90)*.5;py=-.2;vx=.1;last=performance.now();joy=Math.min(1,joy+.06)}});
 /* ── 반 찾기 ── */
 const Q=[['처음 본 친구를 만나면',['달려가요','냄새부터 맡아요','제 뒤에 숨어요']],['집에서는',['계속 놀자고 해요','창밖을 봐요','거의 자요']],['간식을 숨기면',['집을 뒤집어요','눈으로 말해요','까먹어요']]],an=[0,1,2],CL=[['mix','우당탕 반','에너지가 남아도는 친구들. 운동장을 제일 오래 써요.','귀를 양쪽으로 펼친 검은 얼룩 강아지'],['beagle','킁킁 반','코로 노는 친구들. 냄새 찾기를 매일 해요.','웃고 있는 비글'],['pug','느긋 반','천천히 걷는 친구들. 방석이 가장 푹신해요.','옆을 흘끗 보는 검은 퍼그'],['smile','수줍 반','처음이 어려운 친구들. 한 번에 넷까지만 모여요.','바닷가에서 웃는 갈색 흰색 강아지']];
