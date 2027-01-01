@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko" data-site="business-doll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꼬물 인형병원 (BUSINESS 샘플)</title>
+<meta name="description" content="아픈 곰인형을 눌러 꿰매 주는 3D 체험이 있는 인형 수선소 사이트. (가상 브랜드 샘플)">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="꼬물 인형병원 (BUSINESS 샘플)">
+<meta property="og:title" content="꼬물 인형병원 (BUSINESS 샘플)">
+<meta property="og:description" content="아픈 곰인형을 눌러 꿰매 주는 3D 체험이 있는 인형 수선소 사이트. (가상 브랜드 샘플)">
+<meta property="og:image" content="https://dhdkssksl.github.io/samples/business-doll/thumb.jpg">
+<meta name="theme-color" content="#c9ecdd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%23c9ecdd'/%3E%3Ccircle cx='20' cy='21' r='12' fill='%23ee4e3a'/%3E%3Ccircle cx='16' cy='20' r='2' fill='%23222'/%3E%3Ccircle cx='24' cy='20' r='2' fill='%23222'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="kit.css?v=20270101"><link rel="stylesheet" href="cute.css?v=20270101"><link rel="stylesheet" href="style.css?v=20270101">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<p class="sample">오안나니 <b>BUSINESS 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
+<header class="top"><a class="logo" href="#main">꼬물 인형병원</a><nav id="nav" aria-label="주 메뉴"><a href="#dept">진료 과목</a><a href="#stay">입원 생활</a><a href="#care">퇴원 뒤</a><a href="#book">접수</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<main id="main">
+<section class="hero"><canvas id="bear" role="img" aria-label="진찰대에 앉은 아픈 곰인형. 끌면 돌아가요."></canvas><div class="spots" id="sp"></div><h1>어디가 아파서<br>왔어요?</h1><p class="chart" id="ch" aria-live="polite"></p></section>
+<section class="dept sec" id="dept"><h2>진료 과목</h2><ul id="dl"></ul><div class="sum"><p class="tot" aria-live="polite"><span id="dw"></span><b id="dp"></b></p><a class="btn" href="#book">이대로 접수하기</a></div></section>
+<section class="stay" id="stay"><figure><img src="img/bear.webp" alt="바구니와 담요 곁에 앉은 크림색 곰인형" width="1300" height="1300" loading="lazy"></figure><div><h2>입원하면<br>이렇게 지내요</h2><ol id="sl"></ol><p class="fine">병실 사진은 화면 예시예요.</p></div></section>
+<section class="care sec" id="care"><div><h2>집에 가면<br>이렇게 해 주세요</h2><dl><div><dt>첫날</dt><dd>세탁기 말고 이불 옆에 눕혀 주세요. 실이 자리를 잡아요.</dd></div><div><dt>일주일</dt><dd>꼭 안아도 괜찮아요. 던지기는 아직 안 돼요.</dd></div><div><dt>한 달</dt><dd>꿰맨 데가 풀리면 그냥 데려오세요. 다시 꿰매 드려요.</dd></div></dl></div><img src="img/pilot.webp" alt="조종사 안경을 쓰고 목도리를 두른 작은 곰인형" width="1300" height="868" loading="lazy"></section>
+<section class="book sec" id="book"><h2>접수표</h2><form id="bf"><div class="g2"><label class="fd"><span>환자 이름</span><input type="text" name="n" required data-n="환자 이름" placeholder="곰곰이"></label><label class="fd"><span>함께 산 햇수</span><select name="y"><option>1년이 안 됐어요</option><option>1~5년</option><option>5~10년</option><option>저랑 나이가 같아요</option></select></label><label class="fd"><span>보호자 연락처</span><input type="tel" name="t" required data-n="보호자 연락처" placeholder="010-0000-0000"></label><label class="fd"><span>오는 방법</span><select name="w"><option>직접 안고 갈게요</option><option>상자에 넣어 보낼게요</option></select></label></div><label class="fd"><span>꼭 남겨 뒀으면 하는 흔적</span><textarea name="m" placeholder="코에 묻은 크레파스는 지우지 말아 주세요"></textarea></label><p id="bw" class="bw"></p><button class="btn">접수하기</button><p class="err" role="status"></p></form></section>
+</main>
+<footer><p class="logo">꼬물 인형병원</p><p class="fine">인형 수선소 · 부산 영도 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니 · 사진 Unsplash</p></footer>
+<script src="dict.js?v=20270101"></script><script src="i18n.js?v=20270101"></script><script src="kit.js?v=20270101"></script><script type="module" src="app.js?v=20270101"></script>
+<script src="../vendor/tour.js?v=26a"></script>
+</body></html>
