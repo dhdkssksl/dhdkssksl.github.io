@@ -297,9 +297,9 @@ async function save(picks) {
   try { sha = await commit(base.sha, files, msg); }
   catch (err) {
    if (err.status !== 422 && err.status !== 409) throw err;
-   // 그 사이 다른 곳(다른 기기 · 다른 도구)에서 저장소가 바뀜 → 이번에 고치는 파일들이 그대로면 최신 위에 다시 저장
+   // 그 사이 다른 곳(다른 기기 · 다른 도구)에서 저장소가 바뀜 → 불러온 파일이 모두 그대로면 최신 위에 다시 저장
    const now = await headSha();
-   const same = await Promise.all(Object.keys(files).map(async (p) => (await readAt(p, now)) === (p === CONTENT ? base.content : base.pages[p])));
+   const same = await Promise.all([CONTENT, ...Object.keys(base.pages)].map(async (p) => (await readAt(p, now)) === (p === CONTENT ? base.content : base.pages[p])));
    if (!same.every(Boolean)) { const e = new Error('conflict'); e.conflict = true; throw e; }
    sha = await commit(now, files, msg);
   }
@@ -391,7 +391,7 @@ const assistantReset = (() => {
  };
  function money(t,old){
   const invalid=()=>fail('최종 가격을 원 단위로 적어 주세요. 예시 12만원, 12만 5천원, 125,000원');
-  if(/[+%/억백조~$€¥₩]|할인|인상|인하|줄여|늘려|추가로|마이너스|[-−]\s*\d|씩|만큼|더\s*(?:올|내)|달러|퍼센트|엔화|위안|개월|[0-9]\s*(?:배|회|주|일|개|년|페이지)|(?:올려|내려|올리|내리)/.test(t.replace(/(?:으로|로)\s*(?:올려|내려|올리|내리)/g,'')))invalid();
+  if(/[+%/억백조~$€¥₩]|할인|인상|인하|줄여|늘려|추가로|마이너스|[-−]\s*\d|씩|만큼|더\s*(?:올|내)|달러|퍼센트|엔화|위안|개월|[0-9]\s*(?:배|회|주|일|개|년|페이지)|(?:올려|내려|올리|내리)/.test(t.replace(/조정/g,'').replace(/(?:으로|로)\s*(?:올려|내려|올리|내리)/g,'')))invalid();
   const tokens=[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(만|천)?\s*(?:원)?/g)];
   if(!tokens.length)return null;
   const parts=t.split(/에서|→|->/);
