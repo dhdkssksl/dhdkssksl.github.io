@@ -10,9 +10,34 @@ document.addEventListener('keydown',e=>{
 menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
 matchMedia('(min-width:981px)').addEventListener('change',()=>menu.open=false);
 const picks=['starter-cafe','business-stay','pro-dining','shop-mono','starter-photo','business-clinic'];
+// 방문자가 보는 주된 경험 기준. 서버 구현 방식과 무관하며 새 샘플은 분류 전까지 전체에서만 표시한다.
+const modes=new Map();
+[
+ 'starter','starter-cafe','starter-academy','starter-hair','starter-pilates',
+ 'starter-space','starter-flower','business','business-advisory','pro-law',
+ 'pro-bio','pro-construct'
+].forEach(k=>modes.set(k,'static'));
+[
+ 'starter-photo','starter-pet','starter-gym','starter-tire','starter-vet',
+ 'starter-nail','starter-kidsart','starter-bookshop','starter-shoe','starter-dop',
+ 'starter-pudding','starter-roll','starter-bungeo','starter-cotton','business-clinic',
+ 'business-stay','business-motors','business-realty','business-tax','business-moving',
+ 'business-cowork','business-dental','business-language','business-interior','business-wedding',
+ 'business-hanbang','business-glamping','business-studycafe','business-golf','business-surf',
+ 'business-run','business-fan','business-cine','business-press','business-doll',
+ 'business-puppy','business-marble','pro-ai','pro-architects','pro-arts',
+ 'pro-agency','pro-fintech','pro-label','pro-dining','pro-travel',
+ 'pro-franchise','pro-energy','pro-logistics','pro-observatory','pro-nap',
+ 'pro-translate','pro-tile','pro-orgel','pro-bloom','pro-catpost',
+ 'pro-acorn','shop','market','shop-street','shop-scent',
+ 'shop-mono','skin','shop-tea','shop-ink','shop-knot',
+ 'shop-speaker','shop-candle','shop-lens','shop-nacre','shop-ridge',
+ 'shop-duck','shop-succulent','shop-sock','ent-lift','ent-ice'
+].forEach(k=>modes.set(k,'dynamic'));
+const modeLabel={dynamic:'동적',static:'정적'};
 const all=groups.flatMap(([plan,price,,items],i)=>items.map(([key,industry,name,desc])=>{
  const tags=['4개 국어',(/예약|날짜 · 시간/.test(desc)||['business-stay','business-clinic','pro-dining'].includes(key))&&'예약',i===3&&'쇼핑몰'].filter(Boolean);
- return {key,industry,name,desc,plan,price,tags,i};
+ return {mode:modes.get(key),key,industry,name,desc,plan,price,tags,i};
 }));
 const get=k=>all.find(a=>a.key===k);
 function read(k){try{return JSON.parse(localStorage.getItem('oa-'+k)||'[]').filter(get)}catch{return []}}
@@ -31,7 +56,7 @@ const format=v=>v.toLocaleString('ko-KR')+'원';
 const display=a=>Number.isFinite(cost(a))?format(cost(a))+'~':a.price;
 const breakdown=a=>!requested().length?'':a.i===4?'기능 별도 협의':a.i===0?'기본 '+format(base(a))+' + '+selectedLabels()+' '+format(cost(a)-base(a)):selectedLabels()+' 포함';
 const ask=keys=>'../contact.html?'+keys.map(k=>'sample='+encodeURIComponent(k)).join('&')+(requested().length?'&extras='+requested().join(','):'');
-const controls=['search','sector','tier','feature','budget','pageNeed'];
+const controls=['search','mode','sector','tier','feature','budget','pageNeed'];
 const base=a=>parseInt(a.price.replaceAll(',',''),10)||Infinity; // 별도 견적은 예산 이하 검색에서 제외
 for(const fee of [...new Set([...all.map(base),...[2,3].map(k=>base(all[0])+extra(k)),base(all[0])+extra(2)+extra(3)])].filter(isFinite).sort((a,b)=>a-b)){
  $('budget').add(new Option(fee/10000+'만원 이하',fee));
@@ -71,6 +96,7 @@ function sync(){
 }
 const preview=a=>a.key+'/'+(mobile?'m':'thumb')+(a.key==='shop-scent'?'.svg':'.jpg');
 function render(){
+ const mode=$('mode').value;
  const raw=$('search').value.toLowerCase().trim();
  const limits=[];
  const words=raw.replace(/(?<![\d.,-])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(만\s*원?|원)\s*(이하|미만|이상|초과)/g,
@@ -89,12 +115,12 @@ function render(){
  };
  const q=words.replace(/4개\s*국어/g,'4개국어').trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
  let list=(view==='최근 본'?recent.map(get):view==='저장'?saved.map(get):view==='추천'?picks.map(get).filter(Boolean):all);
- list=list.filter(a=>budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||f.split(' + ').every(tag=>a.tags.includes(tag)))&&(!$('pageNeed').value||[1,5,10,Infinity,Infinity][a.i]>=Number($('pageNeed').value))&&q.every(x=>[a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰','엔터프라이즈'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,isFinite(base(a))?base(a)/10000+'만원':''].join(' ').toLowerCase().includes(x)));
+ list=list.filter(a=>(!mode||a.mode===mode)&&budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||f.split(' + ').every(tag=>a.tags.includes(tag)))&&(!$('pageNeed').value||[1,5,10,Infinity,Infinity][a.i]>=Number($('pageNeed').value))&&q.every(x=>[modeLabel[a.mode],a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰','엔터프라이즈'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,isFinite(base(a))?base(a)/10000+'만원':''].join(' ').toLowerCase().includes(x)));
  $('pc').setAttribute('aria-pressed',String(!mobile));$('phone').setAttribute('aria-pressed',String(mobile));
  for(const b of $('views').children)b.setAttribute('aria-pressed',String(b.textContent===view));
  const key=JSON.stringify([view,...controls.map(k=>$(k).value)]);
  if(filterKey!==key){shown=8;filterKey=key}
- const match=view==='전체' && !!(s||raw||t||f||$('budget').value||$('pageNeed').value);
+ const match=view==='전체' && !!(mode||s||raw||t||f||$('budget').value||$('pageNeed').value);
  $('suggest').setAttribute('aria-pressed',String(suggesting));
  $('suggest').textContent=suggesting?'추천 해제':'맞춤 추천';
  $('copyState').textContent='';
@@ -123,7 +149,7 @@ function render(){
  $('cards').innerHTML=list.map((a,index)=>`<article class="tile">
  <a class="shot ${mobile?'portrait':''}" data-visit="${a.key}" href="${a.key}/" aria-label="${a.name} 사이트 열기"><img src="${preview(a)}" loading="${index<2?'eager':'lazy'}" decoding="async" width="${mobile?300:800}" height="${mobile?600:500}" alt="${a.name}"></a>
  <button class="fav" data-save="${a.key}" aria-label="${a.name} 저장"></button>
- <div class="copy"><div class="planline">${rec&&index<3?'<strong>추천</strong> · ':''}${a.plan}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
+ <div class="copy"><div class="planline">${rec&&index<3?'<strong>추천</strong> · ':''}${a.plan}${a.mode?' · '+modeLabel[a.mode]:''}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
  <div class="tags">${a.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
  <div class="sub timing">${planInfo(a)}</div>
  ${breakdown(a)?'<p class="fitCost">'+breakdown(a)+'</p>':''}<div class="priceLine"><b>${display(a)}</b><button data-add="${a.key}" aria-label="${a.name} 비교"></button></div></div>
@@ -135,7 +161,7 @@ function popup(keys,compare){
  const min=Math.min(...rows.map(cost));
  $('gtitle').textContent=compare?'샘플 비교':rows[0].name;
  $('detail').innerHTML=rows.map(a=>`<section class="review"><img src="${preview(a)}" alt="${a.name}"><div><b>${a.name} · ${display(a)}</b><p>${breakdown(a)} ${compare&&Number.isFinite(cost(a))?(cost(a)===min?'최저 시작가':'최저가보다 '+format(cost(a)-min)+' 높음'):''}</p><p>${a.plan} · ${planInfo(a)}</p>
- <p>${compare?a.industry:a.desc}</p><p>${a.i===0?'4개 국어 추가 '+format(extra(2))+' · 예약 추가 '+format(extra(3)):a.i===4?'4개 국어 · 예약은 별도 협의':'4개 국어 · 예약 기본 포함'}</p>
+ <p>${a.mode?modeLabel[a.mode]+' · ':''}${compare?a.industry:a.desc}</p><p>${a.i===0?'4개 국어 추가 '+format(extra(2))+' · 예약 추가 '+format(extra(3)):a.i===4?'4개 국어 · 예약은 별도 협의':'4개 국어 · 예약 기본 포함'}</p>
  <a data-visit="${a.key}" href="${a.key}/">사이트 열기 ↗</a> <button data-share="${a.key}">링크 복사</button>
  ${compare?'<button data-remove="'+a.key+'">제외</button>':''}</div></section>`).join('')+
  '<p class="notice">표시 가격은 플랜 시작가예요. 샘플의 일부 기능은 추가 옵션이며 외부 서비스 이용료는 별도예요.</p>'+
