@@ -192,3 +192,10 @@ html[data-oa-theme] .btn:active{scale:.98}
  [data-oa-theme=starter-pet] .hero .hpic .main img{object-position:center 12%}
  [data-oa-theme=starter-space] .hero .pill{background:#101e32e8;color:#ffcf76}
 }
+
+/* 휴대폰: 떠 있는 안내 바는 한 줄, 위쪽 띠는 화면 폭 전체 */
+@media(max-width:800px){
+ html[data-oa-theme] .sample[role=note].oa-float{width:max-content;max-width:calc(100vw - 24px)}
+ html[data-oa-theme] .sample[role=note].oa-strip{max-width:none}
+ html[data-oa-theme] .sample .oa-lang summary span{display:inline!important}
+}

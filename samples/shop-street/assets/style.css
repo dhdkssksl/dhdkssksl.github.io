@@ -359,3 +359,7 @@ body{font-size:14px}
 .sz-out b{font:800 64px/1 var(--en);color:var(--hi)}
 .sz-out p{grid-column:1/-1;margin:8px 0 0;font-size:13.5px;color:#cfcfcf}
 @media (max-width:860px){.lk,.szg{grid-template-columns:1fr}}
+/* 휴대폰, 태블릿: 상품 목록 칸 수, 닫힌 필터 창 그림자 */
+@media (max-width:1100px){#grid,#mWish,#mRec{--cols:3!important}.flt:not(.on){box-shadow:none;visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}}
+@media (max-width:640px){#grid,#mWish,#mRec{--cols:2!important}}
+@media (max-width:1100px){.flt{height:100dvh;align-self:stretch;align-content:start}}

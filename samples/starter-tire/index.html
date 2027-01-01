@@ -40,7 +40,7 @@
  <div class="big" role="group" aria-label="타이어 규격 고르기"><label class="w"><span>단면 폭 (mm)</span><select id="bW"></select></label><i aria-hidden="true">/</i><label><span>편평비 (%)</span><select id="bR"></select></label><i aria-hidden="true">R</i><label><span>휠 크기 (인치)</span><select id="bI"></select></label></div>
  </div>
  <div class="lk-g"><img src="img/hero.webp" alt="보닛을 열고 엔진룸을 점검하는 정비사" width="2000" height="1200" fetchpriority="high">
- <div class="lk-p"><p>타이어 옆면의 숫자를 고르면 바로 견적이 나와요.</p><output id="bP"></output><small>균형형 4본, 공임 포함 (예시 가격)</small><a class="btn b-ink" href="#tire">등급별 견적 보기</a><a class="btn b-ln" href="#menu">정비 가격표</a></div></div>
+ <div class="lk-p"><p>타이어 옆면의 숫자를 고르면 바로 견적이 나와요.</p><output id="lkP"></output><small>균형형 4본, 공임 포함 (예시 가격)</small><a class="btn b-ink" href="#tire">등급별 견적 보기</a><a class="btn b-ln" href="#menu">정비 가격표</a></div></div>
  <ul class="kpi wrap"><li><b class="n">40<small>분</small></b><span>타이어 4본 교체 평균 (예시)</span></li><li><b class="n">0<small>원</small></b><span>견적 외 추가 비용</span></li><li><b class="n">6<small>개월</small></b><span>공임 보증 (예시 정책)</span></li><li><b class="n">20<small>대</small></b><span>무료 주차 · 대기 라운지</span></li></ul>
 </section>
 
@@ -148,7 +148,7 @@ const m=M.find(x=>v>x[0]);const b=document.getElementById('twB');b.className='tw
 R.addEventListener('input',up);up()})();
 </script>
 <script>/* 첫 화면의 큰 규격 숫자를 아래 견적 계산과 같은 값으로 묶음 */
-addEventListener('DOMContentLoaded',()=>{const P=[['bW','tW'],['bR','tR'],['bI','tI']].map(a=>a.map(i=>document.getElementById(i)));if(!P[0][0])return;const O=document.getElementById('bP'),Q=document.getElementById('tQ'),G=document.getElementById('tG');
+addEventListener('DOMContentLoaded',()=>{const P=[['bW','tW'],['bR','tR'],['bI','tI']].map(a=>a.map(i=>document.getElementById(i)));if(!P[0][0])return;const O=document.getElementById('lkP'),Q=document.getElementById('tQ'),G=document.getElementById('tG');
 const price=()=>{const b=G.querySelector('.gr.best strong')||G.querySelector('strong');if(b)O.textContent=b.textContent};
 P.forEach(([b,t])=>{b.innerHTML=[...t.options].map(o=>`<option value="${o.value}">${o.value}</option>`).join('');b.value=t.value;
 b.addEventListener('change',()=>{t.value=b.value;Q.value='4';t.dispatchEvent(new Event('change'));price()});t.addEventListener('change',()=>{b.value=t.value})});

@@ -6,7 +6,7 @@ const K={
  /* el이 화면에 있을 때만 fn(초, 간격)을 부릅니다. 동작 줄이기 설정이면 한 번씩만 그립니다. */
  /* 느린 기기에서는 셰이더 화면의 해상도를 스스로 낮춥니다(K.q). */
  q:1,
- loop(el,fn){let on=false,id=0,last=0,slow=0;const f=t=>{id=0;if(!on||document.hidden)return;const raw=t-last,d=Math.min(.05,raw/1000||.016);last=t;/* 아주 느린 기기(한 장에 0.3초 넘게)는 더 빨리 낮춥니다 */slow=raw>300?slow+5:raw>40?slow+1:Math.max(0,slow-2);if(slow>14&&K.q>.3){K.q*=.72;slow=0}fn(t/1000,d);if(!K.rm)id=requestAnimationFrame(f)};
+ loop(el,fn){let on=false,id=0,last=0,slow=0;const f=t=>{id=0;if(!on||document.hidden)return;const raw=t-last,d=Math.max(0,Math.min(.05,raw/1000||.016));last=t;/* 아주 느린 기기(한 장에 0.3초 넘게)는 더 빨리 낮춥니다 */slow=raw>300?slow+5:raw>40?slow+1:Math.max(0,slow-2);if(slow>14&&K.q>.3){K.q*=.72;slow=0}fn(t/1000,d);if(!K.rm)id=requestAnimationFrame(f)};
   const go=()=>{if(on&&!id&&!document.hidden){last=performance.now();id=requestAnimationFrame(f)}};
   const io=new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;go()},{rootMargin:'80px'});io.observe(el);document.addEventListener('visibilitychange',go);if(K.rm)addEventListener('resize',go);return go},
  size(c,max=1.75){const d=Math.min(devicePixelRatio||1,max)*(c.dataset.gl?K.q:1),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h;return true}return false},
