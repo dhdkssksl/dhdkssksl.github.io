@@ -32,3 +32,4 @@ html .hero.lk h1{font-size:clamp(40px,7.9vw,130px);line-height:1.05;letter-spaci
 .roi-in,.roi-out{border-radius:0;background:#1a1d21}.roi-ty button{border-radius:0}.roi-ty button[aria-pressed="true"]{color:#0c0d0f}.ft{background:#0c0d0f}
 @media (max-width:900px){.wrap{width:calc(100% - 40px)}.lk-r{grid-template-columns:1fr}.doc>.wrap{grid-template-columns:1fr;gap:0}html .hero.lk h1{font-size:clamp(38px,10.9vw,84px)}.lk-r .acts .btn{flex:1;padding:0 10px}.ex{padding:26px 0 34px}.pp-in{padding:24px 22px}}
 html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}
+.note,.bd,.vn small,.ncard small,.cci p{color:#5a6173}.vc small{color:#5a6173}

@@ -80,7 +80,8 @@
 
 .findbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,26%);gap:8px;position:sticky;top:var(--navH,72px);z-index:6;background:#121110;padding:8px 0;margin-top:16px}
 #gallery .findbar>*{min-width:0;width:100%;height:46px;border-radius:10px;border-color:#524c47;background-color:#211f1d;padding:0 8px;color:#fff;font-size:16px}
-#gallery .filters{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:2px}
+#gallery .filters{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:2px}
+@media(max-width:760px){#gallery .filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #gallery #search{grid-column:auto;padding-left:40px}
 #gallery #budget{font-size:14px;color:#ffac87}
 #gallery #budget option{background:#211f1d;color:#fff}
