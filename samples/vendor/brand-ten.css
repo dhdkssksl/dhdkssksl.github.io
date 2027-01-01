@@ -1,0 +1,17 @@
+.brand-art { display: none }
+html:lang(ko) .logo .brand-art { display:block; width:auto; height:40px; max-width: min(42vw,185px); object-fit:contain; object-position:left center }
+html:lang(ko) .logo span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+html:lang(ko) footer .logo .brand-art { height:auto; width:clamp(210px,32vw,420px); max-width:100% }
+footer .logo .brand-art { filter:brightness(0) invert(1) }
+:is([data-site="business-marble"],[data-site="shop-duck"],[data-site="shop-succulent"],[data-site="starter-cotton"]) footer .brand-art { filter:none }
+@media(max-width:480px) {
+  html:lang(ko) .top .logo .brand-art { height:34px; max-width:37vw }
+}
+:is([data-site="pro-acorn"],[data-site="shop-sock"]) .top .brand-art { filter:brightness(0) invert(1) }
+html:not(:lang(ko)) .top .logo::before {
+  content:""; flex:none; width:24px; height:24px; border-radius:50%;
+  background:var(--symbol) center/cover; margin-right:5px
+}
+@media(max-width:480px) {
+  html:not(:lang(ko)) .top .logo::before { display:none }
+}
