@@ -246,6 +246,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"다온결 학원 (샘플)","description":"오안나니 STARTER 플랜 샘플 사이트의 가상 학원입니다.","image":"https://dhdkssksl.github.io/samples/starter-academy/img/hero.jpg"}</script>
 <link rel="stylesheet" href="../vendor/mobile.css?v=20261226q">
 <link rel="stylesheet" href="logo-size.css?v=2">
+<!-- look --><link rel="stylesheet" href="look.css?v=20261230a"><!-- /look -->
 </head>
 <body>
 <div class="sample"><span class="s-t">오안나니 </span><b>STARTER 플랜<span class="s-t">(90,000원~)</span></b><span class="s-t">으로 만든 1페이지 샘플 사이트입니다.</span><span class="s-m" style="display:none"> 샘플</span><a href="../">다른 샘플<span class="s-t"> 보기</span></a><a href="../../pricing.html">오안나니로<span class="s-t"> 돌아가기</span></a></div>
@@ -257,19 +258,19 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
  </div>
 </header>
 <main id="top">
-<section class="hero grid-bg"><div class="wrap hg">
- <div>
-  <span class="tag rv"><i></i>초 · 중 · 고 수학 · 한 반 최대 6명</span>
-  <h1 class="rv">모르는 문제를<br><span class="hl">끝까지 이해할 때</span>까지.</h1>
-  <p class="sub rv">많이 푸는 것보다 제대로 이해하는 것. 진단 테스트로 빈 곳을 찾고, 오답이 0이 될 때까지 함께 다시 풉니다.</p>
-  <div class="cta rv"><a class="btn b-k" href="#consult">무료 레벨 테스트 신청</a><a class="btn b-w" href="#course">수업 과정 보기</a></div>
-  <div class="chips rv"><span><b>1:6</b> 소수정예</span><span><b>매주</b> 학습 리포트</span><span><b>오답</b> 클리닉</span></div>
+<section class="hero grid-bg lk"><div class="wrap">
+ <h1>모르는 문제를<br>끝까지 이해할 때까지.</h1>
+ <div class="nb" role="img" aria-label="오답 풀이 예시: 4분의 3 더하기 6분의 1을 10분의 4로 틀린 뒤, 통분해서 12분의 11로 고친 노트">
+  <p class="q"><span class="frc"><em>3</em><em>4</em></span><i>+</i><span class="frc"><em>1</em><em>6</em></span><i>=</i></p>
+  <div class="w"><span class="frc"><em>4</em><em>10</em></span><svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M12 104C60 70 130 38 188 14"/></svg><small>분모끼리 더했네!</small></div>
+  <ol><li><span class="frc"><em>9</em><em>12</em></span><i>+</i><span class="frc"><em>2</em><em>12</em></span><small>12로 통분하고</small></li><li class="a"><i>=</i><span class="frc"><em>11</em><em>12</em></span><svg viewBox="0 0 220 180" aria-hidden="true"><path d="M150 18C70 4 14 44 16 96c2 48 60 72 116 64 52-8 78-46 70-88C194 34 150 14 96 20"/></svg><small>이해했어요!</small></li></ol>
  </div>
- <div class="hv rv">
-  <div class="polar"><span class="tape" aria-hidden="true"></span><img src="img/hero.webp" alt="교실에서 공부하는 학생들" width="1800" height="1200" fetchpriority="high"><span class="cap">오늘도 질문 많았던 날 :)</span></div>
-  <div class="memo">질문은 언제든<br>환영이에요!<small>— 담임 선생님</small></div>
- </div>
-</div></section>
+ <div class="lk-r"><p class="sub">많이 푸는 것보다 제대로 이해하는 것. 진단 테스트로 빈 곳을 찾고, 오답이 0이 될 때까지 함께 다시 풉니다.</p>
+  <div class="cta"><a class="btn b-k" href="#consult">무료 레벨 테스트 신청</a><a class="btn b-w" href="#course">수업 과정 보기</a></div>
+  <p class="who">초 · 중 · 고 수학 · 한 반 최대 6명</p></div>
+</div>
+<figure class="lk-ph"><img src="img/hero.webp" alt="교실에서 공부하는 학생들" width="1800" height="1200"></figure>
+</section>
 
 <section class="sec" id="method"><div class="wrap">
  <div class="sh"><div><span class="num rv"><i>01</i>HOW WE TEACH</span><h2 class="h2 rv">진단 → 맞춤 수업 →<br><span class="hl">오답 관리</span>까지</h2></div><p class="rv">같은 학년이라도 막히는 곳은 다 달라요. 그래서 수업은 늘 진단에서 시작합니다.</p></div>
@@ -316,7 +317,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;a
 <section class="sec" id="time" style="padding-top:0"><div class="wrap">
  <div class="sh"><div><span class="num rv"><i>05</i>TIMETABLE</span><h2 class="h2 rv">이번 학기 시간표</h2></div><p class="rv">학년을 누르면 해당 반만 강조돼요.</p></div>
  <div class="ttf rv" id="ttf"><button type="button" aria-pressed="true" data-g="all">전체</button><button type="button" aria-pressed="false" data-g="e">초등</button><button type="button" aria-pressed="false" data-g="m">중등</button><button type="button" aria-pressed="false" data-g="h">고등</button></div>
- <div class="tt rv" id="tt"><table><caption style="position:absolute;left:-9999px">요일별 수업 시간표</caption><thead><tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead><tbody id="ttb"></tbody></table></div>
+ <div class="tt rv" id="tt" tabindex="0" role="region" aria-label="요일별 수업 시간표"><table><caption style="position:absolute;left:-9999px">요일별 수업 시간표</caption><thead><tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead><tbody id="ttb"></tbody></table></div>
 </div></section>
 
 <section class="sec" id="quiz" style="padding-top:0"><div class="wrap">
@@ -409,7 +410,7 @@ const els=$$('.rv');if('IntersectionObserver' in window){const io=new Intersecti
  els.forEach(el=>{const p=el.parentElement;if(p&&p.dataset.stagger!==undefined)el.style.transitionDelay=([...p.children].indexOf(el)%3)*.08+'s';io.observe(el)})}else els.forEach(el=>el.classList.add('in'));
 })();
 </script>
-<script src="../vendor/mobile.js?v=20261229a" defer></script>
+<script src="../vendor/mobile.js?v=20261230a" defer></script>
 <script>/* 수학 맛보기 */
 (()=>{const Q=[...document.querySelectorAll('.qz-q')];if(!Q.length)return;const R=document.getElementById('qzR'),B=document.getElementById('qzB'),tx=document.getElementById('qzTx').content.children;let i=0,sc=0;
 const show=()=>{Q.forEach((q,j)=>q.hidden=j!==i);B.style.width=(i/Q.length*100)+'%';if(i>=Q.length){R.hidden=false;document.getElementById('qzS').textContent=sc;const k=sc<=2?0:sc<=4?1:2;document.getElementById('qzC').textContent=tx[k].dataset.c;document.getElementById('qzD').textContent=tx[k].textContent}};

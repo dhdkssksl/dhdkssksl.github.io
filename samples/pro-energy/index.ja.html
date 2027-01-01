@@ -37,6 +37,7 @@
 :lang(en) body *{word-break:normal!important;overflow-wrap:break-word}
 @media (max-width:1024px){.oa-lang{left:10px;bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media print{.oa-lang{display:none}}</style>
+<!-- look --><link rel="stylesheet" href="assets/look.css?v=20261230a"><!-- /look -->
 </head>
 <body class="pg-index "><details class="oa-lang"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>JA</span><span class="oa-sr"> 言語</span></summary><ul><li><a href="index.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="index.en.html" hreflang="en" lang="en">English</a></li><li><a href="index.ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></li><li><a href="index.zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li></ul><script>(()=>{const d=document.currentScript.parentNode;d.addEventListener('click',e=>{const a=e.target.closest('a[hreflang]');if(!a||a.hasAttribute('aria-current'))return;const q=new URLSearchParams(location.search);let s=null;try{s=window.oaLangState&&window.oaLangState()}catch(_){}if(s)for(const k in s){const v=s[k];if(v===''||v==null)q.delete(k);else q.set(k,v)}const t=q.toString();a.href=a.getAttribute('href').split(/[?#]/)[0]+(t?'?'+t:'')+location.hash},true)})()</script></details>
 <a class="skip" href="#top">本文へスキップ</a>
@@ -100,7 +101,7 @@
  $('.sunp svg').style.setProperty('--sky',`hsl(${205+(1-p)*20} ${40+p*45}% ${up?20+p*62:12}%)`);$('#pv').style.opacity=.4+p*.6;
  $('#hrv').textContent=`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.round(h%1*60)).padStart(2,'0')}`;$('#kw').textContent=(3*p*.85).toFixed(2)+' kW';$('#bar').style.width=p*100+'%'}
 hr.addEventListener('input',sun);sun();</script>
-<script src="../vendor/mobile.js?v=20261217"></script>
+<script src="../vendor/mobile.js?v=20261230a"></script>
 <script>/* 모니터링 · 환경 효과 */
 (()=>{const T=[...document.querySelectorAll('.mn-t button')];if(!T.length)return;const B=document.getElementById('mB');
 B.innerHTML=Array.from({length:14},()=>'<div><i class="g"></i><i class="u"></i></div>').join('');const C=[...B.children];

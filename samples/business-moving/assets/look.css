@@ -1,0 +1,40 @@
+/* 반짝홈: 집 크기 막대가 첫 화면. 짙은 청록 면, 큰 금액, 전체 폭 사진 */
+:root{--r:8px;--ink:#0c2b2f;--ac:#006a75;--soft:#eef4f3}
+.wrap{width:min(1320px,100% - 64px)}
+.btn{border-radius:8px}
+.h2{font-size:clamp(32px,4.4vw,62px);line-height:1.17;letter-spacing:-.055em}
+html .hero.lk{background:#005f69;color:#fff;padding:clamp(40px,5vw,76px) 0 0}
+.lk-g{display:grid;grid-template-columns:1fr minmax(0,1.02fr);gap:clamp(36px,6vw,110px);align-items:start}
+html .hero.lk::before,html .hero.lk::after{display:none}html .hero.lk h1{color:#fff;font-size:clamp(42px,6.3vw,96px);line-height:1.1;letter-spacing:-.06em;margin:0}
+html .hero.lk .lead{color:#d6ecee;font-size:18px;margin:28px 0 0;max-width:27em}
+.lk-s{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:18px}
+.lk-s output{font:800 clamp(44px,5vw,72px)/1 Inter,"Pretendard Variable",sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.lk-c input{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:linear-gradient(#ffd23f,#ffd23f) 0 50%/var(--p,40%) 6px no-repeat,linear-gradient(#ffffff40,#ffffff40) 0 50%/100% 6px no-repeat;margin:6px 0 14px;cursor:pointer}
+.lk-c input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:#ffd23f;border:0;box-shadow:0 4px 14px #0004}
+.lk-c input::-moz-range-thumb{width:38px;height:38px;border-radius:50%;background:#ffd23f;border:0}
+.lk-c input:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.lk-l{list-style:none;border-top:1px solid #ffffff59}
+.lk-l a{display:grid;grid-template-columns:1fr auto;align-items:center;padding:15px 0;border-bottom:1px solid #ffffff33;transition:padding .25s}
+.lk-l a:hover{padding-left:12px;background:#ffffff12}
+.lk-l b{font-size:21px;letter-spacing:-.03em}.lk-l small{grid-row:2;font-size:14.5px;color:#c3e1e4}
+.lk-l span{grid-row:1/3;font:800 clamp(24px,2.5vw,36px)/1 Inter,"Pretendard Variable",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.lk-n{font-size:13.5px;color:#c3e1e4;margin-top:14px}
+.lk-ph{margin-top:clamp(40px,5vw,72px);height:clamp(260px,42vw,640px);overflow:hidden}.lk-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.prom{gap:0;border-top:2px solid var(--ink)}
+.pm{border:0;border-radius:0;padding:28px 28px 0 0;background:none}.pm+.pm{border-left:1px solid #d5e0df;padding-left:28px}
+.pm .ic{display:none}.pm b{font-size:23px;letter-spacing:-.04em;margin-bottom:10px}.pm p{font-size:16px}
+.sec.g{background:var(--soft)}
+.flow li{text-align:left;padding:0 32px 0 0}.flow li::before{width:auto;height:auto;border:0;background:none;border-radius:0;font:800 64px/1 Inter,sans-serif;color:#9fc9cb;margin:0 0 16px;letter-spacing:-.05em}
+.flow li:not(:last-child)::after{display:none}.flow b{font-size:23px;letter-spacing:-.04em}.flow p{font-size:16px}
+.fp-m{background:none;padding:0;border-radius:0}.fp-d{border-radius:0;background:none;border-top:2px solid var(--ink);padding:22px 0 0}.fp-d b{font-size:30px;letter-spacing:-.04em}.fp-d li{font-size:17px}
+.pc{gap:4px;margin:0 calc(50% - 50vw);padding:0 4px}
+.pcard{border:0;border-radius:0;position:relative;color:#fff}.pcard .im{aspect-ratio:3/4.2}
+.pcard .im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#04201fdb)}
+.pcard .tx{position:absolute;inset:auto 0 0;padding:26px}.pcard b{font-size:24px;letter-spacing:-.04em}.pcard p,.pcard .pr small{color:#fff}.pcard .pr{font-size:28px;padding-top:6px}
+.wg{gap:28px}.wg>*{border-radius:0!important;border:0!important;background:none!important;box-shadow:none!important}.wg figure,.wg .im,.wg img{border-radius:0!important}
+.ck-l{gap:0;border-top:2px solid var(--ink)}.ck-l label{background:none;border:0;border-bottom:1px solid #cfdcdb;border-radius:0;padding:17px 0;font-size:17px}.ck-l .dd{background:none;padding:0;text-align:left;font-size:15px}.ck-l li.on label{background:none}
+section.wrap:has(>.band){width:100%;padding:0!important}
+.band{border-radius:0;background:#ffd23f;color:var(--ink);padding:clamp(56px,7vw,100px) max(32px,calc(50vw - 660px))}.band h2{font-size:clamp(30px,4.2vw,58px);line-height:1.18}.band .btn{background:var(--ink);color:#fff;height:64px;padding:0 34px;font-size:18px}
+@media (max-width:960px){.lk-g{grid-template-columns:1fr}.pm:nth-child(3){border-left:0;padding-left:0}.prom{row-gap:32px}}
+@media (max-width:600px){.wrap{width:calc(100% - 40px)}html .hero.lk h1{font-size:clamp(40px,12.4vw,58px)}.pc{grid-template-columns:1fr 1fr}.pcard .tx{padding:14px}.pcard b{font-size:18px}.pcard .pr{font-size:20px}.pcard p{font-size:13px}.pm,.pm+.pm{border-left:0;padding:0 0 20px;border-bottom:1px solid #d5e0df}.pm:first-child{padding-top:22px}.prom{row-gap:20px}.flow{gap:30px 0}.flow li{display:grid;grid-template-columns:62px 1fr;padding:0}.flow li::before{font-size:46px;grid-row:1/3;margin:0}.band{padding:56px 20px}.band .btn{width:100%}}
+html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}

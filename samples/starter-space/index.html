@@ -216,6 +216,7 @@ footer b{color:#fff}
 .hero .sig::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,23,42,.35) 0%,transparent 25%,transparent 55%,rgba(15,23,42,.55) 100%)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .sig{aspect-ratio:4/4}}
 </style>
+<!-- look --><link rel="stylesheet" href="look.css?v=20261230a"><!-- /look -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -241,18 +242,14 @@ footer b{color:#fff}
 </header>
 
 <main>
-<section class="hero" id="top">
- <div class="wrap">
-  <div class="rv">
-   <span class="pill">공간 · 브랜딩 스튜디오 · 소상공인 &amp; 스타트업 파트너</span>
-   <h1>비즈니스의 가치를 높이는<br><em>공간과 브랜드</em>를 설계합니다</h1>
-   <p class="lead">여백 스페이스는 인테리어 시공을 넘어, 고객이 머물고 다시 찾는 브랜드 경험을 만듭니다. 예산 설계부터 로고 · 공간 디자인까지 한 번에 해결하세요.</p>
-   <div class="cta"><a class="btn b-am" href="#contact">무료 견적 상담<svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn b-gh" href="#works">프로젝트 보기</a></div>
-   <div class="stats"><div><b>120<small>+</small></b><span>완공 프로젝트</span></div><div><b>3D</b><span>시공 전 투시도 제공</span></div><div><b>2<small>년</small></b><span>무상 A/S 보증</span></div></div>
-  </div>
-  <figure class="sig rv" data-mood="0"><div class="mood" role="group" aria-label="무드 미리보기 (예시)"><button type="button" aria-pressed="true" data-m="0">웜 우드</button><button type="button" aria-pressed="false" data-m="1">쿨 미니멀</button><button type="button" aria-pressed="false" data-m="2">딥 네이비</button></div><i class="tint" aria-hidden="true"></i><img src="img/hero.webp" alt="밝은 창가의 라운지 의자와 소파가 놓인 오피스 공간" width="960" height="1200" fetchpriority="high">
-   <figcaption class="cap"><small>SIGNATURE PROJECT</small><b>성수동 크리에이티브 라운지</b><span>48평</span><span>오피스 · 라운지</span><span>6주 완공</span><span class="sw" role="img" aria-label="컬러 팔레트"><i></i><i></i><i></i><i></i></span><em class="mn" aria-live="polite">오크 · 리넨 · 테라코타 · 브라스</em></figcaption></figure>
- </div>
+<section class="hero lk" id="top">
+ <div class="wrap lk-t"><h1>비즈니스의 가치를 높이는<br>공간과 브랜드를 설계합니다</h1>
+  <div><p class="lead">여백 스페이스는 인테리어 시공을 넘어, 고객이 머물고 다시 찾는 브랜드 경험을 만듭니다. 예산 설계부터 로고 · 공간 디자인까지 한 번에 해결하세요.</p>
+  <div class="cta"><a class="btn b-nv" href="#contact">무료 견적 상담</a><a class="btn b-gh" href="#works">프로젝트 보기</a></div></div></div>
+ <figure class="sig" data-mood="0"><div class="rm"><img src="img/room.webp" alt="노란 안락의자와 스탠드 조명이 놓인 쇼룸" width="1800" height="1589" fetchpriority="high"><i class="tint" aria-hidden="true"></i>
+  <div class="dim" aria-hidden="true"><span class="v d1"><b>1,580</b></span><span class="v d2"><b>820</b></span><span class="h d3"><b>760</b></span><span class="h d4"><b>420</b></span></div></div>
+  <div class="mood" role="group" aria-label="무드 미리보기 (예시)"><button type="button" aria-pressed="true" data-m="0">웜 우드</button><button type="button" aria-pressed="false" data-m="1">쿨 미니멀</button><button type="button" aria-pressed="false" data-m="2">딥 네이비</button></div><figcaption class="cap"><span class="sw" role="img" aria-label="컬러 팔레트"><i></i><i></i><i></i><i></i></span><em class="mn" aria-live="polite">오크 · 리넨 · 테라코타 · 브라스</em><small>치수는 예시예요 (mm)</small></figcaption></figure>
+ <div class="wrap stats"><div><b>120<small>+</small></b><span>완공 프로젝트</span></div><div><b>3D</b><span>시공 전 투시도 제공</span></div><div><b>2<small>년</small></b><span>무상 A/S 보증</span></div></div>
 </section>
 
 <section class="band" id="service">
@@ -388,7 +385,7 @@ if('IntersectionObserver' in window){
 }else els.forEach(el=>el.classList.add('in'));
 }
 </script>
-<script src="../vendor/mobile.js?v=20261229a" defer></script>
+<script src="../vendor/mobile.js?v=20261230a" defer></script>
 <script>/* 무드 미리보기 (예시) */
 (()=>{const f=document.querySelector('.sig[data-mood]');if(!f)return;
 const M=[[['#a0703f','#e9e1d3','#c2603a','#b8933f'],'오크 · 리넨 · 테라코타 · 브라스'],[['#d9dcdf','#f5f5f2','#9aa3ab','#2f3338'],'라이트 그레이 · 화이트 · 스틸 · 차콜'],[['#1d2a4d','#3b4f7a','#d9c7a3','#8c6b3e'],'네이비 · 블루 그레이 · 샌드 · 월넛']];

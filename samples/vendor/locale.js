@@ -70,7 +70,7 @@
  select.onchange=()=>{try{sessionStorage.setItem(key,select.value)}catch{}let u=new URL(location.href);u.searchParams.set('lang',select.value);location.assign(u)};
  if(lang==='ko'){window.oaReady=true;return}
  const hits=/[가-힣]/, attrs=['alt','placeholder','aria-label','title','aria-description'];
- fetch('../vendor/locales/'+site+'.json?v=20261229a').then(r=>r.json()).then(table=>{
+ fetch('../vendor/locales/'+site+'.json?v=20261230a').then(r=>r.json()).then(table=>{
   const j=allowed.indexOf(lang)-1;
   const dict=new Map(Object.entries(table).map(([k,v])=>[k,v[j]]));
   const common={

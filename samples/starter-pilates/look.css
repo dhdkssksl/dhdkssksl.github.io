@@ -1,0 +1,27 @@
+/* 필라테스: 흰 아치 복도와 호흡(4초, 6초)에 맞춰 커지고 작아지는 원 */
+:root{--terra:#8d4f34;--terra2:#7a4029;--sage:#4f695d}
+.wrap{max-width:1424px}
+.kick{display:none}.btn{border-radius:0}
+h1,h2,.lk-f b{font-family:"Noto Serif KR","Nanum Myeongjo",serif}
+h2{font-size:clamp(32px,4.4vw,64px);font-weight:400;line-height:1.24;letter-spacing:-.055em}
+html .hero.lk{position:relative;background:#e9eaea;padding:0;height:min(860px,calc(100vh - 150px));min-height:620px;overflow:hidden}
+.hero.lk figure{margin:0;position:absolute;right:0;top:0;bottom:0;width:min(78%,1250px)}.hero.lk figure img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.ring{position:absolute;right:min(39%,625px);top:54%;width:0;height:0}.ring i{position:absolute;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;border:1.5px solid #8d4f34;animation:br 10s infinite}
+@keyframes br{0%{transform:scale(.62);animation-timing-function:cubic-bezier(.4,0,.4,1)}40%{transform:scale(1.12);animation-timing-function:cubic-bezier(.35,0,.5,1)}100%{transform:scale(.62)}}
+.br{position:absolute;right:max(32px,calc(50vw - 680px));bottom:44px;margin:0;font-family:"Noto Serif KR",serif;font-size:20px;color:#3b4742;display:grid;text-align:right}.br span{grid-area:1/1;animation:b1 10s infinite}.br span+span{animation-name:b2}
+@keyframes b1{0%,36%{opacity:1}42%,96%{opacity:0}100%{opacity:1}}@keyframes b2{0%,38%{opacity:0}44%,94%{opacity:1}100%{opacity:0}}
+html .hero.lk .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding-top:clamp(36px,4.6vw,76px);padding-bottom:clamp(36px,3.6vw,56px);gap:20px;max-width:1424px;padding-left:32px;padding-right:32px}
+html .hero.lk h1{font-size:clamp(38px,6vw,96px);line-height:1.2;font-weight:300;letter-spacing:-.07em;margin:0;color:#2a3531}
+.lk-b{max-width:31em}html .hero.lk .lead{color:#2a3531;font-size:16.5px;margin:0}.lk-b .cta{margin-top:24px!important}.hero.lk .b-ln{background:none;border-color:#2a3531;color:#2a3531}
+.lk-f{list-style:none;margin:0 auto;padding:0 32px;max-width:1424px;display:grid;grid-template-columns:repeat(3,1fr)}.lk-f li{padding:34px 0;display:flex;align-items:baseline;gap:16px}.lk-f b{font-weight:300;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.05em}.lk-f span{color:var(--mut);font-size:16px}
+.phil .top img,.sp figure,.prog,.prog img,form,input,select,textarea,.ways a{border-radius:0}
+.three{gap:0 40px}.three article{background:none;border:0;border-top:1px solid #2a3531;border-radius:0;padding:24px 0}.three .n{display:none}.three h3{font-size:24px;letter-spacing:-.045em}.three p{font-size:16px}
+.progs{gap:4px;margin-left:calc(50% - 50vw + 4px);margin-right:calc(50% - 50vw + 4px)}.prog,.prog.pop{border:0;background:none;box-shadow:none}.prog img{aspect-ratio:4/5}.prog .in{padding:22px 20px 0}.prog h3{font-size:26px;letter-spacing:-.05em}.prog .badge{border-radius:0;left:0;top:0;background:#8d4f34}
+.sp figcaption{left:0;right:auto;bottom:0;border-radius:0;background:var(--deep);backdrop-filter:none;padding:14px 22px}.sp img{max-height:680px}
+.am span{border:0;padding:0 22px 0 0}
+.faq{max-width:none;gap:0;border-top:1px solid #2a3531}.faq details{background:none;border:0;border-bottom:1px solid #2a353133;border-radius:0;padding:0}.faq summary{font-size:20px;padding:24px 0;letter-spacing:-.03em}
+html.oaIntl .hero.lk h1{font-size:clamp(30px,4.6vw,74px)}
+@media (max-width:900px){.progs{margin:36px 0 0;max-width:none}.prog img{aspect-ratio:4/3}}
+@media (max-width:760px){html .hero.lk{height:auto;min-height:0}.hero.lk figure{position:relative;width:100%;height:96vw;order:0}.hero.lk figure img{-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%);mask-image:linear-gradient(180deg,transparent,#000 24%);object-position:47% 50%}html .hero.lk{display:flex;flex-direction:column}html .hero.lk .wrap{display:contents}html .hero.lk h1{order:-1;padding:30px 20px 0;font-size:clamp(28px,8.7vw,60px)}.lk-b{padding:26px 20px 34px;order:3;background:#faf8f5}.lk-b .cta .btn{flex:1 1 150px;padding:0 8px}.ring{right:50%;top:calc(110px + 52vw)}.ring i{left:-36vw;top:-36vw;width:72vw;height:72vw}.br{right:20px;bottom:auto;top:calc(100px + 86vw);font-size:16px}.lk-f{padding:0 20px}.lk-f li{flex-direction:column;gap:6px;padding:24px 0}}
+@media (prefers-reduced-motion:reduce){.ring i,.br span{animation:none}.br span+span{display:none}}
+html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}

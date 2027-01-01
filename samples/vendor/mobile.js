@@ -17,7 +17,7 @@
  if(!site||document.querySelector('link[hreflang="en"]')||window.oaLangLoading)return;
  window.oaLangLoading=true;
  const script=document.createElement('script');
- script.src='../vendor/locale.js?v=20261229a';document.head.append(script)
+ script.src='../vendor/locale.js?v=20261230a';document.head.append(script)
 })();
 
 // Shared sample controls. Some themes also load pro-motion.
