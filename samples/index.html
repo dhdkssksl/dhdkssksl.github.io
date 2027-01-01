@@ -140,7 +140,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 }</style>
 <link rel="stylesheet" href="vendor/mobile.css?v=20261226q">
 <style>#industry{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid #ffffff30}#sector{background:#242421;color:white;border:1px solid #ffffff45;border-radius:12px;font:inherit;font-size:16px;padding:12px 16px;max-width:100%;min-width:0}#found{color:#ff8357;font-weight:700}#groups [hidden]{display:none!important}#groups .sampleMeta{display:block;color:#ddd;margin:12px 0;font-size:14px}@media(max-width:600px){#industry{gap:10px;justify-content:space-between}#sector{order:3;width:100%}}</style><style>#categories{display:flex;gap:8px;flex-wrap:wrap;margin-top:38px}#categories button{font:inherit;font-size:15px;cursor:pointer;border-radius:30px;padding:10px 16px;background:#222;color:#eee;border:1px solid #444}#categories button[aria-pressed=true]{color:#141414;background:#ff773f;border-color:#ff773f;font-weight:750}#categories button:hover{border-color:#ff773f}#industry{padding-top:18px}@media(max-width:480px){#categories button{font-size:14px;padding:9px 12px}}</style><link rel="stylesheet" media="screen and (max-width: 767px)" href="../assets/mobile.css?v=20261230b">
-<link rel="stylesheet" href="browse.css?v=20270101mode1"><meta property="og:url" content="https://dhdkssksl.github.io/samples/">
+<link rel="stylesheet" href="browse.css?v=20270101keep"><meta property="og:url" content="https://dhdkssksl.github.io/samples/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","inLanguage":"ko","name":"업종별 홈페이지 제작 샘플","url":"https://dhdkssksl.github.io/samples/","isPartOf":{"@type":"WebSite","name":"홈페이지 제작 오안나니","url":"https://dhdkssksl.github.io/"}}</script>
 <!-- 본문은 스크립트가 채운 뒤 한 번에 보여줘 화면 밀림을 막음. 스크립트가 늦거나 실패해도 2초 뒤 표시 -->
 <style>.wait main,.wait main .rv,.wait body>footer{visibility:hidden!important}</style>
@@ -170,9 +170,9 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 <div class="findbar"><input type="search" id="search" placeholder="업종, 상호, 20만 원 이하 등" aria-label="샘플 검색">
 <select id="budget" aria-label="최대 제작 예산"><option value="">예산 전체</option></select></div>
 <div class="filters">
-<select id="mode" aria-label="애니메이션 수준" aria-describedby="modeHint"><option value="">모든 유형</option><option value="static">정적</option><option value="basic">기본 동적</option><option value="advanced">고급 동적</option></select>
+<select id="mode" aria-label="애니메이션 수준" aria-describedby="modeHint"><option value="">전체 유형</option><option value="static">정적형</option><option value="basic">기본 동적형</option><option value="advanced">고급 동적형</option></select>
 <select id="sector" aria-label="업종"></select><select id="tier" aria-label="플랜과 시작가"></select><select id="feature" aria-label="기능"><option value="">전체 기능</option><option>4개 국어</option><option>예약</option><option>예약 + 4개 국어</option><option>쇼핑몰</option></select></div>
-<p class="fitHelp" id="modeHint">정적은 움직임이 적고, 기본 동적은 등장·슬라이드 효과가 있어요. 고급 동적은 3D나 마우스·터치에 반응하는 연출이 돋보여요.</p>
+<p class="fitHelp" id="modeHint" aria-live="polite">정적형은 움직임이 적고, 기본 동적형은 등장·슬라이드 효과가 있어요. 고급 동적형에서는 3D나 포인터에 반응하는 연출을 볼 수 있어요.</p>
 <div class="fitBar">
 <select id="pageNeed" aria-label="필요한 페이지 수"><option value="">페이지 수 무관</option><option value="1">1페이지</option><option value="5">2~5페이지</option><option value="10">6~10페이지</option><option value="11">11페이지 이상</option></select>
 <button id="suggest" aria-pressed="false">맞춤 추천</button><button id="linkFilters">조건 공유</button></div>
@@ -198,7 +198,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
 </footer>
 <nav class="mbar" aria-label="빠른 상담"><a class="btn b-phone" href="sms:01053084833">문자 상담</a><a class="btn b-or" href="../contact.html">상담 신청</a></nav>
 <script src="../assets/content.js?v=20261230scope"></script>
-<script src="../assets/catalog.js?v=20270101"></script><script src="browse.js?v=20270101motion2"></script>
+<script src="../assets/catalog.js?v=20270101"></script><script src="browse.js?v=20270101motion3"></script>
 <script>
 {
 const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('on',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();

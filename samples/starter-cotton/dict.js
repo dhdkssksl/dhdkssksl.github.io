@@ -76,4 +76,6 @@ const DICT={
 "소다 맛":["soda","ソーダ味","苏打味"],
 "쿠키 맛":["cookie","クッキー味","曲奇味"],
 "*님, *에 기계 싣고 갈게요. (샘플이라 실제로 접수되지는 않아요)":["$1, we’ll bring the machine on $2. (Sample only, nothing is booked)","$1さん、$2に機械を積んで伺います。（サンプルのため実際には受け付けません）","$1，$2我们带着机器过去。（示例，不会真的预约）"],
+"이 맛으로 감기":["Spin this one","この味で巻く","就转这个口味"],
+"솜사탕 기계와 고래, 토끼, 병아리 솜사탕":["A cotton candy machine with whale, bunny and chick cotton candy","綿あめ機と、くじら、うさぎ、ひよこの綿あめ","棉花糖机与鲸鱼、兔子、小鸡棉花糖"],
 };

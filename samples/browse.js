@@ -38,7 +38,13 @@ const modes=new Map();
  'shop-nacre','shop-ridge','shop-duck','shop-succulent','shop-sock',
  'ent-lift','ent-ice'
 ].forEach(k=>modes.set(k,'advanced'));
-const modeLabel={static:'정적',basic:'기본 동적',advanced:'고급 동적'};
+const modeLabel={static:'STATIC · 정적형',basic:'DYNAMIC · 기본 동적형',advanced:'INTERACTIVE · 고급 동적형'};
+const modeHelp={
+ '':$('modeHint').textContent,
+ static:'움직임을 최소화해 글과 사진에 집중할 수 있어요. 버튼에 마우스를 올리면 색이 바뀔 수 있어요.',
+ basic:'스크롤에 맞춰 내용이 나타나거나 이미지가 슬라이드로 전환돼요.',
+ advanced:'3D, 스크롤에 따라 깊이감이 달라지는 배경, 마우스나 터치에 반응하는 연출 등을 볼 수 있어요.'
+};
 const all=groups.flatMap(([plan,price,,items],i)=>items.map(([key,industry,name,desc])=>{
  const tags=['4개 국어',(/예약|날짜 · 시간/.test(desc)||['business-stay','business-clinic','pro-dining'].includes(key))&&'예약',i===3&&'쇼핑몰'].filter(Boolean);
  return {mode:modes.get(key),key,industry,name,desc,plan,price,tags,i};
@@ -129,6 +135,7 @@ function sync(){
 const preview=a=>a.key+'/'+(mobile?'m':'thumb')+(a.key==='shop-scent'?'.svg':'.jpg');
 function render(){
  const mode=$('mode').value;
+ $('modeHint').textContent=mode?modeLabel[mode]+' — '+modeHelp[mode]:modeHelp[''];
  const raw=$('search').value.toLowerCase().trim();
  const limits=[];
  const words=raw.replace(/(?<![\d.,-])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(만\s*원?|원)\s*(이하|미만|이상|초과)/g,
@@ -185,7 +192,7 @@ function render(){
  $('cards').innerHTML=list.map((a,index)=>`<article class="tile">
  <a class="shot ${mobile?'portrait':''}" data-visit="${a.key}" href="${a.key}/" aria-label="${a.name} 사이트 열기"><img src="${preview(a)}" loading="${index<2?'eager':'lazy'}" decoding="async" width="${mobile?300:800}" height="${mobile?600:500}" alt="${a.name}"></a>
  <button class="fav" data-save="${a.key}" aria-label="${a.name} 저장"></button>
- <div class="copy"><div class="planline">${rec&&index<3?'<strong>추천</strong> · ':''}${a.plan}${a.mode?' · '+modeLabel[a.mode]:''}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
+ <div class="copy"><div class="planline">${rec&&index<3?'<strong>추천</strong> · ':''}${a.plan}${a.mode?'<br>'+modeLabel[a.mode]:''}</div><h2>${a.name}</h2><div class="sub">${a.industry}</div>
  <div class="tags">${a.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
  <div class="sub timing">${planInfo(a)}</div>
  ${breakdown(a)?'<p class="fitCost">'+breakdown(a)+'</p>':''}<div class="priceLine"><b>${display(a)}</b><button data-add="${a.key}" aria-label="${a.name} 비교"></button></div></div>
