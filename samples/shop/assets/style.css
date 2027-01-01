@@ -942,3 +942,4 @@ body:has(.hd.hide) .pd-tabs{top:0}
 .fit-f svg{width:100%;height:auto;display:block}
 .fit-f figcaption{margin-top:10px;font-size:13px;color:var(--sub)}
 @media(max-width:900px){.fit{grid-template-columns:1fr}}
+#doneP+.done-btns,.done>.done-btns{margin-top:28px}

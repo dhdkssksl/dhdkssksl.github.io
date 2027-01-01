@@ -4,7 +4,7 @@
  const entry=bar?.querySelector('a[href="../../pricing.html"],a[href="../../#price"]');
  if(!entry||!key)return;
  const style=document.createElement('link');
- style.rel='stylesheet';style.href='../vendor/tour.css?v=27b';document.head.append(style);
+ style.rel='stylesheet';style.href='../vendor/tour.css?v=20270101a';document.head.append(style);
  document.documentElement.dataset.oaTheme=key;
  const language=()=>document.documentElement.lang.split('-')[0];
  const copy={

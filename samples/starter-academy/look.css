@@ -22,3 +22,6 @@ html.oaIntl .nb small{white-space:normal;width:7.5em;font-size:.32em}
 @media (max-width:900px){html.oaIntl .nb .w small{left:auto;right:-.4em;text-align:right}.wrap{width:calc(100% - 40px)}.hero.lk>.wrap{grid-template-columns:1fr}.lk-r .cta{grid-template-columns:1fr 1fr;gap:8px}.lk-r .btn{padding:0 8px}.nb{font-size:clamp(36px,11vw,70px);grid-template-columns:auto auto;justify-content:start;padding:10px 0 44px;gap:62px 9vw}.nb ol{grid-column:1/-1;flex-wrap:nowrap}.nb .q{font-size:1.15em}}
 @media (prefers-reduced-motion:reduce){.nb path,.nb li{animation:none}}
 html[lang=ja] .hero.lk h1{word-break:auto-phrase!important;line-break:strict}
+@media (min-width:901px){html:not(.oaIntl) .nb .w small{left:auto;right:-.5em;text-align:right}}
+@media (min-width:901px){.nb{font-size:clamp(30px,3.9vw,58px)}.nb ol{flex-wrap:nowrap}}
+@media (min-width:901px) and (max-width:1240px){.nb{font-size:3vw}}

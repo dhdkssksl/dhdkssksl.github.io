@@ -1,6 +1,6 @@
 @font-face{font-family:BHS;src:url(fonts/black-han-sans-400-korean.woff2) format("woff2");font-display:swap;unicode-range:U+3131-D7A3}
 @font-face{font-family:BHS;src:url(fonts/black-han-sans-400-latin.woff2) format("woff2");font-display:swap;unicode-range:U+20-2193}
-:root{--bg:#ffc81f;--ink:#141008;--acc:#e6321e;--line:#141008;--paper:#fff8e3;--focus:#141008;color-scheme:light}
+:root{--bg:#ffc81f;--ink:#141008;--acc:#dd2c18;--line:#141008;--paper:#fff8e3;--focus:#141008;color-scheme:light}
 body{padding-bottom:76px}
 h1,h2,.logo,.sum b,.spd b{font-family:BHS,"Pretendard Variable",sans-serif;font-weight:400;letter-spacing:-.03em}
 h2{font-size:clamp(40px,7.2vw,104px);line-height:1}

@@ -297,3 +297,4 @@ body{background:var(--bg);color:var(--ink)}
 .nr-n{margin-top:14px;font-size:13px;color:var(--mut)}
 @media(max-width:760px){.nr-t{grid-template-columns:repeat(3,1fr)}.nr-p{grid-template-columns:1fr}.nr-p img{aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.nr-eq i{animation:none;height:50%}.nr-p{animation:none}}
+@media (max-width:600px){.ahero h1{font-size:clamp(40px,13.6vw,64px);overflow-wrap:normal}}

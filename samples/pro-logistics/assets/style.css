@@ -295,3 +295,4 @@ html .hero.freight{position:relative;isolation:isolate;background:#0a1019;paddin
 .hub-photo span{position:absolute;bottom:16px;left:16px;background:#121212ed;color:white;padding:10px 16px;border-radius:var(--r);font-weight:700}
 .hub-photo span::after{content:" ↗";color:#ff783d}
 @media(max-width:768px){.hub-photo img{aspect-ratio:16/10}}
+@media (max-width:600px){.tq.big input{flex:none;width:100%}}

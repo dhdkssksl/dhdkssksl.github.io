@@ -348,3 +348,4 @@ html:not(.has-cursor) .cursor{display:none}
 .hero .float.l{left:-2%;top:70px}.hero .float.r{right:-2%;top:360px}
 @media (min-width:1025px){.hero .phone{left:56%}}
 .hero .float.l{top:auto;bottom:70px;left:0}.hero .float.r{top:50px;right:-1%}
+.search{display:block}.sup-search .search{height:auto}

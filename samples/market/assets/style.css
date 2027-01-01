@@ -1161,3 +1161,4 @@ h2 em{font-weight:500}
 /* 2026-12 고도화: 제철 영역(초록 배경) 할인율 · 안내 글자 대비 */
 .season-s .pc-price em{color:#ffd2c4}
 #seasonNote b{color:#ffe08a}
+#doneP+.done-btns,.done>.done-btns{margin-top:28px}
