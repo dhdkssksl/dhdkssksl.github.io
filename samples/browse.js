@@ -10,31 +10,35 @@ document.addEventListener('keydown',e=>{
 menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
 matchMedia('(min-width:981px)').addEventListener('change',()=>menu.open=false);
 const picks=['starter-cafe','business-stay','pro-dining','shop-mono','starter-photo','business-clinic'];
-// 방문자가 보는 주된 경험 기준. 서버 구현 방식과 무관하며 새 샘플은 분류 전까지 전체에서만 표시한다.
+// 한국어 홈의 시각 효과 기준. 폼·예약·장바구니 유무는 사용하지 않는다.
+// 신규 샘플은 검수 후 해당 그룹에 등록한다.
 const modes=new Map();
 [
- 'starter','starter-cafe','starter-academy','starter-hair','starter-pilates',
- 'starter-space','starter-flower','business','business-advisory','pro-law',
- 'pro-bio','pro-construct'
+ 'pro-travel'
 ].forEach(k=>modes.set(k,'static'));
 [
- 'starter-photo','starter-pet','starter-gym','starter-tire','starter-vet',
- 'starter-nail','starter-kidsart','starter-bookshop','starter-shoe','starter-dop',
- 'starter-pudding','starter-roll','starter-bungeo','starter-cotton','business-clinic',
- 'business-stay','business-motors','business-realty','business-tax','business-moving',
- 'business-cowork','business-dental','business-language','business-interior','business-wedding',
- 'business-hanbang','business-glamping','business-studycafe','business-golf','business-surf',
- 'business-run','business-fan','business-cine','business-press','business-doll',
- 'business-puppy','business-marble','pro-ai','pro-architects','pro-arts',
- 'pro-agency','pro-fintech','pro-label','pro-dining','pro-travel',
- 'pro-franchise','pro-energy','pro-logistics','pro-observatory','pro-nap',
- 'pro-translate','pro-tile','pro-orgel','pro-bloom','pro-catpost',
- 'pro-acorn','shop','market','shop-street','shop-scent',
- 'shop-mono','skin','shop-tea','shop-ink','shop-knot',
- 'shop-speaker','shop-candle','shop-lens','shop-nacre','shop-ridge',
- 'shop-duck','shop-succulent','shop-sock','ent-lift','ent-ice'
-].forEach(k=>modes.set(k,'dynamic'));
-const modeLabel={dynamic:'동적',static:'정적'};
+ 'starter-cafe','starter-academy','starter-hair','starter-pilates','starter-space',
+ 'starter-flower','starter-pet','starter','starter-gym','starter-tire',
+ 'starter-vet','starter-nail','starter-bookshop','starter-shoe','business-clinic',
+ 'business-stay','business-motors','business-realty','business-advisory','business-tax',
+ 'business-moving','business-cowork','business','business-dental','business-language',
+ 'business-interior','business-wedding','business-hanbang','business-glamping','business-studycafe',
+ 'business-golf','pro-arts','pro-bio','pro-fintech','pro-dining',
+ 'pro-construct','pro-franchise','pro-energy','pro-logistics','shop-street',
+ 'shop-scent','shop-mono','shop-tea','shop-ink'
+].forEach(k=>modes.set(k,'basic'));
+[
+ 'starter-photo','starter-kidsart','starter-dop','starter-pudding','starter-roll',
+ 'starter-bungeo','starter-cotton','business-surf','business-run','business-fan',
+ 'business-cine','business-press','business-doll','business-puppy','business-marble',
+ 'pro-ai','pro-architects','pro-law','pro-agency','pro-label',
+ 'pro-observatory','pro-nap','pro-translate','pro-tile','pro-orgel',
+ 'pro-bloom','pro-catpost','pro-acorn','shop','market',
+ 'skin','shop-knot','shop-speaker','shop-candle','shop-lens',
+ 'shop-nacre','shop-ridge','shop-duck','shop-succulent','shop-sock',
+ 'ent-lift','ent-ice'
+].forEach(k=>modes.set(k,'advanced'));
+const modeLabel={static:'정적',basic:'기본 동적',advanced:'고급 동적'};
 const all=groups.flatMap(([plan,price,,items],i)=>items.map(([key,industry,name,desc])=>{
  const tags=['4개 국어',(/예약|날짜 · 시간/.test(desc)||['business-stay','business-clinic','pro-dining'].includes(key))&&'예약',i===3&&'쇼핑몰'].filter(Boolean);
  return {mode:modes.get(key),key,industry,name,desc,plan,price,tags,i};
@@ -209,6 +213,7 @@ window.addEventListener('hashchange',hashPlan);
 document.querySelectorAll('#hd a[href^="#"]').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)hashPlan()});
 const query=new URLSearchParams(location.search);
 for(const k of controls){$(k).value=query.get(k)||'';if($(k).selectedIndex===-1)$(k).value=''}
+
 view=history.state?.view||(query.get('view')==='추천'?'추천':'전체');
 mobile=query.get('mobile')==='1';
 suggesting=query.get('fit')==='1';
