@@ -1,6 +1,6 @@
 (()=>{
 new ResizeObserver(()=>document.documentElement.style.setProperty("--navH",document.getElementById("hd").offsetHeight+"px")).observe(document.getElementById("hd"));
-const categories={'전체':[],'기업·전문직':['business','business-advisory','business-realty','business-motors','business-tax','pro-bio','pro-ai','pro-law','pro-agency','pro-fintech','starter-tire','pro-construct','pro-franchise','pro-energy','pro-logistics','ent-lift','ent-ice','pro-translate','pro-tile','business-press'],'외식·숙박':['starter-cafe','business-stay','pro-dining','pro-travel','pro-franchise','business-glamping','starter-pudding','starter-roll'],'공간·문화':['pro-architects','starter-space','starter','pro-arts','starter-flower','starter-photo','business-cowork','pro-label','business-interior','business-wedding','starter-bookshop','business-surf','pro-observatory','business-fan','starter-dop','business-cine','pro-orgel'],'뷰티·생활':['starter-hair','starter-pilates','skin','starter-pet','business-moving','starter-gym','starter-nail','business-golf','starter-shoe','business-surf','business-run','pro-nap','pro-bloom'],'교육·의료':['starter-academy','business-clinic','starter-vet','business-dental','business-language','starter-kidsart','business-hanbang','business-studycafe'],'쇼핑몰':['shop','market','skin','shop-street','shop-scent','shop-mono','shop-tea','shop-ink','shop-knot','shop-speaker','shop-candle','business-fan','shop-lens','shop-nacre','shop-ridge']};
+const categories={'전체':[],'기업·전문직':['business','business-advisory','business-realty','business-motors','business-tax','pro-bio','pro-ai','pro-law','pro-agency','pro-fintech','starter-tire','pro-construct','pro-franchise','pro-energy','pro-logistics','ent-lift','ent-ice','pro-translate','pro-tile','business-press'],'외식·숙박':['starter-cafe','business-stay','pro-dining','pro-travel','pro-franchise','business-glamping','starter-pudding','starter-roll','starter-bungeo','starter-cotton'],'공간·문화':['pro-architects','starter-space','starter','pro-arts','starter-flower','starter-photo','business-cowork','pro-label','business-interior','business-wedding','starter-bookshop','business-surf','pro-observatory','business-fan','starter-dop','business-cine','pro-orgel','business-marble','pro-catpost'],'뷰티·생활':['starter-hair','starter-pilates','skin','starter-pet','business-moving','starter-gym','starter-nail','business-golf','starter-shoe','business-surf','business-run','pro-nap','pro-bloom','business-doll','business-puppy'],'교육·의료':['starter-academy','business-clinic','starter-vet','business-dental','business-language','starter-kidsart','business-hanbang','business-studycafe','pro-acorn'],'쇼핑몰':['shop','market','skin','shop-street','shop-scent','shop-mono','shop-tea','shop-ink','shop-knot','shop-speaker','shop-candle','business-fan','shop-lens','shop-nacre','shop-ridge','shop-duck','shop-succulent','shop-sock']};
 const $=id=>document.getElementById(id), groups=window.oaGroups;
 const menu=$('sampleMenu');
 document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
@@ -55,14 +55,22 @@ function sync(){
 const preview=a=>a.key+'/'+(mobile?'m':'thumb')+(a.key==='shop-scent'?'.svg':'.jpg');
 function render(){
  const raw=$('search').value.toLowerCase().trim();
- const limit=raw.match(/(\d+)\s*만(?:원)?\s*(이하|미만|이상|초과)/);
+ const limits=[];
+ const words=raw.replace(/(?<![\d.,-])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(만\s*원?|원)\s*(이하|미만|이상|초과)/g,
+  (_,amount,fraction,unit,op)=>{
+   const value=Number(amount.replaceAll(',','')+(fraction||''));
+   limits.push([Math.round(value*(unit.startsWith('만')?10000:1)),op]);
+   return ' ';
+  });
  const budget=a=>{
-  if($('budget').value && base(a)>Number($('budget').value))return false;
-  if(!limit)return true;
-  const delta=base(a)-Number(limit[1])*10000;
-  return ({이하:delta<=0,미만:delta<0,이상:delta>=0,초과:delta>0})[limit[2]]
+  const price=base(a);
+  if($('budget').value && price>Number($('budget').value))return false;
+  if(!limits.length)return true;
+  return Number.isFinite(price)&&limits.every(([v,op])=>({
+   이하:price<=v,미만:price<v,이상:price>=v,초과:price>v
+  })[op]);
  };
- const q=(limit?raw.replace(limit[0],''):raw).trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
+ const q=words.trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
  let list=(view==='최근 본'?recent.map(get):view==='저장'?saved.map(get):view==='추천'?picks.map(get).filter(Boolean):all);
  list=list.filter(a=>budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||a.tags.includes(f))&&q.every(x=>[a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰','엔터프라이즈'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,isFinite(base(a))?base(a)/10000+'만원':''].join(' ').toLowerCase().includes(x)));
  $('pc').setAttribute('aria-pressed',String(!mobile));$('phone').setAttribute('aria-pressed',String(mobile));
@@ -97,7 +105,7 @@ function popup(keys,compare){
  const rows=keys.map(get);
  $('gtitle').textContent=compare?'샘플 비교':rows[0].name;
  $('detail').innerHTML=rows.map(a=>`<section class="review"><img src="${preview(a)}" alt="${a.name}"><div><b>${a.name} · ${a.price}</b><p>${a.plan} · ${planInfo(a)}</p>
- <p>${compare?a.industry:a.desc}</p><p>4개 국어 · 예약 ${a.i===4?'협의':a.i?'기본 포함':'각 3만원 · 5만원 추가'}</p>
+ <p>${compare?a.industry:a.desc}</p><p>${a.i===0?'4개 국어 추가 3만원 · 예약 추가 5만원':a.i===4?'4개 국어 · 예약은 별도 협의':'4개 국어 · 예약 기본 포함'}</p>
  <a data-visit="${a.key}" href="${a.key}/">사이트 열기 ↗</a> <button data-share="${a.key}">링크 복사</button>
  ${compare?'<button data-remove="'+a.key+'">제외</button>':''}</div></section>`).join('')+
  '<p class="notice">표시 가격은 플랜 시작가예요. 샘플의 일부 기능은 추가 옵션이며 외부 서비스 이용료는 별도예요.</p>'+
@@ -137,11 +145,21 @@ function hashPlan(){
 window.addEventListener('hashchange',hashPlan);
 document.querySelectorAll('#hd a[href^="#"]').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)hashPlan()});
 if(history.state?.view){const v=history.state;controls.forEach(k=>$(k).value=v[k]||'');view=v.view;mobile=v.mobile}
-window.addEventListener('pageshow',e=>{if(e.persisted){saved=read('saved');chosen=read('compare').slice(0,3);recent=read('recent');render()}});
+function refreshLists(key){
+ if(!key||key==='oa-compare'){
+  chosen=read('compare').slice(0,3);
+  if(dialog.open&&dialog.querySelector('[data-remove]')){
+   if(chosen.length)popup(chosen,true);else dialog.close();
+  }
+ }
+ if(!key||key==='oa-saved')saved=read('saved');
+ if(!key||key==='oa-recent')recent=read('recent');
+ if((view==='저장'&&key==='oa-saved')||(view==='최근 본'&&key==='oa-recent')||!key)render();
+ else sync();
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshLists()});
 window.addEventListener('storage',e=>{
- if(!['oa-saved','oa-recent'].includes(e.key))return;
- saved=read('saved');recent=read('recent');
- if(view==='저장'||view==='최근 본')render();else sync();
+ if(e.key===null||['oa-saved','oa-recent','oa-compare'].includes(e.key))refreshLists(e.key);
 });
 hashPlan();
 })();
