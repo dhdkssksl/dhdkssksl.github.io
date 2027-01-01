@@ -55,8 +55,8 @@
 <section class="sec"><div class="wrap two top"><div class="calc">
  <div class="row2"><div class="f"><label for="qF">출발</label><select id="qF"><option value="0">인천 허브</option><option value="1">평택 메가허브</option><option value="2">대전 허브</option><option value="3">대구 허브</option><option value="4">부산 항만 허브</option><option value="5">광주 허브</option></select></div><div class="f"><label for="qT">도착</label><select id="qT"><option value="0">인천 허브</option><option value="1">평택 메가허브</option><option value="2">대전 허브</option><option value="3">대구 허브</option><option value="4">부산 항만 허브</option><option value="5">광주 허브</option></select></div></div>
  <fieldset class="f"><legend>종류</legend><div class="seg" id="qK"><button type="button" data-v="box" aria-pressed="true">상자</button><button type="button" data-v="plt" aria-pressed="false">팔레트</button></div></fieldset>
- <div class="row2"><div class="f"><label for="qW">무게 (kg)</label><input id="qW" type="number" min="1" max="1000" value="12" inputmode="decimal"></div><div class="f"><label for="qN">개수</label><input id="qN" type="number" min="1" max="500" value="10" inputmode="numeric"></div></div>
- <div class="f"><span class="l">크기 (cm) 가로 × 세로 × 높이</span><div class="dim"><input id="d1" type="number" value="40" min="1" aria-label="가로"><input id="d2" type="number" value="30" min="1" aria-label="세로"><input id="d3" type="number" value="30" min="1" aria-label="높이"></div></div>
+ <div class="row2"><div class="f"><label for="qW">무게 (kg)</label><input id="qW" type="number" step="any" min="1" max="1000" value="12" inputmode="decimal"></div><div class="f"><label for="qN">개수</label><input id="qN" type="number" min="1" max="500" value="10" inputmode="numeric"></div></div>
+ <div class="f"><span class="l">크기 (cm) 가로 × 세로 × 높이</span><div class="dim"><input id="d1" type="number" step="any" value="40" min="1" aria-label="가로"><input id="d2" type="number" step="any" value="30" min="1" aria-label="세로"><input id="d3" type="number" step="any" value="30" min="1" aria-label="높이"></div></div>
  <label class="agree"><input type="checkbox" id="qX"> 파손 주의 (+10%)</label></div>
  <div class="res" aria-live="polite" id="qR"></div></div></section>
 </main>
@@ -69,12 +69,23 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">샘플 사이트 안내</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>확인</button></div></div>
 
 <script src="assets/app.js?v=20261225"></script>
-<script>const HB=[["ICN", "인천 허브", 150, 150], ["PYT", "평택 메가허브", 175, 230], ["DJN", "대전 허브", 265, 330], ["DGU", "대구 허브", 400, 380], ["BSN", "부산 항만 허브", 470, 470], ["GWJ", "광주 허브", 195, 470]];let kind='box';$('#qT').selectedIndex=4;
+<script>const HB=[["ICN", "인천 허브"], ["PYT", "평택 메가허브"], ["DJN", "대전 허브"], ["DGU", "대구 허브"], ["BSN", "부산 항만 허브"], ["GWJ", "광주 허브"]];/* 노선도의 간선을 따라 이은 거리(예시) */const KM=[[15,70,160,290,390,290],[70,15,90,220,320,220],[160,90,15,130,230,160],[290,220,130,15,100,290],[390,320,230,100,15,240],[290,220,160,290,240,15]];let kind='box';$('#qT').selectedIndex=4;
 $('#qK').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;kind=b.dataset.v;$$('#qK button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(kind==='plt'){$('#d1').value=110;$('#d2').value=110;$('#d3').value=120;$('#qW').value=300;$('#qN').value=2}else{$('#d1').value=40;$('#d2').value=30;$('#d3').value=30;$('#qW').value=12;$('#qN').value=10}q()});
-function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=Math.round(Math.hypot(a[2]-b[2],a[3]-b[3])*1.15)+15;const n=Math.max(1,+$('#qN').value||1),w=Math.max(.1,+$('#qW').value||0);
- const vol=(+$('#d1').value||0)*(+$('#d2').value||0)*(+$('#d3').value||0)/6000;const cw=Math.max(w,vol);let unit;
+function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=KM[$('#qF').value][$('#qT').value];const n=$('#qN').valueAsNumber,w=$('#qW').valueAsNumber;
+ const dims=['#d1','#d2','#d3'].map(id=>$(id));
+ const fields=[$('#qN'),$('#qW'),...dims];
+ const invalid=fields.filter(el=>!Number.isFinite(el.valueAsNumber)||!el.validity.valid);
+ fields.forEach(el=>el.setAttribute('aria-invalid',String(invalid.includes(el))));
+ const messages=["개수는 1~500 사이의 정수로 입력해 주세요.","무게는 1~1000kg으로 입력해 주세요.","가로·세로·높이는 각각 1cm 이상 입력해 주세요.","계산 범위를 넘었어요. 입력값을 확인해 주세요."];
+ if(invalid.length){
+   $('#qR').textContent=messages[Math.min(2,fields.indexOf(invalid[0]))];
+   return;
+ }
+ const vol=dims.reduce((v,el)=>v*el.valueAsNumber,1)/6000;
+ const cw=Math.max(w,vol);let unit;
  if(kind==='box')unit=cw<=5?3200:cw<=10?4300:cw<=20?6200:cw<=30?8900:8900+Math.ceil((cw-30)/10)*2500;else unit=45000+cw*25;
  const dist=1+km/600;let tot=unit*n*dist;if(n>=50)tot*=.88;if($('#qX').checked)tot*=1.1;
+ if(!Number.isSafeInteger(Math.round(tot))){$('#qR').textContent=messages[3];return;}
  $('#qR').innerHTML=`<p class="eye mono">ESTIMATE</p><div class="rt mono">${a[0]} <i></i> ${b[0]}</div><dl><div><dt>예상 거리</dt><dd>${km} km</dd></div><div><dt>부피 무게</dt><dd>${vol.toFixed(1)} kg</dd></div><div><dt>계산 무게</dt><dd>${cw.toFixed(1)} kg ${vol>w?'(부피 기준)':'(실제 기준)'}</dd></div><div><dt>1개당</dt><dd>${won(Math.round(tot/n/10)*10)}원</dd></div></dl><b class="price">${won(Math.round(tot/100)*100)}원</b><p class="note">${n>=50?'50개 이상 12% 할인 적용 · ':''}${a[0]===b[0]?'같은 허브 권역 · ':''}도착 예정: 다음 날 (예시)</p><a class="btn b-ac" href="contact.html">이 조건으로 계약 문의 →</a>`}
 ['#qF','#qT','#qW','#qN','#d1','#d2','#d3','#qX'].forEach(s=>$(s).addEventListener('input',q));q();</script>
 <script src="../vendor/mobile.js?v=20261217"></script>

@@ -50,7 +50,7 @@
  .phoneFold>summary::-webkit-details-marker{display:none}
  .phoneFold[open]{padding-bottom:14px}
  #quoteStart{margin:24px 0 12px;scroll-margin-top:76px}
- #quoteStart h3{font-size:19px}
+ #quoteStart h2{font-size:19px}
  #estimate{padding:14px;gap:18px;margin:0 0 20px;grid-template-columns:100%;border-radius:16px}
  #estimate>div{min-width:0}
  #estimate #goal{font-size:16px;max-width:100%;text-overflow:ellipsis}
@@ -64,6 +64,13 @@
  #contact .ways{margin:8px 0 0}
  #contact .grid,.why,.fq{gap:0!important;display:block}
  #contact .fm{padding:15px;border-radius:16px}
+ #contact .grid{border:0;background:none;overflow:visible;border-radius:0}
+ #contact .lp{padding:0!important;background:none!important}
+ #contact .fm{border:1px solid var(--line);background:var(--paper)}
+ #contact .ways a{padding:12px!important}
+ .cmp table{min-width:660px;font-size:14px}
+ .cmp th,.cmp td{padding:12px 10px}
+ .cmp tbody th,.cmp thead th:first-child{width:104px;min-width:104px;white-space:normal;word-break:keep-all;box-shadow:1px 0 0 var(--line)}
  #contact .fm textarea{min-height:85px}
  body:has(#contact) footer{padding-bottom:20px}
  #process .tl{margin-top:12px;gap:10px}

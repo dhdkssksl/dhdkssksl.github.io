@@ -6,8 +6,9 @@
 'use strict';
 const OWNER = 'dhdkssksl', REPO = 'dhdkssksl.github.io', BRANCH = 'main';
 const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+const CATALOG = 'assets/catalog.js';
 const CONTENT = 'assets/content.js';
-const PAGES = ['index.html', 'pricing.html', 'faq.html', 'about.html', 'contact.html']; // content.js를 불러오는 페이지 = 가격 문구를 찾는 곳
+const PAGES = ['index.html', 'pricing.html', 'faq.html', 'about.html', 'contact.html', 'samples/index.html']; // content.js를 불러오는 페이지 = 가격 문구를 찾는 곳
 const HEADER = '/* 오안나니 사이트 내용 — 관리자 페이지(/admin/)가 이 파일을 고칩니다. 직접 고칠 때는 JSON 형식(큰따옴표, 마지막 쉼표 없음)을 지켜 주세요. */\nwindow.OA_CONTENT = ';
 // 가격을 바꿔도 계산으로 나온 숫자는 자동으로 못 바꾸므로 알려 준다
 const DERIVED = [
@@ -86,10 +87,11 @@ async function login(e) {
 
 async function load() {
  const sha = await headSha();
- const [content, ...texts] = await Promise.all([readAt(CONTENT, sha), ...PAGES.map((p) => readAt(p, sha))]);
+ const [content, catalog, ...texts] = await Promise.all([readAt(CONTENT, sha), readAt(CATALOG, sha), ...PAGES.map((p) => readAt(p, sha))]);
  const list = await gh('/contents/samples?ref=' + sha);
  samples = list.filter((x) => x.type === 'dir').map((x) => x.name).sort();
  base = { sha, content, pages: Object.fromEntries(PAGES.map((p, i) => [p, texts[i]])) };
+ base.pages[CATALOG]=catalog;
  saved = parseContent(content); data = clone(saved);
  status('불러왔어요. 고친 뒤 아래 "저장하기"를 누르면 사이트에 반영돼요 (1~2분, 방문자 화면은 최대 10분).');
  render(); dirty();
@@ -237,6 +239,7 @@ function confirmSave() {
     el('small', {}, m.file + ' · …' + m.ctx.slice(0, Math.max(0, i)), el('mark', { text: m.from }), m.ctx.slice(i + m.from.length) + '…'))));
   });
  }
+ if(data.plans.some((p,i)=>p[2]!==saved.plans[i][2]))body.append(el('p',{class:'note',text:'샘플 목록과 샘플 정보 창의 플랜 가격도 함께 저장해요.'}));
  const changedLabels = pc.map((p) => p.label);
  const warn = DERIVED.filter((d) => d.when.some((w) => changedLabels.includes(w)) && base.pages[d.file].includes(d.find));
  if (warn.length) body.append(el('div', { class: 'note' }, el('b', { text: '계산으로 나온 금액은 자동으로 안 바뀌어요' }), el('ul', { class: 'changes' }, ...warn.map((w) => el('li', { text: w.note + ' — ' + w.file + '의 "' + w.find + '"' }))), el('span', { text: '필요하면 제작자에게 수정을 요청해 주세요.' })));
@@ -265,12 +268,30 @@ async function commit(baseSha, files, message) {
  return c.sha;
 }
 
+// Keep standalone sample dialogs in sync even when they load only catalog.js.
+function syncCatalog(files) {
+ let text=base.pages[CATALOG],changed=false;
+ for(const [i,p] of data.plans.entries()){
+  const old=saved.plans[i],price=p[2]+p[3];
+  if(price===old[2]+old[3])continue;
+  const prefix="['"+old[1]+"','";
+  const needle=prefix+old[2]+old[3]+"',";
+  if(text.split(needle).length!==2||! /^(?:[0-9,]+원~|별도 견적)$/.test(price)){
+   throw new Error('샘플 목록의 '+old[1]+' 가격을 확인해 주세요. 자동 변경을 중지했어요.');
+  }
+  text=text.replace(needle,prefix+price+"',");changed=true;
+ }
+ if(changed)files[CATALOG]=text;
+}
+
 async function save(picks) {
+ $('#editor').inert=true; $('#resetBtn').disabled=true; $('#logout').disabled=true;
  const btn = $('#saveBtn'); btn.disabled = true; btn.textContent = '저장 중…';
  const what = changes();
  try {
-  const ver = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
+  const ver = String(Date.now());
   const files = { [CONTENT]: buildContent(data), ...applyAll(base.pages, picks, ver) };
+  syncCatalog(files);
   const msg = '관리자 페이지에서 내용 수정: ' + what.join(', ').slice(0, 120);
   let sha;
   try { sha = await commit(base.sha, files, msg); }
@@ -283,7 +304,7 @@ async function save(picks) {
    sha = await commit(now, files, msg);
   }
   base = { sha, content: files[CONTENT], pages: { ...base.pages, ...Object.fromEntries(Object.entries(files).filter(([p]) => p !== CONTENT)) } };
-  saved = clone(data); dirty(); render();
+  saved = clone(data); assistantReset(); dirty(); render();
   const check = el('button', { type: 'button', class: 'ghost small', text: '반영 확인', onclick: () => verify(files[CONTENT], check) });
   status(el('span', {}, '저장했어요 (' + what.join(', ') + '). 1~2분 뒤 사이트에 반영돼요. ',
    el('a', { href: 'https://github.com/' + OWNER + '/' + REPO + '/commit/' + sha, target: '_blank', rel: 'noopener', text: '저장 기록 보기' }), ' ', check), 'ok');
@@ -291,8 +312,15 @@ async function save(picks) {
   status(err.conflict ? '다른 곳에서 같은 파일이 먼저 바뀌었어요. 고친 내용은 저장하지 않았어요. 바뀐 내용을 메모해 두고 새로고침한 뒤 다시 고쳐 주세요.'
    : err.status === 401 ? '로그인이 만료됐어요. 로그아웃 후 다시 로그인해 주세요. (저장 안 됨)'
    : err.status === 403 || err.status === 404 ? '저장 권한이 없어요. 키의 Contents 권한이 "Read and write"인지 확인해 주세요. (저장 안 됨)'
-   : '저장하지 못했어요. 잠시 후 다시 시도해 주세요. (' + (err.message || err) + ')', 'err');
- } finally { btn.textContent = '저장하기'; dirty(); }
+   : '저장하지 못했어요. 편집 내용은 남아 있어요. 잠시 후 다시 시도해 주세요. (' + (err.message || err) + ')', 'err');
+  const backup=el('button',{type:'button',class:'ghost small',text:'수정 내용 백업',onclick:()=>{
+   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+   const link=el('a',{href:url,download:'oannani-draft-'+Date.now()+'.json'});
+   link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }});
+  $('#statusBox').append(' ',backup);
+  $('#statusBox').scrollIntoView({block:'center'});
+ } finally { $('#editor').inert=false; $('#logout').disabled=false; btn.textContent = '저장하기'; dirty(); }
 }
 
 async function verify(expect, btn) {
@@ -313,11 +341,274 @@ function mode(m) {
 }
 for (const b of document.querySelectorAll('.modes button')) b.addEventListener('click', () => mode(b.dataset.mode));
 
+// Local intent retrieval. Only allowlisted fields can produce a draft.
+const assistantReset = (() => {
+ const box=$('#oaPrompt'), reply=$('#oaReply'), undo=$('#oaUndo');
+ let historyEntry=null;
+ const normalize=s=>s.toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
+ const fail=message=>{throw new Error(message)};
+ const names=[['스타터','스타터플랜','스타터형'],['비즈니스','비지니스'],['프로페셔널','프로페셔날'],['이커머스','쇼핑몰'],['엔터프라이즈']];
+ const copy=[
+  ['사업의 핵심 정보를 한 페이지에 담아 방문자를 상담으로 연결합니다.','한 페이지로 가게를 소개하세요.'],
+  ['기업 소개와 위치 안내, 상담 접수를 한곳에 구성합니다.','소개부터 상담까지 한곳에서.'],
+  ['게시판과 브랜드 콘텐츠를 직접 운영할 수 있는 홈페이지를 구축합니다.','콘텐츠를 직접 관리하세요.'],
+  ['상품과 재고, 주문 및 결제를 통합 관리하는 쇼핑몰을 구축합니다.','상품부터 주문까지 한눈에.'],
+  ['기업의 운영 환경에 맞춰 내부 시스템과 외부 서비스를 연동합니다.','사내 시스템과 서비스를 연결하세요.']
+ ];
+ const training={
+  price:['가격','요금','비용','금액','기본가','판매가','단가','얼마','가격을 수정','가격을 바꿔줘','가격 변경','월 요금'],
+  period:['제작 기간','작업 기한','개발 기간','납기','소요 시간','제작일','제작 일정','며칠 걸려'],
+  intro:['설명','소개','소개 문구','한 줄 요약','카피','한줄 설명','홍보 문구','설명을 바꿔줘','문구를 변경'],
+  audience:['추천 대상','주요 고객','고객층','추천 고객','타깃','대상'],
+  industry:['추천 업종','업종','분야','사업 분야'],
+  title:['이름','상호','브랜드명','제목'],
+  features:['주요 기능','기능','기능 소개']
+ };
+ // Character bigram nearest neighbour, fitted from Korean command examples.
+ function features(s){
+  const a=new Map(),t=normalize(s);
+  for(let i=0;i<t.length;i++)for(const size of [1,2]){
+   if(i+size>t.length)continue;
+   const k=t.slice(i,i+size);a.set(k,(a.get(k)||0)+size);
+  }
+  const len=Math.hypot(...a.values())||1;
+  for(const [k,v] of a)a.set(k,v/len);
+  return a;
+ }
+ const examples=Object.entries(training).flatMap(([key,list])=>list.map(s=>[key,features(s)]));
+ function classify(query){
+  const x=features(query),scores={};
+  for(const [key,y] of examples){
+   let dot=0;for(const [k,v] of y)dot+=v*(x.get(k)||0);
+   scores[key]=Math.max(scores[key]||0,dot);
+  }
+  const ranked=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  return ranked[0][1]>=.46 && ranked[0][1]-ranked[1][1]>.09?ranked[0][0]:null;
+ }
+ const textValue=s=>{
+  if(!s||s.length>360||/[<>]/.test(s))fail('새 문구를 360자 이내의 일반 텍스트로 입력해 주세요.');
+  return esc(s);
+ };
+ function money(t,old){
+  const invalid=()=>fail('최종 가격을 원 단위로 적어 주세요. 예시 12만원, 12만 5천원, 125,000원');
+  if(/[+%/억백조~$€¥₩]|할인|인상|인하|줄여|늘려|추가로|마이너스|[-−]\s*\d|씩|만큼|더\s*(?:올|내)|달러|퍼센트|엔화|위안|개월|[0-9]\s*(?:배|회|주|일|개|년|페이지)|(?:올려|내려|올리|내리)/.test(t.replace(/(?:으로|로)\s*(?:올려|내려|올리|내리)/g,'')))invalid();
+  const tokens=[...t.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(만|천)?\s*(?:원)?/g)];
+  if(!tokens.length)return null;
+  const parts=t.split(/에서|→|->/);
+  if(parts.length>2)invalid();
+  const amounts=parts.map(part=>{
+   const start=part.search(/\d/);
+   if(start<0||/[.,-]\s*$/.test(part.slice(0,start)))invalid();
+   const match=part.slice(start).match(/^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d+))?\s*(?:(만)(?:\s*([1-9])\s*천)?|(천))?\s*(?:원)?\s*(?:(?:으로|로|에|부터)\s*)?(?:(?:변경|수정|설정|조정|바꿔|바꾸어|올려|내려|맞춰|해)\s*(?:해\s*)?(?:줘요?|주세요|주세요\.)?)?[.! ]*$/);
+   if(!match)invalid();
+   const [,whole,fraction,man,extra,thousand]=match;
+   const places=man?4:thousand?3:0;
+   if(fraction&&(!places||fraction.length>places||extra))invalid();
+   const amount=Number(whole.replace(/,/g,'')+(fraction||'').padEnd(places,'0'))+Number(extra||0)*1000;
+   if(!Number.isSafeInteger(amount)||amount<1||amount>999999999)invalid();
+   return amount;
+  });
+  if(amounts.length===2&&amounts[0]!==num(old))fail('현재 금액은 '+old+'입니다. 시작 금액을 확인해 주세요.');
+  return fmt(amounts.at(-1));
+ }
+ function parse(line,d){
+  const quote=line.match(/["“'‘]([^"”'’]+)["”'’]/);
+  const head=(quote?line.slice(0,quote.index):line).trim();
+  if(quote && /말고|하지\s*마|바꾸지|변경하지/.test(line.slice(quote.index+quote[0].length)))fail('변경할 문구 한 개만 입력해 주세요.');
+  const h=normalize(head);
+  if((line.match(/["“”]/g)||[]).length>2&&!/^FAQ\s*추가/i.test(head))fail('한 줄에는 변경할 새 문구만 한 쌍의 따옴표로 묶어 주세요.');
+  if(/삭제|취소|말고|하지마|바꾸지|변경하지|코드|비밀번호|토큰|일괄|전체변경/.test(h))fail('삭제나 일괄 수정은 지원하지 않아요. 바꿀 항목만 적어 주세요.');
+  const result=(key,label,before,after,tab,set)=>{
+   if(after==null)return {key,label,before,tab};
+   if(before===after)fail(label+'은 이미 같은 값이에요.');
+   set(after);return {key,label,before,after,tab};
+  };
+  function prose(key,label,row,col,tab,value=quote?.[1]){
+   return result(key,label,toEdit(row[col]),value==null?null:toEdit(textValue(value)),tab,()=>{row[col]=textValue(value)});
+  }
+  if(/^(faq|자주묻는질문|질문|답변)/.test(h)){
+   const pair=line.match(/^(?:FAQ|자주\s*묻는\s*질문)\s*추가\s*[:：]?\s*(.+?)\s*\|\s*(.+)$/i);
+   if(pair){
+    if(d.qa.some(x=>normalize(toEdit(x[0]))===normalize(pair[1])))fail('같은 질문이 이미 있어요.');
+    const q=[textValue(pair[1]),textValue(pair[2])];
+    return result('new'+d.qa.length,'FAQ 추가','새 항목',pair[1]+'\n'+pair[2],'qa',()=>d.qa.push(q));
+   }
+   const n=h.match(/^(?:faq|자주묻는질문|질문|답변)(\d+)/);
+   const term=h.replace(/^(faq|자주묻는질문|질문|답변)/,'').replace(/(찾아줘|보여줘|알려줘|검색|질문|답변|수정|변경|을|를)+$/,'');
+   const hits=d.qa.map((q,i)=>[i,q]).filter(([i,q])=>n?i+1===Number(n[1]):term&&normalize(q[0]).includes(term));
+   if(hits.length!==1)fail(hits.length?'질문 번호를 골라 다시 입력해 주세요.\n'+hits.map(([i,q])=>(i+1)+'. '+toEdit(q[0])).join('\n'):'FAQ 1번 답변을 “새 답변”으로 변경 또는 FAQ 추가 질문 | 답변 형식으로 적어 주세요.');
+   const [i,q]=hits[0],col=/질문(?:을|만)?$/.test(h)?0:1;
+   return prose('qa'+i+col,'FAQ '+(i+1)+' · '+toEdit(q[0])+(col?' 답변':' 질문'),q,col,'qa');
+  }
+  const numbered=h.match(/^(안내문구|안내사항|정책|포트폴리오|대표작)(\d+)/);
+  if(numbered){
+   const i=Number(numbered[2])-1;
+   if(!/포트폴리오|대표작/.test(numbered[1])){
+    if(!d.policy[i])fail('안내 문구 번호를 확인해 주세요.');
+    return prose('policy'+i,'안내 문구 '+(i+1),d.policy,i,'policy');
+   }
+   const col={title:3,features:4,industry:1}[classify(h.slice(numbered[0].length))];
+   if(!d.works[i]||!col)fail('포트폴리오 번호와 이름, 업종, 주요 기능 중 하나를 적어 주세요.');
+   return prose('works'+i+col,'포트폴리오 '+(i+1)+' · '+({1:'업종',3:'이름',4:'주요 기능'})[col],d.works[i],col,'works');
+  }
+  const targets=[];
+  function add(group,rows,aliases){
+   rows.forEach((row,i)=>{
+    const label=toEdit(row[group==='plans'?1:0]);
+    const alias=[label,...aliases[i]].map(normalize).filter(Boolean).sort((a,b)=>b.length-a.length).find(a=>h.includes(a));
+    if(alias)targets.push({group,i,label,alias,row});
+   });
+  }
+  add('plans',d.plans,names);
+  add('addons',d.addons,[['페이지추가'],['애니메이션'],['다국어'],['예약기능','예약시스템'],['회원가입'],['api연동']]);
+  add('care',d.care,[['베이직'],['스탠다드','스탠더드'],['프리미엄']]);
+  if(targets.length!==1)fail(targets.length?'여러 항목을 찾았어요. 한 줄에 하나씩 나눠 주세요.':'대상을 찾지 못했어요. 플랜 이름, 옵션 이름 또는 FAQ 번호를 적어 주세요.');
+  const {group,i,label,alias,row}=targets[0],key=group+i;
+  const plan=group==='plans',tab=plan?'plans':'extras';
+  const rest=h.replace(alias,'').replace(/^(플랜|유지보수|의|을|를|은|는)+/,'');
+  const kind=classify(rest.replace(/\d+.*$/,'').replace(/(으로|으로좀|을|를|좀|더|보여줘|찾아줘|알려줘)$/,''));
+  const period=head.match(/(\d{1,3})\s*(?:[~～-]\s*(\d{1,3}))?\s*(영업일|일|주)/);
+  if(plan&&(kind==='period'||period)){
+   if(period&&(/(?:[-−.]\s*\d+)(?:영업일|일|주)/.test(head.replace(/\d+\s*-\s*\d+/,'1'))||/늘려|줄여|단축|연장|추가로|더\s*길게|가격|요금/.test(head)))fail('증감 기간이 아닌 최종 기간을 적어 주세요.');
+   if(period&&head.replace(period[0],'').match(/\d/))fail('최종 제작 기간 하나만 입력해 주세요.');
+   if(period&&(+period[1]<1||+period[1]>+(period[2]||period[1])||/원/.test(head)))fail('제작 기간을 하나만 정확히 입력해 주세요.');
+   return result(key+'days',label+' 제작 기간',d.days[label],period?period[0].replace(/\s/g,''):null,tab,v=>{d.days[label]=v});
+  }
+  if(quote&&kind==='price')fail('금액은 따옴표 없이 입력해 주세요.');
+  if(kind==='price'||(!quote&&/\d/.test(head)&&!kind)){
+   if(/수정횟수|페이지수|개국어|사진|색상|할부|분납|개월/.test(h)||(!kind&&!/원|만원|천원|만\s*(?:으로|$)/.test(head)))fail('가격인지 확인할 수 없어요. 항목과 최종 금액을 적어 주세요.');
+   const col=group==='care'?1:2,old=row[col],value=money(head,old);
+   const after=value==null?null:plan?value:group==='care'?'월 '+value+'원':value+'원';
+   const change=result(key+'price',label+' 가격',old,after,tab,v=>{row[col]=v;if(plan)row[3]='원~'});
+   if(plan){change.before=old+(num(old)?'원~':'');if(after)change.after+='원~'}
+   return change;
+  }
+  if(plan&&kind==='industry')return prose(key+'inds',label+' 추천 업종',d.inds,label,tab);
+  if(plan&&kind==='audience')return prose(key+'who',label+' 추천 대상',row,6,tab);
+  if(plan&&(/전문적|짧게|간결하게/.test(h)||kind==='intro')){
+   const v=quote?.[1]??(/전문적/.test(h)?copy[i][0]:/짧게|간결하게/.test(h)?copy[i][1]:null);
+   return prose(key+'intro',label+' 한 줄 설명',row,4,tab,v);
+  }
+  if(group==='addons'&&kind==='intro')return prose(key+'intro',label+' 설명',row,1,tab);
+  fail('수정할 항목과 값을 적어 주세요. 예시 버튼을 누르면 입력 방법을 볼 수 있어요.');
+ }
+ const tell=(...nodes)=>{reply.hidden=false;reply.replaceChildren(...nodes)};
+ function problem(message,index){
+  const edit=el('button',{type:'button',text:'입력한 줄 수정',onclick:()=>{
+   const lines=box.value.split('\n');
+   let start=0,remaining=index;
+   for(const line of lines){
+    if(line.trim()&&remaining--===0){box.focus();box.setSelectionRange(start,start+line.length);break}
+    start+=line.length+1;
+   }
+  }});
+  tell(el('p',{text:message}),edit);
+  reply.scrollIntoView({block:'nearest'});
+ }
+ const snapshot=()=>JSON.stringify(data);
+ // Index editable copy only. Never index credentials, free-form HTML, or CRM records.
+ function lookup(term){
+  const needle=normalize(term),hits=[];
+  if(needle.length<2)return tell('찾을 문구를 두 글자 이상 적어 주세요.');
+  const add=(target,current,cmd=target)=>{
+   const value=toEdit(current);
+   if(normalize(target+' '+value).includes(needle))hits.push({target,value,cmd});
+  };
+  data.plans.forEach(p=>{
+   const name=p[1];
+   add(name+' 설명',p[4]);add(name+' 추천 대상',p[6]);add(name+' 추천 업종',data.inds[name]||'');
+   add(name+' 가격',p[2]+p[3]);add(name+' 제작 기간',data.days[name]||'');
+  });
+  data.addons.forEach(a=>{add(toEdit(a[0])+' 설명',a[1]);add(toEdit(a[0])+' 가격',a[2])});
+  data.care.forEach(c=>add(toEdit(c[0])+' 월 요금',c[1]));
+  data.qa.forEach(([q,a],i)=>{
+   const name='FAQ '+(i+1)+'번';
+   add(name+' 질문',q);add(name+' 답변 · '+toEdit(q),a,name+' 답변');
+  });
+  data.policy.forEach((x,i)=>add('안내 문구 '+(i+1)+'번',x));
+  data.works.forEach((w,i)=>['이름','업종','주요 기능'].forEach((k,j)=>add('포트폴리오 '+(i+1)+'번 '+k,w[[3,1,4][j]])));
+  if(!hits.length)return tell('편집 가능한 내용에서 찾지 못했어요. 더 짧은 검색어로 시도해 주세요.');
+  const results=hits.map(({target,value,cmd})=>{
+   const use=el('button',{type:'button',text:'이 항목 수정',onclick:()=>{
+    const numeric=/(가격|요금|기간)$/.test(cmd);
+    const part=numeric?value.replace(/~$/,''):value;
+    const prefix=cmd+' '+(numeric?'':'“');
+    fill(prefix+part+(numeric?'':'”'));
+    box.setSelectionRange(prefix.length,prefix.length+part.length);
+    box.scrollIntoView({block:'center'});
+   }});
+   return el('div',{class:'oa-match'},el('strong',{text:target}),el('p',{text:value}),use);
+  });
+  tell('검색 결과 '+hits.length+'건',...results);
+ }
+
+ const reset=()=>{historyEntry=null;undo.hidden=true;reply.hidden=true;reply.replaceChildren();box.value=''};
+ const fill=value=>{box.value=value;reply.hidden=true;box.focus()};
+ for(const button of $('#oaExamples').children)button.onclick=()=>fill(button.dataset.example);
+ for(const example of ['추가 페이지 가격을 15,000원으로','베이직 월 요금 12,000원','비즈니스 설명을 “브랜드와 고객을 연결합니다”로 변경','FAQ 1번 답변을 “사진이 없어도 상담할 수 있어요.”로 변경','FAQ 추가 방문 상담도 가능한가요? | 방문 전 문자로 일정을 확인해 주세요.','포트폴리오 1번 이름을 “솔빛 카페”로 변경','안내 문구 1번 보여줘']){
+  $('#oaMore').append(el('button',{type:'button',text:example,onclick:()=>fill(example)}));
+ }
+ box.oninput=()=>{reply.hidden=true;reply.replaceChildren()};
+ box.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('#oaAsk').requestSubmit()}};
+ undo.onclick=()=>{
+  if(!historyEntry)return;
+  if(snapshot()!==historyEntry.after)return tell('직접 편집한 내용이 있어요. 이후 수정 사항을 보호하기 위해 취소하지 않았어요.');
+  data=historyEntry.before;render();dirty();reset();tell('직전 요청을 취소했어요. 그 전에 편집한 내용은 유지했어요.');
+ };
+ $('#oaAsk').onsubmit=e=>{
+  e.preventDefault();
+  if(!data)return;
+  const request=box.value.trim(),rows=request.split(/\n/).map(x=>x.trim()).filter(Boolean);
+  if(!rows.length||rows.length>8)return tell('한 번에 1~8줄까지 요청할 수 있어요.');
+  const search=request.match(/^(?:검색|찾기)\s*[:：]?\s*(.+)$/i)||request.match(/^(.+?)\s*(?:문구를? )?찾아줘$/);
+  if(rows.length===1&&search)return lookup(search[1].replace(/^FAQ\s+/i,''));
+  const before=snapshot(),draft=clone(data),list=[];
+  for(const line of rows){
+   try{
+    const item=parse(line,draft);
+    if(list.some(other=>other.key===item.key))fail('같은 항목은 한 번만 적어 주세요.');
+    if(rows.length>1&&item.after==null)fail('변경할 값이 빠졌어요.');
+    list.push(item);
+   }catch(error){return problem((rows.length>1?(list.length+1)+'번째 줄 · ':'')+error.message,list.length)}
+  }
+  if(list[0].after==null){
+   const a=list[0];
+   return tell(el('strong',{text:a.label}),a.before,el('p',{text:'조회만 했어요. 문구 변경은 새 내용을 따옴표로 감싸 주세요.'}));
+  }
+  const checks=list.map(item=>el('input',{type:'checkbox',checked:true,'aria-label':item.label+' 적용'}));
+  const accept=el('button',{type:'button',class:'oa-accept',text:'편집기에 적용',onclick:()=>{
+   if(snapshot()!==before||box.value.trim()!==request)return tell('편집 내용이 달라졌어요. 변경안 보기를 다시 눌러 주세요.');
+   const chosen=rows.filter((_,i)=>checks[i].checked);
+   if(!chosen.length)return;
+   const next=clone(data);
+   let applied;
+   try { applied=chosen.map(line=>parse(line,next)); }
+   catch {return tell('선택한 항목이 서로 연결되어 있어요. 한 건씩 다시 검토해 주세요.')}
+   historyEntry={before:data,after:JSON.stringify(next)};
+   data=next;tab=applied[0].tab;render();dirty();
+   box.value=rows.filter((_,i)=>!checks[i].checked).join('\n');undo.hidden=false;
+   tell(applied.length+'건을 편집기에 적용했어요.'+(box.value?' 선택하지 않은 요청은 입력란에 남겼어요.':'')+' 하단 저장하기에서 최종 확인하면 공개 사이트에 반영돼요.');
+   undo.focus({preventScroll:true});
+  }});
+  function count(){
+   const n=checks.filter(c=>c.checked).length;
+   accept.disabled=!n;
+   accept.textContent=n?'선택 '+n+'건 적용':'항목을 선택해 주세요';
+  }
+  checks.forEach(c=>c.onchange=count);count();
+  tell(el('p',{text:'변경안 '+list.length+'건 · 아직 저장되지 않았어요.'}),
+   ...list.flatMap((a,i)=>[el('label',{class:'oa-pick'},checks[i],a.label),el('del',{text:'현재  '+a.before}),el('ins',{text:'변경  '+a.after})]),
+   el('div',{class:'oa-actions'},el('button',{type:'button',text:'취소',onclick:()=>{reply.hidden=true;reply.replaceChildren();box.focus()}}),accept));
+  reply.scrollIntoView({block:'nearest'});
+ };
+ return reset;
+})();
+
 // ── 연결
 $('#loginForm').addEventListener('submit', login);
 $('#logout').addEventListener('click', () => { if ((changes().length || (window.OA_CRM && OA_CRM.dirty())) && !confirm('저장하지 않은 내용이 있어요. 로그아웃할까요?')) return; localStorage.removeItem('oaToken'); sessionStorage.removeItem('oaToken'); location.reload(); });
 $('#saveBtn').addEventListener('click', confirmSave);
-$('#resetBtn').addEventListener('click', () => { if (confirm('저장하지 않은 수정을 모두 되돌릴까요?')) { data = clone(saved); render(); dirty(); } });
+$('#resetBtn').addEventListener('click', () => { if (confirm('저장하지 않은 수정을 모두 되돌릴까요?')) { data = clone(saved); assistantReset(); render(); dirty(); } });
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => { tab = b.dataset.tab; render(); });
 addEventListener('beforeunload', (e) => { if (data && changes().length) { e.preventDefault(); e.returnValue = ''; } });
 if (token) { $('#remember').checked = !!localStorage.getItem('oaToken'); login(); }

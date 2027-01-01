@@ -55,8 +55,8 @@
 <section class="sec"><div class="wrap two top"><div class="calc">
  <div class="row2"><div class="f"><label for="qF">Origin</label><select id="qF"><option value="0">Incheon Hub</option><option value="1">Pyeongtaek Megahub</option><option value="2">Daejeon Hub</option><option value="3">Daegu Hub</option><option value="4">Busan Port Hub</option><option value="5">Gwangju Hub</option></select></div><div class="f"><label for="qT">Arrival</label><select id="qT"><option value="0">Incheon Hub</option><option value="1">Pyeongtaek Megahub</option><option value="2">Daejeon Hub</option><option value="3">Daegu Hub</option><option value="4">Busan Port Hub</option><option value="5">Gwangju Hub</option></select></div></div>
  <fieldset class="f"><legend>Type</legend><div class="seg" id="qK"><button type="button" data-v="box" aria-pressed="true">Box</button><button type="button" data-v="plt" aria-pressed="false">Pallet</button></div></fieldset>
- <div class="row2"><div class="f"><label for="qW">Weight (kg)</label><input id="qW" type="number" min="1" max="1000" value="12" inputmode="decimal"></div><div class="f"><label for="qN">Quantity</label><input id="qN" type="number" min="1" max="500" value="10" inputmode="numeric"></div></div>
- <div class="f"><span class="l">Size (cm) length × width × height</span><div class="dim"><input id="d1" type="number" value="40" min="1" aria-label="Length"><input id="d2" type="number" value="30" min="1" aria-label="Width"><input id="d3" type="number" value="30" min="1" aria-label="Height"></div></div>
+ <div class="row2"><div class="f"><label for="qW">Weight (kg)</label><input id="qW" type="number" step="any" min="1" max="1000" value="12" inputmode="decimal"></div><div class="f"><label for="qN">Quantity</label><input id="qN" type="number" min="1" max="500" value="10" inputmode="numeric"></div></div>
+ <div class="f"><span class="l">Size (cm) length × width × height</span><div class="dim"><input id="d1" type="number" step="any" value="40" min="1" aria-label="Length"><input id="d2" type="number" step="any" value="30" min="1" aria-label="Width"><input id="d3" type="number" step="any" value="30" min="1" aria-label="Height"></div></div>
  <label class="agree"><input type="checkbox" id="qX"> Fragile (+10%)</label></div>
  <div class="res" aria-live="polite" id="qR"></div></div></section>
 </main>
@@ -69,12 +69,23 @@
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="din"><b id="dlg-t">About this sample</b><p id="dlg-p"></p><button class="btn b-ink" type="button" data-x>OK</button></div></div>
 
 <script src="assets/app.en.js?v=20261225"></script>
-<script>const HB=[["ICN", "Incheon Hub", 150, 150], ["PYT", "Pyeongtaek Megahub", 175, 230], ["DJN", "Daejeon Hub", 265, 330], ["DGU", "Daegu Hub", 400, 380], ["BSN", "Busan Port Hub", 470, 470], ["GWJ", "Gwangju Hub", 195, 470]];let kind='box';$('#qT').selectedIndex=4;
+<script>const HB=[["ICN", "Incheon Hub"], ["PYT", "Pyeongtaek Megahub"], ["DJN", "Daejeon Hub"], ["DGU", "Daegu Hub"], ["BSN", "Busan Port Hub"], ["GWJ", "Gwangju Hub"]];/* 노선도의 간선을 따라 이은 거리(예시) */const KM=[[15,70,160,290,390,290],[70,15,90,220,320,220],[160,90,15,130,230,160],[290,220,130,15,100,290],[390,320,230,100,15,240],[290,220,160,290,240,15]];let kind='box';$('#qT').selectedIndex=4;
 $('#qK').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;kind=b.dataset.v;$$('#qK button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(kind==='plt'){$('#d1').value=110;$('#d2').value=110;$('#d3').value=120;$('#qW').value=300;$('#qN').value=2}else{$('#d1').value=40;$('#d2').value=30;$('#d3').value=30;$('#qW').value=12;$('#qN').value=10}q()});
-function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=Math.round(Math.hypot(a[2]-b[2],a[3]-b[3])*1.15)+15;const n=Math.max(1,+$('#qN').value||1),w=Math.max(.1,+$('#qW').value||0);
- const vol=(+$('#d1').value||0)*(+$('#d2').value||0)*(+$('#d3').value||0)/6000;const cw=Math.max(w,vol);let unit;
+function q(){const a=HB[$('#qF').value],b=HB[$('#qT').value];const km=KM[$('#qF').value][$('#qT').value];const n=$('#qN').valueAsNumber,w=$('#qW').valueAsNumber;
+ const dims=['#d1','#d2','#d3'].map(id=>$(id));
+ const fields=[$('#qN'),$('#qW'),...dims];
+ const invalid=fields.filter(el=>!Number.isFinite(el.valueAsNumber)||!el.validity.valid);
+ fields.forEach(el=>el.setAttribute('aria-invalid',String(invalid.includes(el))));
+ const messages=["Enter a whole quantity from 1 to 500.","Enter a weight from 1 to 1000 kg.","Each dimension must be at least 1 cm.","Values are too large to calculate."];
+ if(invalid.length){
+   $('#qR').textContent=messages[Math.min(2,fields.indexOf(invalid[0]))];
+   return;
+ }
+ const vol=dims.reduce((v,el)=>v*el.valueAsNumber,1)/6000;
+ const cw=Math.max(w,vol);let unit;
  if(kind==='box')unit=cw<=5?3200:cw<=10?4300:cw<=20?6200:cw<=30?8900:8900+Math.ceil((cw-30)/10)*2500;else unit=45000+cw*25;
  const dist=1+km/600;let tot=unit*n*dist;if(n>=50)tot*=.88;if($('#qX').checked)tot*=1.1;
+ if(!Number.isSafeInteger(Math.round(tot))){$('#qR').textContent=messages[3];return;}
  $('#qR').innerHTML=`<p class="eye mono">ESTIMATE</p><div class="rt mono">${a[0]} <i></i> ${b[0]}</div><dl><div><dt>Est. distance</dt><dd>${km} km</dd></div><div><dt>Volumetric weight</dt><dd>${vol.toFixed(1)} kg</dd></div><div><dt>Billable weight</dt><dd>${cw.toFixed(1)} kg ${vol>w?'(by volume)':'(by actual)'}</dd></div><div><dt>Per item</dt><dd>₩${won(Math.round(tot/n/10)*10)}</dd></div></dl><b class="price">₩${won(Math.round(tot/100)*100)}</b><p class="note">${n>=50?'12% off for 50+ items · ':''}${a[0]===b[0]?'Same hub area · ':''}Est. arrival: next day (sample)</p><a class="btn b-ac" href="contact.en.html">Ask about a contract on these terms →</a>`}
 ['#qF','#qT','#qW','#qN','#d1','#d2','#d3','#qX'].forEach(s=>$(s).addEventListener('input',q));q();</script>
 <script src="../vendor/mobile.js?v=20261217"></script>
