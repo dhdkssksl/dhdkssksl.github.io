@@ -167,7 +167,7 @@ header.on{border-color:var(--line)}
 .wl article{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:30px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);transition:background .3s,color .3s}
 .wl article:hover{background:#221f1b;border-color:rgba(255,100,45,.55)}
 .wl .k{font-size:15px;font-weight:800;color:var(--or);padding-top:4px}
-.wl h3{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.wl :is(h2,h3){font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
 .wl p{color:var(--mut);margin-top:10px;font-size:15px;line-height:1.75;transition:color .3s}
 /* worries: chat grid */
 .chat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -316,7 +316,7 @@ footer .cp{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ma
  .pr .k{font-size:44px}.pr h3{margin-top:16px;font-size:20px}
  .tl h3{margin-top:18px}
  .plans-hint{display:flex}
- .wl h3{font-size:19px}
+ .wl :is(h2,h3){font-size:19px}
  .why .st h2,.ct .lp h2,
  .why .st h1,.ct .lp h1{font-size:clamp(28px,8vw,34px)}
  .ch{padding:18px}.ch .q,.ch .a span{font-size:14px}
