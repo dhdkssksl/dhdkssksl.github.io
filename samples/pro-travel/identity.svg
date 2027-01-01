@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#007f89"><path d="M62 6Q76 40 49 75Q75 66 96 68Q96 28 62 6M25 82 94 73 79 92H33Z"/><path id="wind" d="M3 43C15 20 46 44 60 18C55 50 19 33 3 43Z"/><use href="#wind" y="16" transform="scale(.91 1)"/><use href="#wind" y="32" transform="scale(.72 1)"/></svg>
