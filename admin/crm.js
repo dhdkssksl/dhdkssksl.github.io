@@ -11,7 +11,7 @@ const ITER = 600000, MINLEN = 10, IDLE_MS = 15 * 60 * 1000;
 const AAD = new TextEncoder().encode('oannani-crm/v1');
 const CS = ['신규', '상담 중', '견적 발송', '계약', '보류', '종료'], CS_ACTIVE = CS.slice(0, 3);
 const PS = ['계약', '제작 중', '검수 중', '고객 검수', '납품 완료', '유지보수', '중단'], PS_ACTIVE = PS.slice(0, 4);
-const PLANS = ['미정', 'STARTER', 'BUSINESS', 'PROFESSIONAL', 'E-COMMERCE', 'ENTERPRISE'];
+const PLANS = ['미정', 'LITE', 'STARTER', 'BUSINESS', 'PROFESSIONAL', 'E-COMMERCE', 'ENTERPRISE'];
 const CHANNELS = ['문자', '전화', '소개', '홈페이지', '기타'];
 const PAYS = [['계약금 50%', 0.5], ['잔금 50%', 0.5]]; // 전 플랜 공통
 

@@ -110,7 +110,7 @@ header.on{border-color:var(--line)}
 .tl ul{list-style:none;margin-top:14px;display:grid;gap:6px;font-size:14.5px;color:var(--mut)}
 .tl li::before{content:"— ";color:var(--mut2)}
 /* price */
-.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .plan{display:flex;flex-direction:column;padding:26px 22px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);position:relative;transition:transform .3s,box-shadow .3s}
 .plan:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
 .plan .no{font-size:12px;font-weight:800;color:var(--mut2)}

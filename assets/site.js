@@ -14,7 +14,7 @@ matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)setMe
 const ck=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 
 const samples=(window.oaGroups||[]).flatMap(([plan,,,items])=>items.map(([key,industry,name])=>[key,plan,name,industry]));
-const tk=[OA.plans[0][2]+'원부터 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
+const tk=['템플릿 홈페이지 '+OA.plans[5][2]+'원',OA.plans[0][2]+'원부터 맞춤 제작','모바일 반응형 기본','네이버 · 구글 검색 등록 지원','수정 범위 사전 확정','랜딩페이지','기업 홈페이지','쇼핑몰'];
 if($('#tick'))$('#tick').innerHTML=[...tk,...tk,...tk,...tk].map(x=>`<span>${x}</span><i></i>`).join('');
 
 /* portfolio */
@@ -73,34 +73,38 @@ $('#workl').insertAdjacentHTML('beforeend',`<article class="wk wk-all rv"><a hre
 const steps=[
  ['상담 및 자료 전달',['주요 서비스와 고객층 확인','참고 사이트와 원하는 분위기 공유','필요한 자료와 기능 범위 안내']],
  ['키워드 · 구조 기획',['고객이 검색할 핵심 키워드 선정','페이지 · 정보 구조 기획','문의 전환 동선 설계']],
- ['디자인 · 개발',['PC · 태블릿 · 모바일 반응형','기본 수정 2~4회 · 쇼핑몰과 맞춤 개발은 협의','플랜별 예상 기간 3~30영업일']],
+ ['디자인 · 개발',['PC · 태블릿 · 모바일 반응형','기본 수정 1~4회 · 쇼핑몰과 맞춤 개발은 협의','플랜별 예상 기간 1~30영업일']],
  ['검색엔진 등록',['네이버 · 구글 검색 도구 등록 지원','제목 · 설명 · 메타 정보 설정','사이트맵과 노출 상태 확인']]
 ];
 if($('#steps'))$('#steps').innerHTML=steps.map(([t,l],i)=>`<article class="rv"><div class="dot">${i+1}</div><h3>${t}</h3>${ck(l)}</article>`).join('');
 
 const plans=OA.plans;
+// LITE는 공유된 견적 링크(plan=1~5)가 바뀌지 않도록 목록 끝에 두고, 화면에서만 맨 앞에 보여줍니다.
+const LITE=5, planOrder=[LITE,0,1,2,3,4];
 const includedIn=(i,k)=>k>0 && i<4 && i>=(k<=3?1:2);
-const optionFee=(i,k)=>i===4 && k>0?'협의':includedIn(i,k)?'기본 포함':OA.addons[k][2];
+const optionFee=(i,k)=>i===LITE?'STARTER부터':i===4 && k>0?'협의':includedIn(i,k)?'기본 포함':OA.addons[k][2];
 
 const days=OA.days;
 const inds=OA.inds;
-if($('#plans'))$('#plans').innerHTML=plans.map(([no,n,a,u,d,f,w,c,sp])=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">${no}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p><div class="quickFacts"><b>${["1페이지","최대 5페이지","최대 10페이지","페이지 수 협의","페이지 수 협의"][Number(no)-1]}</b> · ${days[n]}<br>${f[f.length-1]}</div>${ck(f.slice(Number(no)<4?1:0,-1))}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>오픈 후</b>30일 무상 지원</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="${document.getElementById('estimate')?'#quoteStart':'pricing.html?plan='+no+'#quoteStart'}" data-quote="${no}" aria-label="${n} 내 견적 계산하기">내 견적 계산하기</a>${sp?`<a class="smp" href="${sp}">샘플 사이트 보기</a>`:''}</article>`).join('');
+if($('#plans'))$('#plans').innerHTML=planOrder.map(i=>plans[i]).map(([no,n,a,u,d,f,w,c,sp],pos)=>`<article class="plan ${c} rv">${c==='hot'?'<span class="tag">기업·매장 추천</span>':''}<span class="no">0${pos+1}</span><h3>${n}</h3><p class="amt">${a}<small>${u}</small></p><p class="ds">${d}</p><div class="quickFacts"><b>${["1페이지","최대 5페이지","최대 10페이지","페이지 수 협의","페이지 수 협의","1페이지"][Number(no)-1]}</b> · ${days[n]}<br>${f[f.length-1]}</div>${ck(f.slice(Number(no)<4?1:0,-1))}<p class="for"><b>추천 업종</b>${inds[n]}</p><div class="meta"><span><b>오픈 후</b>30일 무상 지원</span><span><b>도메인 · 호스팅</b>별도</span></div><a class="btn ${c==='hot'?'b-or':'b-ln'}" href="${document.getElementById('estimate')?'#quoteStart':'pricing.html?plan='+no+'#quoteStart'}" data-quote="${no}" aria-label="${n} 내 견적 계산하기">내 견적 계산하기</a>${sp?`<a class="smp" href="${sp}">${n==='LITE'?'템플릿 15종 보기':'샘플 사이트 보기'}</a>`:''}</article>`).join('');
 /* comparison table */
-const cmpRows=[["시작 가격",plans.map(p=>/\d/.test(p[2])?Number(p[2].replace(/\D/g,""))/10000+"만원~":p[2])],["추천 대상",["간단한 홍보","기업 · 매장","전문 · 성장 기업","온라인 판매","대규모 · 맞춤 개발"]],["페이지 수",["1페이지","최대 5페이지","최대 10페이지","협의","협의"]],["모바일 반응형",[1,1,1,1,1]],["검색 등록 지원",[1,1,1,1,1]],["문의 양식",["문의 버튼",1,1,1,1]],["지도 연동",[0,1,1,"선택",1]],["로고 · 컬러 가이드",[1,1,1,1,1]],["관리자 페이지",[1,1,1,1,1]],["QR코드 제작",[1,1,1,1,1]],...OA.addons.slice(1).map(([label],k)=>[k===1?'다국어 지원 (4개 국어)':label,plans.map((_,i)=>optionFee(i,k+1))]),["게시판",["—","—",1,1,"협의"]],["방문자 분석",["—","—",1,1,"협의"]],["상품·재고 관리",["—","—","—",1,"협의"]],["장바구니·주문·결제",["—","—","—",1,"협의"]],["예상 제작 기간",plans.map(p=>days[p[1]])],["기본 수정",["2회","3회","4회","협의","협의"]],["오픈 후 무상 지원",["30일","30일","30일","30일","30일"]],["도메인 · 호스팅",["별도","별도","별도","별도","별도"]]];
+const cmpRows=[["시작 가격",plans.map(p=>/\d/.test(p[2])?Number(p[2].replace(/\D/g,""))/10000+"만원~":p[2])],["추천 대상",["간단한 홍보","기업 · 매장","전문 · 성장 기업","온라인 판매","대규모 · 맞춤 개발","빠른 시작"]],["페이지 수",["1페이지","최대 5페이지","최대 10페이지","협의","협의","1페이지"]],["디자인",["맞춤형","맞춤형","맞춤형","맞춤형","맞춤형","템플릿 선택"]],["기본 애니메이션",[1,1,1,1,1,"—"]],["모바일 반응형",[1,1,1,1,1,1]],["검색 등록 지원",[1,1,1,1,1,1]],["문의 양식",["문의 버튼",1,1,1,1,"문의 버튼"]],["지도 연동",[0,1,1,"선택",1,"지도 링크"]],["로고 · 컬러 가이드",[1,1,1,1,1,"—"]],["관리자 페이지",[1,1,1,1,1,"—"]],["QR코드 제작",[1,1,1,1,1,"—"]],...OA.addons.slice(1).map(([label],k)=>[k===1?'다국어 지원 (4개 국어)':label,plans.map((_,i)=>optionFee(i,k+1))]),["게시판",["—","—",1,1,"협의","—"]],["방문자 분석",["—","—",1,1,"협의","—"]],["상품·재고 관리",["—","—","—",1,"협의","—"]],["장바구니·주문·결제",["—","—","—",1,"협의","—"]],["예상 제작 기간",plans.map(p=>days[p[1]])],["기본 수정",["2회","3회","4회","협의","협의","1회"]],["오픈 후 무상 지원",["30일","30일","30일","30일","30일","30일"]],["도메인 · 호스팅",["별도","별도","별도","별도","별도","별도"]]];
 const cell=v=>v===1?'<td class="y">✓</td>':v===0?'<td class="n">추가 가능</td>':`<td>${v}</td>`;
-if($('#cmp'))$('#cmp').innerHTML=`<table><caption style="position:absolute;left:-9999px">플랜별 비교표</caption><thead><tr><th scope="col">항목</th>${plans.map(p=>`<th scope="col"${p[7]==='hot'?' class="hot"':''}>${p[1]}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([k,v])=>`<tr><th scope="row">${k}</th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
+if($('#cmp'))$('#cmp').innerHTML=`<table><caption style="position:absolute;left:-9999px">플랜별 비교표</caption><thead><tr><th scope="col">항목</th>${planOrder.map(i=>plans[i]).map(p=>`<th scope="col"${p[7]==='hot'?' class="hot"':''}>${p[1]}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([k,v])=>`<tr><th scope="row">${k}</th>${planOrder.map(i=>cell(v[i])).join('')}</tr>`).join('')}</tbody></table>`;
 const cb=$('#cmpbtn'),cm=$('#cmp');if(cb)cb.addEventListener('click',()=>{const o=cm.hidden;cm.hidden=!o;cb.setAttribute('aria-expanded',o);cb.textContent=o?'비교표 접기 ↑':'전체 플랜 비교표 보기 ↓';});
 const addons=OA.addons;
 if($('#opts'))$('#opts').innerHTML=addons.map(([a,s,b],k)=>`<div><span style="margin:0;color:var(--ink);font-size:14.5px">${a}<span>${s}${k===0?'':k<=3?' · BUSINESS부터 포함':' · PROFESSIONAL부터 포함'}</span></span><b>${b}</b></div>`).join('');
 if($('#care'))$('#care').innerHTML=OA.care.map(([t,p,l])=>`<div><p class="t">${t}<span>${p}</span></p>${ck(l)}</div>`).join('');
 if($('#policy'))$('#policy').innerHTML=OA.policy.map(x=>`<li>${x}</li>`).join('');
 
+const planAt=()=>{const v=goal.selectedOptions[0]?.getAttribute('value');return v===null?goal.selectedIndex:Number(v)}, setPlan=i=>{goal.value=String(i);if(goal.selectedIndex<0)goal.selectedIndex=i};
 const goal=$('#goal'), money=n=>n.toLocaleString('ko-KR')+'원', asNum=v=>Number(v.replace(/\D/g,'')), formPlan=$('#f-opt');
 let estimateNote='',attachedNote='';
 let pages=0;
 const selectedExtras=new Set();
 // Only public plan and option numbers travel with the quote. Recompute on arrival.
 function quoteText(i,count,options){
+ if(i===LITE){count=0;options=[]}
  const [,name,fee]=plans[i],base=asNum(fee);
  const labels=count?['추가 페이지 '+count+'개']:[];
  let total=base+count*asNum(addons[0][2]),unknown=false;
@@ -108,10 +112,10 @@ function quoteText(i,count,options){
   const fee=optionFee(i,k);labels.push(addons[k][0]);total+=asNum(fee);
   if(fee==='별도 견적')unknown=true;
  }
- return name+' · 로고·관리자 페이지 포함 · '+(labels.join(', ')||'기본 구성')+' · 예상 '+(base?money(total)+'~':'별도 견적')+(unknown?' (별도 견적 항목 제외)':'');
+ return name+(i===LITE?' · 템플릿 제작 · ':' · 로고·관리자 페이지 포함 · ')+(labels.join(', ')||'기본 구성')+' · 예상 '+(base?money(total)+'~':'별도 견적')+(unknown?' (별도 견적 항목 제외)':'');
 }
 function calculate(){
- const i=goal.selectedIndex, [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))]:[addons[el.value][0],addons[el.value][1],optionFee(i,Number(el.value))]);
+ const i=planAt(), [,name,fee]=plans[i],base=asNum(fee), chosen=[...$('#extraList').querySelectorAll('input:checked')].map(el=>el.value==='0'?['추가 페이지 '+pages+'개','',money(pages*asNum(addons[0][2]))]:[addons[el.value][0],addons[el.value][1],optionFee(i,Number(el.value))]);
  const extra=chosen.reduce((sum,item)=>sum+asNum(item[2]),0),total=base+extra,unknown=chosen.some(item=>item[2]==='별도 견적');
  const line=(l,r)=>`<div class="billrow">${l}<b>${r}</b></div>`;
  const half=Math.round(total/2);
@@ -119,13 +123,13 @@ function calculate(){
  const amount=base?money(total)+'~':'별도 견적';
  $('#miniBill').innerHTML=base?'<span>견적 내역 ↓</span><b>'+amount+(unknown?' + 별도 비용':'')+'</b>':'';
  $('#summaryBill').innerHTML=line(name,base?money(base)+'~':'별도 견적') + chosen.map(item=>line(item[0],item[2])).join('')+`<p>${unknown?'별도 견적 항목 제외 · ':''}예상 총액</p><strong>${amount}</strong>`+(base?'<p>계좌이체 · 예상 분할 금액</p>'+split:'<p>상담 후 금액과 일정을 확정해요. 계약 시 50%, 최종 검수 후 공개 전 50%입니다.</p>')+line('기본 제작 기간',days[name]);
- const allowance=[1,5,10][i];
+ const allowance=[1,5,10,0,0,1][i];
  const pageScope=allowance?'최대 '+(allowance+pages)+'페이지':'기본 수량 협의';
  $('#summaryBill').insertAdjacentHTML('beforeend',line('제작 범위',pageScope)+line('제작 중 수정',plans[i][5].at(-1).replace('기본 수정 ','')));
  const info=$('#scopeOptions');
  if(info){
   const included=addons.slice(1).filter((_,k)=>includedIn(i,k+1)).map(a=>a[0]);
-  const hints=[i===4?'맞춤 개발은 페이지 수와 기능별 비용을 상담 후 정해요.':included.length?'추가 제작비 없이 선택 가능 · '+included.join(', ')+'.':'추가 기능은 위 옵션에서 선택하면 제작비에 반영돼요.'];
+  const hints=[i===LITE?'템플릿의 배치를 그대로 쓰고 상호, 색상, 문구, 사진, 가격표를 바꿔요. 로고 제작, 관리자 페이지, QR코드와 추가 기능은 STARTER부터 선택할 수 있어요.':i===4?'맞춤 개발은 페이지 수와 기능별 비용을 상담 후 정해요.':included.length?'추가 제작비 없이 선택 가능 · '+included.join(', ')+'.':'추가 기능은 위 옵션에서 선택하면 제작비에 반영돼요.'];
   if(selectedExtras.has(2))hints.push('한국어·영어·일본어·중국어 전환을 지원해요. 번역과 감수 범위는 상담 시 정해요.');
   if(selectedExtras.has(3))hints.push('예약 가능 시간과 확정 방식, 알림 발송 비용을 확인해 주세요.');
   if(selectedExtras.has(4))hints.push('회원 등급과 접근 권한, 개인정보 보관 범위를 정해 주세요.');
@@ -155,7 +159,7 @@ function calculate(){
    const note=document.createElement('p'),change=document.createElement('button');
    note.textContent=plans[j][1]+' 기본 '+limits[j]+'페이지까지 · '+(count?'추가 '+count+'개 포함 · ':'')+money(cost)+'~. '+(cost===total?'현재 견적과 같은 가격이에요.':money(total-cost)+' 절약할 수 있어요.');
    change.type='button';change.className='btn b-ln';change.textContent=plans[j][1]+'로 변경';
-   change.onclick=()=>{pages=count;goal.selectedIndex=j;recommend();goal.focus()};
+   change.onclick=()=>{pages=count;setPlan(j);recommend();goal.focus()};
    tip.append(note,change);tip.hidden=false;
   }
  }
@@ -169,9 +173,12 @@ $('#quotePrint').onclick=()=>{
  document.body.append(paper);try{window.print()}finally{paper.remove()}
 };
 function recommend(){
- const i=goal.selectedIndex, [,name,, ,desc]=plans[i];
+ const i=planAt(), [,name,, ,desc]=plans[i];
+ if(i===LITE){pages=0;selectedExtras.clear()}
  $('#suggest').innerHTML=`<b style="color:var(--or)">${name} 추천</b><p>${desc}</p>`;
- $('#extras').hidden=false;
+ $('#extras').hidden=i===LITE;
+ if($('#common'))$('#common').textContent=i===LITE?'LITE 기본 구성 · 반응형 디자인, 브랜드 색상, 문구·사진 교체, 문의 버튼, 기본 SEO 설정, 수정 1회':'STARTER부터 공통 · 반응형 디자인, 기본 애니메이션, 검색 최적화, 로고·컬러 가이드, 관리자 페이지, QR코드 제작';
+ if($('#scopeBase'))$('#scopeBase').textContent=i===LITE?'가지고 계신 로고가 있으면 넣어 드리고, 없으면 상호를 글자로 표시해요. 로고 제작과 관리자 페이지는 포함되지 않아요.':'로고와 관리자 페이지를 포함해요. 직접 바꿀 메뉴와 관리 권한, 로고 시안 수는 계약 전에 정해요.';
  $('#extraList').innerHTML=addons.map(([title,,price],k)=>{
  price=optionFee(i,k);
  const checked=(k===0?pages>0:selectedExtras.has(k));
@@ -205,15 +212,15 @@ if ($('#rateGrid')) {
   if(!Number.isInteger(plan)||!plans[plan-1]||!Number.isSafeInteger(count)||count<0||
     !Number.isSafeInteger(count*asNum(addons[0][2])+10000000)||
     options.some(k=>!Number.isInteger(k)||k<1||!addons[k]))return;
-  goal.selectedIndex=plan-1; pages=count; selectedExtras.clear();
+  setPlan(plan-1); pages=count; selectedExtras.clear();
   options.forEach(k=>selectedExtras.add(k));recommend();
  };
  if(new URLSearchParams(location.search).has('pages')) restore(location.search);
  $('#rateGrid').addEventListener('loadquote',e=>restore(e.detail));
 }
-$('#clearQuote').onclick=()=>{pages=0;selectedExtras.clear();goal.selectedIndex=0;recommend()};
-document.querySelectorAll('[data-quote]').forEach(a=>a.onclick=()=>{goal.selectedIndex=Number(a.dataset.quote)-1;recommend()});
-{const qp=Number(new URLSearchParams(location.search).get('plan'));if(Number.isInteger(qp)&&qp>=1&&qp<=plans.length)goal.selectedIndex=qp-1;}
+$('#clearQuote').onclick=()=>{pages=0;selectedExtras.clear();setPlan(0);recommend()};
+document.querySelectorAll('[data-quote]').forEach(a=>a.onclick=()=>{setPlan(Number(a.dataset.quote)-1);recommend()});
+{const qp=Number(new URLSearchParams(location.search).get('plan'));if(Number.isInteger(qp)&&qp>=1&&qp<=plans.length)setPlan(qp-1);}
 recommend();
 }
 if($('#form')){
@@ -225,7 +232,7 @@ function attach(note){
 function clearSelection(){
  const url=new URL(location.href);
  for(const key of [...url.searchParams.keys()]){
-  if(['sample','plan','extras','pages','quote','interest','need'].includes(key)||/^(need|opt)_/.test(key))url.searchParams.delete(key);
+  if(['sample','template','plan','extras','pages','quote','interest','need'].includes(key)||/^(need|opt)_/.test(key))url.searchParams.delete(key);
  }
  history.replaceState(history.state,'',url);
  try{sessionStorage.removeItem('oa-quote')}catch{}
@@ -237,7 +244,7 @@ document.addEventListener('click',e=>{
  document.querySelector('#moreFields').open=true;
  const example=a.dataset.example;
  attach(example?'참고 샘플 · '+new URL('samples/'+example+'/',document.baseURI).href:a.id==='useBill'?estimateNote:'');
- const kind=document.querySelectorAll('input[name=type]')[[1,0,0,2,3][plans.findIndex(p=>p[1]===formPlan.value)]];
+ const kind=document.querySelectorAll('input[name=type]')[[1,0,0,2,3,1][plans.findIndex(p=>p[1]===formPlan.value)]];
  if(kind)kind.checked=true;
 });
 
@@ -263,10 +270,12 @@ const perSample=refs.map(([key,plan,name])=>{
  return {extras,need,text:[name,need?'희망 '+need:'',price,new URL('samples/'+key+'/',document.baseURI).href].filter(Boolean).join(' · ')};
 });
 const sampleNote=perSample.map((row,j)=>(j?'참고 샘플 ':'기준 샘플 ')+row.text).join('\n');
+const liteNames={hair:'미용실',nail:'네일샵',skin:'피부관리 · 에스테틱',cafe:'카페',food:'음식점',bakery:'베이커리',gym:'PT · 헬스장',pilates:'필라테스 · 요가',academy:'학원 · 교습소',flower:'꽃집',pet:'반려동물 미용',clean:'청소 · 홈케어',fix:'집수리 · 설비',stay:'펜션 · 민박',car:'세차 · 자동차 관리'};
+const liteKey=params.get('template'), liteNote=Object.hasOwn(liteNames,liteKey)?'LITE 템플릿 · '+liteNames[liteKey]+' · '+new URL('lite/'+liteKey+'/',document.baseURI).href:'';
 function choosePlan(i,changed=false){
  const valid=!!plans[i];
- formPlan.selectedIndex=valid?i+1:0;
- const kind=document.querySelectorAll('input[name=type]')[valid?[1,0,0,2,3][i]:3];
+ formPlan.value=valid?plans[i][1]:formPlan.options[0].text;
+ const kind=document.querySelectorAll('input[name=type]')[valid?[1,0,0,2,3,1][i]:3];
  if(kind)kind.checked=true;
  const url=new URL(location.href);
  if(changed){
@@ -286,9 +295,9 @@ function choosePlan(i,changed=false){
    note=(valid?'선택 플랜 견적 · ':'상담 후 결정 · 이전 견적 참고 · ')+quoteText(index,hasQuote?count:0,selected);
   }
  }
- attach([hasSamples?sampleNote:'',need?'희망 '+need:'',note].filter(Boolean).join('\n'));
+ attach([valid&&i===LITE&&url.searchParams.has('template')?liteNote:'',hasSamples?sampleNote:'',need?'희망 '+need:'',note].filter(Boolean).join('\n'));
 }
-formPlan.addEventListener('change',()=>choosePlan(formPlan.selectedIndex-1,true));
+formPlan.addEventListener('change',()=>choosePlan(plans.findIndex(p=>p[1]===formPlan.value),true));
 if(params.has('interest')||refs.length||quote){
  $('#moreFields').open=true;
  const id=params.has('interest')?Number(params.get('interest'))-1:refs.length?plans.findIndex(p=>p[1]===refs[0][1]):Number(params.get('plan'))-1;
