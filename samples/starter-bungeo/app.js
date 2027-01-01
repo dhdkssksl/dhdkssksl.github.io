@@ -1,5 +1,5 @@
 /* 뻐끔: 연못, 속 고르기, 봉투, 굽기. 붕어빵 모양은 fish.js, 그림 재료는 img/ */
-import {T,load,kitchen,room,thick,CAUSTIC} from './fish.js?v=20270101b';
+import {T,load,kitchen,room,thick,CAUSTIC} from './fish.js?v=20270101c';
 const {$,$$,clamp,mix}=K,F=[['팥','알갱이가 씹히는 통팥',1000],['슈크림','바닐라 콕콕, 뜨거워요',1000],['고구마','군고구마로 만들어요',1200],['피자','치즈가 길게 늘어나요',1500],['초코','다 녹은 채로 드려요',1200],['김치','엄마들이 제일 좋아해요',1500]];
 const ease=t=>t*t*(3-2*t),far=(a,b,k,d)=>mix(a,b,1-Math.exp(-k*d));
 const gl=(c,o)=>{try{const r=new T.WebGLRenderer({canvas:c,antialias:true,...o});r.toneMapping=T.NeutralToneMapping;return r}catch{return null}};
@@ -8,7 +8,7 @@ const fit=(r,c,max=1.75)=>{const w=c.clientWidth,h=c.clientHeight;if(c._w===w&&c
 const stuff=load('img/');
 /* ── 연못 ── */
 async function pond(){const cv=$('#pond'),hero=$('.hero'),h1=$('.hero h1'),r=gl(cv,{alpha:false});if(!r){hero.classList.add('still');return}
- const X=await stuff,sc=new T.Scene(),cam=new T.OrthographicCamera(0,1,0,-1,-2000,2000),uT={value:0};sc.environment=room(r,'#c8f4ee','#5fb7b4');sc.environmentIntensity=.62;
+ const X=await stuff,sc=new T.Scene(),cam=new T.OrthographicCamera(0,1,0,-1,-2000,2000),uT={value:0};sc.environment=room(r,'#fff3dd','#d8cfae');sc.environmentIntensity=.95;
  const L=new T.DirectionalLight('#fff4de',2.7);L.position.set(-.5,.85,.95);sc.add(L);
  /* 바닥: 타일을 깐 연못. 흰 타일로 가게 이름을 새겼고, 물결에 따라 굽어 보임 */
  const tx=document.createElement('canvas'),tt=new T.CanvasTexture(tx);tt.minFilter=T.LinearFilter;tt.generateMipmaps=false;const rip=[...Array(6)].map(()=>new T.Vector3(0,0,9));let rn=0;
@@ -21,14 +21,14 @@ async function pond(){const cv=$('#pond'),hero=$('.hero'),h1=$('.hero h1'),r=gl(
    for(int i=0;i<6;i++){vec2 d=p-uP[i].xy;float r=length(d*vec2(1.,1.25)),l=uP[i].z;if(l<2.2){float k=r-l*210.,a=exp(-k*k/1500.)*(1.-l/2.2);float s=sin(k*.2)*a;o+=d/max(r,1.)*s*13.;ring+=cos(k*.2)*a;}}
    vec2 q=p+o,c=floor(q/uS),f=fract(q/uS);float id=h1(c),t=texture2D(uN,(c+.5)*uS/uR).r;t=smoothstep(.35,.65,t);
    float aa=fwidth(q.x/uS)+.02;vec2 b=min(f,1.-f);float gr=smoothstep(.035,.035+aa*1.6,min(b.x,b.y));float bev=(b.x<b.y?(f.x<.5?1.:-1.):(f.y<.5?1.:-1.))*smoothstep(.13,.04,min(b.x,b.y));
-   vec3 A=mix(vec3(.10,.50,.54),vec3(.20,.66,.67),id);A=mix(A,vec3(.34,.77,.74),step(.9,h1(c+7.)));vec3 W=mix(vec3(.80,.94,.90),vec3(.93,.99,.95),id);
-   vec3 C=mix(A,W,t)+bev*.035;C=mix(mix(vec3(.30,.66,.66),vec3(.62,.84,.82),t),C,gr);
-   float v=length((p/uR-vec2(.46,.3))*vec2(1.,.95));C*=mix(1.12,.62,smoothstep(.15,.95,v));C=mix(C,vec3(.13,.55,.60),.16+.22*smoothstep(.3,1.,p.y/uR.y));
+   vec3 A=mix(vec3(.30,.74,.76),vec3(.42,.84,.84),id);A=mix(A,vec3(.56,.91,.88),step(.9,h1(c+7.)));vec3 W=mix(vec3(.80,.94,.90),vec3(.93,.99,.95),id);
+   vec3 C=mix(A,W,t)+bev*.035;C=mix(mix(vec3(.56,.88,.87),vec3(.76,.93,.91),t),C,gr);
+   float v=length((p/uR-vec2(.46,.3))*vec2(1.,.95));C*=mix(1.05,.86,smoothstep(.15,.95,v));C=mix(C,vec3(.10,.55,.62),.03+.42*smoothstep(.3,1.,p.y/uR.y));
    float k=caustic(mod((p+o*.6)*.0115,6.2832)-250.,uT*.5);C+=vec3(.85,1.,.88)*k*.34;C+=ring*.16;C=mix(C,vec3(.62,.90,.87),.42*smoothstep(110.,20.,p.y));
    vec3 N=normalize(vec3(-g*16.,1.));C+=pow(max(dot(N,normalize(vec3(-.32,-.44,.84))),0.),42.)*.13;
    gl_FragColor=vec4(C,1.);}`}));fl.position.z=-900;fl.renderOrder=-5;sc.add(fl);
- const sh=await X.get('s.webp'),sm=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{m:{value:sh}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D m;void main(){gl_FragColor=vec4(.01,.17,.22,texture2D(m,u).r*.33);}'}),sg=new T.PlaneGeometry(254,142);
- const make=kitchen(X,innerWidth<700?6:4),N=innerWidth<700?11:20,fish=[...Array(N)].map((_,i)=>{const o=make({fill:i%6,k:[.84,1,1.14][i%3],water:uT}),s=new T.Mesh(sg,sm);s.renderOrder=-4;sc.add(s,o);return{m:o,s,x:Math.random(),y:Math.random(),a:Math.random()*6.3,v:.6+Math.random()*.5,p:Math.random()*9,z:.74+(i%5)*.13,f:i%6,o:0,e:0,yaw:null}});
+ const sh=await X.get('s.webp'),sm=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{m:{value:sh}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D m;void main(){gl_FragColor=vec4(.02,.36,.44,texture2D(m,u).r*.30);}'}),sg=new T.PlaneGeometry(254,142);
+ const make=kitchen(X,innerWidth<700?6:4),N=innerWidth<700?10:16,fish=[...Array(N)].map((_,i)=>{const o=make({fill:i%6,k:[.84,1,1.14][i%3],water:uT}),s=new T.Mesh(sg,sm);s.renderOrder=-4;sc.add(s,o);return{m:o,s,x:Math.random(),y:Math.random(),a:Math.random()*6.3,v:.6+Math.random()*.5,p:Math.random()*9,z:.74+(i%5)*.13,f:i%6,o:0,e:0,yaw:null}});
  const bg=new T.SphereGeometry(1,14,10),bm=new T.MeshPhysicalMaterial({color:'#eafffb',transparent:true,opacity:.34,roughness:.05,envMapIntensity:2.4,depthWrite:false}),bub=[];
  const word=()=>{const W=cv.clientWidth,H=cv.clientHeight,s=getComputedStyle(h1);tx.width=Math.round(W/2);tx.height=Math.round(H/2);const c=tx.getContext('2d');c.scale(.5,.5);c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';let z=parseFloat(s.fontSize);c.font=`${s.fontWeight} ${z}px ${s.fontFamily}`;const w=c.measureText(h1.textContent).width;if(w>W*.92){z*=W*.92/w;c.font=`${s.fontWeight} ${z}px ${s.fontFamily}`}c.fillText(h1.textContent,W/2,H*(W<700?.44:.5));tt.dispose();tt.needsUpdate=true};
  document.fonts.load('76px HF','뻐끔').then(()=>{word();go()});addEventListener('langchange',()=>setTimeout(()=>{word();go()},30));
@@ -41,7 +41,7 @@ async function pond(){const cv=$('#pond'),hero=$('.hero'),h1=$('.hero h1'),r=gl(
    /* 왼쪽 아래 글 자리는 비켜 감 */if(!crumb&&f.x<W*(W<700?.8:.44)&&f.y>H*(W<700?.76:.68)){ay-=.08;ax+=.02}if(f.x<70)ax+=.08;if(f.x>W-70)ax-=.08;if(f.y<110)ay+=.06;if(f.y>H-90)ay-=.06;f.a=Math.atan2(ay/.6,ax)+(K.rm?0:Math.sin(t*.6+f.p)*.006);if(!K.rm){f.x=clamp(f.x+Math.cos(f.a)*sp*q,-60,W+60);f.y=clamp(f.y+Math.sin(f.a)*.55*sp*q,40,H-20)}
    /* 방향을 바꿀 때는 몸을 실제로 돌립니다 */
    const s=f.z*u,dir=Math.cos(f.a)<0?-1:1,ty=dir>0?0:Math.PI;f.yaw=f.yaw==null?ty:far(f.yaw,ty,7,d);f.e=K.rm?(f.o?1:0):far(f.e,f.o>.35?1:0,f.o>.35?9:7,d);const e=f.e<.004?0:f.e,cy=Math.cos(f.yaw);
-   f.ph=(f.ph??f.p)+d*6.2*f.v*q*(1-e*.9);f.m.U.uS.value.set(f.ph,(K.rm?0:15)*(1-e),(K.rm?0:3.4)*(1-e));f.m.open(e,cy<0?-1:1);
+   f.ph=(f.ph??f.p)+d*6.2*f.v*q*(1-e*.9);f.m.U.uS.value.set(f.ph,(K.rm?0:15)*(1-e),(K.rm?0:3.4)*(1-e));f.m.open(e,cy<0?-1:1);/* 가끔 깜빡이고, 누르거나 모일 때는 웃음 */f.m.smile(e>.02||crumb&&Math.hypot(crumb.x-f.x,crumb.y-f.y)<190||!K.rm&&(t+f.p*1.7)%(3.4+f.v)<.15);
    f.m.position.set(f.x,-f.y,e>.02?690:-700+i*(1300/N));f.m.rotation.set(.16,f.yaw+(K.rm?0:Math.sin(f.ph+.8)*.1)*(1-e),-Math.sin(f.a)*.34*dir*(1-e*.6),'ZXY');f.m.scale.setScalar(s*(1+e*.16));
    f.s.position.set(f.x+26*s+12,-f.y-74*s-10,-880);f.s.rotation.z=-Math.sin(f.a)*.3*dir;f.s.scale.set(s*Math.max(.34,Math.abs(cy))*(cy<0?-1:1)*(1+e*.1),s,1);f.s.material.side=T.DoubleSide;
    if(!K.rm&&Math.random()<d*.16&&bub.length<40)for(let n=0;n<3;n++){const b=new T.Mesh(bg,bm);b.position.set(f.x+104*s*cy,-f.y-2*s,750);b.l=-n*.16;b.z=(2.2+Math.random()*3.6)*(.7+u*.5);b.scale.setScalar(.001);bub.push(b);sc.add(b)}});
@@ -56,8 +56,8 @@ const pic={};for(const n of['b0','b1','b2','bag','bagb'])K.load(`img/${n}.webp`)
 function bag(){const n=q.reduce((a,b)=>a+b,0),p=q.reduce((a,b,i)=>a+b*F[i][2],0)-Math.floor(n/3)*500;$$('#fl output').forEach((o,i)=>o.textContent=q[i]);$('#bn').textContent=n?q.map((v,i)=>v?`${F[i][0]} ${v}`:'').filter(Boolean).join(', '):'봉투가 비었어요';$('#bp').textContent=K.won(p);if(!pic.bag||!pic.bagb||!pic.b0||!pic.b1||!pic.b2)return;
  const cv=$('#bg');K.size(cv,2);const c=cv.getContext('2d'),s=cv.width/460;c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,460,400);c.imageSmoothingQuality='high';
  c.save();c.filter='blur('+9*s+'px)';c.fillStyle='#8a4a0866';c.beginPath();c.ellipse(238,386,150,9,0,0,7);c.fill();c.restore();
- c.translate(230,392);c.scale(1.12,1.12);c.translate(-230,-392);c.drawImage(pic.bagb,62,139,336,109.6);const L=Math.min(n,12),rows=Math.ceil(L/4);
- for(let i=0;i<L;i++){/* 봉투 안쪽은 가림 */const row=Math.floor(i/4),back=rows-1-row,cnt=Math.min(4,L-row*4),x=230+((i%4)-(cnt-1)/2)*64+(row%2)*14,y=202-back*31+((i*29)%7)*2;c.save();c.beginPath();c.rect(-20,-60,500,300);c.clip();c.translate(x,y);c.rotate(-1.57+((i*37)%9-4)*.055);c.shadowColor='#3a170088';c.shadowBlur=9*s;c.shadowOffsetX=2*s;c.shadowOffsetY=3*s;c.drawImage(pic['b'+i%3],-122,-68.3,244,136.6);c.restore()}
+ c.translate(230,392);c.scale(1.12,1.12);c.translate(-230,-392);c.drawImage(pic.bagb,62,139,336,109.6);const L=Math.min(n,8),rows=Math.ceil(L/4);
+ for(let i=0;i<L;i++){/* 봉투 안쪽은 가림 */const row=Math.floor(i/4),back=rows-1-row,cnt=Math.min(4,L-row*4),x=230+((i%4)-(cnt-1)/2)*64+(row%2)*14,y=202-back*50+((i*29)%7)*2;c.save();c.beginPath();c.rect(-20,-60,500,300);c.clip();c.translate(x,y);c.rotate(-1.57+((i*37)%9-4)*.055);c.shadowColor='#3a170088';c.shadowBlur=9*s;c.shadowOffsetX=2*s;c.shadowOffsetY=3*s;c.drawImage(pic['b'+i%3],-122,-68.3,244,136.6);c.restore()}
  c.save();c.shadowColor='#4a200077';c.shadowBlur=8*s;c.shadowOffsetY=-2*s;c.drawImage(pic.bag,62,158,336,299.5*.76);c.restore();
  c.globalCompositeOperation='multiply';c.fillStyle='#d9481c';c.font=/ja|zh/.test(L10N.lang)?'800 58px "Hiragino Maru Gothic ProN","Pretendard Variable",sans-serif':'70px HF,sans-serif';c.textAlign='center';c.fillText(L10N.t('뻐끔'),230,290,220);c.fillStyle='#4b230c';c.font='700 15px Pretendard Variable,sans-serif';c.fillText(L10N.t('뜨거우니 호호 불어 드세요'),230,322,220);c.globalCompositeOperation='source-over'}
 document.fonts.load('76px HF','뻐끔').then(bag);bag();addEventListener('resize',bag);addEventListener('langchange',bag);K.form($('#of'),f=>{const n=q.reduce((a,b)=>a+b,0);return n?`${f.get('n')}님, ${n}마리 구워 둘게요. 20분 뒤에 오세요. (샘플이라 실제로 접수되지는 않아요)`:'속을 먼저 골라 주세요.'});
@@ -85,7 +85,7 @@ async function mold(){const md=$('#mold'),r=gl(md,{alpha:true});if(!r){md.classL
  const rot=Math.PI*.31;let a=rot,lift=0,pour=0;const Q=new T.Quaternion,Qe=new T.Euler,smoke=new T.Color;
  const go=paintMold=K.loop(md,(t,d)=>{if(fit(r,md)){cam.aspect=md.clientWidth/md.clientHeight;cam.updateProjectionMatrix()}const on=bk>=0&&res===null,out=res!==null,now=K.rm;
   pour=on?Math.min(1,now?1:pour+d*1.9):out?1:0;a=now?(on?Math.PI:rot):far(a,on&&pour>=.75?Math.PI*.995:rot,on?4.6:6.5,d);lift=now?(out?1:0):far(lift,out?1:0,out?3.4:20,d);if(on&&lift<.02)lift=0;
-  hin.rotation.x=a;f.visible=bk>=0;f.k(out?res:Math.max(0,bk));const P=ease(pour),e=ease(clamp(lift));
+  hin.rotation.x=a;f.visible=bk>=0;f.k(out?res:Math.max(0,bk));f.smile(out&&res>=.8&&res<1.2);const P=ease(pour),e=ease(clamp(lift));
   f.scale.set(mix(mix(.3,.985,P),.98,e),mix(mix(.3,.985,P),.98,e),mix(mix(.12,.97,P),1,e));f.position.set(0,mix(-.5,78,e)+(now?0:Math.sin(t*1.5)*3*e),mix(0,42,e));f.rotation.set(mix(-Math.PI/2,-.52,e),(now?-.2:Math.sin(t*.7)*.32)*e,.07*e);
   cam.position.set(-70,545,715);cam.lookAt(0,40,-6);fire.intensity=(on?2600:out?300:1100)*(1+(now?0:Math.sin(t*11)*.06+Math.sin(t*17.3)*.05));
   const hot=bk>1.35&&!out||out&&res>1.35,am=on?clamp(.25+bk*.5):out?.55*(1-clamp((lift-.9)*2)*.3):.12;for(const s of st){const q=now?s.q:(t*.22+s.q)%1;s.position.set(s.x*(1+q*.2)+Math.sin(t*1.2+s.q*20)*10*q,10+q*190+(out?50:0),20-q*30);s.scale.setScalar(50+q*130);s.material.opacity=am*Math.sin(Math.PI*Math.min(1,q*1.05))*(hot?1:.62);s.material.color.copy(smoke.set(hot?'#6d6461':'#ffffff'))}
