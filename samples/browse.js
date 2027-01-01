@@ -58,6 +58,8 @@ function read(k){try{return JSON.parse(localStorage.getItem('oa-'+k)||'[]').filt
 function write(k,v){try{localStorage.setItem('oa-'+k,JSON.stringify(v))}catch{$('found').textContent='이 브라우저에서는 목록이 임시로만 저장돼요.'}}
 let saved=read('saved'), recent=read('recent'), chosen=readComparison(), mobile=false, view='전체';
 let suggesting=false;
+// 넓은 화면은 조건을 펼쳐 두고, 휴대폰은 접어 둔다.
+{const narrow=matchMedia('(max-width:760px)'),fold=()=>$('moreFilters').open=!narrow.matches;fold();narrow.addEventListener('change',fold)}
 const help=$('fitHelp').textContent;
 function requested(){
  const text=$('feature').value+' '+$('search').value;
@@ -138,6 +140,7 @@ function sync(){
 }
 const preview=a=>a.key+'/'+(mobile?'m':'thumb')+(a.key==='shop-scent'?'.svg':'.jpg');
 function render(){
+ const on=['mode','sector','tier','feature','pageNeed'].filter(k=>$(k).value).length;$('filterCount').textContent=on?on+'개 선택':'';
  const mode=$('mode').value;
  $('modeHint').textContent=mode?modeLabel[mode]+' — '+modeHelp[mode]:modeHelp[''];
  const raw=$('search').value.toLowerCase().trim();
