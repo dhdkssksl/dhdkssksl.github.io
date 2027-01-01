@@ -1,0 +1,47 @@
+/* 거미: 몸통 그림 1장과 다리 마디 그림 3장을 다리 여덟 개에 이어 붙입니다. 발은 땅에 붙어 있다가 몸이 멀어지면 한 걸음씩 옮깁니다. */
+const{$,$$,clamp,mix,won}=K,TAU=Math.PI*2;
+let SP=null;const shade=i=>{const c=document.createElement('canvas');c.width=Math.ceil(i.width/10);c.height=Math.ceil(i.height/10);const g=c.getContext('2d');g.drawImage(i,0,0,c.width,c.height);g.globalCompositeOperation='source-in';g.fillStyle='#1a0e06';g.fillRect(0,0,c.width,c.height);return c};
+const tint=(i,col,a)=>{if(!a)return i;const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=a;g.fillStyle=col;g.fillRect(0,0,c.width,c.height);return c};
+const set=(o,col,a)=>{const r=o.map(i=>tint(i,col,a));return{im:r,sh:r.map(shade)}};
+/* 오른쪽 다리 네 개: 붙는 곳, 발 자리, 굽는 쪽 */
+const HIP=[[.34,1.0],[.5,.8],[.52,.5],[.42,.24]],FT=[[1.75,2.9],[2.75,1.55],[2.75,-.45],[1.8,-2.35]];
+class Spider{constructor(x,y,s,a=0,ln=1){Object.assign(this,{x,y,s,a,ln,v:0,ph:0});this.f=[];for(let i=0;i<8;i++){const p=this.rest(i);this.f.push({x:p[0],y:p[1],sx:0,sy:0,tx:0,ty:0,t:1})}}
+ w(lx,ly){const c=Math.cos(this.a),n=Math.sin(this.a);return[this.x+(lx*-n*-1*1+0)*0+this.s*(ly*c-lx*n),this.y+this.s*(ly*n+lx*c)]}
+ rest(i,lead=0){const k=i>>1,d=i&1?1:-1,f=FT[k];return this.w(f[0]*d*this.ln,(f[1]-.3)*this.ln+.3+lead)}
+ go(tx,ty,d,max){const dx=tx-this.x,dy=ty-this.y,D=Math.hypot(dx,dy),s=this.s,stop=s*1.2;let sp=D>stop?Math.min(max,(D-stop)*3):0;this.v=mix(this.v,sp,1-Math.exp(-d*9));if(D>stop*.6){let q=Math.atan2(dy,dx)-this.a;q=Math.atan2(Math.sin(q),Math.cos(q));this.a+=clamp(q,-d*4.5,d*4.5)*.9}
+  this.x+=Math.cos(this.a)*this.v*d;this.y+=Math.sin(this.a)*this.v*d;this.ph+=d;const mv=this.f.map(f=>f.t<1);
+  for(let i=0;i<8;i++){const f=this.f[i],k=i>>1,g=(k+(i&1))&1;const r=this.rest(i,clamp(this.v/s*.14,0,.9)),e=Math.hypot(r[0]-f.x,r[1]-f.y);let busy=false;for(let j=0;j<8;j++)if(mv[j]&&(((j>>1)+(j&1))&1)!==g)busy=true;
+   if(f.t>=1&&e>s*.6&&(!busy||e>s*1.9)){f.sx=f.x;f.sy=f.y;f.tx=r[0];f.ty=r[1];f.t=0;mv[i]=true;this.step=1}
+   if(f.t<1){const u=clamp(this.v/s*.9,0,5);f.t=Math.min(1,f.t+d*(6+u*2));const q=f.t*f.t*(3-2*f.t);f.x=mix(f.sx,f.tx,q);f.y=mix(f.sy,f.ty,q)}}}
+ joints(i){const k=i>>1,d=i&1?1:-1,h=this.w(HIP[k][0]*d,HIP[k][1]),f=this.f[i],dx=f.x-h[0],dy=f.y-h[1],L=Math.hypot(dx,dy)||1,full=3.7*this.s*this.ln,b=Math.sqrt(Math.max(.02,1-Math.min(1,(L/full))**2))*this.s*.95*this.ln+(f.t<1?Math.sin(f.t*Math.PI)*this.s*.28:0),q=(k<2?-1:1)*d;const nx=-dy/L*q,ny=dx/L*q,z=(a,e)=>[h[0]+dx*a+nx*b*e,h[1]+dy*a+ny*b*e];return[h,z(.34,.85),z(.72,.72),[f.x,f.y]]}
+ seg(g,im,p,q,th){const a=Math.atan2(q[1]-p[1],q[0]-p[0]),L=Math.hypot(q[0]-p[0],q[1]-p[1]),w=L*2.5/1.84,h=.722*this.s*th;g.save();g.translate((p[0]+q[0])/2,(p[1]+q[1])/2);g.rotate(a);g.drawImage(im,-w/2,-h/2,w,h);g.restore()}
+ draw(g,I,o={}){const s=this.s,J=[];for(let i=0;i<8;i++)J.push(this.joints(i));const body=(im,dx,dy)=>{g.save();g.translate(this.x+dx,this.y+dy);g.rotate(this.a+Math.PI/2);const H=5*s*(o.body||1),W=H*900/1100;g.drawImage(im,-W/2,-H/2-.1*s,W,H);g.restore()};
+  if(o.sh!==0){g.globalAlpha=(o.sh??.42);g.save();for(const j of J)for(let k=0;k<3;k++){const e=[.28,.5,.36,.04],m=(p,t)=>[p[0]+s*e[t]*.6,p[1]+s*e[t]];this.seg(g,I.sh[k+1],m(j[k],k),m(j[k+1],k+1),1.15)}body(I.sh[0],s*.26,s*.42);g.restore();g.globalAlpha=1}
+  for(const j of J)for(let k=2;k>=0;k--)this.seg(g,I.im[k+1],j[k],j[k+1],o.leg||1);body(I.im[0],0,0)}
+ eyes(g,t){const s=this.s,bl=Math.sin(t*1.3+this.s*9)>.985;if(bl)return;for(const[x,y,r]of[[-.07,1.08,.075],[.07,1.08,.075],[-.19,1.03,.05],[.19,1.03,.05],[-.07,1.22,.045],[.07,1.22,.045],[-.17,1.2,.04],[.17,1.2,.04]]){const p=this.w(x,y),R=Math.max(1.2,r*s);const q=g.createRadialGradient(p[0],p[1],0,p[0],p[1],R*4);q.addColorStop(0,'#dfffd0');q.addColorStop(.2,'#8dff9a');q.addColorStop(.35,'#3fd06a66');q.addColorStop(1,'#0000');g.fillStyle=q;g.beginPath();g.arc(p[0],p[1],R*4,0,TAU);g.fill()}}}
+const cv=$('#sp'),g=cv.getContext('2d'),hero=$('#hero'),M={x:0,y:0,on:0,t:0};let A=null,pack=[],dark=false,dt0=0,fleeT=0,W=0,H=0,redraw;
+const fit=()=>{const r=Math.min(devicePixelRatio||1,1.75);if(cv.width!==Math.round(cv.clientWidth*r)||cv.height!==Math.round(cv.clientHeight*r)||!A){W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*r);cv.height=Math.round(H*r);const s=clamp(W*.052,34,84);if(!A){A=new Spider(W*.5,H*.42,s,-2.2);M.x=W*.5;M.y=H*.42;if(!K.rm){A.x=W+s*3;A.y=H*.3;A.a=Math.PI;A.f.forEach((f,i)=>{const p=A.rest(i);f.x=p[0];f.y=p[1]})}}else A.s=s}g.setTransform(r,0,0,r,0,0)};
+const say=t=>{if($('#tip').textContent!==t)$('#tip').textContent=t};
+const frame=(t,d)=>{if(!SP)return;fit();g.clearRect(0,0,W,H);if(!M.on){M.x=W*(.5+.26*Math.sin(t*.5));M.y=H*(.44+.16*Math.sin(t*.83))}
+ if(K.rm){if(dark)A.eyes(g,1);else A.draw(g,SP);return}
+ A.go(M.x,M.y,d,A.s*(dark?5:9));
+ for(const p of pack){const[hx,hy]=p.home;if(dark)p.go(M.x+p.ox,M.y+p.oy,d,p.s*3.2);else{p.go(hx,hy,d,p.s*26)}}
+ if(!dark&&fleeT&&t-fleeT>2.2){pack=[];fleeT=0}
+ if(dark){if(dt0===0)dt0=t;const e=t-dt0;const n=Math.min(7,Math.floor(Math.max(0,e-2)/1.1));while(pack.length<n){const i=pack.length,an=i*2.4+.6,R=Math.hypot(W,H)*.55,x=W/2+Math.cos(an)*R,y=H/2+Math.sin(an)*R,p=new Spider(x,y,A.s*(.5+.12*(i%4)),Math.atan2(H/2-y,W/2-x));p.home=[W/2+Math.cos(an)*R*1.5,H/2+Math.sin(an)*R*1.5];p.ox=Math.cos(an)*A.s*3.6;p.oy=Math.sin(an)*A.s*3.2;pack.push(p)}for(const p of[A,...pack])p.eyes(g,t);say(pack.length?`지금 ${pack.length+1}마리예요.`:'눈이 여덟 개예요.')}
+ else{for(const p of pack)p.draw(g,SP);A.draw(g,SP);say(A.v>A.s*.6||!M.on?'움직이면 따라와요.':'멈추면 같이 멈춰요.')}
+ if(M.on&&M.m&&!dark){g.strokeStyle='#15110e';g.lineWidth=2;g.beginPath();g.arc(M.x,M.y,9,0,TAU);g.stroke()}else if(M.on&&M.m){g.fillStyle='#efece4';g.beginPath();g.arc(M.x,M.y,3,0,TAU);g.fill()}};
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;M.on=1;M.m=e.pointerType==='mouse'});hero.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=cv.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;M.on=1;M.m=e.pointerType==='mouse'});hero.addEventListener('pointerleave',()=>M.on=0);
+$('#off').onclick=()=>{dark=!dark;dt0=0;hero.classList.toggle('dark',dark);$('#off').textContent=dark?'불 켜기':'불 끄기';$('#off').setAttribute('aria-pressed',dark);if(!dark)fleeT=performance.now()/1000;if(K.rm){say(dark?'눈이 여덟 개예요.':'움직이면 따라와요.');frame(0,0)}};
+/* 실제 크기 (1cm = 37.8px) */
+const SPC=[['멕시칸 레드니',14,'멕시코 서쪽 마른 언덕','땅속에 굴을 파요. 암컷은 스무 해 넘게 살아요.','#000',0,1,1,1],['골리앗 버드이터',28,'남아메리카 북쪽 숲','무게로는 가장 큰 거미예요. 이름과 달리 주로 지렁이와 벌레를 먹어요.','#5a3a22',.45,1,1.06,1],['농발거미',12,'우리나라 남쪽과 더운 나라의 집 안','그물을 치지 않고 바퀴벌레를 쫓아가서 잡아요.','#b08a5a',.55,1.12,.62,.72],['무당거미',9,'우리나라 마당과 산길','노란 줄무늬가 있어요. 금빛이 도는 그물을 쳐요.','#d8b62a',.55,1.15,.66,.55],['검은과부거미',4,'북아메리카','배에 붉은 모래시계 무늬가 있어요. 독이 있어서 유리 안에서만 봐요.','#050505',.88,1.05,.72,.5],['깡충거미',1.5,'어디에나','눈이 아주 좋아요. 손가락을 움직이면 고개를 돌려 봐요.','#4a4038',.5,.62,1.1,1.1]];
+let ki=0,nk=1;const two=(c)=>{const r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;const q=c.getContext('2d');q.scale(r,r);return[q,w,h]};
+const real=()=>{if(!SP)return;const c=$('#rs'),[q,w,h]=two(c),[n,cm,wh,tx,col,a,ln,bd,lg]=SPC[ki],px=cm*37.8,s=px/(6.1*ln);q.strokeStyle='#15110e14';q.lineWidth=1;for(let x=w/2%37.8;x<w;x+=37.8){q.beginPath();q.moveTo(x,0);q.lineTo(x,h);q.stroke()}for(let y=h/2%37.8;y<h;y+=37.8){q.beginPath();q.moveTo(0,y);q.lineTo(w,y);q.stroke()}
+ const fitk=Math.min(1,(w-10)/px,(h-10)/(px*1.02)),p=new Spider(w/2,h/2,s*fitk,-Math.PI/2+.12,ln);p.y+=s*fitk*.1;p.draw(q,set(SP.im,col,a),{body:bd,leg:lg,sh:.3});
+ const R=1.325*37.8*fitk,cx=R+14,cy=h-R-14;q.fillStyle='#c9ccce';q.beginPath();q.arc(cx,cy,R,0,TAU);q.fill();q.strokeStyle='#7d8386';q.lineWidth=2;q.stroke();q.fillStyle='#4a5054';q.font=`700 ${26*fitk}px Pretendard Variable,sans-serif`;q.textAlign='center';q.fillText('500',cx,cy+9*fitk);
+ $('#rd').innerHTML=`<div><dt>다리 폭</dt><dd>${cm}cm${fitk<1?` <span>(이 화면에는 ${Math.round(fitk*100)}%로 줄여 그렸어요)</span>`:''}</dd></div><div><dt>사는 곳</dt><dd>${wh}</dd></div><div><dt>버릇</dt><dd>${tx}</dd></div>`};
+$('#kd').innerHTML=SPC.map((s,i)=>`<button type="button" aria-pressed="${!i}" data-i="${i}">${s[0]}</button>`).join('');$('#kd').onclick=e=>{const b=e.target.closest('button');if(!b)return;ki=+b.dataset.i;$$('#kd button').forEach(x=>x.setAttribute('aria-pressed',x===b));real()};
+const NEAR=[['3m','유리 건너편에서 봐요. 가방을 메고 지나가듯 둘러보면 돼요.','모든 나이',8000,.05],['30cm','유리에 코를 대고 봐요. 거미가 먼저 눈을 돌리지는 않아요.','모든 나이',8000,.1],['1m, 유리 없이','낮은 턱 너머에 거미가 그냥 있어요. 사육사가 옆에 서 있어요.','만 8세부터',15000,.15],['장갑 낀 손 위','두꺼운 장갑 위로 걸어와요. 무게는 달걀 하나쯤이에요.','만 13세부터',24000,.2],['맨손 위','발톱 열여섯 개가 느껴져요. 숨을 세게 쉬면 거미가 놀라요.','만 19세부터',35000,.29]];
+const near=()=>{const[l,t,a,p,z]=NEAR[nk];$('#nd').textContent=l;$('#nr').setAttribute('aria-valuetext',l);$('#nt').textContent=t;$('#na').textContent=a;$('#np').textContent=won(p);if(!SP)return;const[q,w,h]=two($('#nc')),s=w*z*.72,S=new Spider(w/2,h*.52,s,Math.PI/2+.16);S.draw(q,SP,{sh:.5})};
+$('#nr').oninput=e=>{nk=+e.target.value;near()};
+K.form($('form'),f=>{const d=f.get('d').slice(5).split('-').map(Number);return`${d[0]}월 ${d[1]}일, 거리 ${NEAR[nk][0]}로 적어 두었어요. 샘플이라 실제로 예약되지 않아요.`});
+near();Promise.all([0,1,2,3].map(i=>K.load(`img/spider${i}.webp`))).then(o=>{SP={im:o,sh:o.map(shade)};redraw=K.loop(cv,frame);real();near();new ResizeObserver(()=>{real();near();if(K.rm)frame(0,0)}).observe(document.body)});
