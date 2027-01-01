@@ -1,0 +1,29 @@
+.logo .signature,.logo .emblem{display:block;object-fit:contain;object-position:left center}
+html:lang(ko) .logo .emblem,html:not(:lang(ko)) .logo .signature{display:none}
+html:lang(ko) .logo span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.top .logo{min-width:0;gap:7px;transform:none}
+.top .signature{width:auto;height:44px;max-width:min(44vw,192px)}
+.top .emblem{width:32px;height:32px;flex:none}
+.top .logo span{white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+footer .logo{display:flex;align-items:center;gap:.22em;max-width:100%;transform:none}
+footer .signature{width:clamp(200px,32vw,410px);max-width:100%;height:auto}
+footer .emblem{width:1em;height:1em;flex:none}
+footer .logo span{overflow-wrap:anywhere}
+html:not(:lang(ko)) footer .logo{font-size:clamp(30px,5vw,80px)}
+:is([data-site="business-cake"],[data-site="business-dive"],[data-site="business-kart"],[data-site="business-punch"],[data-site="business-yes"],[data-site="pro-butterfly"],[data-site="shop-balloon"],[data-site="shop-eye"],[data-site="shop-meat"],[data-site="starter-tutu"]) footer .logo img,
+[data-site="starter-spider"] body:has(.dark) .top .logo img{filter:brightness(0) invert(1)}
+[data-site="shop-watch"] footer .logo img{filter:brightness(0)}
+@media(max-width:480px){
+ .top .signature{height:38px;max-width:100%}
+ .top .logo{gap:4px}
+ .top .emblem{width:24px;height:24px}
+ html:not(:lang(ko)) .top .logo{font-size:clamp(15px,4.7vw,20px)}
+}
+/* The launch scene switches its header ink when the sky turns dark. */
+[data-site="ent-rocket"][style*="#f4f7f9"] .top .logo img{filter:brightness(0) invert(1)}
+[data-site="starter-razor"] .top{background:#f3f1ec}
+[data-site="business-dive"] .top{background:#8fdcef}
+[data-site="shop-synth"] .top .logo img{filter:brightness(0)}
+@media(max-width:480px){
+ html:lang(en) .top .logo span{word-break:normal;font-size:clamp(13px,4vw,17px);letter-spacing:-.02em}
+}

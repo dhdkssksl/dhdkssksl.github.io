@@ -12,14 +12,15 @@
 <meta property="og:description" content="버튼을 누르면 로켓이 궤도까지 올라가는 소형 위성 발사 기업 사이트. (가상 브랜드 샘플)">
 <meta property="og:image" content="https://dhdkssksl.github.io/samples/ent-rocket/thumb.jpg">
 <meta name="theme-color" content="#dfe7ec">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23dfe7ec'/%3E%3Cpath d='M20 4c7 7 7 16 5 24H15c-2-8-2-17 5-24zM17 30h6l-3 7z' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="symbol-25.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="kit.css?v=20270101k"><link rel="stylesheet" href="base.css?v=20270101k"><link rel="stylesheet" href="style.css?v=20270101k">
+<link rel="stylesheet" href="../vendor/signatures-25.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="sample">오안나니 <b>ENTERPRISE 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
-<header class="top"><a class="logo" href="#main">솟구</a><nav id="nav" aria-label="주 메뉴"><a href="#ride">위성 싣기</a><a href="#desk">관제실</a><a href="#sched">발사 일정</a><a href="#book">문의</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<header class="top"><a class="logo" href="#main"><img class="signature" src="logo-25.svg" alt=""><img class="emblem" src="symbol-25.svg" alt=""><span>솟구</span></a><nav id="nav" aria-label="주 메뉴"><a href="#ride">위성 싣기</a><a href="#desk">관제실</a><a href="#sched">발사 일정</a><a href="#book">문의</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
 <main id="main">
 <section class="hero" id="hero"><canvas id="lp" role="img" aria-label="발사대에 선 로켓. 버튼을 누르면 궤도까지 올라가요."></canvas><h1>솟구</h1><div class="tel" aria-live="off"><p><span>시간</span><b class="num" id="tt">T-10</b></p><p><span>높이</span><b class="num" id="ta">0km</b></p><p><span>빠르기</span><b class="num" id="tv">0km/s</b></p></div><div class="hc"><p class="hf" id="hs" aria-live="polite">연료를 채웠어요</p><button type="button" class="btn" id="go">발사</button></div></section>
 <section class="ride sec" id="ride"><div><h2>자리만 사세요</h2><p class="lead">한 번에 300kg을 올려요. 여러 회사의 위성이 로켓 한 대를 나눠 써요.</p><label class="fd" for="wk"><span>위성 무게 <b id="kv"></b></span><input type="range" id="wk" min="1" max="150" value="24"></label><fieldset><legend>궤도</legend><div class="seg" id="ob"></div></fieldset><p class="tot"><span id="rw"></span><b id="rp" aria-live="polite"></b></p></div><svg id="rs" viewBox="0 0 520 520" role="img" aria-label="로켓 머리를 위에서 본 자리 배치"></svg></section>
@@ -27,7 +28,7 @@
 <section class="sch sec" id="sched"><div class="dh"><h2>발사 일정</h2><label class="ck"><input type="checkbox" id="sf"><span>자리 남은 것만</span></label></div><ul id="sl"></ul><p class="fine">일정은 화면 예시예요.</p></section>
 <section class="bk sec" id="book"><div><h2>위성이 아직<br>도면이어도 돼요</h2><p class="lead">무게와 원하는 시기만 알면 자리를 잡아 둘 수 있어요.</p><img class="en" src="img/engine0.webp" alt="구리빛 로켓 엔진" width="1105" height="850" loading="lazy"></div><form><p class="hf sum" id="bs"></p><div class="g2"><label class="fd"><span>기관 이름</span><input type="text" name="c" required data-n="기관 이름"></label><label class="fd"><span>담당자 이름</span><input type="text" name="n" required data-n="담당자 이름"></label><label class="fd"><span>연락처</span><input type="tel" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><label class="fd"><span>원하는 시기</span><select name="w"><option>올해 안</option><option>내년</option><option>정하지 못했어요</option></select></label></div><button class="btn">자리 문의</button><p class="err" role="status"></p></form></section>
 </main>
-<footer><p class="logo">솟구</p><p class="fine">소형 위성 발사 · 고흥 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니</p></footer>
+<footer><p class="logo"><img class="signature" src="logo-25.svg" alt=""><img class="emblem" src="symbol-25.svg" alt=""><span>솟구</span></p><p class="fine">소형 위성 발사 · 고흥 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니</p></footer>
 <script src="dict.js?v=20270101k"></script><script src="i18n.js?v=20270101k"></script><script src="kit.js?v=20270101k"></script><script type="module" src="app.js?v=20270101k"></script>
 <script src="../vendor/tour.js?v=26a"></script>
 </body></html>
