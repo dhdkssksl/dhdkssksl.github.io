@@ -11,7 +11,7 @@ const nar=()=>bl.clientWidth<860,dim=()=>{const d=Math.min(devicePixelRatio||1,1
 const still=()=>{if(F&&K.rm)F.frame(...dim(),1,.5,{nar:nar(),hold:1,snap:1})};
 const hit=p=>{if(!F){lab(heat<640?'차가우면 안 늘어나요. 온도를 올려 보세요':'쨍! 잘 늘어나요');return}own=true;if(K.rm){if(F.stage!=='forge'){F.fresh();F.force({stage:'forge'})}F.tap(...(p||[(F.hits*.37+.3)%.9+.05,0]));if(F.stage==='done')F.force({stage:'done',st:4.5,polish:1});still();return}wait=1.6;F.strike(...(p||[]))};
 $('#hit').onclick=()=>hit();bl.onclick=e=>{const q=K.pos(e,bl);hit(F&&F.at(q.x,q.y))};bl.onpointermove=e=>{const q=K.pos(e,bl);mx=q.x*2-1;my=q.y*2-1};
-import('./forge.js?v=20270102b').then(m=>m.create(bl,{rm:K.rm})).then(f=>{F=f;bl.dataset.gl=1;F.setHeat(heat);F.force({prog:K.rm?.5:.12});
+import('./forge.js?v=20270102c').then(m=>m.create(bl,{rm:K.rm})).then(f=>{F=f;bl.dataset.gl=1;F.setHeat(heat);F.force({prog:K.rm?.5:.12});
  F.ev.hit=k=>{clang(k);if(!own)return;own=false;lab(k<.15?'차가우면 안 늘어나요. 온도를 올려 보세요':heat<1010?'쨍! 잘 늘어나요':'')};F.ev.done=()=>lab('칼 모양이 나왔어요. 이제 식혀서 굳혀요');F.ev.made=()=>lab('한 자루 완성이에요');F.ev.fresh=()=>lab();
  let cx=0,cy=0;const go=K.loop(hero,(t,d)=>{if(K.rm){still();hero.classList.add('ok');return}cx=mix(cx,mx,1-Math.exp(-d*3));cy=mix(cy,my,1-Math.exp(-d*3));wait-=d;F.frame(...dim(),t,d,{nar:nar(),mx:cx,my:cy,hold:wait>0||heat<600});hero.classList.add('ok')});if(K.rm)addEventListener('resize',still)}).catch(()=>{F=null});
 /* ── 만드는 순서 ── */
