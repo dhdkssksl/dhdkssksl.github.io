@@ -99,3 +99,7 @@
 #gallery .fitCost{margin-top:8px}
 #gallery .fitBar :focus-visible{outline:3px solid #ffaa70;outline-offset:2px}
 @media(max-width:540px){#gallery .fitBar{gap:5px}#gallery .fitBar>*{padding:0 6px;font-size:13px}#gallery .fitHelp{font-size:13px}}
+
+/* 휴대폰: 세부 조건은 접어 두고 샘플을 먼저 보여줌 */
+.moreFilters>summary{display:none}
+@media(max-width:760px){.moreFilters{margin:2px 0 8px}.moreFilters>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;border:1px solid #524c47;border-radius:10px;font-size:14px;font-weight:650;cursor:pointer;list-style:none}.moreFilters>summary::-webkit-details-marker{display:none}.moreFilters>summary::after{content:"+";font-size:20px;color:#ff9866}.moreFilters[open]>summary::after{content:"−"}.moreFilters[open]>summary{margin-bottom:10px}#filterCount{margin-left:auto;margin-right:10px;color:#ff9866}}
