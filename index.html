@@ -54,7 +54,7 @@
 .examples a:hover,.answers a:hover{text-decoration:underline}
 @media(max-width:860px){.hero .leadCopy h1.rv{font-size:clamp(26px,8.75vw,51px)}.answers>div{grid-template-columns:1fr}.examples article{grid-template-columns:1fr 1fr;gap:8px}.examples article>div{grid-column:1/-1}.examples strong{grid-column:1/-1;color:var(--or)}.examples article a{border:1px solid var(--line);border-radius:12px}.examples .calcLink{color:var(--ink)}}
 @media(max-width:400px){.heroShow .leadActions .btn{padding-inline:5px;font-size:13px}.answers summary{font-size:14px}.answers details{padding:0 14px}}
-</style><link rel="stylesheet" media="screen and (max-width: 767px)" href="assets/mobile.css?v=20270102lite">
+</style><link rel="stylesheet" media="screen and (max-width: 767px)" href="assets/mobile.css?v=20270102c">
 <link rel="preload" as="image" media="(min-width:768px)" href="samples/pro-dining/thumb.jpg">
 <style>
 .handoff{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:clamp(24px,4vw,56px);background:#211f1d;color:#faf9f6;border:1px solid #423d39;border-radius:20px;margin-bottom:68px;align-items:center;word-break:keep-all;text-align:left}
@@ -145,7 +145,7 @@
 <section class="examples" aria-labelledby="exampleTitle">
 <h3 id="exampleTitle">업종별 예상 견적</h3>
 <p>가상 업체를 기준으로 계산한 예시예요. 샘플의 모든 기능이 기본가에 포함되지는 않아요. <a href="industry/" style="text-decoration:underline;text-underline-offset:4px">업종별로 필요한 구성 보기 →</a></p>
-<article><div><h4>템플릿으로 빠르게 시작</h4><p>LITE · 업종별 템플릿에 상호, 사진, 가격표만 교체</p></div><strong data-start="LITE">4.9만원~</strong><a href="lite/" aria-label="LITE 템플릿 45종 보기">템플릿 보기 ↗</a><a class="calcLink" href="pricing.html?plan=6#quoteStart" aria-label="견적 조정 → 템플릿으로 빠르게 시작">견적 조정 →</a></article>
+<article><div><h4>템플릿으로 빠르게 시작</h4><p>LITE · 업종별 템플릿에 상호, 사진, 가격표만 교체</p></div><strong data-start="LITE">4.9만원~</strong><a href="lite/">템플릿 보기 ↗</a><a class="calcLink" href="pricing.html?plan=6#quoteStart" aria-label="견적 조정 → 템플릿으로 빠르게 시작">견적 조정 →</a></article>
 <article><div><h4>카페 메뉴와 매장 안내</h4><p>STARTER · 한 페이지에 메뉴, 영업시간, 위치 소개</p></div><strong data-start="STARTER">9만원~</strong><a href="samples/starter-cafe/" aria-label="카페 메뉴와 매장 안내 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=1#quoteStart" aria-label="견적 조정 → 카페 메뉴와 매장 안내">견적 조정 →</a></article>
 <article><div><h4>제조 기업 소개와 문의 접수</h4><p>BUSINESS · 최대 5페이지, 문의 양식과 지도</p></div><strong data-start="BUSINESS">19만원~</strong><a href="samples/business/" aria-label="제조 기업 소개와 문의 접수 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=2#quoteStart" aria-label="견적 조정 → 제조 기업 소개와 문의 접수">견적 조정 →</a></article>
 <article><div><h4>병원 소개와 진료 예약</h4><p>BUSINESS · 날짜·시간 예약 시스템 기본 포함</p></div><strong data-start="BUSINESS">19만원~</strong><a href="samples/business-clinic/" aria-label="병원 소개와 진료 예약 샘플 보기">샘플 보기 ↗</a><a class="calcLink" href="pricing.html?plan=2&amp;option=booking#quoteStart" aria-label="견적 조정 → 병원 소개와 진료 예약">견적 조정 →</a></article>
@@ -166,9 +166,9 @@
   <h2 class="rv">작은 가게부터 쇼핑몰까지,<br>필요한 만큼만.</h2>
   <div class="nums">
    <div class="rv"><b><span data-start="LITE">4.9만원~</span></b><span>LITE 시작 가격</span></div>
-   <div class="rv"><b><span data-count="6">0</span><small>가지</small></b><span>규모별 맞춤 플랜</span></div>
-   <div class="rv"><b><span id="catalogCount" data-count="112">0</span><small>개</small></b><span>직접 보는 자체 제작 샘플</span></div>
-   <div class="rv"><b>1~<span data-count="4">0</span><small>회</small></b><span>기본 수정 · 쇼핑몰과 맞춤 개발은 협의</span></div>
+   <div class="rv"><b><span data-count="6">6</span><small>가지</small></b><span>규모별 맞춤 플랜</span></div>
+   <div class="rv"><b><span id="catalogCount" data-count="112">112</span><small>개</small></b><span>직접 보는 자체 제작 샘플</span></div>
+   <div class="rv"><b>1~<span data-count="4">4</span><small>회</small></b><span>기본 수정 · 쇼핑몰과 맞춤 개발은 협의</span></div>
   </div>
  </div>
 </section>
@@ -197,6 +197,7 @@
    <nav aria-label="더 알아보기"><h2>더 알아보기</h2><a href="samples/">샘플 사이트</a><a href="industry/">업종별 제작 안내</a><a href="pricing.html">가격 · 견적 계산</a><a href="about.html">소개 · 진행 과정</a><a href="pricing.html#contract">계약 · 사후관리</a><a href="faq.html">자주 묻는 질문</a><a href="contact.html">간편 견적 문의</a></nav>
    <nav aria-label="샘플 사이트"><h2>샘플 사이트</h2><a href="lite/">LITE 템플릿</a><a href="samples/#starter">STARTER 샘플</a><a href="samples/#business">BUSINESS 샘플</a><a href="samples/#professional">PROFESSIONAL 샘플</a><a href="samples/#e-commerce">E-COMMERCE 샘플</a></nav>
   </div>
+  <p class="biz" hidden>상호 오안나니 · 대표 김강현<br>문자 상담 <a href="sms:01053084833">010-5308-4833</a> (매일 07–24시)<br><a href="mailto:dhdkssksl555@gmail.com">dhdkssksl555@gmail.com</a></p>
   <div class="cp"><span>© 2027 오안나니. All rights reserved.</span><span>사진: Unsplash</span></div>
  </div>
 </footer>
@@ -205,7 +206,7 @@
 
 <script src="assets/content.js?v=20270102t45"></script>
 <script src="assets/catalog.js?v=20270102m"></script>
-<script src="assets/site.js?v=20270102t45"></script>
+<script src="assets/site.js?v=20270102c"></script>
 <script defer src="sms-qr.js"></script>
 <dialog id="smsDraft" aria-labelledby="smsTitle">
 <button type="button" aria-label="닫기" id="smsClose">×</button>

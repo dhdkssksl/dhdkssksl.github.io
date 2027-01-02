@@ -1,4 +1,4 @@
-/* 파도결 서프: 강습 목록, 파도 시뮬레이션, 예약 */
+/* 파도결 서프: 강습 목록, 파도 읽기, 예약 */
 const LESSON = [
   { id: 'first', n: '입문 체험', d: '처음 타는 분을 위한 2시간. 모래 위 연습부터 일어서기까지 해요.', h: 2, p: 60000 },
   { id: 'green', n: '초급 정규', d: '일어설 수 있는 분을 위한 3시간. 방향 바꾸기와 파도 고르기를 배워요.', h: 3, p: 90000 },
@@ -64,56 +64,62 @@ $('#mine').onclick = e => {
   store.set('books', books().filter(x => x.id !== id)); $('#bok').hidden = true; drawMine(); drawBook(); toast('예약을 취소했어요.');
 };
 
-/* 파도 */
-const cv = $('#sea'), cx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
-let raf = 0, H = .8, W = 4;
+/* 파도 읽기: 그림은 wave.js(이 화면을 열 때만 받음), 판단과 글자는 여기 */
+const sea = { ready: false, on: 0, pick: 0 };
+const NAMES = [
+  ['어깨', '아직 부서지지 않은 옆부분이에요. 서퍼는 늘 이쪽을 향해 달려요.', -.74, .12],
+  ['앞면', '보드가 미끄러지는 비탈이에요. 매끈할수록 타기 쉬워요.', -.44, .62],
+  ['마루', '가장 먼저 부서지는 꼭대기예요. 여기 너무 가까우면 파도와 함께 떨어져요.', .1, 0],
+  ['거품', '이미 부서진 물이에요. 입문 체험은 해변 가까이 온 작은 거품에서 시작해요.', .44, .5]
+];
 function verdict() {
-  H = +$('#wh').value; W = +$('#ww').value;
+  const H = +$('#wh').value, W = +$('#ww').value, on = sea.on, rest = W > 10 || H > 2.2;
   $('#who').textContent = H.toFixed(1) + ' m'; $('#wwo').textContent = W + ' m/s';
-  const v = W > 10 || H > 2.2 ? ['오늘은 쉬는 날', '초보자도 경험자도 위험한 바다예요. 강습을 열지 않고 전액 돌려드려요.', '']
+  $$('.wavep input[type=range]').forEach(r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%'));
+  const v = rest ? ['오늘은 쉬는 날', '초보자도 경험자도 위험한 바다예요. 강습을 열지 않고 전액 돌려드려요.', '']
     : H < .5 ? ['잔잔한 바다', '파도가 작아 일어서기 연습에 좋아요. 처음이라면 이런 날이 가장 편해요.', 'first']
     : H <= 1 ? ['처음 타기 좋은 파도', '허리 높이라 넘어져도 부담이 적어요. 입문 체험을 추천해요.', 'first']
     : H <= 1.6 ? ['초급 정규에 맞는 파도', '가슴 높이예요. 혼자 일어설 수 있다면 재미있는 날이에요.', 'green']
     : ['경험자에게 맞는 파도', '키 높이에 가까워요. 1:1 강습으로만 나가요.', 'solo'];
-  $('#vt').textContent = t(v[0]); $('#vd').textContent = t(v[1]) + (W > 6 && v[2] ? ' ' + t('바람이 있어 물결이 조금 거칠어요.') : '');
+  const wind = rest || W < 3 ? '' : on ? (W > 6 ? '바람이 있어 물결이 조금 거칠어요.' : '') : W > 6 ? '먼바다로 밀리기 쉬운 바람이라 해변 가까이에서만 타요.' : '바람이 파도 앞면을 매끈하게 다듬어 줘요.';
+  $('#vt').textContent = t(v[0]); $('#vd').textContent = t(v[1]) + (wind ? ' ' + t(wind) : '');
   $('#vb').hidden = !v[2]; $('#vb').dataset.l = v[2];
-  if (still.matches) sea(1200);
+  const say = { first: H > 1 ? '파도가 커요' : '', green: H < .5 ? '파도가 작아요' : H > 1.6 ? '파도가 커요' : '', solo: '' };
+  $('#fit').innerHTML = LESSON.map(x => { const no = rest ? '쉬어요' : say[x.id]; return `<li class="${no ? 'no' : ''}"><b>${t(x.n)}</b><span>${t(no || '탈 수 있어요')}</span></li>`; }).join('');
+  $('#tn').textContent = H.toFixed(1) + ' m';
+  $('#tb').textContent = t(H <= .3 ? '발목 높이' : H <= .6 ? '무릎 높이' : H <= 1 ? '허리 높이' : H <= 1.6 ? '가슴 높이' : H <= 2 ? '머리 높이' : '머리 위');
+  $('#nm').textContent = t(sea.pick ? '이름 닫기' : '파도 이름 보기'); $('#nm').setAttribute('aria-pressed', !!sea.pick);
+  $('#nt').hidden = !sea.pick; if (sea.pick) $('#nt').textContent = t(NAMES[sea.pick - 1][1]);
+  $('#pins').innerHTML = NAMES.map((n, i) => `<button type="button" data-i="${i + 1}" aria-pressed="${sea.pick === i + 1}">${t(n[0])}</button>`).join('');
+  if (sea.ready) Wave.set({ H, W, On: on, G: Math.min(1, Math.max(0, (W - 6) / 5, (H - 1.7) / .6)) ** 1.5, K: rest ? 0 : 1 });
 }
-function sea(ms) {
-  const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
-  if (!w) return;
-  if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
-  cx.setTransform(r, 0, 0, r, 0, 0);
-  const m = h * .2, base = h * .74, T = ms / 1000; /* m: 1미터의 화면 높이 */
-  const sky = cx.createLinearGradient(0, 0, 0, base); [[0, '#1f5b73'], [.45, '#7f93a8'], [.75, '#f0a9a0'], [1, '#ffd9a8']].forEach(q => sky.addColorStop(...q)); cx.fillStyle = sky; cx.fillRect(0, 0, w, h);
-  const sun = cx.createRadialGradient(w * .8, base - h * .1, 0, w * .8, base - h * .1, h * .6); sun.addColorStop(0, '#fff6dcff'); sun.addColorStop(.08, '#ffeab8e0'); sun.addColorStop(.4, '#ffc99a55'); sun.addColorStop(1, '#ffc99a00'); cx.fillStyle = sun; cx.fillRect(0, 0, w, h);
-  /* 1미터마다 긋는 높이 선 */
-  const g = base + h * .1; cx.font = '600 14px Pretendard Variable,sans-serif'; cx.lineWidth = 1;
-  for (let k = 1; k <= 3; k++) { cx.strokeStyle = '#ffffff66'; cx.setLineDash([2, 7]); cx.beginPath(); cx.moveTo(0, g - k * m); cx.lineTo(w, g - k * m); cx.stroke(); cx.fillStyle = '#fff'; cx.textAlign = 'right'; cx.fillText(k + ' m', w - 18, g - k * m - 7); } cx.setLineDash([]); cx.textAlign = 'left';
-  /* 물결: 멀리 다섯 겹, 가까울수록 크고 짙다. 앞쪽 마루가 뾰족하도록 위상을 비튼다 */
-  const y = (x, k) => { const L = w * (.075 + k * .022) + 60, p = x / L - T * (1.25 - k * .1) + k * 2.1, s = (Math.sin(p + .55 * Math.sin(p)) + 1) / 2, big = .72 + .28 * Math.sin(x / (w * .31) + k + T * .12); return base + (k - 2) * h * .05 - Math.pow(s, 2.1) * H * m * (.35 + k * .163) * (k === 4 ? 1 : big) + (Math.sin(x / 19 + T * 2.6 + k * 3) + Math.sin(x / 7 - T * 3.4 + k)) * W * .13 * (.4 + k * .15); };
-  [['#5b8a94', '#3b7480'], ['#2f7480', '#1c5a68'], ['#1b6470', '#0d4653'], ['#0f5560', '#073641'], ['#0a4752', '#03222a']].forEach(([c1, c2], k) => {
-    const top = base + (k - 2) * h * .05 - H * m, gr = cx.createLinearGradient(0, top, 0, h); gr.addColorStop(0, c1); gr.addColorStop(.55, c2); gr.addColorStop(1, c2);
-    const path = new Path2D(); path.moveTo(-4, h); for (let x = -4; x <= w + 6; x += 5) path.lineTo(x, y(x, k)); path.lineTo(w + 6, h); cx.fillStyle = gr; cx.fill(path);
-    /* 마루의 햇빛과 거품 */
-    for (let x = 0; x < w; x += 5) { const a = y(x, k), up = (base + (k - 2) * h * .05 - a) / (H * m + 1), lit = Math.max(0, 1 - Math.abs(x - w * .8) / (w * .4)); if (up > .12) { cx.fillStyle = `rgba(255,${205 + lit * 20 | 0},${175 + lit * 10 | 0},${Math.min(.75, up * (.12 + lit * .55))})`; cx.fillRect(x, a - .5, 6, 1.4 + k * .3); } if (W > 6 && up > .35 + (x * 7 % 13) / 40) { cx.fillStyle = '#ffffffb0'; cx.fillRect(x, a - 1, 4 + W * .4, 1.5 + W * .16); } }
+/* 파도를 그릴 때마다 높이 표시와 이름표를 제자리에 맞춥니다 */
+function place() {
+  const w = cv.clientWidth, h = cv.clientHeight, at = (el, p, dy = 0) => { const q = Wave.project(p); el.style.transform = `translate(${q[0] * w}px,${q[1] * h + dy}px)`; return q; };
+  const a = Wave.shape(-.3 * Wave.span, 0), el = $('#tall'), q = at(el, a), b = Wave.project([a[0], a[1] - Wave.cur.H, a[2]]);
+  el.style.setProperty('--h', Math.max(4, (b[1] - q[1]) * h) + 'px'); el.hidden = !!sea.pick;
+  $('#pins').hidden = !sea.pick;
+  if (sea.pick) $$('#pins button').forEach((x, i) => { /* 화면 밖으로 나가지 않게 */
+    const p = Wave.project(Wave.shape(NAMES[i][2] * Wave.span, NAMES[i][3])), bw = x.offsetWidth;
+    x.style.transform = `translate(${Math.min(w - bw - 8, Math.max(8, p[0] * w - bw / 2))}px,${Math.min(h - 130, p[1] * h - 22)}px)`;
   });
-  /* 서퍼 */
-  const sx = w * .58, sy = y(sx, 4), a = Math.atan2(y(sx + 14, 4) - y(sx - 14, 4), 28) * .8, u = m * .92, S = (...p) => { cx.beginPath(); cx.moveTo(p[0] * u, p[1] * u); for (let i = 2; i < p.length; i += 4) cx.quadraticCurveTo(p[i] * u, p[i + 1] * u, p[i + 2] * u, p[i + 3] * u); cx.stroke(); };
-  cx.save(); cx.translate(sx, sy - 1); cx.rotate(a); cx.lineCap = cx.lineJoin = 'round';
-  cx.fillStyle = '#ffd23f'; cx.beginPath(); cx.moveTo(-u * 1.02, -u * .02); cx.quadraticCurveTo(0, u * .12, u * 1.06, -u * .12); cx.quadraticCurveTo(0, -u * .06, -u * 1.02, -u * .02); cx.fill();
-  cx.strokeStyle = cx.fillStyle = '#04181d'; cx.lineWidth = u * .115; S(-.34, -.06, -.36, -.3, -.12, -.44); S(-.12, -.44, .2, -.42, .22, -.08);
-  cx.lineWidth = u * .17; S(-.11, -.48, -.06, -.7, .07, -.86); cx.lineWidth = u * .07; S(.04, -.84, -.24, -.84, -.42, -.64); S(.08, -.84, .3, -.72, .52, -.78);
-  cx.beginPath(); cx.ellipse(u * .15, -u * 1.05, u * .095, u * .12, .2, 0, 7); cx.fill(); cx.restore();
-  /* 키 170cm 사람: 물가에 선 뒷모습 */
-  const gx = Math.max(40, w * .07), p = 1.7 * m; cx.save(); cx.translate(gx, g - p); cx.scale(p / 170, p / 170); cx.fillStyle = '#04181d';
-  cx.beginPath(); cx.ellipse(0, 12, 9.5, 12, 0, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(-5, 24); cx.quadraticCurveTo(-22, 28, -23, 42); cx.lineTo(-25, 86); cx.lineTo(-19, 86); cx.lineTo(-15, 50); cx.lineTo(-14, 92); cx.lineTo(-13, 170); cx.lineTo(-3, 170); cx.lineTo(0, 102); cx.lineTo(3, 170); cx.lineTo(13, 170); cx.lineTo(14, 92); cx.lineTo(15, 50); cx.lineTo(19, 86); cx.lineTo(25, 86); cx.lineTo(23, 42); cx.quadraticCurveTo(22, 28, 5, 24); cx.fill(); cx.restore();
-  cx.fillStyle = '#fff'; cx.fillText('170 cm', gx + p * .2, g - p + 14);
 }
-function loop(ms) { sea(ms); raf = cv.offsetParent && !still.matches ? requestAnimationFrame(loop) : 0; }
-enter.wave = () => { verdict(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); };
-addEventListener('resize', () => { if (cv.offsetParent && still.matches) sea(1200); });
+const cv = $('#sea');
+let seaLoad;
+function openSea() {
+  return seaLoad ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'wave.js?v=20270102'; s.onload = ok; s.onerror = no; document.head.append(s); })
+    .then(() => Wave.init(cv, place)).then(() => {
+      sea.ready = true; $('#stage').classList.add('live'); verdict();
+      new IntersectionObserver(([e]) => e.isIntersecting ? Wave.start() : Wave.stop()).observe(cv);
+      addEventListener('resize', () => { if (cv.offsetParent && !Wave.moving) Wave.start(); });
+    }).catch(() => { $('#stage').classList.add('flat'); }); /* 입체 화면을 못 쓰는 기기: 사진과 판단만 */
+}
+enter.wave = () => { verdict(); openSea(); };
 $('#wh').oninput = $('#ww').oninput = verdict;
+$('.dir').onclick = e => { const b = e.target.closest('button'); if (!b) return; sea.on = +b.dataset.on; $$('.dir button').forEach(x => x.setAttribute('aria-pressed', x === b)); verdict(); };
+const pickName = n => { sea.pick = n; verdict(); if (sea.ready) place(); };
+$('#nm').onclick = () => pickName(sea.pick ? 0 : 2);
+$('#pins').onclick = e => { const i = e.target.closest('button')?.dataset.i; if (i) { pickName(+i); $(`#pins [data-i="${i}"]`).focus(); } };
 
 enter.booking = () => { drawBook(); drawMine(); };
 enter.admin = () => {

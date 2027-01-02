@@ -11,9 +11,9 @@
 <meta property="og:title" content="파도결 서프 스쿨 (BUSINESS 샘플)">
 <meta property="og:description" content="처음 타는 날에도 일어서게. 강습 안내, 파도 읽기, 날짜와 시간 예약. (가상 업체)">
 <meta property="og:image" content="https://dhdkssksl.github.io/samples/business-surf/thumb.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ffc928'/%3E%3Cpath d='M5 28C10 12 24 8 31 17c-6-2-11 2-9 7 2 4 8 4 13 4z' fill='%23046a70'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="128x128" href="tab-icon.png?v=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="base.css?v=20261227"><link rel="stylesheet" href="style.css?v=20261227">
+<link rel="stylesheet" href="base.css?v=20261227"><link rel="stylesheet" href="style.css?v=20270102">
 </head>
 <body>
 <a class="skip" href="#home">본문 바로가기</a>
@@ -60,13 +60,31 @@
 </div>
 
 <div data-view="wave" hidden>
-<section class="band wavep"><div class="in"><h1>파도 읽기</h1><p class="lead">높이와 바람을 움직여 보세요. 그날 바다가 나에게 맞는지 알려드려요.</p></div>
- <canvas id="sea" role="img" aria-label="선택한 높이로 움직이는 파도와 키 170cm 사람 비교"></canvas>
- <div class="in ctl"><div><label for="wh"><span>파도 높이</span> <output id="who"></output></label><input type="range" id="wh" min="0.2" max="2.6" step="0.1" value="0.8">
- <label for="ww"><span>바람 세기</span> <output id="wwo"></output></label><input type="range" id="ww" min="0" max="14" step="1" value="4"></div>
- <div class="verdict" aria-live="polite"><h2 id="vt"></h2><p id="vd"></p><a class="btn" href="#booking" id="vb">이 강습 예약하기</a></div></div>
- <p class="in note">체험용 도구라 실제 바다 상황이 아니에요. 입수 전에는 기상청 해양 예보를 꼭 확인해 주세요.</p>
+<section class="wavep">
+ <div class="sea" id="stage">
+  <img src="img/wave-still.webp" alt="" width="1600" height="700" loading="lazy">
+  <canvas id="sea" role="img" aria-label="선택한 높이와 바람에 따라 달라지는 파도와 서퍼"></canvas>
+  <div class="wt"><h1>파도 읽기</h1><p>높이와 바람을 움직여 보세요. 그날 바다가 나에게 맞는지 알려드려요.</p></div>
+  <div class="tall" id="tall" aria-hidden="true" hidden><i></i><p><b id="tn"></b><span id="tb"></span></p></div>
+  <div id="pins" hidden></div>
+  <div class="names"><button type="button" id="nm" aria-pressed="false">파도 이름 보기</button><p id="nt" aria-live="polite" hidden></p></div>
+ </div>
+ <div class="dock">
+  <div class="ctl">
+   <label for="wh"><span>파도 높이</span><output id="who" for="wh"></output></label><input type="range" id="wh" min="0.2" max="2.6" step="0.1" value="0.8">
+   <label for="ww"><span>바람 세기</span><output id="wwo" for="ww"></output></label><input type="range" id="ww" min="0" max="14" step="1" value="4">
+   <div class="dir" role="group" aria-label="바람 방향"><button type="button" data-on="0" aria-pressed="true">육지에서 부는 바람</button><button type="button" data-on="1" aria-pressed="false">바다에서 부는 바람</button></div>
+  </div>
+  <div class="verdict"><div aria-live="polite"><h2 id="vt"></h2><p id="vd"></p></div><a class="btn" href="#booking" id="vb">이 강습 예약하기</a></div>
+  <ul class="fit" id="fit"></ul>
+ </div>
 </section>
+<section class="split deep look"><img src="img/sit.webp" alt="해 질 녘 바다에서 파도를 기다리는 서퍼" width="1400" height="933" loading="lazy"><div><h2>바다에 도착하면 먼저 앉아서 봐요</h2><ol>
+ <li><b>10분쯤 지켜보기</b><p>큰 파도는 몇 개씩 무리 지어 와요. 가장 큰 파도까지 보고 들어갈지 정해요.</p></li>
+ <li><b>바람 방향 확인하기</b><p>육지에서 부는 바람은 파도 앞면을 매끈하게 다듬고, 바다에서 부는 바람은 일찍 무너뜨려요.</p></li>
+ <li><b>유난히 잔잔한 길 피하기</b><p>양옆은 부서지는데 한 줄만 잔잔하다면 물이 먼바다로 빠져나가는 자리일 수 있어요.</p></li>
+</ol></div></section>
+<p class="in note wnote">체험용 도구라 실제 바다 상황이 아니에요. 입수 전에는 기상청 해양 예보를 꼭 확인해 주세요.</p>
 </div>
 
 <div data-view="booking" hidden>
@@ -99,5 +117,5 @@
 </main>
 <footer class="foot"><div class="in"><div><b data-ko>파도결 서프 PADOGYEOL SURF</b><p>샘플 사이트 · 사진 Unsplash</p></div><nav aria-label="하단 메뉴"><a href="#lessons">강습</a><a href="#booking">예약하기</a><a href="#visit">오시는 길</a><a href="#admin">관리자</a></nav></div></footer>
 <div id="toast" role="status" data-ko></div>
-<script src="dict.js?v=20261227q"></script><script src="core.js?v=20261227q"></script><script src="app.js?v=20261227"></script>
+<script src="dict.js?v=20270102"></script><script src="core.js?v=20261227q"></script><script src="app.js?v=20270102"></script>
 <script src="../vendor/tour.js?v=20270101a"></script></body></html>

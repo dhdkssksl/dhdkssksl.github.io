@@ -316,7 +316,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  el.querySelectorAll('[data-count]').forEach(c=>{const n=+c.dataset.count,t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1300,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 }),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-count]').forEach(c=>c.textContent=c.dataset.count);
+document.querySelectorAll('[data-count]').forEach(c=>c.textContent=matchMedia('(prefers-reduced-motion:reduce)').matches?c.dataset.count:0);
 
 const WEB3FORMS_KEY='28cf87ba-ac61-4dcc-834c-b04270101da9'; // web3forms.com Access Key
 const FORM_ENDPOINT='https://formsubmit.co/ajax/dhdkssksl555@gmail.com';

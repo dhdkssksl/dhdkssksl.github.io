@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-oannani.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/site.css?v=20270102b">
-<link rel="stylesheet" media="screen and (max-width: 767px)" href="assets/mobile.css?v=20270102lite">
+<link rel="stylesheet" media="screen and (max-width: 767px)" href="assets/mobile.css?v=20270102c">
 <!-- 본문은 스크립트가 채운 뒤 한 번에 보여줘 화면 밀림을 막음. 스크립트가 늦거나 실패해도 2초 뒤 표시 -->
 <style>.wait main,.wait main .rv,.wait body>footer{visibility:hidden!important}</style>
 <script>document.documentElement.classList.add('wait');setTimeout(()=>document.documentElement.classList.remove('wait'),2000)</script>
@@ -45,7 +45,19 @@
 <section class="sec phead" id="faq">
  <div class="wrap fq">
   <div class="sh rv"><p class="crumb"><a href="./">홈</a> › 자주 묻는 질문</p><span class="n">FAQ</span><h1>제작 전<br><em>궁금한 점</em></h1><p>더 궁금한 점은 문자로 편하게 물어보세요.</p></div>
-  <div class="qa" id="qa"></div>
+  <div class="qa" id="qa"><!--static:qa--><details open><summary>처음이라 자료나 사진이 부족해도 되나요?</summary><p>업종과 원하는 분위기부터 알려주세요. 필요한 자료를 정리해 드리고, 사진이 부족하면 상업적으로 사용 가능한 이미지도 제안해요.</p></details>
+<details><summary>샘플의 예약과 결제도 그대로 사용할 수 있나요?</summary><p>샘플은 화면과 이용 흐름을 보여주는 데모예요. 예약은 BUSINESS부터, 회원가입·로그인과 외부 API 연동은 PROFESSIONAL부터 포함돼요. 그보다 낮은 플랜은 STARTER부터 유료 옵션으로 추가할 수 있어요. 결제대행사(PG) 수수료 등 외부 이용료는 별도이며, 구현 범위는 계약 전에 정해요.</p></details>
+<details><summary>수정은 몇 번까지 가능한가요?</summary><p>플랜에 따라 기본 수정 1~4회가 포함됩니다(LITE 1회, STARTER 2회, BUSINESS 3회, PROFESSIONAL 4회). 쇼핑몰과 맞춤 개발의 수정 횟수는 계약 전에 협의해요. 기본 수정 횟수를 넘는 변경이나 계약 범위 밖 개발은 별도 비용이 발생합니다.</p></details>
+<details><summary>랜딩페이지와 기업 홈페이지는 무엇이 다른가요?</summary><p>랜딩페이지(LITE, STARTER)는 한 페이지에 소개와 문의를 담아 한 가지 행동에 집중합니다. 기업 홈페이지(BUSINESS 이상)는 회사소개, 서비스, 실적, 문의처럼 여러 페이지로 나눠 정보를 깊이 있게 전합니다.</p></details>
+<details><summary>문의폼이나 게시판도 추가할 수 있나요?</summary><p>가능합니다. 문의폼과 게시판은 플랜별 범위를 확인해 주세요. 고급 애니메이션·4개 국어·예약은 BUSINESS부터, 회원가입·로그인과 외부 API 연동은 PROFESSIONAL부터 기본 제공해요. STARTER부터는 포함되지 않은 기능을 옵션으로 추가할 수 있어요. LITE는 템플릿 그대로 만들어 옵션을 추가할 수 없어요. 추가 페이지는 1개당 10,000원이며 외부 서비스 이용료는 별도예요. 자세한 내용은 <a href="pricing.html" style="text-decoration:underline">가격·계약 안내</a>에서 확인하세요.</p></details>
+<details><summary>도메인과 호스팅도 포함되나요?</summary><p>도메인, 호스팅, 유료 플러그인 및 외부 서비스 비용은 제작비와 별도입니다. 기존 도메인과 호스팅은 연결 가능 여부를 먼저 확인하고, 필요한 경우 운영 규모에 맞는 상품을 안내해 드려요.</p></details>
+<details><summary>제작 기간은 얼마나 걸리나요?</summary><p>계약금 입금·자료 전달·기획 확정 완료 다음 영업일부터 LITE 1~3일, STARTER 3~7일, BUSINESS 7~14일, PROFESSIONAL 14~21일, E-COMMERCE 20~30일 정도 걸려요. ENTERPRISE는 별도 협의합니다. 피드백이 늦어지거나 추가 요청이 생기면 기간이 달라질 수 있어요.</p></details>
+<details><summary>결제와 환불은 어떻게 되나요?</summary><p>현재 계좌이체만 가능하며 카드 결제는 지원하지 않아요. 입금 계좌는 계약 체결 후 개별 안내해요. 전 플랜 공통으로 계약 시 50%, 최종 검수 후 정식 공개 전에 나머지 50%를 지급해요. 작업 착수 전 취소는 전액 환불하고, 착수 후에는 실제 완료된 작업 비용을 차감한 뒤 관련 법령에 따라 환불합니다.</p></details>
+<details><summary>오픈 후에 고칠 게 생기면요?</summary><p>오픈 후 30일간 무상으로 지원해요. 오탈자 · 간단한 문구 수정과 기존 이미지 교체는 최대 3회, 모바일 화면 오류나 제작 과정에서 생긴 기능 오류는 횟수와 관계없이 무상으로 고칩니다. 새 페이지나 기능 추가는 별도 견적이에요. 이후 월 유지보수는 선택 사항이며 BASIC 9,900원(3회), STANDARD 19,000원(6회), PREMIUM 39,000원(12회)입니다.</p></details>
+<details><summary>구글과 네이버에 검색되나요?</summary><p>검색될 수 있습니다. 다만 검색 순위는 보장할 수 없습니다. 페이지 제목·설명·본문 구조를 정리하고 네이버 서치어드바이저와 구글 서치콘솔 등록을 지원해 검색에 필요한 기본을 갖춥니다.</p></details>
+<details><summary>상담은 어떻게 하나요?</summary><p>상담은 문자로만 가능해요. 매일 07시부터 24시까지 010-5308-4833으로 문자 주세요. 운영 시간에도 답변까지 1~2시간이 걸릴 수 있어요. 자정 이후 접수한 문의는 오전 7시부터 순서대로 답변드려요.</p></details>
+<details><summary>로고와 관리자 페이지도 제작비에 포함되나요?</summary><p>STARTER부터 모든 플랜에 로고 디자인과 컬러 가이드, 문구·이미지를 직접 바꾸는 관리자 페이지가 포함돼요. LITE에는 로고 제작, 컬러 가이드, 관리자 페이지, QR코드가 포함되지 않으며 가지고 계신 로고는 넣어 드려요. 외부 API 연동은 PROFESSIONAL과 E-COMMERCE에 포함되며 STARTER와 BUSINESS에서는 70,000원이에요. 별도 맞춤 관리 기능은 범위와 비용을 계약 전에 안내해요.</p></details>
+<details><summary>LITE와 STARTER는 무엇이 다른가요?</summary><p>LITE(49,000원)는 업종별 템플릿 45종 중 하나를 골라 상호, 색상, 문구, 사진만 바꿔요. 화면 배치는 바꿀 수 없고 기본 수정은 1회예요. STARTER(90,000원~)는 업종에 맞춰 디자인하고 기본 애니메이션, 로고, 컬러 가이드, 관리자 페이지, QR코드까지 포함해요. <a href="lite/" style="text-decoration:underline">LITE 템플릿 보기</a></p></details><!--/static--></div>
  </div>
 </section>
 
@@ -65,6 +77,7 @@
    <nav aria-label="더 알아보기"><h2>더 알아보기</h2><a href="samples/">샘플 사이트</a><a href="industry/">업종별 제작 안내</a><a href="pricing.html">가격 · 견적 계산</a><a href="about.html">소개 · 진행 과정</a><a href="pricing.html#contract">계약 · 사후관리</a><a href="faq.html">자주 묻는 질문</a><a href="contact.html">간편 견적 문의</a></nav>
    <nav aria-label="샘플 사이트"><h2>샘플 사이트</h2><a href="lite/">LITE 템플릿</a><a href="samples/#starter">STARTER 샘플</a><a href="samples/#business">BUSINESS 샘플</a><a href="samples/#professional">PROFESSIONAL 샘플</a><a href="samples/#e-commerce">E-COMMERCE 샘플</a></nav>
   </div>
+  <p class="biz" hidden>상호 오안나니 · 대표 김강현<br>문자 상담 <a href="sms:01053084833">010-5308-4833</a> (매일 07–24시)<br><a href="mailto:dhdkssksl555@gmail.com">dhdkssksl555@gmail.com</a></p>
   <div class="cp"><span>© 2027 오안나니. All rights reserved.</span><span>사진: Unsplash</span></div>
  </div>
 </footer>
@@ -73,7 +86,7 @@
 
 <script src="assets/content.js?v=20270102t45"></script>
 <script src="assets/catalog.js?v=20270102m"></script>
-<script src="assets/site.js?v=20270102t45"></script>
+<script src="assets/site.js?v=20270102c"></script>
 <script defer src="sms-qr.js"></script>
 <dialog id="smsDraft" aria-labelledby="smsTitle">
 <button type="button" aria-label="닫기" id="smsClose">×</button>
