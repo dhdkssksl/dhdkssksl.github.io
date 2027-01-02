@@ -84,7 +84,6 @@
         const amount = document.createElement('b');
         const fee = plan.querySelector('.amt').textContent.replace(/[^0-9]/g,'');
         amount.textContent = fee ? Number(fee)/10000 + '만원~' : '별도 견적';
-        if (plan.querySelector('h3').textContent === 'STARTER' && fee) home.querySelector('strong').textContent = Number(fee)/10000 + '만원';
         row.append(labels[i], amount);
         list.append(row);
       });
