@@ -10,48 +10,168 @@ document.addEventListener('keydown',e=>{
 menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
 matchMedia('(min-width:981px)').addEventListener('change',()=>menu.open=false);
 const picks=['starter-cafe','business-stay','pro-dining','shop-mono','starter-photo','business-clinic'];
-// 한국어 홈의 시각 효과 기준. 폼·예약·장바구니 유무는 사용하지 않는다.
-// 신규 샘플은 검수 후 해당 그룹에 등록한다.
-const modes=new Map();
-[
- 'pro-travel'
-].forEach(k=>modes.set(k,'static'));
-[
- 'starter-cafe','starter-academy','starter-hair','starter-pilates','starter-space',
- 'starter-flower','starter-pet','starter','starter-gym','starter-tire',
- 'starter-vet','starter-nail','starter-bookshop','starter-shoe','business-clinic',
- 'business-stay','business-motors','business-realty','business-advisory','business-tax',
- 'business-moving','business-cowork','business','business-dental','business-language',
- 'business-interior','business-wedding','business-hanbang','business-glamping','business-studycafe',
- 'business-golf','pro-arts','pro-bio','pro-fintech','pro-dining',
- 'pro-construct','pro-franchise','pro-energy','pro-logistics','shop-street',
- 'shop-scent','shop-mono','shop-tea','shop-ink'
-].forEach(k=>modes.set(k,'basic'));
-[
- 'starter-photo','starter-kidsart','starter-dop','starter-pudding','starter-roll',
- 'starter-bungeo','starter-cotton','business-surf','business-run','business-fan',
- 'business-cine','business-press','business-doll','business-puppy','business-marble',
- 'pro-ai','pro-architects','pro-law','pro-agency','pro-label',
- 'pro-observatory','pro-nap','pro-translate','pro-tile','pro-orgel',
- 'pro-bloom','pro-catpost','pro-acorn','shop','market',
- 'skin','shop-knot','shop-speaker','shop-candle','shop-lens',
- 'shop-nacre','shop-ridge','shop-duck','shop-succulent','shop-sock',
- 'ent-lift','ent-ice','starter-blade','starter-neon','business-kart','business-dive','pro-drone',
- 'pro-robot','shop-watch','shop-synth','shop-mineral','ent-rocket',
- 'starter-spider','starter-charm','starter-tutu','starter-razor','business-dark',
- 'business-yes','business-cake','business-punch','pro-midnight','pro-butterfly',
- 'pro-throttle','pro-digger','shop-eye','shop-balloon','shop-meat'
-].forEach(k=>modes.set(k,'advanced'));
-const modeLabel={static:'STATIC · 정적형',basic:'DYNAMIC · 기본 동적형',advanced:'INTERACTIVE · 고급 동적형'};
+// 샘플 키별 대표 연출, 분위기, 주조색·강조색, 실제 샘플 구성. 제작 플랜 범위와 별개.
+const designs={
+ "starter-cafe":["basic", ["감성적인", "빈티지"], ["그린", "베이지"], ["원페이지", "매거진형", "카드형"]],
+ "starter-academy":["light", ["귀여운", "신뢰감있는"], ["화이트", "옐로"], ["원페이지", "카드형"]],
+ "starter-hair":["basic", ["감성적인", "고급스러운"], ["핑크", "블랙"], ["원페이지", "매거진형", "갤러리형"]],
+ "starter-pilates":["light", ["미니멀", "감성적인"], ["그린", "베이지"], ["원페이지", "갤러리형"]],
+ "starter-space":["light", ["모던", "강렬한"], ["블루", "옐로"], ["원페이지", "갤러리형", "좌우분할형"]],
+ "starter-flower":["light", ["감성적인", "귀여운"], ["베이지", "레드"], ["원페이지", "갤러리형", "카드형"]],
+ "starter-photo":["advanced", ["미니멀", "모던"], ["그레이", "블루"], ["원페이지", "갤러리형"]],
+ "starter-pet":["basic", ["귀여운", "감성적인"], ["베이지", "오렌지"], ["원페이지", "카드형"]],
+ "starter":["basic", ["미니멀", "감성적인"], ["베이지"], ["원페이지", "갤러리형"]],
+ "starter-gym":["basic", ["모던", "강렬한"], ["블랙", "그린"], ["원페이지", "카드형", "좌우분할형"]],
+ "starter-tire":["light", ["모던", "신뢰감있는"], ["그레이", "옐로"], ["원페이지", "카드형"]],
+ "starter-vet":["light", ["감성적인", "신뢰감있는"], ["베이지", "그린"], ["원페이지", "카드형"]],
+ "starter-nail":["advanced", ["감성적인", "고급스러운"], ["퍼플", "핑크"], ["원페이지", "갤러리형"]],
+ "starter-kidsart":["advanced", ["귀여운", "실험적인"], ["옐로", "블루", "레드"], ["원페이지", "카드형", "비대칭형"]],
+ "starter-bookshop":["advanced", ["감성적인", "빈티지"], ["그린"], ["원페이지", "매거진형"]],
+ "starter-shoe":["advanced", ["감성적인", "빈티지"], ["핑크", "그린"], ["원페이지", "좌우분할형"]],
+ "starter-dop":["advanced", ["강렬한", "실험적인"], ["그레이", "옐로"], ["원페이지", "풀스크린", "갤러리형"]],
+ "starter-pudding":["immersive", ["귀여운", "실험적인"], ["옐로"], ["원페이지", "좌우분할형"]],
+ "starter-roll":["immersive", ["귀여운", "실험적인"], ["그린", "오렌지"], ["원페이지", "좌우분할형"]],
+ "starter-bungeo":["immersive", ["귀여운", "빈티지"], ["베이지", "블루"], ["원페이지", "풀스크린"]],
+ "starter-cotton":["immersive", ["귀여운", "실험적인"], ["블루", "핑크"], ["원페이지", "풀스크린"]],
+ "starter-blade":["advanced", ["강렬한", "빈티지"], ["블랙", "오렌지"], ["원페이지", "풀스크린"]],
+ "starter-neon":["advanced", ["미래지향적인", "실험적인"], ["블랙", "핑크"], ["원페이지", "풀스크린"]],
+ "starter-spider":["advanced", ["실험적인", "빈티지"], ["베이지"], ["원페이지", "매거진형"]],
+ "starter-charm":["advanced", ["빈티지", "실험적인"], ["옐로", "레드"], ["원페이지", "좌우분할형"]],
+ "starter-tutu":["advanced", ["감성적인", "고급스러운"], ["핑크"], ["원페이지", "갤러리형"]],
+ "starter-razor":["advanced", ["모던", "빈티지"], ["화이트", "블루"], ["원페이지", "좌우분할형"]],
+ "business-clinic":["basic", ["모던", "신뢰감있는"], ["화이트", "그린"], ["멀티페이지", "카드형"]],
+ "business-stay":["basic", ["감성적인", "고급스러운"], ["베이지", "그린"], ["멀티페이지", "풀스크린", "갤러리형"]],
+ "business-motors":["basic", ["강렬한", "신뢰감있는"], ["블랙", "옐로"], ["멀티페이지", "카드형", "좌우분할형"]],
+ "business-realty":["basic", ["모던", "신뢰감있는"], ["화이트", "퍼플"], ["멀티페이지", "카드형"]],
+ "business-advisory":["light", ["고급스러운", "신뢰감있는"], ["베이지", "옐로"], ["멀티페이지", "매거진형"]],
+ "business-tax":["light", ["미니멀", "신뢰감있는"], ["화이트", "블루"], ["멀티페이지", "카드형"]],
+ "business-moving":["basic", ["모던", "신뢰감있는"], ["화이트", "블루"], ["멀티페이지", "카드형"]],
+ "business-cowork":["light", ["미니멀", "모던"], ["화이트", "옐로"], ["멀티페이지", "갤러리형", "카드형"]],
+ "business":["basic", ["모던", "신뢰감있는"], ["화이트", "블루"], ["멀티페이지", "카드형"]],
+ "business-dental":["light", ["모던", "신뢰감있는"], ["화이트", "블루"], ["멀티페이지", "카드형"]],
+ "business-language":["light", ["모던", "신뢰감있는"], ["블루", "레드"], ["멀티페이지", "카드형"]],
+ "business-interior":["basic", ["감성적인", "고급스러운"], ["베이지", "오렌지"], ["멀티페이지", "갤러리형"]],
+ "business-wedding":["basic", ["감성적인", "고급스러운"], ["베이지", "브라운"], ["멀티페이지", "갤러리형"]],
+ "business-hanbang":["light", ["감성적인", "신뢰감있는"], ["브라운", "베이지"], ["멀티페이지", "매거진형"]],
+ "business-glamping":["basic", ["감성적인", "빈티지"], ["그린"], ["멀티페이지", "풀스크린", "갤러리형"]],
+ "business-studycafe":["light", ["미니멀", "모던"], ["블랙", "그린"], ["멀티페이지", "카드형"]],
+ "business-golf":["advanced", ["모던", "강렬한"], ["그린"], ["멀티페이지", "좌우분할형"]],
+ "business-surf":["advanced", ["감성적인", "강렬한"], ["블루", "그린"], ["원페이지", "풀스크린"]],
+ "business-run":["immersive", ["귀여운", "강렬한"], ["옐로", "레드"], ["원페이지", "비대칭형"]],
+ "business-fan":["advanced", ["감성적인", "빈티지"], ["그린"], ["원페이지", "좌우분할형"]],
+ "business-cine":["advanced", ["강렬한", "빈티지"], ["레드", "옐로"], ["원페이지", "풀스크린"]],
+ "business-press":["advanced", ["빈티지", "실험적인"], ["그린", "핑크"], ["원페이지", "좌우분할형"]],
+ "business-doll":["immersive", ["귀여운", "감성적인"], ["그린", "베이지"], ["원페이지", "카드형"]],
+ "business-puppy":["advanced", ["귀여운", "감성적인"], ["그린"], ["원페이지", "카드형"]],
+ "business-marble":["immersive", ["귀여운", "실험적인"], ["핑크", "퍼플"], ["원페이지", "풀스크린"]],
+ "business-kart":["immersive", ["강렬한", "미래지향적인"], ["블루", "그레이", "레드"], ["원페이지", "풀스크린"]],
+ "business-dive":["immersive", ["미래지향적인", "실험적인"], ["블루"], ["원페이지", "풀스크린"]],
+ "business-dark":["immersive", ["강렬한", "실험적인"], ["블랙"], ["원페이지", "풀스크린"]],
+ "business-yes":["advanced", ["고급스러운", "감성적인"], ["베이지", "레드"], ["원페이지", "좌우분할형"]],
+ "business-cake":["advanced", ["귀여운", "감성적인"], ["블루", "레드"], ["원페이지", "카드형"]],
+ "business-punch":["immersive", ["강렬한", "빈티지"], ["베이지", "레드"], ["원페이지", "좌우분할형"]],
+ "pro-ai":["advanced", ["모던", "미래지향적인"], ["블루", "블랙"], ["멀티페이지", "카드형", "좌우분할형"]],
+ "pro-architects":["advanced", ["미니멀", "고급스러운"], ["화이트", "베이지"], ["멀티페이지", "갤러리형", "비대칭형"]],
+ "pro-law":["advanced", ["고급스러운", "신뢰감있는"], ["블랙", "블루"], ["멀티페이지", "좌우분할형"]],
+ "pro-arts":["basic", ["모던", "강렬한"], ["화이트", "블랙", "옐로"], ["멀티페이지", "좌우분할형", "매거진형"]],
+ "pro-bio":["basic", ["모던", "신뢰감있는"], ["화이트", "블루"], ["멀티페이지", "카드형", "매거진형"]],
+ "pro-agency":["advanced", ["모던", "실험적인"], ["화이트", "오렌지"], ["멀티페이지", "갤러리형", "비대칭형"]],
+ "pro-fintech":["basic", ["모던", "미래지향적인"], ["화이트", "블루"], ["멀티페이지", "카드형", "좌우분할형"]],
+ "pro-label":["advanced", ["강렬한", "미래지향적인"], ["블랙", "그린"], ["멀티페이지", "갤러리형"]],
+ "pro-dining":["basic", ["고급스러운", "감성적인"], ["화이트", "블루", "옐로"], ["멀티페이지", "풀스크린", "갤러리형"]],
+ "pro-travel":["static", ["모던", "신뢰감있는"], ["화이트", "블루"], ["멀티페이지", "카드형"]],
+ "pro-construct":["light", ["신뢰감있는", "강렬한"], ["블루", "오렌지"], ["멀티페이지", "카드형"]],
+ "pro-franchise":["light", ["강렬한", "빈티지"], ["레드", "베이지"], ["멀티페이지", "카드형"]],
+ "pro-energy":["advanced", ["신뢰감있는", "미래지향적인"], ["블루", "옐로"], ["멀티페이지", "카드형", "좌우분할형"]],
+ "pro-logistics":["basic", ["모던", "강렬한"], ["블랙", "오렌지"], ["멀티페이지", "좌우분할형"]],
+ "pro-observatory":["immersive", ["미래지향적인", "실험적인"], ["블루", "옐로"], ["원페이지", "풀스크린"]],
+ "pro-nap":["immersive", ["귀여운", "감성적인"], ["블루"], ["원페이지", "풀스크린"]],
+ "pro-translate":["immersive", ["모던", "신뢰감있는"], ["화이트", "블루", "옐로"], ["원페이지", "좌우분할형"]],
+ "pro-tile":["immersive", ["모던", "실험적인"], ["블루"], ["원페이지", "갤러리형"]],
+ "pro-orgel":["immersive", ["감성적인", "빈티지"], ["화이트", "브라운"], ["원페이지", "풀스크린"]],
+ "pro-bloom":["advanced", ["고급스러운", "감성적인"], ["핑크", "레드"], ["원페이지", "매거진형"]],
+ "pro-catpost":["advanced", ["귀여운", "감성적인"], ["블루", "레드"], ["원페이지", "좌우분할형"]],
+ "pro-acorn":["advanced", ["귀여운", "빈티지"], ["그린", "브라운"], ["원페이지", "카드형"]],
+ "pro-drone":["immersive", ["미래지향적인", "실험적인"], ["블랙", "오렌지"], ["원페이지", "풀스크린"]],
+ "pro-robot":["immersive", ["강렬한", "미래지향적인"], ["옐로", "블랙"], ["원페이지", "좌우분할형"]],
+ "pro-midnight":["advanced", ["감성적인", "빈티지"], ["블랙", "오렌지"], ["원페이지", "좌우분할형"]],
+ "pro-butterfly":["immersive", ["감성적인", "실험적인"], ["퍼플", "그린"], ["원페이지", "풀스크린"]],
+ "pro-throttle":["immersive", ["강렬한", "미래지향적인"], ["그레이", "그린"], ["원페이지", "좌우분할형"]],
+ "pro-digger":["immersive", ["강렬한", "귀여운"], ["브라운", "레드"], ["원페이지", "좌우분할형"]],
+ "shop":["advanced", ["미니멀", "고급스러운"], ["화이트", "베이지"], ["멀티페이지", "카드형", "갤러리형"]],
+ "market":["advanced", ["모던", "귀여운"], ["화이트", "그린"], ["멀티페이지", "카드형"]],
+ "shop-street":["basic", ["모던", "강렬한"], ["화이트", "블랙", "그린"], ["멀티페이지", "카드형", "갤러리형"]],
+ "shop-scent":["basic", ["고급스러운", "감성적인"], ["베이지"], ["멀티페이지", "매거진형", "갤러리형"]],
+ "shop-mono":["basic", ["미니멀", "고급스러운"], ["화이트", "블랙"], ["멀티페이지", "매거진형", "갤러리형"]],
+ "skin":["advanced", ["모던", "감성적인"], ["화이트", "핑크"], ["멀티페이지", "카드형"]],
+ "shop-tea":["basic", ["감성적인", "빈티지"], ["그린", "베이지"], ["멀티페이지", "매거진형"]],
+ "shop-ink":["advanced", ["모던", "실험적인"], ["화이트", "블루"], ["원페이지", "카드형"]],
+ "shop-knot":["immersive", ["감성적인", "빈티지"], ["핑크"], ["원페이지", "갤러리형"]],
+ "shop-speaker":["immersive", ["강렬한", "미래지향적인"], ["레드", "블랙"], ["원페이지", "좌우분할형"]],
+ "shop-candle":["advanced", ["고급스러운", "감성적인"], ["블랙", "오렌지"], ["원페이지", "풀스크린"]],
+ "shop-lens":["advanced", ["미니멀", "고급스러운"], ["그레이"], ["원페이지", "풀스크린"]],
+ "shop-nacre":["advanced", ["고급스러운", "빈티지"], ["블랙", "레드"], ["원페이지", "갤러리형"]],
+ "shop-ridge":["advanced", ["모던", "강렬한"], ["그린", "오렌지"], ["원페이지", "풀스크린"]],
+ "shop-duck":["immersive", ["귀여운", "실험적인"], ["블루", "옐로"], ["원페이지", "카드형"]],
+ "shop-succulent":["advanced", ["귀여운", "감성적인"], ["핑크", "그린"], ["원페이지", "카드형"]],
+ "shop-sock":["advanced", ["귀여운", "실험적인"], ["블루"], ["원페이지", "카드형"]],
+ "shop-watch":["immersive", ["고급스러운", "빈티지"], ["그린", "브라운"], ["원페이지", "좌우분할형"]],
+ "shop-synth":["advanced", ["빈티지", "실험적인"], ["오렌지", "베이지"], ["원페이지", "좌우분할형"]],
+ "shop-mineral":["advanced", ["미래지향적인", "실험적인"], ["퍼플"], ["원페이지", "갤러리형"]],
+ "shop-eye":["advanced", ["강렬한", "실험적인"], ["핑크", "레드"], ["원페이지", "좌우분할형"]],
+ "shop-balloon":["advanced", ["귀여운", "실험적인"], ["블루", "핑크"], ["원페이지", "풀스크린"]],
+ "shop-meat":["advanced", ["강렬한", "빈티지"], ["블랙", "레드"], ["원페이지", "좌우분할형"]],
+ "ent-lift":["advanced", ["고급스러운", "신뢰감있는"], ["블랙", "브라운"], ["원페이지", "좌우분할형"]],
+ "ent-ice":["immersive", ["모던", "미래지향적인"], ["블루"], ["원페이지", "좌우분할형"]],
+ "ent-rocket":["immersive", ["강렬한", "미래지향적인"], ["블루", "오렌지"], ["원페이지", "풀스크린"]]
+};
+const palette={"화이트": "#fafafa", "블랙": "#111111", "그레이": "#929499", "레드": "#ed4e48", "오렌지": "#ff833d", "옐로": "#f7d34b", "그린": "#42b783", "블루": "#508ef6", "퍼플": "#a77deb", "핑크": "#ef91b4", "브라운": "#975e42", "베이지": "#dfc8a4"};
+const facets={"style": ["미니멀", "모던", "고급스러운", "감성적인", "귀여운", "신뢰감있는", "강렬한", "미래지향적인", "빈티지", "실험적인"], "color": ["화이트", "블랙", "그레이", "레드", "오렌지", "옐로", "그린", "블루", "퍼플", "핑크", "브라운", "베이지"], "layout": ["원페이지", "멀티페이지", "풀스크린", "카드형", "매거진형", "갤러리형", "좌우분할형", "비대칭형"]};
+const modeLabel={static:'STATIC · 정적형',light:'LIGHT · 가벼운 효과',basic:'DYNAMIC · 동적형',advanced:'INTERACTIVE · 인터랙티브',immersive:'IMMERSIVE · 몰입형'};
 const modeHelp={
  '':$('modeHint').textContent,
- static:'움직임을 최소화해 글과 사진에 집중할 수 있어요. 버튼에 마우스를 올리면 색이 바뀔 수 있어요.',
- basic:'스크롤에 맞춰 내용이 나타나거나 이미지가 슬라이드로 전환돼요.',
- advanced:'3D, 스크롤에 따라 깊이감이 달라지는 배경, 마우스나 터치에 반응하는 연출 등을 볼 수 있어요.'
+ static:'글과 사진에 집중하도록 움직임을 최소화했어요.',
+ light:'내용이 부드럽게 나타나는 등 가벼운 효과를 사용해요.',
+ basic:'슬라이드나 스크롤에 따라 화면이 전환돼요.',
+ advanced:'마우스나 터치 조작에 맞춰 이미지와 그래픽이 반응해요.',
+ immersive:'3D 오브젝트나 공간 전체가 움직이는 장면을 체험해요.'
+};
+const pretty=v=>({'신뢰감있는':'신뢰감 있는','좌우분할형':'좌우 분할형'}[v]||v);
+const choices=[];
+for(const [key,values] of Object.entries(facets)){
+ const group=$(key+'Choices');
+ for(const value of values){
+  const b=document.createElement('button');
+  b.type='button';b.dataset.facet=key;b.value=value;b.textContent=pretty(value);
+  if(key==='color')b.style.setProperty('--swatch',palette[value]);
+  b.addEventListener('click',()=>{
+   b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+   render();storeState();
+  });
+  group.append(b);choices.push(b);
+ }
+}
+function clearDesign(){for(const b of choices)b.setAttribute('aria-pressed','false')}
+function facetValues(){
+ return Object.fromEntries(Object.keys(facets).map(k=>[k,choices.filter(b=>b.dataset.facet===k&&b.getAttribute('aria-pressed')==='true').map(b=>b.value).join(',')]));
+}
+function updateDesign(){
+ const active=Object.entries(facetValues()).filter(([,v])=>v).map(([k,v])=>[k,v.split(',')]);
+ const labels=active.flatMap(([,v])=>v.map(pretty));
+ $('designSummary').textContent=labels.length?labels.slice(0,2).join(' · ')+(labels.length>2?' 외 '+(labels.length-2)+'개':''):'스타일 · 색상 · 레이아웃';
+ $('clearDesign').disabled=!labels.length;
+ return active;
+}
+$('clearDesign').onclick=()=>{clearDesign();render();storeState();choices[0].focus()};
+$('showDesign').onclick=()=>{
+ $('design').open=false;
+ $('design').querySelector('summary').focus({preventScroll:true});
+ $('design').scrollIntoView({block:'start'});
 };
 const all=groups.flatMap(([plan,price,,items],i)=>items.map(([key,industry,name,desc])=>{
  const tags=['4개 국어',(/예약|날짜 · 시간/.test(desc)||['business-stay','business-clinic','pro-dining'].includes(key))&&'예약',i===3&&'쇼핑몰'].filter(Boolean);
- return {mode:modes.get(key),key,industry,name,desc,plan,price,tags,i};
+ const [mode,style,color,layout]=designs[key]||[null,[],[],[]];
+ return {mode,style,color,layout,key,industry,name,desc,plan,price,tags,i};
 }));
 const get=k=>all.find(a=>a.key===k);
 function read(k){try{return JSON.parse(localStorage.getItem('oa-'+k)||'[]').filter(get)}catch{return []}}
@@ -122,14 +242,14 @@ function remember(k){recent=[k,...recent.filter(x=>x!==k)].slice(0,all.length);w
 function storeState(){
  const data=Object.fromEntries(controls.map(k=>[k,$(k).value]));
  const url=new URL(location.href);url.hash='';
- for(const [k,v] of Object.entries({...data,view:view==='추천'?view:'',mobile:mobile?'1':'',fit:suggesting?'1':''})){
+ for(const [k,v] of Object.entries({...data,...facetValues(),view:view==='추천'?view:'',mobile:mobile?'1':'',fit:suggesting?'1':''})){
   if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
  }
  history.replaceState({...data,view,mobile,shown,filterKey,suggesting},'',url);
 
 }
 function reset(plan=''){
- suggesting=false;controls.forEach(k=>$(k).value='');$('tier').value=plan;view='전체';render()
+ clearDesign();suggesting=false;controls.forEach(k=>$(k).value='');$('tier').value=plan;view='전체';render()
 }
 function sync(){
  $('compare').textContent='비교하기 ('+chosen.length+'/3)';
@@ -142,6 +262,7 @@ const preview=a=>a.key+'/'+(mobile?'m':'thumb')+(a.key==='shop-scent'?'.svg':'.j
 function render(){
  const on=['mode','sector','tier','feature','pageNeed'].filter(k=>$(k).value).length;$('filterCount').textContent=on?on+'개 선택':'';
  const mode=$('mode').value;
+ const active=updateDesign();
  $('modeHint').textContent=mode?modeLabel[mode]+' — '+modeHelp[mode]:modeHelp[''];
  const raw=$('search').value.toLowerCase().trim();
  const limits=[];
@@ -163,12 +284,12 @@ function render(){
  const need=Number($('pageNeed').value);
  const q=words.replace(/4개\s*국어/g,'4개국어').trim().split(/\s+/),t=$('tier').value,s=$('sector').value,f=$('feature').value;
  let list=(view==='최근 본'?recent.map(get):view==='저장'?saved.map(get):view==='추천'?picks.map(get).filter(Boolean):all);
- list=list.filter(a=>(!mode||a.mode===mode)&&budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||f.split(' + ').every(tag=>a.tags.includes(tag)))&&(!need||(a.i===3?shop:[1,5,10,0,Infinity][a.i]>=need))&&q.every(x=>[modeLabel[a.mode],a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰','엔터프라이즈'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,isFinite(base(a))?base(a)/10000+'만원':''].join(' ').toLowerCase().includes(x)));
+ list=list.filter(a=>active.every(([k,vs])=>vs.some(v=>a[k].includes(v)))&&(!mode||a.mode===mode)&&budget(a)&&(!t||a.plan===t)&&(!s||categories[s]?.includes(a.key)||a.industry===s)&&(!f||f.split(' + ').every(tag=>a.tags.includes(tag)))&&(!need||(a.i===3?shop:[1,5,10,0,Infinity][a.i]>=need))&&q.every(x=>[modeLabel[a.mode],...a.style,...a.color,...a.layout,a.name,a.industry,a.desc,a.plan,['스타터','비즈니스','프로페셔널','이커머스 쇼핑몰','엔터프라이즈'][a.i],a.tags.includes('4개 국어')?'다국어 4개국어':'',...a.tags,a.price,isFinite(base(a))?base(a)/10000+'만원':''].join(' ').toLowerCase().includes(x)));
  $('pc').setAttribute('aria-pressed',String(!mobile));$('phone').setAttribute('aria-pressed',String(mobile));
  for(const b of $('views').children)b.setAttribute('aria-pressed',String(b.textContent===view));
- const key=JSON.stringify([view,...controls.map(k=>$(k).value)]);
+ const key=JSON.stringify([view,active,...controls.map(k=>$(k).value)]);
  if(filterKey!==key){shown=8;filterKey=key}
- const match=view==='전체' && !!(mode||s||raw||t||f||$('budget').value||$('pageNeed').value);
+ const match=view==='전체' && !!(active.length||mode||s||raw||t||f||$('budget').value||$('pageNeed').value);
  $('suggest').setAttribute('aria-pressed',String(suggesting));
  $('suggest').textContent=suggesting?'추천 해제':'맞춤 추천';
  $('copyState').textContent='';
@@ -195,6 +316,7 @@ function render(){
  const count=list.length;
  const size=count;
  list=list.slice(0,size);
+ $('showDesign').textContent=count+'개 보기';
  $('found').textContent=count+'개'+(rec&&count?' · 추천순':'');
  $('cards').innerHTML=list.map((a,index)=>`<article class="tile">
  <a class="shot ${mobile?'portrait':''}" data-visit="${a.key}" href="${a.key}/" aria-label="${a.name} 사이트 열기"><img src="${preview(a)}" loading="${index<2?'eager':'lazy'}" decoding="async" width="${mobile?300:800}" height="${mobile?600:500}" alt="${a.name}"></a>
@@ -212,7 +334,7 @@ function popup(keys,compare){
  const min=Math.min(...rows.map(cost));
  $('gtitle').textContent=compare?'샘플 비교':rows[0].name;
  $('detail').innerHTML=rows.map(a=>`<section class="review"><img src="${preview(a)}" alt="${a.name}"><div><b>${a.name} · ${display(a)}</b><p>${breakdown(a)} ${compare&&Number.isFinite(cost(a))?(cost(a)===min?'최저 시작가':'최저가보다 '+format(cost(a)-min)+' 높음'):''}</p><p>${a.plan} · ${planInfo(a)}${a.need?' · 희망 '+pageLabels[a.need]:''}</p>
- <p>${a.mode?modeLabel[a.mode]+' · ':''}${compare?a.industry:a.desc}</p><p>${a.i===0?'4개 국어 추가 '+format(extra(2))+' · 예약 추가 '+format(extra(3)):a.i===4?'4개 국어 · 예약은 별도 협의':'4개 국어 · 예약 기본 포함'}</p>
+ <p>${a.mode?modeLabel[a.mode]+' · ':''}${compare?a.industry:a.desc}</p><p>${[...a.style,...a.color,...a.layout].map(pretty).join(" · ")}</p><p>${a.i===0?'4개 국어 추가 '+format(extra(2))+' · 예약 추가 '+format(extra(3)):a.i===4?'4개 국어 · 예약은 별도 협의':'4개 국어 · 예약 기본 포함'}</p>
  <a data-visit="${a.key}" href="${a.key}/">사이트 열기 ↗</a> <button data-share="${a.key}">링크 복사</button>
  ${compare?'<button data-remove="'+a.key+'">제외</button>':''}</div></section>`).join('')+
  '<p class="notice">표시 가격은 플랜 시작가예요. 샘플의 일부 기능은 추가 옵션이며 외부 서비스 이용료는 별도예요.</p>'+
@@ -259,6 +381,7 @@ function hashPlan(){
 window.addEventListener('hashchange',hashPlan);
 document.querySelectorAll('#hd a[href^="#"]').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)hashPlan()});
 const query=new URLSearchParams(location.search);
+for(const b of choices)b.setAttribute('aria-pressed',String((query.get(b.dataset.facet)||'').split(',').includes(b.value)));
 for(const k of controls){$(k).value=query.get(k)||'';if($(k).selectedIndex===-1)$(k).value=''}
 
 view=history.state?.view||(query.get('view')==='추천'?'추천':'전체');
