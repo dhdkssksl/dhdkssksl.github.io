@@ -234,8 +234,19 @@ for(const key of Object.keys(categories).slice(1))$('sector').add(new Option(key
 const more=document.createElement('optgroup');more.label='세부 업종';
 for(const t of [...new Set(all.map(a=>a.industry))].sort((a,b)=>a.localeCompare(b,'ko')))more.append(new Option(t,t));
 $('sector').append(more);
-$('tier').add(new Option('전체 가격',''));
+$('tier').add(new Option('',''));
 groups.forEach(([n,p])=>$('tier').add(new Option(n+' · '+p,n)));
+// 화면에는 가격 선택 하나만 보이고, 고른 값은 플랜(tier) 또는 예산(budget)에 나눠 담는다. 예전에 공유한 링크도 그대로 열린다.
+for(const [label,id,mark] of [['예산으로 고르기','budget','b:'],['플랜으로 고르기','tier','t:']]){
+ const box=document.createElement('optgroup');box.label=label;
+ for(const o of $(id).options)if(o.value)box.append(new Option(o.textContent,mark+o.value));
+ $('price').append(box);
+}
+$('price').addEventListener('change',()=>{
+ const v=$('price').value;
+ $('tier').value=v.startsWith('t:')?v.slice(2):'';$('budget').value=v.startsWith('b:')?v.slice(2):'';
+ $('tier').dispatchEvent(new Event('change'));
+});
 const dialog=$('galleryDialog');
 const planInfo=a=>['1페이지','최대 5페이지','최대 10페이지','페이지 협의','페이지 협의'][a.i]+' · '+(window.OA_CONTENT?.days[a.plan]||'일정 협의');
 function remember(k){recent=[k,...recent.filter(x=>x!==k)].slice(0,all.length);write('recent',recent)}
@@ -260,7 +271,8 @@ function sync(){
 }
 const preview=a=>a.key+'/'+(mobile?'m':'thumb')+(a.key==='shop-scent'?'.svg':'.jpg');
 function render(){
- const on=['mode','sector','tier','feature','pageNeed'].filter(k=>$(k).value).length;$('filterCount').textContent=on?on+'개 선택':'';
+ $('price').value=$('tier').value?'t:'+$('tier').value:$('budget').value?'b:'+$('budget').value:'';
+ const on=['mode','sector','feature','pageNeed'].filter(k=>$(k).value).length;$('filterCount').textContent=on?on+'개 선택':'';
  const mode=$('mode').value;
  const active=updateDesign();
  $('modeHint').textContent=mode?modeLabel[mode]+' — '+modeHelp[mode]:modeHelp[''];
@@ -383,6 +395,7 @@ document.querySelectorAll('#hd a[href^="#"]').forEach(a=>a.onclick=()=>{if(a.has
 const query=new URLSearchParams(location.search);
 for(const b of choices)b.setAttribute('aria-pressed',String((query.get(b.dataset.facet)||'').split(',').includes(b.value)));
 for(const k of controls){$(k).value=query.get(k)||'';if($(k).selectedIndex===-1)$(k).value=''}
+if($('tier').value)$('budget').value='';
 
 view=history.state?.view||(query.get('view')==='추천'?'추천':'전체');
 mobile=query.get('mobile')==='1';
