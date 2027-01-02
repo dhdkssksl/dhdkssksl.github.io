@@ -83,12 +83,12 @@
 #gallery .filters{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:2px}
 @media(max-width:760px){#gallery .filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #gallery #search{grid-column:auto;padding-left:40px}
-#gallery #budget{font-size:14px;color:#ffac87}
-#gallery #budget option{background:#211f1d;color:#fff}
+#gallery #price{font-size:14px;color:#ffac87}
+#gallery #price option{background:#211f1d;color:#fff}
 #gallery .counts{top:calc(var(--navH,72px) + 62px)}
 #gallery .planline strong{color:#ff9866}
 #gallery .tile{scroll-margin-top:calc(var(--navH,72px) + 126px);scroll-margin-bottom:80px}
-@media(max-width:600px){#gallery .timing{display:block;font-size:12px;line-height:1.55;margin:5px 0}.findbar{gap:5px;margin-top:7px}#gallery #budget{font-size:13px;padding:0 3px}#gallery #search::placeholder{font-size:13px}}
+@media(max-width:600px){#gallery .timing{display:block;font-size:12px;line-height:1.55;margin:5px 0}.findbar{gap:5px;margin-top:7px}#gallery #price{font-size:13px;padding:0 3px}#gallery #search::placeholder{font-size:13px}}
 @media(max-height:500px){.findbar,#gallery .counts{position:static}}
 
 #gallery .fitBar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin:10px 0}
@@ -131,3 +131,8 @@
  #design fieldset div{gap:5px}
  #design .designActions{justify-content:space-between}
 }
+/* 가격 선택을 하나로 합친 뒤의 추천 줄 */
+#gallery .filters select{text-overflow:ellipsis}
+#gallery .fitBar{align-items:center}
+#gallery .fitBar .fitHelp{border:0;background:none;padding:0;min-height:0;margin:0;font-size:14px;color:#dedad4}
+@media(max-width:760px){#gallery .fitBar{grid-template-columns:1fr 1fr}#gallery .fitBar .fitHelp{grid-column:1/-1;font-size:13px}}

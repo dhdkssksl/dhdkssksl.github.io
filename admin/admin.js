@@ -211,7 +211,7 @@ function findMentions(pc) {
   cands.push([ch.old / 10000 + '만원', ch.new / 10000 + '만원']);
   cands.push([fmt(ch.old) + '원', fmt(ch.new) + '원']);
   for (const file of PAGES) {
-   const text = base.pages[file];
+   const text = OA_STATIC.blank(base.pages[file]);
    for (const [from, to] of cands) {
     const re = new RegExp('(?<![0-9,.])' + from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'); let m;
     while ((m = re.exec(text))) {
@@ -255,6 +255,7 @@ function applyAll(pages, picks, ver) {
   const mine = picks.filter((m) => m.file === file).sort((a, b) => b.index - a.index);
   for (const m of mine) { if (t.substr(m.index, m.from.length) !== m.from) throw new Error('mention moved'); t = t.slice(0, m.index) + m.to + t.slice(m.index + m.from.length); }
   t = t.replace(/assets\/content\.js\?v=[\w-]*/g, 'assets/content.js?v=' + ver); // 방문자 브라우저가 새 내용을 받게
+  t = OA_STATIC.fill(file, t, data); // 검색 로봇용으로 미리 적어 둔 가격표와 질문 답변
   if (t !== pages[file]) out[file] = t;
  }
  return out;
