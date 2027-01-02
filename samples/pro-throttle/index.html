@@ -12,14 +12,15 @@
 <meta property="og:description" content="스로틀을 당기면 엔진 속이 돌아가는 오토바이 커스텀 작업장 사이트. (가상 브랜드 샘플)">
 <meta property="og:image" content="https://dhdkssksl.github.io/samples/pro-throttle/thumb.jpg">
 <meta name="theme-color" content="#22261f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2322261f'/%3E%3Cpath d='M12 5h16v14H12z' fill='%23c8ff3d'/%3E%3Cpath d='M20 19v8' stroke='%23c8ff3d' stroke-width='4'/%3E%3Ccircle cx='20' cy='30' r='6' fill='none' stroke='%23c8ff3d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="symbol-25.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="kit.css?v=20270101t"><link rel="stylesheet" href="base.css?v=20270101t"><link rel="stylesheet" href="style.css?v=20270101t">
+<link rel="stylesheet" href="../vendor/signatures-25.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <p class="sample">오안나니 <b>PROFESSIONAL 플랜</b> 샘플이에요. 브랜드, 가격, 연락처는 모두 가상이에요. <a href="../">다른 샘플</a> <a href="../../#price">오안나니로</a></p>
-<header class="top"><a class="logo" href="#main">배기량</a><nav id="nav" aria-label="주 메뉴"><a href="#cc">배기량 계산</a><a href="#paint">기름통 색</a><a href="#build">견적</a><a href="#flow">작업 순서</a><a href="#book">상담</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
+<header class="top"><a class="logo" href="#main"><img class="signature" src="logo-25.svg" alt=""><img class="emblem" src="symbol-25.svg" alt=""><span>배기량</span></a><nav id="nav" aria-label="주 메뉴"><a href="#cc">배기량 계산</a><a href="#paint">기름통 색</a><a href="#build">견적</a><a href="#flow">작업 순서</a><a href="#book">상담</a></nav><select class="lang" aria-label="언어 선택" data-ko><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><button class="menu" aria-label="메뉴" aria-expanded="false"></button></header>
 <main id="main">
 <section class="hero" id="hero"><h1>배기량</h1><canvas id="en" role="img" aria-label="속이 보이게 자른 2기통 오토바이 엔진"></canvas><div class="tk"><canvas id="ta" aria-hidden="true"></canvas><p class="hf" id="rp">900</p><p class="u">rpm</p></div><div class="ht"><button type="button" class="btn" id="th">스로틀 당기기</button><p id="tx" aria-live="polite">꾹 누르고 있으면 회전이 올라가요.</p></div></section>
 <section class="cc sec" id="cc"><div><h2>배기량<br>계산기</h2><fieldset class="fd"><legend>기통</legend><div class="seg" id="c0"></div></fieldset><label class="fd" for="c1"><span>실린더 지름 <b id="v1"></b></span><input type="range" id="c1" min="39" max="115" value="88"></label><label class="fd" for="c2"><span>피스톤이 오르내리는 길이 <b id="v2"></b></span><input type="range" id="c2" min="40" max="120" value="101"></label></div><div><canvas id="cd" role="img" aria-label="지름과 길이에 맞춰 바뀌는 실린더"></canvas><p class="hf big" id="cv" aria-live="polite"></p><p class="lead" id="cx"></p></div></section>
@@ -28,7 +29,7 @@
 <section class="fl sec" id="flow"><h2>맡기면 이렇게 돼요</h2><ol><li><h3>시동부터</h3><p>소리를 먼저 들어요. 어디가 아픈지 반은 들려요.</p></li><li><h3>사진 백 장</h3><p>뜯기 전에 모든 나사 자리를 찍어 둬요.</p></li><li><h3>자르고 붙이기</h3><p>용접은 한 사람이 처음부터 끝까지 해요.</p></li><li><h3>검사소</h3><p>구조변경 검사를 저희가 대신 받아 와요.</p></li><li><h3>300km</h3><p>저희가 먼저 300km를 타고 나사를 다시 조여요.</p></li></ol></section>
 <section class="bk sec" id="book"><div><h2>타던 거<br>가져오세요</h2><p class="lead">시동이 안 걸리면 트럭을 보내 드려요. 김포에서 50km까지는 무료예요.</p></div><form><div class="g2"><label class="fd"><span>이름</span><input type="text" name="n" required data-n="이름"></label><label class="fd"><span>연락처</span><input type="tel" name="t" required data-n="연락처" placeholder="010-0000-0000"></label><label class="fd"><span>타는 오토바이</span><input type="text" name="b" required data-n="타는 오토바이" placeholder="연식과 배기량만 적어도 돼요"></label><label class="fd"><span>가져올 날</span><input type="date" name="d" required data-n="가져올 날"></label></div><label class="fd"><span>바꾸고 싶은 것</span><textarea name="m" rows="3"></textarea></label><button class="btn">상담 신청</button><p class="err" role="status"></p></form></section>
 </main>
-<footer><p class="logo">배기량</p><p class="fine">오토바이 커스텀 · 김포 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니</p></footer>
+<footer><p class="logo"><img class="signature" src="logo-25.svg" alt=""><img class="emblem" src="symbol-25.svg" alt=""><span>배기량</span></p><p class="fine">오토바이 커스텀 · 김포 (가상) · 000-0000-0000 (가상)<br>가상 브랜드 샘플 · 제작 오안나니</p></footer>
 <script src="dict.js?v=20270101t"></script><script src="i18n.js?v=20270101t"></script><script src="kit.js?v=20270101t"></script><script type="module" src="app.js?v=20270101t"></script>
 <script src="../vendor/tour.js?v=26a"></script>
 </body></html>
