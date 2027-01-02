@@ -18,7 +18,7 @@ const readable = (c, bg) => { const to = lum(bg) > .18 ? '#000000' : '#ffffff'; 
 export function palette(brand, paper = '#ffffff', dark = '#16181b') {
   if (!/^#[0-9a-f]{6}$/i.test(brand)) throw new Error(`브랜드 색은 #1f4d3a 같은 6자리 색상 코드여야 합니다: ${brand}`);
   // 흰 글자와 검은 글자 중 더 잘 읽히는 쪽. 어느 쪽이든 명암비 4.5 이상이 됩니다.
-  const on = contrast(brand, '#ffffff') >= 4.5 ? '#ffffff' : '#111111';
+  const on = contrast(brand, '#ffffff') >= 4.5 ? '#ffffff' : contrast(brand, '#111111') >= 4.5 ? '#111111' : '#000000';
   const tint = mix(paper, brand, .09);
   return { b: brand, on, ink: readable(brand, tint), lite: readable(brand, dark), tint, line: mix(paper, brand, .24) };
 }

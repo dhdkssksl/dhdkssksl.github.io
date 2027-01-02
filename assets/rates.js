@@ -4,7 +4,7 @@
  const grid=$('rateGrid'), goal=$('goal');
  const types=['한 페이지 홍보','기업·매장 추천','콘텐츠 운영','온라인 쇼핑몰','맞춤 개발','템플릿으로 빠르게'];
  const limits=['1페이지','최대 5페이지','최대 10페이지','페이지 수 협의','페이지 수 협의','1페이지'];
- const features=['소개·지도·문의','예약·다국어 포함','회원·외부 API 포함','상품·재고·결제','사내 시스템 연동','업종별 템플릿 15종']
+ const features=['소개·지도·문의','예약·다국어 포함','회원·외부 API 포함','상품·재고·결제','사내 시스템 연동','업종별 템플릿 45종']
  , order=[5,0,1,2,3,4], planAt=()=>Number(goal.value), setPlan=i=>{goal.value=String(i)};
  const amount=p=>p[3]?Number(p[2].replace(/,/g,''))/10000+'만원~':p[2];
  grid.innerHTML=order.map(i=>[plans[i],i]).map(([p,i])=>`<article><a href="#quoteStart" data-p="${i}"><span>${types[i]}<small>${p[1]}</small></span><b>${amount(p)}</b><div>${limits[i]} · ${days[p[1]]}<br>${features[i]}<br>${p[5].at(-1)}</div><strong>견적 계산 →</strong></a>${p[8]?'<a class="rateSample" href="'+p[8]+'">'+(i===5?'템플릿':'샘플')+' 보기 ↗</a>':''}</article>`).join('');
