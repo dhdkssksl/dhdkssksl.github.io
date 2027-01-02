@@ -13,6 +13,7 @@
  body footer{padding:22px 0 calc(90px + env(safe-area-inset-bottom));margin:0}
  footer .cols,footer .big,footer .cp span+span,main .nextCta,main .nextLinks,main .sec:has(.nextCta),main .crumb,main .sh .n,main .st .n,main .tickw{display:none!important}
  body footer .cp{margin:0;padding:0;border:0;align-items:center;font-size:12px}
+ footer .biz{display:block!important;margin:0 0 10px;font-size:13px;line-height:1.9;color:var(--mut)}
  main .rv{opacity:1!important;transform:none!important;visibility:visible!important}
  main:has(.phoneHome)>:not(.phoneHome){display:none!important}
  .phoneHome[hidden]{display:block!important;width:min(100%,560px);margin:auto;padding:0 20px;color:#faf9f6;letter-spacing:-.035em}
